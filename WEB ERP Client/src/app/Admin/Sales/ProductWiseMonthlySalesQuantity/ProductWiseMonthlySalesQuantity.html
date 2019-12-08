@@ -1,0 +1,360 @@
+<nav  aria-label="breadcrumb">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Sales & Distribution</li>
+    <li  class="breadcrumb-item">Report</li>
+    <li  class="breadcrumb-item active">Product Wise Monthly Sales Quantity</li>
+    <li class="collapsed ml-auto">
+                
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search Here" id="txtTopSearch">
+        </div>
+
+        
+            <i class="fa fa-font large " aria-hidden="true"></i>
+    
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        <i class='fa fa-print' aria-hidden='true' onclick="printReportById('divMonthlySales', 'Product Wise Monthly Sales Average')"></i>                                                          
+        <i class='fa fa-file-excel-o' aria-hidden='true' onclick="tableToExcelByID('divMonthlySales', 'Product Wise Monthly Sales Average')"></i>                         
+                            
+    </li>
+
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+        
+        
+        
+        
+        
+        
+        
+<!-- Report Controls -->
+<div class="mainContent">
+
+
+<form action="" class="form-inline mb-2">
+
+    <!-- Year -->
+    <select style="margin: auto 10px; width:auto" class='form-control form-control-sm' [(ngModel)]="selectedYear"  [ngModelOptions]="{standalone: true}" (change)="setMonth()">
+        <option value="">{{selectedYear}}</option>
+        <ng-container *ngFor="let year of yearNumber">
+            <option value="{{years[year]}}">{{years[year]}}</option>
+        </ng-container>
+    </select>
+
+    <!-- Operational Area -->
+    <div *ngIf="userLocationLevel == 'OA' || userLocationLevel == 'HOEmployee'">
+        <select style="margin: auto 10px; min-width: 200px; max-width: 200px;" class='form-control form-control-sm' [(ngModel)]="selectedOA"  [ngModelOptions]="{standalone: true}" (change)="getZones()">
+            <option value="">Operational Area</option>
+            <option value="0">National Sales</option>
+            <ng-container *ngFor="let location of OAList">
+                <option value="{{location.LocationCode}}">{{location.LocationCode}} - {{location.LocationName}}</option>
+            </ng-container>
+        </select>
+    </div>
+    
+
+    <!-- zone -->
+    <div *ngIf="userLocationLevel == 'OA' || userLocationLevel == 'ZM' || userLocationLevel == 'HOEmployee'">
+        <select style="margin: auto 10px; min-width: 200px; max-width: 200px;" class='form-control form-control-sm' [(ngModel)]="selectedZone"  [ngModelOptions]="{standalone: true}" (change)="getRegions()">
+            <option value="">Zone</option>
+            <ng-container *ngFor="let location of zoneNames">
+                <option value="{{location.LocationCode}}">{{location.LocationCode}} - {{location.LocationName}}</option>
+            </ng-container>
+        </select>
+    </div>
+    
+    <!-- region -->
+    <div *ngIf="userLocationLevel == 'OA' || userLocationLevel == 'ZM' || userLocationLevel == 'RM' || userLocationLevel == 'HOEmployee'">
+    <select style="margin: auto 5px; min-width: 200px; max-width: 200px;" class='form-control form-control-sm' [(ngModel)]="selectedRegion" [ngModelOptions]="{standalone: true}" (change)="getAreas()">
+        <option value="">Region</option>
+        <ng-container *ngFor="let location of regionNames">
+            <option value="{{location.LocationCode}}">{{location.LocationCode}} - {{location.LocationName}}</option>
+        </ng-container>
+    </select>
+    </div>
+    
+    <!-- area -->
+    <div *ngIf="userLocationLevel == 'OA' || userLocationLevel == 'ZM' || userLocationLevel == 'RM' || userLocationLevel == 'AM' || userLocationLevel == 'HOEmployee'">
+        <select style="margin: auto 10px;" class='form-control width-200 form-control-sm' [(ngModel)]="selectedArea"  [ngModelOptions]="{standalone: true}"  (change)="getTerritorySalesReport()">
+            <option value="">Area</option>
+            <ng-container *ngFor="let location of areaNames">
+                <option value="{{location.LocationCode}}">{{location.LocationCode}} - {{location.LocationName}}</option>
+            </ng-container>
+        </select>
+    </div>
+    
+    <!-- load button -->
+    <button *ngIf="showBack" style="margin: auto 5px; min-width: 60px; max-width: 60px;" class="btn btn-sm btn-outline-secondary" (click)="backAndLoad()">Back</button>
+    <button style="margin: auto 5px; min-width: 60px; max-width: 60px;" class="btn btn-sm btn-outline-secondary" (click)="loadData()">Load</button>
+    
+    <!-- Reset button -->
+    <button style="margin: auto 5px; min-width: 60px; max-width: 60px;" class="btn btn-sm btn-outline-secondary" (click)="Reset()">Reset</button>
+    
+</form>
+
+<form action="" class="pull-left form-inline mb-2">
+    <button style="margin: 0px 2px 0px 10px; width:auto" class="btn btn-xs" [class.btn-secondary]="isQuarter1" [class.btn-outline-secondary]="!isQuarter1" (click)="selectQuarter(1)">1st Quarter</button>
+    <button style="margin: 0px 2px 0px 2px; width:auto" class="btn btn-xs" [class.btn-secondary]="isQuarter2" [class.btn-outline-secondary]="!isQuarter2" (click)="selectQuarter(2)" >2nd Quarter</button>
+    <button style="margin: 0px 2px 0px 2px; width:auto" class="btn btn-xs" [class.btn-secondary]="isQuarter3" [class.btn-outline-secondary]="!isQuarter3" (click)="selectQuarter(3)" >3rd Quarter</button>
+    <button style="margin: 0px 2px 0px 2px; width:auto" class="btn btn-xs" [class.btn-secondary]="isQuarter4" [class.btn-outline-secondary]="!isQuarter4" (click)="selectQuarter(4)" >4th Quarter</button>
+</form>
+
+
+<!-- Zone -->
+<form *ngIf="LocationIndex==0" class="pull-left form-inline ml-2">
+    <ng-container *ngFor="let location of zoneNames">
+        <button class="btn btn-xs ml-1" [class.btn-outline-primary]="!location.IsSelected"  [class.btn-primary]="location.IsSelected" value="{{location.LocationCode}}" (click)="setLocationSelected(0,location)" >{{location.LocationName}}</button>
+    </ng-container>
+</form>
+
+<!-- Region -->
+<form  *ngIf="LocationIndex==1" class="pull-left form-inline ml-2">
+    <ng-container *ngFor="let location of regionNames">
+        <button class="btn btn-xs ml-1" [class.btn-outline-primary]="!location.IsSelected"  [class.btn-primary]="location.IsSelected" value="{{location.LocationCode}}"  (click)="setLocationSelected(1,location)">{{location.LocationName}}</button>
+    </ng-container>
+</form>
+
+<!-- Region -->
+<form  *ngIf="LocationIndex==2" class="pull-left form-inline ml-2">
+    <ng-container *ngFor="let location of areaNames">
+        <button class="btn btn-xs ml-1" [class.btn-outline-primary]="!location.IsSelected"  [class.btn-primary]="location.IsSelected" value="{{location.LocationCode}}"  (click)="setLocationSelected(2,location)">{{location.LocationName}}</button>
+    </ng-container>
+</form>
+<!-- End of Report Controls -->
+        
+</div>        
+        
+
+
+<!-- REPORT CONTENT -->
+
+
+<div class="mainContent">
+    
+
+<div *ngIf="monthlySales.length == 0">
+    <div class="card" style="margin-top:100px;max-width:800px;">
+        <div class="card-body">
+            <h6>Please select a Zone, Region and Area to get Product Wise Monthly Sales of Territory</h6>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Table - Monthly Sales -->
+<div *ngIf="monthlySales.length > 0" class="content table-responsive table-full-width report" id="divMonthlySales" style="width: 100%; margin-top: 15px;">
+    <div class="showInPrint">Product Wise Monthly Sales</div>
+    <table class="table table-left table-font-md-2 table-bordered table-centered searchable">
+        <div class='rptDiv'>
+            <thead>
+                <tr class="header-md v-middle">                        
+                    <th rowspan="3" class="width-250">Product</th>
+                    <th rowspan="3" class="width-80">TP</th>
+                    <th rowspan="3" class="width-50">Last 6 Months Growth AVG</th>
+                    <th rowspan="3" class="width-80 back1 group"><strong> {{LocationTitle}}</strong></th>
+                    
+                    <ng-container *ngFor="let location of locations">
+                        <ng-container *ngIf="findLocations(location?.LocationCode)">
+                        <th [attr.colspan]="colspan" class="group back2">
+                            <span class="pull-left" style="margin-left:5px;">{{location?.LocationCode}}:<span style="font-size:12px; font-weight: bold; word-wrap: break-word;">{{location?.LocationName}}</span></span>
+                            <i class="fa fa-comments-o mt-1 pull-left" style="margin-left:5px; font-size:14px;" aria-hidden="true" [attr.EmployeeID]="location?.EmployeeID" onclick="sendSMS(this)"></i>
+                        </th>
+                        </ng-container>
+                    </ng-container>
+                    <th rowspan="3" class="width-250"></th>
+                </tr>
+                <tr class="header-sm v-middle">
+                    <ng-container *ngFor="let location of locations">        
+                        <ng-container *ngIf="findLocations(location?.LocationCode)">
+                        <th colspan="4" *ngIf="isQuarter1" class="sub-group"> <strong style="font-size: 14px"> 1st </strong> Quarter</th>
+                        <th colspan="5" *ngIf="isQuarter2" class="sub-group"> <strong style="font-size: 14px"> 2nd </strong> Quarter</th>
+                        <th colspan="5" *ngIf="isQuarter3" class="sub-group"> <strong style="font-size: 14px"> 3rd </strong> Quarter</th>
+                        <th colspan="5" *ngIf="isQuarter4" class="sub-group"> <strong style="font-size: 14px"> 4th </strong> Quarter</th>
+                        <th class="back2 group"></th>
+                    </ng-container>
+                    </ng-container>
+                </tr>
+                <tr class="header-sm v-middle">                        
+                    <ng-container *ngFor="let sale of locations">
+
+                        <ng-container *ngIf="findLocations(sale?.LocationCode)">
+
+                        <!-- Month 1 -->
+                        <th *ngIf="isQuarter1" [class.width-50] = "!IsNational" [class.width-60] = "IsNational">{{months[0]}}</th>
+                        <!-- Month 2 -->
+                        <th *ngIf="isQuarter1" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" [class.width-100]="currentMonthNo == 2">{{months[1]}}</th>
+                        <!-- Month 3 -->
+                        <th *ngIf="isQuarter1" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" [class.width-100]="currentMonthNo == 3">{{months[2]}}</th>
+                        <!-- 1st Quarter Total -->
+                        <th *ngIf="isQuarter1" [class.width-60] = "!IsNational" [class.width-70] = "IsNational" class="sub-group back1" title="Quarter Total">Q. Total</th>
+                        
+                        <!-- Month 4 -->
+                        <th *ngIf="isQuarter2" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" [class.width-100]="currentMonthNo == 4">{{months[3]}}</th>
+                        <!-- Month 5 -->
+                        <th *ngIf="isQuarter2" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" [class.width-100]="currentMonthNo == 5">{{months[4]}}</th>
+                        <!-- Month 6 -->
+                        <th *ngIf="isQuarter2" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" [class.width-100]="currentMonthNo == 6">{{months[5]}}</th>
+                        <!-- 2nd Quarter Total -->
+                        <th *ngIf="isQuarter2" [class.width-60] = "!IsNational" [class.width-70] = "IsNational" class="back1" title="Quarter Total">Q. Total</th>
+                        <!-- Growth 2 -->
+                        <th *ngIf="isQuarter2" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" class="sub-group back1">Growth %</th>
+                        
+                        <!-- Month 7 -->
+                        <th *ngIf="isQuarter3" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" [class.width-100]="currentMonthNo == 7">{{months[6]}}</th>
+                        <!-- Month 8 -->
+                        <th *ngIf="isQuarter3" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" [class.width-100]="currentMonthNo == 8">{{months[7]}}</th>
+                        <!-- Month 9 -->
+                        <th *ngIf="isQuarter3" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" [class.width-100]="currentMonthNo == 9">{{months[8]}}</th>
+                        <!-- 3rd Quarter Total -->
+                        <th *ngIf="isQuarter3" [class.width-60] = "!IsNational" [class.width-70] = "IsNational" class="back1" title="Quarter Total">Q. Total</th>
+                        <!-- Growth 3 -->
+                        <th *ngIf="isQuarter3" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" class="sub-group back1">Growth %</th>
+                        
+                        <!-- Month 10 -->
+                        <th *ngIf="isQuarter4" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" [class.width-100]="currentMonthNo == 10">{{months[9]}}</th>
+                        <!-- Month 11 -->
+                        <th *ngIf="isQuarter4" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" [class.width-100]="currentMonthNo == 11">{{months[10]}}</th>
+                        <!-- Month 12 -->
+                        <th *ngIf="isQuarter4" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" [class.width-100]="currentMonthNo == 12">{{months[11]}}</th>
+                        <!-- 4th Quarter Total -->
+                        <th *ngIf="isQuarter4" [class.width-60] = "!IsNational" [class.width-70] = "IsNational" class="back1" title="Quarter Total">Q. Total</th>
+                        <!-- Growth 4 -->
+                        <th *ngIf="isQuarter4" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" class="sub-group back1">Growth %</th>
+                                                    
+                        <!-- Location total -->
+                        <th *ngIf="isQuarter1 || isQuarter2 || isQuarter3 || isQuarter4"  [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class="back2 group"> <strong> {{sale.LocationCode}}  Total</strong></th>
+                    </ng-container>
+                    </ng-container>
+                </tr>
+            </thead>
+        </div>
+        <div class='rptDiv vh-4'>
+            <tbody>
+                <ng-container *ngFor="let item of monthlySales; let i = index">
+
+                <tr (click)="selectProduct(item)" [class.selectedTd]="selectedProduct==item.ProductID" [class.marked]="selectedProduct==item.ProductID" >
+                    <td class="width-250 left">{{item?.ProductName}}
+                        <span class="pull-right less-important">{{item?.PackSize}}</span>
+                    </td>
+
+                    <td class="width-80">{{item?.TP}}</td>
+                    <td class="width-50" [class.text-danger]="item.GrowthAVG<0">{{item?.GrowthAVG }}</td>
+                    <td class="width-80 sub-group back1 group text-info" [class.highlightValueParent]="selectedProduct==item.ProductID">{{item?.LocationTotal | LeoxCurrency}}</td>
+                    <!-- <td class="width-80 sub-group back1 group" [class.link]="IsNational"(click)="getDailyDetails(item.ProductID, 0)">{{item.LocationTotal}}</td> -->
+                    
+                    <ng-container *ngFor="let sale of item.LocationDetails">
+
+                        <ng-container *ngIf="findLocations(sale?.LocationCode)">
+                        <!-- Month 1 -->
+                        <td title="{{sale.Month1NationalQuantity}}" *ngIf="isQuarter1" [class.width-50] = "!IsNational" [class.width-60] = "IsNational">{{sale?.Month1SalesQuantity}}</td>                            
+                        <!-- Month 2 -->
+                        <td title="{{sale.Month2NationalQuantity}}" *ngIf="isQuarter1" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Month2SalesQuantity < sale?.Month1SalesQuantity" [class.width-100]="currentMonthNo == 2">{{sale?.Month2SalesQuantity}}<small *ngIf="currentMonthNo == 2 && sale?.Month2SalesQuantity < sale?.Month1SalesQuantity">&nbsp;|&nbsp; -{{sale?.currentMonthShortage | LeoxCurrency}}</small></td>                            
+                        <!-- Month 3 -->
+                        <td title="{{sale.Month3NationalQuantity}}" *ngIf="isQuarter1" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Month3SalesQuantity < sale?.Month2SalesQuantity" [class.width-100]="currentMonthNo == 3">{{sale?.Month3SalesQuantity}}<small *ngIf="currentMonthNo == 3 && sale?.Month3SalesQuantity < sale?.Month2SalesQuantity">&nbsp;|&nbsp; -{{sale?.currentMonthShortage | LeoxCurrency}}</small></td>                            
+                        <!-- 1st Quarter Total -->
+                        <td *ngIf="isQuarter1" [class.width-60] = "!IsNational" [class.width-70] = "IsNational"  class="sub-group back1 text-info" [class.highlightValueChild]="selectedProduct==item.ProductID">{{sale?.quarter1Total | RemoveZero}}</td>                            
+                        
+                        <!-- Month 4 -->
+                        <td title="{{sale.Month4NationalQuantity}}" *ngIf="isQuarter2" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Month4SalesQuantity < sale?.Month3SalesQuantity" [class.width-100]="currentMonthNo == 4">{{sale?.Month4SalesQuantity}}<small *ngIf="currentMonthNo == 4 && sale?.Month4SalesQuantity < sale?.Month3SalesQuantity">&nbsp;|&nbsp; -{{sale?.currentMonthShortage | LeoxCurrency}}</small></td>                            
+                        <!-- Month 5 -->
+                        <td title="{{sale.Month5NationalQuantity}}" *ngIf="isQuarter2" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Month5SalesQuantity < sale?.Month4SalesQuantity" [class.width-100]="currentMonthNo == 5">{{sale?.Month5SalesQuantity}}<small *ngIf="currentMonthNo == 5 && sale?.Month5SalesQuantity < sale?.Month4SalesQuantity">&nbsp;|&nbsp; -{{sale?.currentMonthShortage | LeoxCurrency}}</small></td>                            
+                        <!-- Month 6 -->
+                        <td title="{{sale.Month6NationalQuantity}}" *ngIf="isQuarter2" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Month6SalesQuantity < sale?.Month5SalesQuantity" [class.width-100]="currentMonthNo == 6">{{sale?.Month6SalesQuantity}}<small *ngIf="currentMonthNo == 6 && sale?.Month6SalesQuantity < sale?.Month5SalesQuantity">&nbsp;|&nbsp; -{{sale?.currentMonthShortage | LeoxCurrency}}</small></td>                            
+                        <!-- 2nd Quarter Total -->
+                        <td *ngIf="isQuarter2" [class.width-60] = "!IsNational" [class.width-70] = "IsNational" class="back1 text-info" [class.highlightValueChild]="selectedProduct==item.ProductID">{{sale?.quarter2Total | RemoveZero}}</td>                            
+                        <!-- Growth 2 -->
+                        <td *ngIf="isQuarter2" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Quarter2Growth < 0" class="sub-group back1">{{sale?.Quarter2Growth | RemoveZero | LeoxCurrency}}</td>
+
+                        <!-- Month 7 -->
+                        <td title="{{sale.Month7NationalQuantity}}" *ngIf="isQuarter3" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Month7SalesQuantity < sale?.Month6SalesQuantity" [class.width-100]="currentMonthNo == 7">{{sale?.Month7SalesQuantity}}<small *ngIf="currentMonthNo == 7 && sale?.Month7SalesQuantity < sale?.Month6SalesQuantity">&nbsp;|&nbsp; -{{sale?.currentMonthShortage | LeoxCurrency}}</small></td>                            
+                        <!-- Month 8 -->
+                        <td title="{{sale.Month8NationalQuantity}}" *ngIf="isQuarter3" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Month8SalesQuantity < sale?.Month7SalesQuantity" [class.width-100]="currentMonthNo == 8">{{sale?.Month8SalesQuantity}}<small *ngIf="currentMonthNo == 8 && sale?.Month8SalesQuantity < sale?.Month7SalesQuantity">&nbsp;|&nbsp; -{{sale?.currentMonthShortage | LeoxCurrency}}</small></td>                            
+                        <!-- Month 9 -->
+                        <td title="{{sale.Month9NationalQuantity}}" *ngIf="isQuarter3" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Month9SalesQuantity < sale?.Month8SalesQuantity" [class.width-100]="currentMonthNo == 9">{{sale?.Month9SalesQuantity}}<small *ngIf="currentMonthNo == 9 && sale?.Month9SalesQuantity < sale?.Month8SalesQuantity">&nbsp;|&nbsp; -{{sale?.currentMonthShortage | LeoxCurrency}}</small></td>                            
+                        <!-- 3rd Quarter Total -->
+                        <td *ngIf="isQuarter3" [class.width-60] = "!IsNational" [class.width-70] = "IsNational" class="back1 text-info" [class.highlightValueChild]="selectedProduct==item.ProductID">{{sale?.quarter3Total | RemoveZero}}</td>
+                        <!-- Growth 3 -->
+                        <td *ngIf="isQuarter3" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Quarter3Growth < 0" class="sub-group back1">{{sale?.Quarter3Growth | RemoveZero | LeoxCurrency}}</td>
+
+                        <!-- Month 10 -->
+                        <td title="{{sale.Month10NationalQuantity}}" *ngIf="isQuarter4" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Month10SalesQuantity < sale?.Month9SalesQuantity" [class.width-100]="currentMonthNo == 10">{{sale?.Month10SalesQuantity}}<small *ngIf="currentMonthNo == 10 && sale?.Month10SalesQuantity < sale?.Month9SalesQuantity">&nbsp;|&nbsp; -{{sale?.currentMonthShortage | LeoxCurrency}}</small></td>                            
+                        <!-- Month 11 -->
+                        <td title="{{sale.Month11NationalQuantity}}" *ngIf="isQuarter4" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Month11SalesQuantity < sale?.Month10SalesQuantity" [class.width-100]="currentMonthNo == 11">{{sale?.Month11SalesQuantity}}<small *ngIf="currentMonthNo == 11 && sale?.Month11SalesQuantity < sale?.Month10SalesQuantity">&nbsp;|&nbsp; -{{sale?.currentMonthShortage | LeoxCurrency}}</small></td>
+                        <!-- Month 12 -->
+                        <td title="{{sale.Month12NationalQuantity}}" *ngIf="isQuarter4" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Month12SalesQuantity < sale?.Month11SalesQuantity" [class.width-100]="currentMonthNo == 12">{{sale?.Month12SalesQuantity}}<small *ngIf="currentMonthNo == 12 && sale?.Month12SalesQuantity < sale?.Month11SalesQuantity">&nbsp;|&nbsp; -{{sale?.currentMonthShortage | LeoxCurrency}}</small></td>                            
+                        <!-- 4th Quarter Total -->
+                        <td *ngIf="isQuarter4" [class.width-60] = "!IsNational" [class.width-70] = "IsNational" class="back1 text-info" [class.highlightValueChild]="selectedProduct==item.ProductID">{{sale?.quarter4Total | RemoveZero}}</td>
+                        <!-- Growth 4 -->
+                        <td *ngIf="isQuarter4" [class.width-50] = "!IsNational" [class.width-60] = "IsNational"  [class.text-danger]="sale?.Quarter4Growth < 0" class="sub-group back1">{{sale?.Quarter4Growth | RemoveZero | LeoxCurrency}}</td>
+
+                        <!-- Location Total -->
+                        <td *ngIf="isQuarter1 || isQuarter2 || isQuarter3 || isQuarter4" [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class="text-info back2 group" [class.highlightValueParent]="selectedProduct==item.ProductID">{{sale?.currentLocationTotal | LeoxCurrency}}</td>
+                        </ng-container>
+                    </ng-container>
+                    
+                    <td class="width-250 left">{{item?.ProductName}}
+                        <span class="pull-right less-important">{{item?.PackSize}}</span>
+                    </td>
+                </tr>
+
+                
+                </ng-container>
+
+            </tbody>                
+        </div>
+
+        <div >
+            <tfoot>
+                <tr class="footer-normal">
+                    <td style="min-width: 460px; max-width: 460px;" class="text-right group">Sales Value Total = </td>                        
+                    <ng-container *ngFor="let sale of salesValueReport">
+                        <ng-container *ngIf="findLocations(sale?.LocationCode)">                                                        
+                        <td *ngIf="isQuarter1" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" >{{sale?.Month1Sales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter1" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Month2Sales < sale.Month1Sales" [class.width-100]="currentMonthNo == 2">{{sale?.Month2Sales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter1" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Month3Sales < sale.Month2Sales" [class.width-100]="currentMonthNo == 3">{{sale?.Month3Sales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter1" [class.width-60] = "!IsNational" [class.width-70] = "IsNational" style="font-size: 12px;padding:10px 0px!important" class="sub-group back1 text-info highlightValueChild">{{sale?.Quarter1TotalSales | ValueInShort}}</td>
+                        
+                        <td *ngIf="isQuarter2" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Month4Sales < sale.Month3Sales" [class.width-100]="currentMonthNo == 4">{{sale?.Month4Sales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter2" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Month5Sales < sale.Month4Sales" [class.width-100]="currentMonthNo == 5">{{sale?.Month5Sales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter2" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Month6Sales < sale.Month5Sales" [class.width-100]="currentMonthNo == 6">{{sale?.Month6Sales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter2" [class.width-60] = "!IsNational" [class.width-70] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Quarter2TotalSales < sale.Quarter1TotalSales" class="back1 text-info highlightValueChild">{{sale?.Quarter2TotalSales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter2" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" class="sub-group back1" [class.text-danger]="sale.Quarter2Growth < 0"> <strong>{{sale?.Quarter2Growth  | LeoxCurrency}} </strong></td>
+                        
+                        <td *ngIf="isQuarter3" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Month7Sales < sale.Month6Sales" [class.width-100]="currentMonthNo == 7">{{sale?.Month7Sales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter3" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Month8Sales < sale.Month7Sales" [class.width-100]="currentMonthNo == 8">{{sale?.Month8Sales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter3" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Month9Sales < sale.Month8Sales" [class.width-100]="currentMonthNo == 9">{{sale?.Month9Sales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter3" [class.width-60] = "!IsNational" [class.width-70] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Quarter3TotalSales < sale.Quarter2TotalSales" class="back1 text-info highlightValueChild">{{sale?.Quarter3TotalSales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter3" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" class="sub-group back1" [class.text-danger]="sale.Quarter3Growth < 0"> <strong>{{sale?.Quarter3Growth  | LeoxCurrency}} </strong></td>
+                        
+                        <td *ngIf="isQuarter4" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Month10Sales < sale.Month9Sales" [class.width-100]="currentMonthNo == 10">{{sale?.Month10Sales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter4" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Month11Sales < sale.Month10Sales" [class.width-100]="currentMonthNo == 11">{{sale?.Month11Sales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter4" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Month12Sales < sale.Month11Sales" [class.width-100]="currentMonthNo == 12">{{sale?.Month12Sales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter4" [class.width-60] = "!IsNational" [class.width-70] = "IsNational" style="font-size: 12px;padding:10px 0px!important" [class.text-danger]="sale.Quarter4TotalSales < sale.Quarter3TotalSales" class="back1 text-info highlightValueChild">{{sale?.Quarter4TotalSales | ValueInShort}}</td>
+                        <td *ngIf="isQuarter4" [class.width-50] = "!IsNational" [class.width-60] = "IsNational" style="font-size: 12px;padding:10px 0px!important" class="sub-group back1" [class.text-danger]="sale.Quarter4Growth < 0"> <strong>{{sale?.Quarter4Growth  | LeoxCurrency}} </strong></td>
+                        
+                        <td *ngIf="isQuarter1 || isQuarter2 || isQuarter3 || isQuarter4" [class.width-80] = "!IsNational" [class.width-90] = "IsNational" style="font-size: 13px;padding:10px 0px!important" class="back2 group text-info highlightValueParent"> <strong>{{sale?.MonthTotalSales | ValueInShort}}</strong> </td>
+                    </ng-container>
+                    </ng-container>
+                </tr>
+                
+            </tfoot>
+        </div>
+
+    </table>
+</div>
+<!-- Table - Requisition Summary -->
+
+</div>
+<!-- END of REPORT CONTENT -->
+            
+        
+                                
+                                
+        
+        
+       

@@ -1,0 +1,398 @@
+<nav  aria-label="breadcrumb">
+
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li class="breadcrumb-item">Doctor Information Management</li>
+    <li class="breadcrumb-item">Report</li>
+    <li  class="breadcrumb-item active">Region Wise Sales</li>
+    <li class="ml-auto">
+
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search" style=""></i>
+            </div>
+
+            <i class="fa fa-font large " aria-hidden="true"></i>
+            <i class='fa fa-print' aria-hidden='true' onclick="printReportById('divReport', 'Region Wise Sales')"></i>                                                          
+            <i class='fa fa-file-excel-o' aria-hidden='true' onclick="tableToExcel('PrintContent', 'Region Wise Sales')"></i>                                                        
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        </li>
+</ol>
+</nav>
+
+<!-- BREADCRUMB END -->
+
+
+<!-- MAIN CONTENT -->
+
+<div class="mainContent" style="width: 99%;">
+
+
+        
+<DateRangeControl [DateRangeType]="''" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl>
+
+
+
+
+
+<div id='divReport' class="content table-full-width PrintContent report mt-2">
+
+    <div class="mb-2"> 
+        <span class="text-secondary" style="font-size: 14px; font-weight:lighter;"> Region Wise Sales  &nbsp;        
+        <span>From: {{dateFrom}}</span> &nbsp; <span>To: {{dateTo}}</span> </span>
+        <br>
+        <span> <span style="font-size: 13px; font-weight:lighter;">Total Month To Date Collection:</span>   <span class="text-dark"> <b> {{totalMonthToDateCollection | number:'1.0-0'}} </b></span>    </span> &nbsp; &nbsp;
+        <span> <span style="font-size: 13px; font-weight:lighter;">Total Today Collection:</span>           <span class="text-dark"> <b> {{totalTodayCollection | number:'1.0-0'}} </b> </span>          </span> &nbsp; &nbsp;
+        <span> <span style="font-size: 13px; font-weight:lighter;">National Sales With Vat:</span>          <span class="text-dark"> <b> {{nationalSalesWithVat | number:'1.0-0'}} </b> </span>          </span> &nbsp; &nbsp;
+        <span> <span style="font-size: 13px; font-weight:lighter;">Growth % From Previous Month:</span>     <span class="text-dark"> <b> {{growthFromPreviousMonth | LeoxCurrency}} </b> </span>         </span> 
+    </div>
+
+    <table id='tblExport' class="table table-font-md table-bordered table-striped table-centered searchable">
+        <div >
+        <thead>
+            <tr class="row-middle header-md">
+
+                <th rowspan="2" class="width-90 v-middle">Zone</th>
+                <th rowspan="2" class="width-150 v-middle" title="Zone Sales Manager">ZSM</th>
+                <th rowspan="2" class="width-100 v-middle">Region</th>
+                <th rowspan="2" class="width-210 v-middle" title="Region Sales Manager">RSM</th>
+
+                <th rowspan="2" class="width-50 v-middle" title="Number of MPO">No. of MPO</th>
+                <th rowspan="2" class="width-100 v-middle group">Target</th>
+
+                <th colspan="10" class="center group">Month to Date</th>
+
+                <th colspan="6" class="center group">To Day</th>
+
+                <th colspan="4" class="center group">{{reportMonth}} MTD Comparison</th>
+
+            </tr>
+            <tr class="row-middle header-md">
+
+                <!-- mtd -->
+                <th class="center width-100">Sales Forecast</th>
+                <th class="center width-100">Total Sales</th>
+                <th class="center width-50" title="Achievement">Ach%</th>
+                <th class="center width-80">Productivity</th>
+                <th class="center width-60" title="National Contribution">Natural Contrib.</th>
+                <th class="center width-100">Sales Labaid</th>
+                <th class="center width-60" title="Labaid Contribution">Labaid Contrib.</th>
+                <th class="center width-100">Transit Collection</th>
+                <th class="center width-100">Sales (Collection)</th>
+                <th class="center width-100 group">Sales To Go</th>
+
+                <!-- to day -->
+                <th class="center width-100">Sales Forecast</th>
+                <th class="center width-100">Total Sales</th>
+                <th class="center width-50" title="Today Achievement">Today Ach%</th>
+                <th class="center width-100">Sales labaid</th>
+                <th class="center width-100">Transit Collection</th>
+                <th class="center width-100 group">Sales (Collection)</th>
+
+                <!-- month mtd comparison -->
+                <th class="center width-100">Sales</th>
+                <th class="center width-100">Difference</th>
+                <th class="center width-50" title="Number of MPO">No. of MPO</th>
+                <th class="center width-80 group">Productivity</th>
+                         
+            </tr>
+        </thead>
+        </div>
+        
+        <div style='max-height:64vh; display: block; overflow-y: auto; overflow-x: hidden !important;'>
+        <tbody>
+            <ng-container *ngFor="let summary of sales;let i=index">
+
+                        <!-- dhaka  1 total -->
+                        <tr *ngIf="summary?.ZoneID == 'AB000'"  class="text-dark" style="font-weight: bold;">
+                            <td colspan="4" class="text-right greyBG">DHAKA-1 Total = </td>    
+                            <td class="text-right width-50 greyBG">          {{dhaka1Total?.MPONo}} </td>
+                            <td class="text-right width-100 group greyBG">    {{dhaka1Total?.CommitedSales                | number:'1.0-0'}} </td>
+                            <!-- MTD -->
+                            <td class="text-right width-100 greyBG">       {{dhaka1Total?.PlanMonthly           | number:'1.0-0'}}   </td>
+                            <td class="text-right width-100 greyBG">       {{dhaka1Total?.TotalSalesMTD         | number:'1.0-0'}}   </td>
+                            <td class="text-right width-50 greyBG">       {{dhaka1Total?.Ach                   | LeoxCurrency}}     </td>
+                            <td class="text-right width-80 greyBG">       {{dhaka1Total?.Productivity          | LeoxCurrency}}     </td>
+                            <td class="text-right width-60 greyBG">       {{dhaka1Total?.RegionShare           | number : '1.1-1'}} </td>
+                            <td class="text-right width-100 greyBG">       {{dhaka1Total?.LabaidTotal           | LeoxCurrency}}     </td>
+                            <td class="text-right width-60 greyBG">       {{dhaka1Total?.LabaidContribution    | LeoxCurrency}}     </td>
+                            <td class="text-right width-100 greyBG">       {{dhaka1Total?.MTDTransitCollection  | number:'1.0-0'}}   </td>
+                            <td class="text-right width-100 greyBG">       {{dhaka1Total?.MTDFinalCollection    | number:'1.0-0'}}   </td>
+                            <td class="text-right width-100 group greyBG"> {{dhaka1Total?.ExpectedSales | number:'1.0-0'}}</td>                    
+                            <!-- To Day -->
+                            <td class="text-right width-100 greyBG">       {{dhaka1Total?.PlanToDay                | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 greyBG">       {{dhaka1Total?.TotalSalesToday          | number:'1.0-0'}}</td>
+                            <td class="text-right width-50 greyBG">       {{dhaka1Total?.ToDayPlanAch             | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 greyBG">       {{dhaka1Total?.LabaidTotalToday         | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 greyBG">       {{dhaka1Total?.TodayTransitCollection   | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 group greyBG"> {{dhaka1Total?.TodayFinalCollection     | number:'1.0-0'}}</td>
+                            <!-- month mtd comparison -->
+                            <td class="text-right width-100 greyBG">       {{dhaka1Total?.SalesMay      | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 greyBG">       {{dhaka1Total?.Difference    | number:'1.0-0'}}</td>
+                            <td class="text-right width-50 greyBG">       {{dhaka1Total?.NoOfMPOMay    | number:'1.0-0'}}</td>
+                            <td class="text-right width-80 group greyBG"> {{dhaka1Total?.ProductivityOfMay  | number:'1.0-0'}}</td>
+                        </tr>
+                        <!-- chittagong total -->
+                        <tr *ngIf="summary?.ZoneID == 'BA000'"  class="text-dark" style="font-weight: bold;">
+                            <td colspan="4" class="text-right greyBG">CHITTAGONG Total = </td>    
+                            <td class="text-right width-50 greyBG">          {{chittagongTotal?.MPONo}} </td>
+                            <td class="text-right width-100 group greyBG">    {{chittagongTotal?.CommitedSales                | number:'1.0-0'}} </td>
+                            <!-- MTD -->
+                            <td class="text-right width-100 greyBG">       {{chittagongTotal?.PlanMonthly           | number:'1.0-0'}}   </td>
+                            <td class="text-right width-100 greyBG">       {{chittagongTotal?.TotalSalesMTD         | number:'1.0-0'}}   </td>
+                            <td class="text-right width-50 greyBG">       {{chittagongTotal?.Ach                   | LeoxCurrency}}     </td>
+                            <td class="text-right width-80 greyBG">       {{chittagongTotal?.Productivity          | LeoxCurrency}}     </td>
+                            <td class="text-right width-60 greyBG">       {{chittagongTotal?.RegionShare           | number : '1.1-1'}} </td>
+                            <td class="text-right width-100 greyBG">       {{chittagongTotal?.LabaidTotal           | LeoxCurrency}}     </td>
+                            <td class="text-right width-60 greyBG">       {{chittagongTotal?.LabaidContribution    | LeoxCurrency}}     </td>
+                            <td class="text-right width-100 greyBG">       {{chittagongTotal?.MTDTransitCollection  | number:'1.0-0'}}   </td>
+                            <td class="text-right width-100 greyBG">       {{chittagongTotal?.MTDFinalCollection    | number:'1.0-0'}}   </td>
+                            <td class="text-right width-100 group greyBG"> {{chittagongTotal?.ExpectedSales | number:'1.0-0'}}</td>
+                            <!-- To Day -->
+                            <td class="text-right width-100 greyBG">       {{chittagongTotal?.PlanToDay                | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 greyBG">       {{chittagongTotal?.TotalSalesToday          | number:'1.0-0'}}</td>
+                            <td class="text-right width-50 greyBG">       {{chittagongTotal?.ToDayPlanAch             | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 greyBG">       {{chittagongTotal?.LabaidTotalToday         | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 greyBG">       {{chittagongTotal?.TodayTransitCollection   | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 group greyBG"> {{chittagongTotal?.TodayFinalCollection     | number:'1.0-0'}}</td>        
+                            <!-- month mtd comparison -->
+                            <td class="text-right width-100 greyBG">       {{chittagongTotal?.SalesMay      | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 greyBG">       {{chittagongTotal?.Difference    | number:'1.0-0'}}</td>
+                            <td class="text-right width-50 greyBG">       {{chittagongTotal?.NoOfMPOMay    | number:'1.0-0'}}</td>
+                            <td class="text-right width-80 group greyBG"> {{chittagongTotal?.ProductivityOfMay  | number:'1.0-0'}}</td>                        
+                        </tr>
+                            <!-- dhaka 2 total -->
+                            <tr *ngIf="summary?.ZoneID == 'BB000'"  class="text-dark" style="font-weight: bold;">
+                                <td colspan="4" class="text-right">DHAKA-2 Total = </td>    
+                                <td class="text-right width-50">          {{dhaka2Total?.MPONo}} </td>
+                                <td class="text-right width-100 group">    {{dhaka2Total?.CommitedSales                | number:'1.0-0'}} </td>
+                                <!-- MTD -->
+                                <td class="text-right width-100">       {{dhaka2Total?.PlanMonthly           | number:'1.0-0'}}   </td>
+                                <td class="text-right width-100">       {{dhaka2Total?.TotalSalesMTD         | number:'1.0-0'}}   </td>
+                                <td class="text-right width-50">       {{dhaka2Total?.Ach                   | LeoxCurrency}}     </td>
+                                <td class="text-right width-80">       {{dhaka2Total?.Productivity          | LeoxCurrency}}     </td>
+                                <td class="text-right width-60">       {{dhaka2Total?.RegionShare           | number : '1.1-1'}} </td>
+                                <td class="text-right width-100">       {{dhaka2Total?.LabaidTotal           | LeoxCurrency}}     </td>
+                                <td class="text-right width-60">       {{dhaka2Total?.LabaidContribution    | LeoxCurrency}}     </td>
+                                <td class="text-right width-100">       {{dhaka2Total?.MTDTransitCollection  | number:'1.0-0'}}   </td>
+                                <td class="text-right width-100">       {{dhaka2Total?.MTDFinalCollection    | number:'1.0-0'}}   </td>
+                                <td class="text-right width-100 group"> {{dhaka2Total?.ExpectedSales | number:'1.0-0'}}</td>
+                                <!-- To Day -->
+                                <td class="text-right width-100">       {{dhaka2Total?.PlanToDay                | number:'1.0-0'}}</td>
+                                <td class="text-right width-100">       {{dhaka2Total?.TotalSalesToday          | number:'1.0-0'}}</td>
+                                <td class="text-right width-50">       {{dhaka2Total?.ToDayPlanAch             | number:'1.0-0'}}</td>
+                                <td class="text-right width-100">       {{dhaka2Total?.LabaidTotalToday         | number:'1.0-0'}}</td>
+                                <td class="text-right width-100">       {{dhaka2Total?.TodayTransitCollection   | number:'1.0-0'}}</td>
+                                <td class="text-right width-100 group"> {{dhaka2Total?.TodayFinalCollection     | number:'1.0-0'}}</td>        
+                                <!-- month mtd comparison -->
+                                <td class="text-right width-100">       {{dhaka2Total?.SalesMay      | number:'1.0-0'}}</td>
+                                <td class="text-right width-100">       {{dhaka2Total?.Difference    | number:'1.0-0'}}</td>
+                                <td class="text-right width-50">       {{dhaka2Total?.NoOfMPOMay    | number:'1.0-0'}}</td>
+                                <td class="text-right width-80 group"> {{dhaka2Total?.ProductivityOfMay  | number:'1.0-0'}}</td>                        
+                            </tr>
+
+                            <!-- rajshahi total -->
+                            <tr *ngIf="summary?.ZoneID == 'CA000'" class="text-dark" style="font-weight: bold;">
+                                <td colspan="4" class="text-right greyBG">RAJSHAHI Total = </td>    
+                                <td class="text-right width-50 greyBG">          {{rajshahiTotal?.MPONo}} </td>
+                                <td class="text-right width-100 group greyBG">    {{rajshahiTotal?.CommitedSales                | number:'1.0-0'}} </td>
+                                <!-- MTD -->
+                                <td class="text-right width-100 greyBG">       {{rajshahiTotal?.PlanMonthly           | number:'1.0-0'}}   </td>
+                                <td class="text-right width-100 greyBG">       {{rajshahiTotal?.TotalSalesMTD         | number:'1.0-0'}}   </td>
+                                <td class="text-right width-50 greyBG">       {{rajshahiTotal?.Ach                   | LeoxCurrency}}     </td>
+                                <td class="text-right width-80 greyBG">       {{rajshahiTotal?.Productivity          | LeoxCurrency}}     </td>
+                                <td class="text-right width-60 greyBG">       {{rajshahiTotal?.RegionShare           | number : '1.1-1'}} </td>
+                                <td class="text-right width-100 greyBG">       {{rajshahiTotal?.LabaidTotal           | LeoxCurrency}}     </td>
+                                <td class="text-right width-60 greyBG">       {{rajshahiTotal?.LabaidContribution    | LeoxCurrency}}     </td>
+                                <td class="text-right width-100 greyBG">       {{rajshahiTotal?.MTDTransitCollection  | number:'1.0-0'}}   </td>
+                                <td class="text-right width-100 greyBG">       {{rajshahiTotal?.MTDFinalCollection    | number:'1.0-0'}}   </td>
+                                <td class="text-right width-100 group greyBG"> {{rajshahiTotal?.ExpectedSales | number:'1.0-0'}}</td>
+                                <!-- To Day -->
+                                <td class="text-right width-100 greyBG">       {{rajshahiTotal?.PlanToDay                | number:'1.0-0'}}</td>
+                                <td class="text-right width-100 greyBG">       {{rajshahiTotal?.TotalSalesToday          | number:'1.0-0'}}</td>
+                                <td class="text-right width-50 greyBG">       {{rajshahiTotal?.ToDayPlanAch             | number:'1.0-0'}}</td>
+                                <td class="text-right width-100 greyBG">       {{rajshahiTotal?.LabaidTotalToday         | number:'1.0-0'}}</td>
+                                <td class="text-right width-100 greyBG">       {{rajshahiTotal?.TodayTransitCollection   | number:'1.0-0'}}</td>
+                                <td class="text-right width-100 group greyBG"> {{rajshahiTotal?.TodayFinalCollection     | number:'1.0-0'}}</td>        
+                                <!-- month mtd comparison -->
+                                <td class="text-right width-100 greyBG">       {{rajshahiTotal?.SalesMay      | number:'1.0-0'}}</td>
+                                <td class="text-right width-100 greyBG">       {{rajshahiTotal?.Difference    | number:'1.0-0'}}</td>
+                                <td class="text-right width-50 greyBG">       {{rajshahiTotal?.NoOfMPOMay    | number:'1.0-0'}}</td>
+                                <td class="text-right width-80 group greyBG"> {{rajshahiTotal?.ProductivityOfMay  | number:'1.0-0'}}</td>                        
+                            </tr>
+
+                            <!-- dhaka 3 total -->
+                            <tr *ngIf="summary?.ZoneID == 'CB000'"  class="text-dark" style="font-weight: bold;">
+                                <td colspan="4" class="text-right greyBG">DHAKA-3 Total = </td>    
+                                <td class="text-right width-50 greyBG">          {{dhaka3Total?.MPONo}} </td>
+                                <td class="text-right width-100 group greyBG">    {{dhaka3Total?.CommitedSales                | number:'1.0-0'}} </td>
+                                <!-- MTD -->
+                                <td class="text-right width-100 greyBG">       {{dhaka3Total?.PlanMonthly           | number:'1.0-0'}}   </td>
+                                <td class="text-right width-100 greyBG">       {{dhaka3Total?.TotalSalesMTD         | number:'1.0-0'}}   </td>
+                                <td class="text-right width-50 greyBG">       {{dhaka3Total?.Ach                   | LeoxCurrency}}     </td>
+                                <td class="text-right width-80 greyBG">       {{dhaka3Total?.Productivity          | LeoxCurrency}}     </td>
+                                <td class="text-right width-60 greyBG">       {{dhaka3Total?.RegionShare           | number : '1.1-1'}} </td>
+                                <td class="text-right width-100 greyBG">       {{dhaka3Total?.LabaidTotal           | LeoxCurrency}}     </td>
+                                <td class="text-right width-60 greyBG">       {{dhaka3Total?.LabaidContribution    | LeoxCurrency}}     </td>
+                                <td class="text-right width-100 greyBG">       {{dhaka3Total?.MTDTransitCollection  | number:'1.0-0'}}   </td>
+                                <td class="text-right width-100 greyBG">       {{dhaka3Total?.MTDFinalCollection    | number:'1.0-0'}}   </td>
+                                <td class="text-right width-100 group greyBG"> {{dhaka3Total?.ExpectedSales | number:'1.0-0'}}</td>
+                                <!-- To Day -->
+                                <td class="text-right width-100 greyBG">       {{dhaka3Total?.PlanToDay                | number:'1.0-0'}}</td>
+                                <td class="text-right width-100 greyBG">       {{dhaka3Total?.TotalSalesToday          | number:'1.0-0'}}</td>
+                                <td class="text-right width-50 greyBG">       {{dhaka3Total?.ToDayPlanAch             | number:'1.0-0'}}</td>
+                                <td class="text-right width-100 greyBG">       {{dhaka3Total?.LabaidTotalToday         | number:'1.0-0'}}</td>
+                                <td class="text-right width-100 greyBG">       {{dhaka3Total?.TodayTransitCollection   | number:'1.0-0'}}</td>
+                                <td class="text-right width-100 group greyBG"> {{dhaka3Total?.TodayFinalCollection     | number:'1.0-0'}}</td>        
+                                <!-- month mtd comparison -->
+                                <td class="text-right width-100 greyBG">       {{dhaka3Total?.SalesMay      | number:'1.0-0'}}</td>
+                                <td class="text-right width-100 greyBG">       {{dhaka3Total?.Difference    | number:'1.0-0'}}</td>
+                                <td class="text-right width-50 greyBG">       {{dhaka3Total?.NoOfMPOMay    | number:'1.0-0'}}</td>
+                                <td class="text-right width-80 group greyBG"> {{dhaka3Total?.ProductivityOfMay  | number:'1.0-0'}}</td>                        
+                            </tr>
+
+                        <!-- khulna total -->
+                        <tr *ngIf="summary?.ZoneID == 'MIT'" class="text-dark" style="font-weight: bold;">
+                            <td colspan="4" class="text-right greyBG">KHULNA Total = </td>    
+                            <td class="text-right width-50 greyBG">          {{khulnaTotal?.MPONo}} </td>
+                            <td class="text-right width-100 group greyBG">    {{khulnaTotal?.CommitedSales                | number:'1.0-0'}} </td>
+                            <!-- MTD -->
+                            <td class="text-right width-100 greyBG">       {{khulnaTotal?.PlanMonthly           | number:'1.0-0'}}   </td>
+                            <td class="text-right width-100 greyBG">       {{khulnaTotal?.TotalSalesMTD         | number:'1.0-0'}}   </td>
+                            <td class="text-right width-50 greyBG">       {{khulnaTotal?.Ach                   | LeoxCurrency}}     </td>
+                            <td class="text-right width-80 greyBG">       {{khulnaTotal?.Productivity          | LeoxCurrency}}     </td>
+                            <td class="text-right width-60 greyBG">       {{khulnaTotal?.RegionShare           | number : '1.1-1'}} </td>
+                            <td class="text-right width-100 greyBG">       {{khulnaTotal?.LabaidTotal           | LeoxCurrency}}     </td>
+                            <td class="text-right width-60 greyBG">       {{khulnaTotal?.LabaidContribution    | LeoxCurrency}}     </td>
+                            <td class="text-right width-100 greyBG">       {{khulnaTotal?.MTDTransitCollection  | number:'1.0-0'}}   </td>
+                            <td class="text-right width-100 greyBG">       {{khulnaTotal?.MTDFinalCollection    | number:'1.0-0'}}   </td>
+                            <td class="text-right width-100 group greyBG"> {{khulnaTotal?.ExpectedSales | number:'1.0-0'}}</td>
+                            <!-- To Day -->
+                            <td class="text-right width-100 greyBG">       {{khulnaTotal?.PlanToDay                | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 greyBG">       {{khulnaTotal?.TotalSalesToday          | number:'1.0-0'}}</td>
+                            <td class="text-right width-50 greyBG">       {{khulnaTotal?.ToDayPlanAch             | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 greyBG">       {{khulnaTotal?.LabaidTotalToday         | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 greyBG">       {{khulnaTotal?.TodayTransitCollection   | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 group greyBG"> {{khulnaTotal?.TodayFinalCollection     | number:'1.0-0'}}</td>        
+                            <!-- month mtd comparison -->
+                            <td class="text-right width-100 greyBG">       {{khulnaTotal?.SalesMay      | number:'1.0-0'}}</td>
+                            <td class="text-right width-100 greyBG">       {{khulnaTotal?.Difference    | number:'1.0-0'}}</td>
+                            <td class="text-right width-50 greyBG">       {{khulnaTotal?.NoOfMPOMay    | number:'1.0-0'}}</td>
+                            <td class="text-right width-80 group greyBG"> {{khulnaTotal?.ProductivityOfMay  | number:'1.0-0'}}</td>                        
+                        </tr>
+
+
+
+
+            <tr>
+
+            <td class="width-90 v-middle font-size-11 text-muted"> {{summary?.ZoneName}}   <br> <small> {{summary?.ZoneID}}   </small> </td>
+            <td class="left width-150 font-size-11 v-middle"> {{summary?.ZSMName}}    <br> <small> {{summary?.ZSMID}}    </small> &nbsp; <small> {{summary?.ZSMMobile}} </small> </td>
+            <td class="width-100 v-middle font-size-11 text-muted"> {{summary?.RegionName}} <br> <small> {{summary?.RegionID}} </small> </td>
+            <td class="left width-210 font-size-11 v-middle"> {{summary?.RSMName}}    <br> <small> {{summary?.RSMID}}    </small> &nbsp; <small> {{summary?.RMMobile}} </small> </td>
+
+                <td class="text-right width-50">           {{summary?.MPONo}} </td>
+                <td class="text-right width-100 group">    {{summary?.CommitedSales                | number:'1.0-0'}} </td>
+
+                <!-- MTD -->
+
+                <td class="text-right width-100">       {{summary?.PlanMonthly           | number:'1.0-0' }}   </td>
+                <td class="text-right width-100">       {{summary?.TotalSalesMTD         | number:'1.0-0' }}   </td>
+                <td class="text-right width-50">        {{summary?.Ach                   | LeoxCurrency }}     </td>
+                <td class="text-right width-80">        {{summary?.Productivity          | LeoxCurrency }}     </td>
+                <td class="text-right width-60">       {{summary?.RegionShare           | number : '1.1-1' }} </td>
+                <td class="text-right width-100">       {{summary?.LabaidTotal           | LeoxCurrency}}     </td>
+                <td class="text-right width-60">       {{summary?.LabaidContribution    | LeoxCurrency }}     </td>
+                <td class="text-right width-100">       {{summary?.MTDTransitCollection  | number:'1.0-0'}}   </td>
+                <td class="text-right width-100">       {{summary?.MTDFinalCollection    | number:'1.0-0'}}   </td>
+                <td class="text-right width-100 text-success group"> {{summary?.ExpectedSales | number:'1.0-0'}}</td>
+
+                
+                <!-- To Day -->
+                <td class="text-right width-100">       {{summary?.PlanToDay                | number:'1.0-0'}}</td>
+                <td class="text-right width-100">       {{summary?.TotalSalesToday          | number:'1.0-0'}}</td>
+                <td class="text-right width-50">        {{summary?.ToDayPlanAch             | number:'1.0-0'}}</td>
+                <td class="text-right width-100">       {{summary?.LabaidTotalToday         | number:'1.0-0'}}</td>
+                <td class="text-right width-100">       {{summary?.TodayTransitCollection   | number:'1.0-0'}}</td>
+                <td class="text-right width-100 group"> {{summary?.TodayFinalCollection     | number:'1.0-0'}}</td>
+
+
+                <!-- month mtd comparison -->
+                <td class="text-right width-100">       {{summary?.SalesMay      | number:'1.0-0'}}</td>
+                <td class="text-right width-100">       
+                    <span *ngIf="summary?.Difference >= 0 " class="text-primary"> {{summary?.Difference    | number:'1.0-0'}} </span>   
+                    <span *ngIf="summary?.Difference < 0 "  class="text-danger">  {{summary?.Difference    | number:'1.0-0'}} </span>     
+                </td>
+                <td class="text-right width-50">       {{summary?.NoOfMPOMay    | number:'1.0-0'}}</td>
+                <td class="text-right width-80 group"> {{summary?.ProductivityOfMay  | number:'1.0-0'}}</td>
+                
+            </tr>
+
+            </ng-container>
+        </tbody>
+        </div>
+
+        <div style="width: 99%;">
+        <tfoot>
+            <tr>
+                <td style="min-width: 550px; max-width: 550px;" class="text-right">National Total = </td>    
+                <td class="text-right width-50">          {{reportTotal?.MPONo}} </td>
+                <td class="text-right width-100 group">    {{reportTotal?.CommitedSales                | number:'1.0-0'}} </td>
+
+                <!-- MTD -->
+                <td class="text-right width-100">       {{reportTotal?.PlanMonthly           | number:'1.0-0'}}   </td>
+                <td class="text-right width-100">       {{reportTotal?.TotalSalesMTD         | number:'1.0-0'}}   </td>
+                <td class="text-right width-50">       {{reportTotal?.Ach                   | LeoxCurrency}}     </td>
+                <td class="text-right width-80">       {{reportTotal?.Productivity          | LeoxCurrency}}     </td>
+                <td class="text-right width-60">       {{reportTotal?.RegionShare           | number : '1.1-1'}} </td>
+                <td class="text-right width-100">       {{reportTotal?.LabaidTotal           | LeoxCurrency}}     </td>
+                <td class="text-right width-60">       {{reportTotal?.LabaidContribution    | LeoxCurrency}}     </td>
+                <td class="text-right width-100">       {{reportTotal?.MTDTransitCollection  | number:'1.0-0'}}   </td>
+                <td class="text-right width-100">       {{reportTotal?.MTDFinalCollection    | number:'1.0-0'}}   </td>
+                <td class="text-right width-100 group"> {{reportTotal?.ExpectedSales | number:'1.0-0'}}</td>
+                
+                <!-- To Day -->
+                <td class="text-right width-100">       {{reportTotal?.PlanToDay                | number:'1.0-0'}}</td>
+                <td class="text-right width-100">       {{reportTotal?.TotalSalesToday          | number:'1.0-0'}}</td>
+                <td class="text-right width-50">       {{reportTotal?.ToDayPlanAch             | number:'1.0-0'}}</td>
+                <td class="text-right width-100">       {{reportTotal?.LabaidTotalToday         | number:'1.0-0'}}</td>
+                <td class="text-right width-100">       {{reportTotal?.TodayTransitCollection   | number:'1.0-0'}}</td>
+                <td class="text-right width-100 group"> {{reportTotal?.TodayFinalCollection     | number:'1.0-0'}}</td>
+
+                <!-- month mtd comparison -->
+                <td class="text-right width-100">       {{reportTotal?.SalesMay      | number:'1.0-0'}}</td>
+                <td class="text-right width-100">       {{reportTotal?.Difference    | number:'1.0-0'}}</td>
+                <td class="text-right width-50">       {{reportTotal?.NoOfMPOMay    | number:'1.0-0'}}</td>
+                <td class="text-right width-80 group"> {{reportTotal?.ProductivityOfMay  | number:'1.0-0'}}</td>                        
+            </tr>
+        </tfoot>
+        </div>
+       
+    
+
+
+    </table>
+
+
+        
+</div>
+    
+
+</div>
+<!-- END OF MAIN CONTENT -->
+
+
+
+
+<!-- Error Message -->
+<div class="alert alert-danger" *ngIf="errors">
+    {{errors}}
+    <a style="margin-left:10px" class="close" (click)="errors=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="message">
+    {{message}}
+    <a style="margin-left:10px" class="close" (click)="message=''" aria-label="close">&times;</a>
+</div>
+    
+    
+    

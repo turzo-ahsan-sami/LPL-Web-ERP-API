@@ -1,0 +1,183 @@
+<nav aria-label="breadcrumb" class="hidden-sm-down">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <i class="fa fa-home" aria-hidden="true"></i>
+        </li>
+        <li class="breadcrumb-item">Home</li>
+        <li class="breadcrumb-item">Inventory Management</li>
+        <li class="breadcrumb-item active">Material Free Stock</li>
+        <li class="ml-auto">
+
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search"></i>
+            </div>
+
+            <button class="btn btn-sm btn-outline-secondary" style="line-height: 15px;" (click)="displayFilter()">Filter</button>
+
+            
+                <i class="fa fa-font large " aria-hidden="true"></i>
+
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+            <i class='fa fa-print' aria-hidden='true' onclick="printReportById('tblMaterialFreeStock', 'Material Free Stock')"></i>
+            <i class='fa fa-file-excel-o' aria-hidden='true' onclick="tableToExcelByID('tblMaterialFreeStock', 'Material Free Stock')"></i>
+
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<!-- Main Content -->
+<div class="row">
+    <div class="col-md-12">
+
+
+        <div class="btn-group ml-5" role="group" aria-label="Basic example">
+            <button type="button" class="btn btn-outline-dark">Minimum batch required quantity failed</button>
+            <button type="button" class="btn btn-outline-secondary text-danger">{{minBatchFailed}}</button>
+        </div>
+
+
+
+        <div class="content" style="margin-left: 30px; margin-top: 20px; max-height:68vh;">
+
+            <div class="table-full-width col-md-10 col-lg-10" id="tblMaterialFreeStock">
+
+                <div class="showInPrint">
+                    <h5>Material Free Stock</h5>
+                </div>
+
+                <table class="searchable table table-left table-font-md table-bordered table-centered">
+
+                    <div class="rptDiv">
+
+                        <thead>
+                            <tr class="v-middle header-sm">
+                                <th class="width-50">SN</th>
+                                <th class="width-100">Material Code</th>
+                                <th class="width-400">Material Name [ {{materials?.length}} ]</th>
+                                <th class='width-80'>Source Type</th>
+                                <th class='width-50' title="Lead Time">L.T.</th>
+                                <th class='width-70'>MOQ</th>
+                                <th class='width-40 group'>UOM</th>
+
+                                <th class="width-180">Material Type</th>
+                                <th class="width-150">Category</th>
+
+                                <th class="width-100">Free Stock</th>
+                                <th class="width-100">Requisition Qty</th>
+                                <th class="width-100">Booking Qty</th>
+                                <th class="width-100">Quarantine Qty</th>
+                            </tr>
+
+                        </thead>
+                    </div>
+                    <div class="rptDiv vh-Max-2" style="overflow:auto;">
+                        <tbody>
+                            <ng-container *ngFor="let material of materials;let i=index">
+                                <tr>
+                                    <td class="width-50">{{i+1}}</td>
+                                    <td class="width-100 hover-link link" [class.subOpen]="material?.IsOpen"
+                                        (click)="showMaterials(material, i)">{{material?.MaterialCode}}</td>
+                                    <td class="width-400 left">{{material?.MaterialName}}</td>
+
+                                    <td class="width-80">{{material?.SourceType}}</td>
+                                    <td class="width-50">{{material?.LeadTime}}</td>
+                                    <td class="width-70">{{material?.MOQ}}</td>
+                                    <td class="width-40 group">{{material?.UOM}}</td>
+
+                                    <td class="width-180 left less-important">{{material?.MaterialType}}</td>
+                                    <td class="width-150 left less-important">{{material?.MaterialCategory}}</td>
+
+                                    <td class="width-100 link" (click)="setReferenceModule('MP', material?.MaterialCode)">{{material?.FreeStock}} </td>
+                                    <td class="width-100 link" (click)="setReferenceModule('RD', material?.MaterialCode)">{{material?.RequisitionQuantity }}</td>
+                                    <td class="width-100 link" (click)="setReferenceModule('BD', material?.MaterialCode)">{{material?.QuarantineQuantity }}</td>
+                                    <td class="width-100 link" (click)="setReferenceModule('QD', material?.MaterialCode)">{{material?.BookingQuantity }}</td>
+
+
+
+                                </tr>
+                                <tr *ngIf="material.IsOpen">
+                                    <td colspan="7" class="subReportBG">
+                                        <MaterialFreeStockDetails [material]="material"></MaterialFreeStockDetails>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+
+                    </div>
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- End of Main Content -->
+
+
+
+<!-- Right Panel -->
+<!-- FILTER -->
+<div *ngIf="showFilter" class="rightPanel" style="width:400px;">
+
+    <div class="rightPanel-head">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="showFilter=false" title="Close this panel"></i>
+        Filter
+    </div>
+
+    <div class="rightPanel-content" style="max-height: 88vh; overflow: auto">
+
+        <div style="width:320px;margin:5px auto">
+            <div class="btn-group mr-2" role="group" aria-label="First group">
+                <button type="button" class="btn btn-sm btn-outline-secondary" (click)="FilterBySourceType('All')">ALL</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" [class.btn-outline-secondary]="selectedSourceType != 'Local'"
+                    [class.btn-success]="selectedSourceType =='Local'" (click)="FilterBySourceType('Local')">Local</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" [class.btn-outline-secondary]="selectedSourceType != 'Import'"
+                    [class.btn-success]="selectedSourceType =='Import'" (click)="FilterBySourceType('Import')">Import</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" [class.btn-outline-secondary]="selectedSourceType != 'Local/Import'"
+                    [class.btn-success]="selectedSourceType =='Local/Import'" (click)="FilterBySourceType('Local/Import')">Local/Import</button>
+            </div>
+        </div>
+
+
+        <p class="text-center font-weight-bold mt-2">Material Type</p>
+
+        <!-- Material Type -->
+        <div class="content" style="margin-top: 20px; max-height:30vh; overflow:auto">
+            <ul class="list-group list-xs">
+                <li class="list-group-item" (click)="FilterByMaterialType('All', -1)"> All Material Type </li>
+                <li *ngFor="let item of materialTypes | sort:'MaterialName' ; let i = index" class="list-group-item"
+                    [class.active]="item.IsSelected == true" (click)="FilterByMaterialType(item.MaterialTypeName, i)">
+                    {{item?.MaterialTypeName}} </li>
+            </ul>
+        </div>
+        <!--End of Material Type -->
+
+
+        <p class="text-center font-weight-bold mt-3">Category</p>
+
+
+        <!-- Category Type -->
+        <div class="content" style="max-height:45vh; overflow:auto; margin-top: 5px">
+            <ul class="list-group list-xs">
+                <li class="list-group-item" (click)="FilterByCategory('All', -1)"> All Material Category </li>
+                <li *ngFor="let item of materialCategories | sort:'CategoryName'; let i = index" class="list-group-item"
+                    [class.active]="item.IsSelected == true" (click)="FilterByCategory(item.CategoryName, i)">
+                    {{item?.CategoryName}} </li>
+            </ul>
+        </div>
+        <!--End of Category Type -->
+
+
+    </div>
+</div>
+
+<!-- END of -->
+<!-- Right Panel -->
+<!-- Filter -->
+
+
+
+

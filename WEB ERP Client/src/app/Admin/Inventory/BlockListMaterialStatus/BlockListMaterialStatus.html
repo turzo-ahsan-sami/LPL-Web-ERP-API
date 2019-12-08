@@ -1,0 +1,254 @@
+<nav aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb">
+
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li class="breadcrumb-item">Home</li>
+    <li class="breadcrumb-item">Inventory Management</li>
+    <li class="breadcrumb-item">Report</li>
+    <li class="breadcrumb-item active">Block List Material Quantity Status</li>
+    
+    <li class="collapsed ml-auto">
+                    
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+            <i class="fa fa-search"></i>
+        </div>
+
+        <i class="fa fa-font large " aria-hidden="true"></i>
+        <i class='fa fa-thumb-tack' style='cursor:pointer;' aria-hidden='true' onclick="setFixedContent()"></i>
+
+        <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divBlockListmaterialStatus', 'Block List Material Quantity Status')"></i>
+        <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divBlockListmaterialStatus', 'Block List Material Quantity Status')"></i>                                                          
+                                               
+    </li>
+
+</ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+<!-- // Block List Material Quantity Status -->
+<div id="divBlockListmaterialStatus" class="report mt-1">
+
+<div class="display-inline">
+
+<div class="input-group input-group-sm">
+    <div class="input-group-prepend">
+        <span class="input-group-text" id="inputGroup-sizing-sm">From</span>
+    </div>
+    <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="FromDate">
+</div>
+
+<button class="btn btn-outline-secondary btn-sm ml-1" style="height: 31px" (click)="getBlockListMaterialStatus()">Load</button>
+
+</div>
+
+
+
+<table class="table table-sm table-font-md table-bordered table-centered searchable printTable mt-2">
+<div class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm">
+            <th class="width-40">SL</th>
+            <th class="width-120 back1" (click)="sortData(blocklistMaterialStatus, 'MaterialCode')">Material Code</th>
+            <th class="width-400" (click)="sortData(blocklistMaterialStatus, 'MaterialName')">Material</th>
+            <th class="width-120" (click)="sortData(blocklistMaterialStatus, 'ApprovedQuantity')">Approved Qty. </th>
+            <th class="width-120" (click)="sortData(blocklistMaterialStatus, 'LCQuantity')">LC Qty. </th>
+            <th class="width-120" (click)="sortData(blocklistMaterialStatus, 'TotalGRNQuantity')">GRN Qty. </th>
+            <th class="width-120 back1" (click)="sortData(blocklistMaterialStatus, 'AvailableQuantity')">Available Qty. </th>
+            <th class="width-40" (click)="sortData(blocklistMaterialStatus, 'TotalLC')">Total LC </th>
+            <th class="width-40" (click)="sortData(blocklistMaterialStatus, 'TotalGRN')">Total GRN </th>
+            <th class="width-100" (click)="sortData(blocklistMaterialStatus, 'LastBlockListEntry')">Last BlockList Entry </th>
+            <th class="width-60" (click)="sortData(blocklistMaterialStatus, 'TotalBlockList')">Total BlockList </th>
+            <th class="width-1000"></th>
+        </tr>
+    </thead>
+</div>
+<div class="rptDiv vh-7">
+    <tbody>
+        <ng-container *ngFor="let item of blocklistMaterialStatus | sort:'MaterialCode'; let i = index">
+            <tr>
+                <td class="width-40">{{i+1}}</td>
+                <td class="width-120 left back1 link" (click)="getBlockListMaterialStatusDetails(item)" [class.subOpen]="item.IsSelected">{{item?.MaterialCode}}</td>
+
+                <td class="width-400 left" (click)="setReferenceModule('', item?.MaterialCode)">
+                    <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                </td> 
+
+                <td class="width-120 right">
+                    <DF [Type]="'qty-l'" [Value]="item?.ApprovedQuantity" [UOM]="item?.UOM"></DF>
+                </td>
+                <td class="width-120 right">
+                    <DF [Type]="'qty-l'" [Value]="item?.LCQuantity" [UOM]="item?.UOM"></DF>
+                </td>
+                <td class="width-120 right">
+                    <DF [Type]="'qty-l'" [Value]="item?.TotalGRNQuantity" [UOM]="item?.UOM"></DF>
+                </td>
+                <td class="width-120 right back1">
+                    <DF [Type]="'qty-l'" [Value]="item?.AvailableQuantity" [UOM]="item?.UOM"></DF>
+                </td>
+                <td class="width-40 right">{{item?.TotalLC}}</td>
+                <td class="width-40 right">{{item?.TotalGRN}}</td>
+                <td class="width-100 right">{{item?.LastBlockListEntry | date: 'dd MMM yy'}}</td>
+                <td class="width-60 right">{{item?.TotalBlockList}}</td>
+
+                <td class="width-1000"></td>
+            </tr>
+
+
+
+            <!-- // Material Block list Details -->
+
+            <tr *ngIf="item?.IsSelected">
+            <td colspan="12" class="">
+
+            <div class="subReportBG-1" id="{{item?.MaterialCode}}">
+
+
+                <div *ngIf="item?.blocklistMaterialStatusDetails?.length == 0" style="margin:10px; margin-left: 20px">
+                    <div class="info-text">
+                        No Block list material status details found.
+                    </div>
+                </div>                    
+                    
+                <div *ngIf="item?.blocklistMaterialStatusDetails?.length > 0"  class="ml-4 mt-2 nonPrintContent row">                            
+                    <div class="display-inline">                                                        
+                        <div class="bd-callout bd-callout-sm bd-callout-success">
+                            Approved Qty. <strong class="font-size-14"> <DF [Type]="'qty-l'" [Value]="item?.ApprovedQuantity" [UOM]="item?.UOM"></DF></strong>    
+                        </div>
+                        <div class="bd-callout bd-callout-sm bd-callout-success ml-2">
+                            LC Qty.: <strong class="font-size-14"> <DF [Type]="'qty-l'" [Value]="item?.LCQuantity" [UOM]="item?.UOM"></DF></strong>    
+                        </div>                        
+                        <div class="bd-callout bd-callout-sm bd-callout-success ml-2">
+                            GRN Qty.: <strong class="font-size-14">  <DF [Type]="'qty-l'" [Value]="item?.TotalGRNQuantity" [UOM]="item?.UOM"></DF></strong>    
+                        </div>                        
+                        <div *ngIf="item?.AvailableQuantity > 0" class="bd-callout bd-callout-sm bd-callout-success ml-2">
+                            Available Qty.: <strong class="font-size-14">  <DF [Type]="'qty-l'" [Value]="item?.AvailableQuantity" [UOM]="item?.UOM"></DF></strong>    
+                        </div>                        
+                    </div>
+                    <div class="display-inline ml-4">
+                        <i class='fa fa-print pt-3' style='cursor:pointer; font-size: 22px' (click)="printReport(item.MaterialCode)"></i>                                                          
+                        <i class='fa fa-file-excel-o ml-2 pt-3' style='cursor:pointer; font-size: 20px' (click)="exportReport(item.MaterialCode)"></i>                            
+                    </div>
+                </div>
+                    
+                <div style="width:100%;" class="mt-2 showInPrint">                            
+                    <div class="width-600" style="margin:5px auto;">
+                        <strong> Block List Material Quantity Status Details</strong>   
+                    </div>                                                    
+                </div>
+
+                <table *ngIf="item?.blocklistMaterialStatusDetails?.length > 0" class="table table-hover table-striped table-bordered subReportBG" style="margin:15px 10px 30px; margin-left:20px;">
+                    <div class="rptDiv">
+                        <thead>                                    
+                            <tr class="v-middle header-md">
+                                <th colspan="4" class="group">Block List</th>
+
+                                <th colspan="10" class="group">LC</th>
+
+                                <th colspan="3" class="group">GRN</th>
+                            </tr>
+                            <tr class="v-middle header-sm">
+                                <!-- Block List -->
+                                <th class='width-120' (click)="sortData(item?.blocklistMaterialStatusDetails, 'RefNo')">Ref No</th>
+                                <th class='width-100' (click)="sortData(item?.blocklistMaterialStatusDetails, 'ApprovedQuantity')">Approved Qty</th>
+                                <th class='width-80' (click)="sortData(item?.blocklistMaterialStatusDetails, 'Rate')">CF Rate</th>
+                                <th class='width-60 group' (click)="sortData(item?.blocklistMaterialStatusDetails, 'BlockListOrigin')">Origin</th>                                    
+
+                                <!-- LC -->
+                                <th class='width-70' (click)="sortData(item?.blocklistMaterialStatusDetails, 'LCID')">LC ID</th>
+                                <th class='width-120' (click)="sortData(item?.blocklistMaterialStatusDetails, 'LCNo')">LC No</th>
+                                
+                                <th class='width-100' (click)="sortData(item?.blocklistMaterialStatusDetails, 'Qty')">Qty</th>
+                                <th class='width-80' (click)="sortData(item?.blocklistMaterialStatusDetails, 'Rate')">Rate</th>
+                                <th class='width-100'>Block List Ref No</th>
+                                <th class='width-80' (click)="sortData(item?.blocklistMaterialStatusDetails, 'RequisitionID')">Requisition</th>
+                                
+                                <th class='width-300' (click)="sortData(item?.blocklistMaterialStatusDetails, 'IndentorName')">Indentor</th>
+                                <th class='width-60' (click)="sortData(item?.blocklistMaterialStatusDetails, 'CountryOfOrigin')">Origin</th>                                    
+                                <th class='width-70' (click)="sortData(item?.blocklistMaterialStatusDetails, 'BankName')">Bank</th>
+                                <th class='width-80 group' (click)="sortData(item?.blocklistMaterialStatusDetails, 'LastShipDate')">Last Shipment</th>
+                                
+
+                                <!-- GRN -->
+                                <th class='width-100' (click)="sortData(item?.blocklistMaterialStatusDetails, 'GRNID')">ID</th>                                    
+                                <th class='width-100' (click)="sortData(item?.blocklistMaterialStatusDetails, 'ReceiveQty')">Receive Qty</th>
+                                <th class='width-100 group' (click)="sortData(item?.blocklistMaterialStatusDetails, 'PackingInfo')">Packing Info</th>                                    
+                                    
+                            </tr>
+                        </thead>
+                    </div>
+                    <div class="rptDiv vh-4">
+                    <tbody>                                                                      
+                        <tr *ngFor="let detail of item?.blocklistMaterialStatusDetails | sort:'RequisitionID'; let j = index" class="v-middle">
+
+                                <!-- Block List -->
+                                <td class='width-120 left'>
+                                    <DF [Type]="'global'" [TopContent]="detail?.RefNo" [BottomContent]="detail?.RefDate | date: 'dd MMM yyyy'"></DF>
+                                </td>                                
+                                <td class='width-100 right'>
+                                    <DF [Type]="'qty-l'" [Value]="detail?.ApprovedQuantity" [UOM]="detail?.UOM"></DF>
+                                </td>
+                                <td class='width-80 right'>
+                                    <DF [Type]="'rate'" [Value]="detail?.CFRate" [Currency]="detail?.Currency"></DF>
+                                </td>
+                                <td class='width-60 left group'>{{detail?.BlockListOrigin}}</td>
+
+
+                                <!-- LC -->
+                                <td class='width-70 left hoverlink' (click)="setReferenceModule('', detail?.LCID)">{{detail?.LCID}}</td>
+                                <td class='width-120 left'>
+                                    <DF [Type]="'global'" [TopContent]="detail?.LCNo" [BottomContent]="detail?.LCDate | date: 'dd MMM yyyy'"></DF>
+                                </td>
+                                
+                                <td class='width-100 right'>
+                                    <DF [Type]="'qty-l'" [Value]="detail?.Qty" [UOM]="detail?.UOM"></DF>
+                                </td>
+                                <td class='width-80 right'>
+                                    <DF [Type]="'rate'" [Value]="detail?.LCRate" [Currency]="detail?.Currency"></DF>
+                                </td>                                
+                                <td class='width-100 left'>{{detail?.BlockListRefNo}}</td>
+                                <td class='width-80 left hoverlink' (click)="setReferenceModule('', detail?.RequisitionID)">{{detail?.RequisitionID}}</td>
+
+                                
+                                <td class='width-300 left'>{{detail?.IndentorName}}
+                                    <small class="ml-3"><br> S: {{detail?.SupplierName}}</small>
+                                    <small class="ml-5"><br> M: {{detail?.ManufacturerName}}</small>
+                                </td>       
+                                
+                                <td class='width-60 left'>{{detail?.CountryOfOrigin}}</td>
+                                <td class='width-70 left'>{{detail?.BankName}}</td>
+                                <td class='width-80 left group'>{{detail?.LastShipDate | date:'dd MMM yy'}}</td>
+                                                                
+
+                                <!-- GRN -->
+                                <td class='width-100 left'>
+                                    <DF [Type]="'global'" [TopContent]="detail?.GRNID" [BottomContent]="detail?.GRNDate | date: 'dd MMM yyyy'"></DF>
+                                </td>
+                                <td class='width-100 right'>
+                                    <DF [Type]="'qty-l'" [Value]="detail?.ReceiveQty" [UOM]="detail?.UOM"></DF>
+                                </td>
+                                <td class="width-100 left group">{{details?.PackingInfo}}</td>
+
+                        </tr>                                                        
+                    </tbody>                        
+                    </div>        
+                </table>
+
+                    
+
+            </div>                    
+            </td>
+            </tr>
+
+
+        </ng-container>
+    </tbody>
+</div>
+</table>
+
+</div>
+
+

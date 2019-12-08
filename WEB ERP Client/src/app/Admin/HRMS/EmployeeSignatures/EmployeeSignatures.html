@@ -1,0 +1,405 @@
+
+<nav aria-label="breadcrumb" role="navigation">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">Human Resources Management</li>
+        <li class="breadcrumb-item">Report</li>
+        <li class="breadcrumb-item active">Employees Signature</li>
+        <li class="collapsed ml-auto">                
+
+            <i class='fa fa-print' aria-hidden='true' onclick="printReport('Employees Signature')"></i>                                                          
+            <i class='fa fa-file-excel-o' aria-hidden='true' onclick="tableToExcel('PrintContent', 'Employees Signature')"></i>                                                          
+    
+            <i class="fa fa-font large " aria-hidden="true"></i>
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+            <i class="fa fa-search btn-filter pull-right" aria-hidden="true"></i>
+
+            
+        </li>
+
+    </ol>
+
+</nav>
+
+<!-- BREADCRUMB END -->
+
+
+
+
+
+
+<div class="row">
+<!-- LEFT card -->
+<div class="col-md-3 col-lg-2">
+
+    <select class='form-control' (change)="loadUsers()" [(ngModel)]="selectedLocationId">
+        <option *ngFor='let location of locations' [selected]='location.LocationID==selectedLocationId' [ngValue]="location.LocationID">{{location?.LocationName}}</option>
+    </select>
+        
+
+<div style="max-height:80vh;overflow:auto" class="filterable content">
+
+
+<table class="table table-hover table-striped table-font-md">
+    <thead>
+        <tr>
+            <th>Employee</th>
+        </tr>
+        <tr class="filters">
+            <th><input type="text" style="width:220px;" class="form-control" placeholder="Name" disabled></th>
+    </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let emp of employees;let i=index">
+            <td style="width:280px;" id='{{emp?.UserID}}' (click)="getSignature(emp)">
+                
+                <div class="profile">
+                    <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{emp.ProfileImagename}}" alt="">
+                </div>
+
+                
+                <div class="profile-content">
+                    <span>{{emp?.EmployeeName}}</span><br/> 
+                    <small>{{emp?.Designation}}</small> 
+                </div>
+                <small class='pull-right'>{{emp?.EmployeeID}}</small>
+            </td>
+        </tr>
+    </tbody>
+
+</table>
+
+</div>    
+
+
+</div>
+
+
+
+<!-- REPORT card -->
+<div class="col-md-9 col-lg-10 ml-sm-auto"  role="main">
+
+<button  class="btn btn-default" (click)="loadSalesManagerEmployees()">Show All Sales Employee</button>
+<button  class="btn btn-default" (click)="loadOperationAreaEmployees()">Hierarchy View</button>
+
+<div class="input-group pull-right mr-3" style="width:350px;border:4px solid #eeeeee">        
+    <input class="form-control" type="text" placeholder="Search by location code/name" [(ngModel)]="searchLocationID" (keydown)="searchEmployeeOnEnter($event)" >
+    <div class="input-group-prepend " style="cursor: pointer;" (click)="loadEmployeeByLocationCode()">
+        <div class="input-group-text" ><span class="fa fa-search"></span> </div>
+    </div>
+</div>
+
+            
+    <!-- <div style="max-height: 70vh;overflow: auto"> -->
+
+<div *ngIf="locationEmployees==null">
+
+
+    <div *ngIf="!showHView">
+
+
+        <div *ngIf="salesManagerEmployees==null">
+
+        
+
+
+            <div *ngIf="singleDisplay">
+
+                <div class="card employeeCard pull-left mr-3 mt-3">
+                    <div class="card-body">
+
+                        <div class="employeeCard-image">
+                            <img class="card-img-top profileImage" src="https://www.lplmis.com/lplmis/attachment/profileimage/{{selectedEmp?.ProfileImagename}}" alt="">
+                            <img class="card-img-top signature" src="https://www.lplmis.com/lplmis/attachment/signature/{{selectedEmp?.SignatureFilename}}" alt="">        
+                        </div>
+
+                        <div class="employeeCard-content">
+
+                            <div style="height:160px;" class="card-text no-margin">
+                                <h6> {{selectedEmp?.EmployeeName}}</h6>
+                                <small> {{selectedEmp?.Designation}}</small><br/>
+                                <small>DOJ: {{selectedEmp?.JoinningDate | date: 'dd MMM yyyy'}}</small><br/>
+                                <small>ID: {{selectedEmp?.EmployeeID}}, {{emp?.Mobile}}</small><br/>
+                                <strong *ngIf="selectedEmp?.LocationCode"> {{selectedEmp?.LocationCode}}</strong>, <small>{{selectedEmp?.LocationName}}</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+                
+                <button style="margin-left:100px;margin-top:50px;" class="btn btn-default" (click)="showAll()">Show All</button>
+
+            </div>
+            <div *ngIf="!singleDisplay">
+
+            
+
+
+                <ng-container *ngFor="let emp of employees;let i=index">
+                
+                    <div class="card employeeCard pull-left mr-3 mt-3">
+                        <div class="card-body">
+
+                            <div class="employeeCard-image">
+                                <img class="card-img-top profileImage" src="https://www.lplmis.com/lplmis/attachment/profileimage/{{emp?.ProfileImagename}}" alt="">
+                                <img class="card-img-top signature" src="https://www.lplmis.com/lplmis/attachment/signature/{{emp?.SignatureFilename}}" alt="">
+                            </div>
+
+                            <div class="employeeCard-content">
+                                <div style="height:160px;" class="card-text no-margin">
+                                    <h6> {{emp?.EmployeeName}}</h6>
+                                    <small> {{emp?.Designation}}</small><br/>
+                                    <small>ID: {{emp?.EmployeeID}}, {{emp?.Mobile}}</small><br/>                                    
+                                    <small>DOJ: {{emp?.JoinningDate | date: 'dd MMM yyyy'}}, {{emp?.Mobile}}</small><br/>
+                                    <strong *ngIf="emp?.LocationCode"> {{emp?.LocationCode}}</strong>, <small>{{emp?.LocationName}}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </ng-container>
+            </div>
+        <!-- </div> -->
+
+        </div>
+        <div *ngIf="salesManagerEmployees">
+
+            <ng-container *ngFor="let location of salesManagerEmployees;let i=index">
+            
+
+                    <div>
+                        <div class="subReportBG" style="margin:5px auto;padding:10px;width:100%;text-align:center;cursor: pointer;" (click)="setOpen(i)">
+                        <h5>{{location.LocationName}}</h5>
+                        </div>
+                    </div>
+
+                    <div class="row" *ngIf="location.IsOpen">
+                    <div class="col-md-12" style="padding-bottom: 15px;">
+
+                
+
+                    <ng-container *ngFor="let emp of location.Employees;let i=index">
+                
+                        <div class="card employeeCard pull-left mr-3 mt-3">
+                            <div class="card-body">
+
+                                <div class="employeeCard-image">
+                                    <img class="card-img-top profileImage" src="https://www.lplmis.com/lplmis/attachment/profileimage/{{emp?.ProfileImagename}}" alt="">
+                                    <img class="card-img-top signature" src="https://www.lplmis.com/lplmis/attachment/signature/{{emp?.SignatureFilename}}" alt="">        
+                                </div>
+                                
+                                <div class="employeeCard-content">
+
+                                    <div style="height:150px;" class="card-text no-margin">
+                                        <h6> {{emp?.EmployeeName}}</h6>
+                                        <small> {{emp?.Designation}}</small><br/>
+                                        <small>DOJ: {{emp?.JoinningDate | date: 'dd MMM yyyy'}}</small><br/>
+                                        <small>ID: {{emp?.EmployeeID}}, {{emp?.Mobile}}</small><br/>
+                                        <strong *ngIf="emp?.LocationCode"> {{emp?.LocationCode}}</strong>, <small>{{emp?.LocationName}}</small>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                
+
+                    </ng-container>
+                    </div>
+                    </div>
+        
+            </ng-container>
+                
+        </div>
+
+    </div>
+
+    <!-- Hierarchy View -->
+
+    <div *ngIf="showHView">
+
+        
+    <div class="row">
+        <div class="col-md-12">
+        
+        <ng-container *ngFor="let emp of hViewEmployees;let i=index">
+        
+            <div class="card pull-left mr-3 mt-3 employeeCard" (click)="loadHVSub(emp)">
+                <div class="card-body">
+
+                    <div class="employeeCard-image">
+                        <img class="card-img-top profileImage" src="https://www.lplmis.com/lplmis/attachment/profileimage/{{emp?.ProfileImagename}}" alt="">
+                        <img class="card-img-top signature" src="https://www.lplmis.com/lplmis/attachment/signature/{{emp?.SignatureFilename}}" alt="">        
+                    </div>
+                    
+                    <div class="employeeCard-content">
+
+
+                        <div style="height:160px;" class="card-text no-margin">
+                            <h6> {{emp?.EmployeeName}}</h6>
+                            <small> {{emp?.Designation}}</small><br/>
+                            <small>DOJ: {{emp?.JoinningDate | date: 'dd MMM yyyy'}}</small><br/>
+                            <small>ID: {{emp?.EmployeeID}}, {{emp?.Mobile}}</small><br/>
+                            <strong *ngIf="emp?.LocationCode"> {{emp?.LocationCode}}</strong>, <small>{{emp?.LocationName}}</small>
+                        </div>
+
+                    </div>  
+                    
+                </div>
+            </div>
+        
+        </ng-container>
+        
+        </div>    
+        </div>
+        <hr>
+        
+        <div class="text-center">
+            <div class="subOpen">Operation Area: <strong>{{ParentLocationName}}</strong></div>
+        </div>   
+        
+        <div *ngIf="showSubReport">
+        
+            <SubLocationView [ParentLocationID]="ParentLocationID" [LocationOrderNo]="LocationOrderNo+1"></SubLocationView>
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- SEARCH -->
+
+
+<div *ngIf="locationEmployees">
+
+
+
+        <ng-container *ngFor="let emp of locationEmployees;let i=index">
+                
+                    
+                
+            <div class="card employeeCard pull-left mr-3 mt-3" style="height: 310px;">
+                <div class="subOpen">{{emp?.Location}} <small>{{emp?.LocationID}}</small> </div>
+                <div class="card-body">
+
+                    <div class="employeeCard-image">
+                        <img class="card-img-top profileImage" src="https://www.lplmis.com/lplmis/attachment/profileimage/{{emp?.ProfileImagename}}" alt="">
+                        <img class="card-img-top signature" src="https://www.lplmis.com/lplmis/attachment/signature/{{emp?.SignatureFilename}}" alt="">        
+                    </div>
+                    
+                    <div class="employeeCard-content">
+
+                        <div style="height:160px;" class="card-text no-margin">
+                            <h6> {{emp?.EmployeeName}}</h6>
+                            <small> {{emp?.Designation}}</small><br/>
+                            <small>DOJ: {{emp?.JoinningDate | date: 'dd MMM yyyy'}}</small><br/>
+                            <small>ID: {{emp?.EmployeeID}}, {{emp?.Mobile}}</small><br/>
+                            <strong *ngIf="emp?.LocationID"> {{emp?.LocationID}}</strong>, <small>{{emp?.LocationName}}</small>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+
+        </ng-container>
+
+
+        <br><br>
+        <br><br>
+        <br><br>
+
+
+
+        <div style="margin-top:100px;padding-top:100px;">
+
+        <div class="content table-responsive table-full-width PrintContent" >
+
+            <table class="table table-left table-font-md table-bordered table-centered">
+                <div  class='rptDiv'>
+                <thead>
+                    <tr>
+                        <th class="width-40">SN</th>
+                        <th class='width-70'>Code</th>
+                        <th class='width-250'>Location Name</th>
+                        <!-- <th class='width-50'>UserId</th> -->
+                        <th class='width-250'>EmployeeName</th>
+                        <th class='width-200'>SignatureFilename</th>
+                        <th class='width-120'>JoinningDate</th>
+                        <th class='width-100'>Location</th>
+                        <th class='width-100'>EmployeeID</th>
+                    </tr>
+                </thead>
+                </div>
+                <div  class='rptDiv' style='max-height:78vh; overflow: auto;'>
+                <tbody>
+                    <tr *ngFor="let item of locationEmployees;let i=index">
+                        <td class="width-40">{{i+1}}</td>
+                        <td class='width-70'>{{item?.LocationID}}</td>
+                        <td class='width-250 left'>{{item?.LocationName}}</td>
+                        <!-- <td class='width-50'>{{item?.UserId}}</td> -->
+                        <td class='width-250 left'>
+                            {{item?.EmployeeName}}<br/>
+                            <small>{{item?.Designation}}</small><br/>
+                            <small>{{item?.Email}}</small><br/>
+                            <small>{{item?.Mobile}}</small>
+
+                        </td>
+                        <td class='width-200'>
+                            <img style="width:180px;height: 90px;" class="signature" src="https://www.lplmis.com/lplmis/attachment/signature/{{item?.SignatureFilename}}" alt="">
+                        </td>
+                        <td class='width-120'>{{item?.JoinningDate | date: 'dd MMM yyyy'}}</td>                        
+                        <td class='width-100'>{{item?.EmployeeID}}</td>
+                        <td class='width-100'>{{item?.Location}}</td>
+                    </tr>
+                </tbody>
+                </div>
+                
+            </table>
+                
+        </div>
+
+    </div>
+
+
+</div>
+
+
+</div>
+</div>
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Error Message -->
+<div class="alert alert-danger" *ngIf="errors">
+    {{errors}}
+    <a style="margin-left:10px" class="close" (click)="errors=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="message">
+    {{message}}
+    <a style="margin-left:10px" class="close" (click)="message=''" aria-label="close">&times;</a>
+</div>
+    
+    

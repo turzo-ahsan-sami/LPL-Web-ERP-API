@@ -1,0 +1,16 @@
+.navbar {
+  background-color: #453B7F;
+  border-bottom: 4px solid #ED7539;
+  height: 35px;
+  padding: 20px 10px; }
+  .navbar a.navbar-brand {
+    font-family: "Ubuntu Condensed", sans-serif;
+    padding: 0px;
+    margin: 0px;
+    text-decoration: none;
+    color: white;
+    font-size: 25px;
+    padding: 5px 30px; }
+  .navbar .navbar-nav a {
+    color: white;
+    text-decoration: none; }

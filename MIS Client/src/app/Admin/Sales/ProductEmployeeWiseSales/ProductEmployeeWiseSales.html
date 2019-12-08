@@ -1,0 +1,182 @@
+<nav  aria-label="breadcrumb">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li  class="breadcrumb-item">Sales & Distribution</li>
+        <li  class="breadcrumb-item">Report</li>
+        <li  class="breadcrumb-item active">Product Employee Wise Sales</li>
+
+    <li class="collapsed ml-auto">     
+
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+            <i class="fa fa-search"></i>
+        </div>
+
+        <div class="ml-1 font-size-control"><i class="fa fa-font large " aria-hidden="true"></i></div>
+        <i class='ml-1 fa fa-thumb-tack' style='cursor:pointer;font-size:15px;' aria-hidden='true' onclick="setFixedContent()"></i>
+        <i class='ml-1 fa fa-desktop' style='cursor:pointer;font-size:15px;' aria-hidden='true' onclick="setProjection()"></i>
+        
+        <i class='ml-1 fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divReportContent', 'Product Employee Wise Sales')"></i>                                                          
+        <i class='ml-1 fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divReportContent', 'Product Employee Wise Sales')"></i>
+
+        <i class="fa fa-crop" aria-hidden="true"></i>                                              
+    </li>
+</ol>        
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+
+
+
+
+
+
+<div class="mainContent">
+    
+<div class="controlPanel vh-2"> 
+
+<DateRangeControl [DateRangeType]="'short'" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl>
+
+
+    
+<div class="form-inline">
+
+<div class="form-group contentTop">
+    
+    <div class="form-group" *ngIf="salesForecast">
+          
+        <div class="bd-callout bd-callout-sm bd-callout-warning">
+            Sales Avg: {{salesForecast?.LastMonthSalesAverage | LeoxCurrency}} | {{salesForecast?.CurrentMonthSalesAverage | LeoxCurrency}} 
+            <i [class.text-success]="salesForecast?.CurrentMonthSalesAverage > salesForecast?.LastMonthSalesAverage" [class.text-danger]="salesForecast?.CurrentMonthSalesAverage<salesForecast?.LastMonthSalesAverage" class="fa fa-arrow-circle-up" aria-hidden="true"></i> 
+        </div>
+        <div class="bd-callout bd-callout-sm bd-callout-warning ml-2">
+            Upto Sales: {{salesForecast?.LastMonthSalesUpto | LeoxCurrency}}  | {{salesForecast?.CurrentMonthSalesUpto | LeoxCurrency}}
+            <i *ngIf="salesForecast?.CurrentMonthSalesUpto>salesForecast?.LastMonthSalesUpto" class="fa fa-arrow-circle-up text-success" aria-hidden="true"></i> 
+        </div>
+        <div class="bd-callout bd-callout-sm bd-callout-warning ml-2">
+            Month End: {{salesForecast?.LastMonthSalesExpected | LeoxCurrency}} ({{prevMonth}}) | {{salesForecast?.CurrentMonthSalesExpected | LeoxCurrency}} ({{currMonth}})
+            <i *ngIf="salesForecast?.CurrentMonthSalesExpected>salesForecast?.LastMonthSalesExpected" class="fa fa-arrow-circle-up text-success" aria-hidden="true"></i> 
+        </div>
+
+    </div>
+    
+</div>  
+    
+</div>
+
+
+<!-- DAILY SALES STATUS -->
+<DailySalesStatus></DailySalesStatus>
+<!--  -->
+
+
+</div>
+
+
+<div id="divReportContent" class="PrintContent vh-7">
+
+    <table id="tblBrands" class="table table-left table-font-md table-bordered table-centered searchable" style="width:auto">
+        
+        <!-- <div class="rptDiv"> -->
+
+            <thead>
+                <tr class="v-middle">
+
+                    <th class="width-30">SN</th>
+                    <th class='width-100 sortable' (click)="sortArray(brandSales, 'BrandName')">Brand</th>
+
+                    <th class='width-100 back1'>Target TP <br> <small>{{currentMonthName}}</small></th>
+                    <th class='width-100 back1'>{{currentMonthName}}</th>
+                    <th class='width-50' title="Achievement">Ach.(%) </th>
+
+                    <th class='width-100'>Upto <br> <small>{{currentMonthName}}</small> </th>
+                    <th class='width-100'>Upto  <br><small>{{previousMonthName}}</small> </th>
+                    <th class='width-100'>Total Sales  <br> <small>{{previousMonthName}}</small></th>
+
+                    <th class='width-80'>Growth</th>
+                    <th class="width-50" style="font-size: 11px;" title="Monthly Contribution">
+                        <span class="sortable" (click)="sortArray(brandSales, 'CurrentMonthContribution')"> Contri. <br> <small>{{dateTo | date: 'MMM, yy'}}</small></span>
+                    </th>
+
+                    <th style="min-width:1000px;"></th>
+                </tr>
+            </thead>
+
+        <!-- </div> -->
+
+        <!-- <div class="rptDiv vh-5"> -->
+
+            <tbody>
+
+                <ng-container *ngFor="let brand of brandSales;let i=index">
+
+
+                    <tr id="tr{{brand?.BrandID}}" [class.less-important]="brand?.TotalSales<=0" [class.text-success]="brand?.Achievement>=100">
+
+                        <td class="width-30">{{i+1}}</td>
+                        <td class='width-100 left link'  [class.subOpen]="brand.IsOpen" (click)="showProducts(i)">{{brand?.BrandName}}</td>
+
+                        <td class='width-100 calculatable back1 text-right'>{{brand?.SalesTarget | LeoxCurrency}}</td>
+                        <td class='width-100 calculatable back1 text-right'>{{brand?.TotalSales | LeoxCurrency}}</td>
+                        <td class='width-50 text-right'>{{brand?.Achievement | FormatPercentage}}</td>
+
+                        <td class='width-100 calculatable text-right'>{{brand?.CurrentMonthSalesUpto | LeoxCurrency}}</td>
+                        <td class='width-100 calculatable text-right'>{{brand?.LastMonthSalesUpto | LeoxCurrency}}</td>
+                        <td class='width-100 calculatable text-right'>{{brand?.LastMonthTotalSales | LeoxCurrency}}</td>
+
+                        <td class="width-80 text-right"><span *ngIf="brand?.Growth" class="badge" [class.badge-success]="brand?.Growth >= 0" [class.badge-danger]="brand?.Growth < 0">{{brand?.Growth | LeoxCurrency}} % </span></td>
+
+                        <td class="width-50 calculatable text-right"  title="Brand Total: {{brand?.CurrentMonthSalesUpto | LeoxCurrency}}, Year Total: {{CurrentMonthTotalSales | LeoxCurrency}}">
+                            {{brand?.CurrentMonthContribution  | number:'1.0-1'}}                    
+                        </td>
+
+                        <td style="min-width:1000px;"></td>
+                    </tr>
+
+                    <tr *ngIf="brand.IsOpen">
+                        <td colspan="11"  class="subReportBG">                           
+                            <ProductSalesDetails [Brand]="brand" [FromDate]="dateFrom" [ToDate]="dateTo"></ProductSalesDetails>
+                        </td>
+                    </tr>
+
+
+                </ng-container>
+
+            </tbody>
+
+        <!-- </div> -->
+
+        <!-- <div class="rptDiv"> -->
+
+            <tfoot>
+                <td class="width-30 text-right"></td>
+                <td class="width-100 text-right">Total = </td>
+
+                <td class="width-100 calculatable back1 text-right"></td>
+                <td class="width-100 calculatable back1 text-right"></td>
+                <td class='width-50'></td>
+
+                <td class="width-100 calculatable text-right"></td>
+                <td class="width-100 calculatable text-right"></td>
+                <td class="width-100 calculatable text-right"></td>
+
+                <td class="width-80"></td>
+                <td class="width-50 calculatable text-right"></td>
+            </tfoot>
+
+        <!-- </div> -->
+    
+    </table>
+    
+</div>
+
+
+
+</div>
+
+
+       
+                   

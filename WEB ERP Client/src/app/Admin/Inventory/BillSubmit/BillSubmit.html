@@ -1,0 +1,480 @@
+<nav aria-label="breadcrumb" class="hidden-sm-down">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">Home</li>
+        <li class="breadcrumb-item">Inventory Management</li>
+        <li class="breadcrumb-item">Operation</li>
+        <li class="breadcrumb-item active">Bill Submit</li>
+        <li class="ml-auto">
+
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search"></i>
+            </div>
+
+                        
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblBillSummaryPrint', 'Bill Summary')"></i>
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblBillSummaryPrint', 'Bill Summary')"></i>
+                       
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs ml-3" role="tablist">
+            
+    <li class="nav-item">
+        <a class="nav-link active" href="#divNewBillEntry" aria-controls="home" role="tab" data-toggle="tab" onclick="return false;">New Bill Entry</a>        
+    </li>
+
+    <li class="nav-item" (click)="loadSupplierList(); getBillsByUser()">
+        <a class="nav-link" href="#divBillSummary" aria-controls="profile" role="tab" data-toggle="tab" onclick="return false;">Bill Summary</a>
+    </li>
+    
+</ul>
+<!--End of Nav tabs -->
+
+
+
+
+
+
+<!-- TAB PANES -->
+<div class="tab-content mt-2">
+
+
+
+<!--TAB 1 | New Bill Entry -->
+
+<div id="divNewBillEntry" role="tabpanel" class="tab-pane active">
+
+<div class="divBillSubmitForm">
+
+<div class="row col-md-12 col-sm-12">
+
+    <div class="col-sm-6 col-md-6">
+        <table class="table table-sm table-center table-form" style="width:100%;">
+            <tbody>
+
+                <tr class="v-middle">
+                    <td class="width-150">Suppliers</td>
+                    <td class="pl-4" style="width:80%;">
+                        <select id="sel1" class="form-control form-control-sm" #selectElem (change)="getSupplierPOList(selectElem.value)">
+                            <option value=""></option>
+                            <option *ngFor="let supplier of pendingForCloseSupplierList; let i=index" [value]="supplier.SupplierCode">
+                                {{supplier?.SupplierCode}} &nbsp; {{supplier?.SupplierName}}
+                            </option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr class="v-middle">
+                    <td>POID</td>
+
+                    <td>
+                        <!-- PO LIST -->
+                        <div *ngIf="selectedSupplierCode" id="divSupplierPOList">
+
+                            <div *ngIf="selectedPO" class="row active" style="padding: 5px 15px">
+                                <span class="pull-left"><strong>{{selectedPO?.POID}}</strong></span> 
+                                <i class="fa fa-ban text-danger" (click)="clearPOSelection()" style="float:right; padding:4px 10px;"></i> 
+                            </div>
+
+                            <table  *ngIf="selectedPO==null" class="table table-bordered table-font-md table-sm table-centered">
+                                <div class="rptDiv">
+                                <thead>                               
+                                    <tr class="v-middle header-sm">
+                                        <th style="min-width: 30px !important; max-width: 30px !important"  >SN</th>
+                                        <th style="min-width: 100px !important; max-width: 100px !important">PO</th>                                                                                                                 
+                                        <th style="min-width: 100px !important; max-width: 100px !important">Amount</th>                                                
+                                        <th style="min-width: 100px !important; max-width: 100px !important"  >Challan</th>  
+                                    </tr>
+                                </thead>
+                                </div>
+                                <div class="rptDiv vh-3">
+                                <tbody>                                    
+                                    <ng-container *ngFor="let item of SupplierPOList; let j = index">
+                                        <tr class="v-middle" [class.text-success]="item?.IsReadyToClose">
+                                            <td style="min-width: 30px !important; max-width: 30px !important"  >{{j+1}}</td>
+                                            <td style="min-width: 100px !important; max-width: 100px !important" class="text-left link" (click)="loadBillSubmitForm(); getPurchaseOrderMaterials(item)">{{item?.POID}} <img class="pull-right newItem" *ngIf="IsNewData(item?.PODate)" src="assets/img/new.png" /> </td>
+                                            <td style="min-width: 100px !important; max-width: 100px !important" class="text-right">{{item?.POAmount | number:'1.0-2'}}</td>                                                    
+                                            <td style="min-width: 100px !important; max-width: 100px !important"   class="font-weight-bold text-right">{{item?.ChallanNo}}</td> 
+                                        </tr>
+                                    </ng-container>
+                                </tbody>
+                                </div>
+                            </table>
+                            
+                        </div>
+                    </td>
+                </tr>
+
+                <tr class="v-middle">
+                    <td>Bill Date</td>
+                    <td class="pl-4">
+                        <input id="datepicker3" type="text"  class="form-control form-control-sm width-150 pull-left" style="margin: 0 auto">
+                    </td>
+                </tr>
+
+                <tr class="v-middle">
+                    <td>Supplier Bill No.</td>
+                    <td class="pl-4">
+                        <input [class.requiredField]="accountBill.SupplierBillNo == ''" type="text" class="form-control form-control-sm width-150 pull-left" [(ngModel)]="accountBill.SupplierBillNo" style="margin: 0 auto">
+                    </td>
+                </tr>
+
+                <tr class="v-middle">
+                    <td class="width-150">Supplier Bill Date</td>
+                    <td class="pl-4">
+                        <input id="datepicker4" autocomplete="off" type="text" class="form-control form-control-sm width-150 pull-left" style="margin: 0 auto">
+                    </td>
+                </tr>
+
+                <tr class="v-middle">
+                    <td class="width-150">Remarks</td>
+                    <td style="width:80%; padding-left: 25px;">
+                        <textarea class="form-control form-control-sm text-left" rows="2" [(ngModel)]="accountBill.Remarks" style="margin: 0 auto"></textarea>
+                    </td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-sm-4 col-md-4">
+    
+        <table class="table table-sm table-center table-form width-300">
+            <tbody>                                        
+                
+                <tr>
+                    <td>Supplier Advance</td>
+                    <td class="pl-4">
+                        <input type="text" class="form-control form-control-sm text-right" [(ngModel)]="accountBill.AdvancePaid" style="margin: 0 auto">
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="width-150">Carrying Charge</td>
+                    <td class="pl-4">
+                        <input type="text" class="form-control form-control-sm" [(ngModel)]="accountBill.CarryingCharge" style="margin: 0 auto">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Loading Charge</td>
+                    <td class="pl-4">
+                        <input type="text" class="form-control form-control-sm" [(ngModel)]="accountBill.LoadingCharge" style="margin: 0 auto">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Other Charge</td>
+                    <td class="pl-4">
+                        <input type="text" class="form-control form-control-sm" [(ngModel)]="accountBill.OtherCharge">
+                    </td>
+                </tr>
+                
+                
+                <tr>
+                    <td>Discount</td>
+                    <td class="pl-4">
+                        <input type="text" class="form-control form-control-sm" [(ngModel)]="accountBill.Discount" (keyup)="calculateTotalBillAmount()">
+                    </td>
+                </tr>
+
+                
+            
+            </tbody>
+        </table>
+
+    </div>
+                    
+</div>
+
+
+
+</div>
+        
+<div *ngIf="selectedSupplier" class="mt-3">
+
+
+
+
+<!-- PO DETAILS -->
+<div *ngIf="POMaterials?.length > 0" id="divPODetails" class="col-md-12 content table-full-width mt-2">
+
+    <table class="table table-left table-bordered table-centered no-padding">
+        <div  class='rptDiv'>
+        <thead>
+            <tr class="v-middle header-normal">
+                <th colspan="14">PO Materials</th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th colspan="1" rowspan="2" class='width-30'>SN</th>
+                <th colspan="1" rowspan="2" class='width-90'>Material Code</th>
+                <th colspan="1" rowspan="2" class='width-250'>Material Name</th>
+                <th colspan="1" rowspan="2" class='width-30'>UOM</th>
+                <th colspan="1" rowspan="2" class='width-30' title="Version">Ver.</th>
+                <th colspan="1" rowspan="2" class='width-90'>GRN ID</th>
+                <th colspan="1" rowspan="2" class='width-60'>Challan No</th>
+                <th colspan="1" rowspan="2" class='width-90'>Quantity</th>
+                <th colspan="1" rowspan="2" class='width-70'>Rate</th>
+                
+                <th colspan="3" rowspan="1" class="group">VAT Challan</th>   
+
+                <th colspan="1" rowspan="2" class='width-150'>Total Amount</th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-60'>No</th>
+                <th class='width-100'>Date</th>
+                <th class='width-90'>Amount</th>
+            </tr>
+        </thead>
+        </div>
+        <div class='rptDiv vh-4' style='overflow: auto;'>
+        <tbody>
+            <tr *ngFor="let item of POMaterials; let i=index">
+                <td class='width-30'>{{item?.SLNo}}</td>
+                <td class='width-90 link'  (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td>
+                <td class='width-250 left'>{{item?.MaterialName}}</td>
+                <td class='width-30'>{{item?.UOM}}</td>
+                <td class='width-30'>{{item?.VersionNo}}</td>
+                <td class='width-90'>{{item?.GRNID}}</td>
+                <td class='width-60'>{{item?.ChallanNo}}</td>
+                <td class='width-90 text-center'>{{item?.Quantity | number:'1.0-2'}}</td>
+                <td class='width-70 text-center'>{{item?.Rate | number:'1.0-2'}}</td>
+
+                <td class='width-60'>{{item?.VatChallanNo}}</td>
+                <td class='width-100'>{{item?.VatChallanDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-90 group'>{{item?.ChallanAmount | LeoxCurrency}}</td>
+
+                <td class='width-150 text-right font-size-18 pr-5' style="padding-right:25px!important;">{{item?.Amount | LeoxCurrency}}</td>
+            </tr>
+        </tbody>        
+       
+        <tfoot>
+            <tr>
+                <td colspan="12" class="text-right font-weight-normal group">VAT = </td>
+                <td class="text-right font-weight-bold font-size-18 width-150 pr-5" style="padding-right:25px!important;">
+                    {{TotalVATChallanAmount | LeoxCurrency}}
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="12" class="text-right font-weight-normal group">Discount = </td>
+                <td class="text-right font-weight-bold font-size-18 width-150 pr-5" style="padding-right:25px!important;">
+                    {{accountBill.Discount | LeoxCurrency}}
+                </td>
+            </tr>
+
+            <!-- <tr>
+                <td colspan="12" class="text-right font-weight-normal group">Total Bill Amount (without VAT) = </td>
+                <td class="text-right font-weight-bold font-size-18 width-150 pr-5" style="padding-right:25px!important;">
+                    {{TotalBillAmountWithoutVAT | LeoxCurrency}}
+                </td>
+            </tr> -->
+
+            <tr>
+                <td colspan="12" class="text-right font-weight-normal group">Total Bill Amount (with VAT) = </td>
+                <td class="text-right font-weight-bold font-size-18 width-150 pr-5" style="padding-right:25px!important;">
+                    {{TotalBillAmountWithVAT | LeoxCurrency}}
+                </td>
+            </tr>
+            
+            <tr>
+                <td colspan="13" class="text-right">
+                    <button style="margin-right: 20px" class="btn btn-sm btn-success " (click)="saveAccountBill()"><i class="fa fa-floppy-o" aria-hidden="true"></i> Save</button>
+                </td>
+            </tr>
+        </tfoot>
+        </div>
+    </table>
+    
+</div>
+
+
+
+
+
+</div>
+
+</div>
+
+<!-- End of TAB 1 | New Bill Entry -->
+
+
+
+
+<!--TAB 2 | New Bill Entry -->
+
+<div id="divBillSummary" role="tabpanel" class="tab-pane">
+
+
+<div class="mt-2 ml-3">
+
+    <div class="width-220">
+
+        <select class="form-control form-control-sm font-size-12" #selectSupplier [(ngModel)]="SelectedBillSupplier" (change)="loadSupplierBills(selectSupplier.value)">
+            <option [value]="'0'">All</option>
+            <ng-container *ngFor="let item of SupplierList | sort:'SupplierName'">
+                <option [value]="item.SupplierID">{{item?.SupplierName}}</option>           
+            </ng-container>
+        </select>
+
+    </div>
+
+</div>
+
+<div *ngIf="UserBillSummary?.length == 0"  class="mt-2 ml-3 width-500">
+    <InlineMessage [Message]="'No bill summary found for this supplier'" [MessageType]="'warning'"></InlineMessage>
+</div>
+
+
+<!-- // View -->
+<div *ngIf="UserBillSummary?.length > 0"  class="content table-responsive table-full-width PrintContent mt-2 ml-3" id="tblUserBillSummary">
+
+    <table class="searchable table table-sm table-font-md table-bordered table-centered nonPrintContent">
+        <div class='rptDiv'>
+            <thead>
+                <tr class="v-middle header-sm">
+
+                    <th class='width-40'>SN</th>
+                    <th class='width-80' (click)="sortData(UserBillSummary, 'POID')">PO</th>
+                    <th class='width-90' (click)="sortData(UserBillSummary, 'BillID')">Bill</th>
+                    <th class='width-90' (click)="sortData(UserBillSummary, 'BillDate')">Date</th>
+
+                    <th class='width-100 back1' (click)="sortData(UserBillSummary, 'TotalBillAmount')">Amount</th>
+                    <th class='width-100' (click)="sortData(UserBillSummary, 'AdvancePaid')">Advance</th>
+
+                    <th class='width-250' (click)="sortData(UserBillSummary, 'MaterialName')">Material</th>
+                    <th class='width-120' (click)="sortData(UserBillSummary, 'AccountsReceiveDate')">Accounts Receive</th>
+                    
+                    <th class='width-220' (click)="sortData(UserBillSummary, 'SupplierName')">Supplier</th>
+                    <!-- <th class='width-90' (click)="sortData(UserBillSummary, 'SupplierBillDate')" title="Supplier Bill Date">S. Date</th> -->
+                    <th class='width-150' (click)="sortData(UserBillSummary, 'SupplierBillNo')" title="Supplier Bill No">S. Bill</th>                                    
+
+                </tr>
+            </thead>
+        </div>
+        <div class='rptDiv vh-6'>
+            <tbody>
+                <tr *ngFor="let item of UserBillSummary; let i=index">
+                    <td class='width-40'>{{i+1}}</td>
+                    <td class='width-80 left hoverlink' (click)="setReferenceModule('', item?.POID)">{{item?.POID}}</td>
+                    <td class='width-90 left hoverlink' (click)="setReferenceModule('', item?.BillID)">{{item?.BillID}}</td>
+                    <td class='width-90'>{{item?.BillDate | date: 'dd MMM yyyy'}}</td>
+
+                    <td class='width-100 back1 right calculatable'>{{item?.TotalBillAmount | LeoxCurrency | RemoveZero}}</td>
+                    <td class='width-100 right calculatable'>{{item?.AdvancePaid | LeoxCurrency | RemoveZero}}</td>
+
+                    <td class='width-250 left hoverlink' title="{{item?.MaterialCode}}" (click)="setReferenceModule('', item?.MaterialCode)">{{item?.MaterialName}}</td>
+
+                    <td class='width-120 left hoverlink'>
+                        <DF [Type]="'global'" [TopContent]="item?.AccountsReceiveBy | ShortName" [BottomContent]="item?.AccountsReceiveDate | date: 'dd MMM yyyy'"></DF>                    
+                    </td> 
+
+                    <td class='width-220 left' title="{{item?.SupplierID}}" (click)="setReferenceModule('', item?.SupplierID)">
+                        <DF [Type]="'global'" [TopContent]="item?.SupplierName" [BottomContent]="item?.Remarks"></DF>
+                    </td>
+
+                    <!-- <td class='width-90'>{{item?.SupplierBillDate | date: 'dd MMM yyyy'}}</td> -->
+
+                    <td class='width-150 left text-break'>
+                        <!-- {{item?.SupplierBillNo}} -->
+                        <DF [Type]="'global'" [TopContent]="item?.SupplierBillNo" [BottomContent]="item?.SupplierBillDate | date: 'dd MMM yyyy'"></DF>
+                    </td>
+                
+                </tr>
+            </tbody>
+        </div>
+
+        <div class="rptDiv">
+            <tfoot>
+                <tr class="v-middle header-sm">
+                    <td class="right width-300">Total</td>
+                    <td class='width-100 right calculatable back1'></td>
+                    <td class='width-100 right calculatable'></td>    
+                    
+                    <td class='width-250'></td>
+                    <td class='width-120'></td>
+                    <td class='width-220'></td>
+                    <td class='width-150'></td>
+                </tr>
+            </tfoot>
+        </div>
+
+    </table>
+
+</div>
+
+
+
+<!-- // Print  -->
+<div *ngIf="UserBillSummary?.length > 0"  class="content table-responsive table-full-width PrintContent"  id="tblBillSummaryPrint">
+
+    <table class="printTable searchable table table-sm table-font-md table-bordered table-centered showInPrint">
+        <thead>
+            <tr class="v-middle header-sm">
+                <th class='width-40'>SN</th>
+                <th class='width-100'>PO ID</th>
+                <th class='width-100'>Bill ID</th>
+                <th class='width-100'>Bill Date</th>
+                <th class='width-100'>Bill Group</th>
+                
+                <th class='width-100'>Total Bill Amount</th>
+                <th class='width-100'>Advance Paid</th>
+
+                <th class='width-200'>Material</th>
+                <th class='width-200'>Supplier</th>
+                <th class='width-100'>Supplier Bill Date</th>
+                <th class='width-100'>Supplier Bill No</th>
+                <th class='width-100'>Bill Description</th>
+                <th class='width-100'>Remarks</th>
+                <th class='width-100'>Accounts Receive By</th>
+                <th class='width-100'>Accounts Receive Date</th>
+                <th class='width-100'>Accounts Remarks</th>            
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let item of UserBillSummary; let i=index">
+                <td class='width-40'>{{i+1}}</td>
+                <td class='width-100 left'>{{item?.POID}}</td>
+                <td class='width-100 left'>{{item?.BillID}}</td>
+                <td class='width-100'>{{item?.BillDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 left'>{{item?.BillGroup}}</td>
+
+                <td class='width-100 right calculatable'>{{item?.TotalBillAmount | LeoxCurrency}}</td>
+                <td class='width-100 right calculatable'>{{item?.AdvancePaid | LeoxCurrency}}</td>
+
+                <td class='width-200 left'>{{item?.MaterialName}}</td>
+                <td class='width-200 left'>{{item?.SupplierName}}</td>
+                <td class='width-100'>{{item?.SupplierBillDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 left'>{{item?.SupplierBillNo}}</td>
+                <td class='width-100 left'>{{item?.BillDescription}}</td>
+                <td class='width-100 left'>{{item?.Remarks}}</td>
+
+
+                <td class='width-100 left'>{{item?.AccountsReceiveBy | ShortName}}</td>
+                <td class='width-100'>{{item?.AccountsReceiveDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 left'>{{item?.AccountsRemarks}}</td>            
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+
+
+</div>
+<!--End of TAB 2 | New Bill Entry -->
+
+</div>
+

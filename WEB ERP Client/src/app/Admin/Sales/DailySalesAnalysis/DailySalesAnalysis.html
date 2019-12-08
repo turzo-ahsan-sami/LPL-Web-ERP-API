@@ -1,0 +1,406 @@
+<nav  aria-label="breadcrumb">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Sales & Distribution</li>
+    <li  class="breadcrumb-item">Report</li>
+    <li  class="breadcrumb-item active">Daily Sales Analysis</li>
+    <li class="collapsed ml-auto">                
+        <i class="fa fa-font large " aria-hidden="true"></i>
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        <i class='fa fa-desktop' aria-hidden='true' onclick="setProjection()"></i>                         
+                            
+    </li>
+
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+
+
+<div class="col-md-12">
+    
+<!-- DATE SELECTION -->
+<div style="display: inline-flex; margin-left: 0px; margin-top: 0px;">        
+    <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="form-control form-control-sm dateInput" [(ngModel)]="salesDate" style="font-size: 12px">
+    <button class="btn btn-outline-secondary btn-sm ml-2" (click)="getDailySales()">Load</button>  
+</div>
+    
+<div style="margin-left:0px;margin-top:20px;">
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item"><a  class="nav-link active" href="#divSalesValue" aria-controls="home" role="tab" data-toggle="tab">Sales Value Wise <span class="badge badge-primary"></span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#divProductWise" aria-controls="profile" role="tab" data-toggle="tab" >Product Wise Sales <span class="badge badge-success"></span></a></li>
+</ul>
+
+    <!-- Tab panes -->
+<div class="tab-content">
+
+<!-- TAB 1 -->
+<div role="tabpanel" class="tab-pane active" id="divSalesValue">
+       
+    
+
+<div class="content table-responsive table-full-width PrintContent">
+
+    <table *ngIf="isSalesManager"  class="table table-left table-font-md table-bordered table-centered" style="width:auto">
+        <div  class='rptDiv'>
+        <thead>
+            <tr>
+                <th class='width-180 v-middle' rowspan="2">Location</th>
+                <th class='width-250 v-middle' rowspan="2">Employee</th>
+                <th class='width-60 v-middle group' rowspan="2">ST(%)</th>
+
+                <th class="width-210 group" colspan="3">Sales Value (Daily)</th>
+
+            </tr>
+            <tr class="v-middle header-normal">
+                
+                <th class='width-120'>{{lastYearDate | date:'EEE dd MMM yy'}}</th>
+                <th class='width-120 group'>{{lastMonthDate | date:'EEE dd MMM yy'}}</th>
+                <th class='width-120'>{{salesDate | date:'EEE dd MMM yy'}}</th>
+                
+            </tr>
+        </thead>
+        </div>
+        <div  class='rptDiv' style='max-height:78vh; overflow: auto;'>
+        <tbody>
+
+            <ng-container *ngFor="let item of dailySales;let i=index">
+
+            <tr id="tr{{item?.LocationID}}" class="row-middle">
+
+                <td class='width-180 left v-middle link' [class.subOpen]="item.IsOpen" (click)="showZones(i)">{{item?.LocationName}}</td>
+                <td class='width-250 left'>
+
+                    <div class="profile ">
+                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.ProfileImagename}}" alt="">
+                    </div>
+    
+                    <div class="profile-content">
+                        {{item?.EmployeeName}}
+                    </div>
+
+                </td>
+                <td class='width-60 v-middle group'>{{item?.STPercent | number:'1.0-2'}}</td>                
+                
+                <td class='width-120'>{{item?.LastYearSoldValue | LeoxCurrency}}</td>    
+                <td class='width-120 group'>{{item?.LastMonthSoldValue | LeoxCurrency}}</td>
+                <td class='width-120 {{getDataClass(item?.TotalSoldQuantity,item?.LastMonthSoldQuantity)}}'>{{item?.TotalSoldValue | LeoxCurrency}}</td>
+                
+               
+
+            </tr>
+
+
+            <tr *ngIf="item.IsOpen">
+                <td colspan="21"  class="subReportBG">                           
+                    <DailySalesAnalysisDetails [item]="item" [salesDate]="salesDate"></DailySalesAnalysisDetails>
+                </td>
+            </tr>
+
+            </ng-container>
+            
+        </tbody>
+
+        <tfoot>
+            <tr class="footer-normal">                
+                
+                <td colspan="3" class='width-60 v-middle group text-right'>Total = </td>                
+                
+                <td class='width-70'>{{operationalAreaTotal?.LastYearSoldValue | LeoxCurrency}}</td>    
+                <td class='width-70 group'>{{operationalAreaTotal?.LastMonthSoldValue | LeoxCurrency}}</td>
+                <td class='width-70'>{{operationalAreaTotal?.TotalSoldValue | LeoxCurrency}}</td>
+
+                
+            </tr>
+        </tfoot>
+
+
+        </div>
+    
+    </table>
+    
+
+
+
+
+
+</div>
+
+
+        
+</div>
+
+<!-- TAB 2 -->
+<div role="tabpanel" class="tab-pane" id="divProductWise">
+        
+        
+</div>
+    
+
+
+
+</div>
+</div>
+<!-- END OF TAB -->
+
+
+
+
+
+    
+</div>
+
+
+
+
+
+
+
+<!-- ALL LOCATION -->
+
+<div id="divSalesLocation">
+
+
+<div class="subOpen" style="margin-top:30px;">My Sales Location</div>
+
+
+<!-- ZONE SALES -->
+
+<div *ngIf="dailyZoneSales?.length>0" class="card" style="width:680px; margin:20px; float: left;">
+<div class="card-header">
+    ZONE 
+    <span class="badge badge-secondary pull-right">{{dailyZoneSales.length}}</span>
+    
+</div>
+<div class="card-body">
+    
+<table id="tblDailyZone" class="table table-left table-font-md table-bordered table-centered" style="width:auto;margin:10px auto;">
+    <thead>
+        <tr>
+            <th class='width-30'>SN</th>
+            <th class='width-60'>Code</th>
+            <th class='width-200'>Location</th>            
+            <th class='width-110 text-sm'>{{lastYearDate | date:'EEE dd MMM yy'}}</th>
+            <th class='width-110 text-sm'>{{lastMonthDate | date:'EEE dd MMM yy'}}</th>
+            <th class='width-110 text-sm'>{{salesDate | date:'EEE dd MMM yy'}}</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let item of dailyZoneSales;let i=index">
+            <td class='width-30'>{{i+1}}</td>
+            <td class='width-60'>{{item?.LocationCode}}</td>
+            <td class='width-200 left'>{{item?.LocationName}}</td>
+            <td class='width-110  calculatable'>{{item?.LastYearThisDaySales | LeoxCurrency}}</td>
+            <td class='width-110  calculatable'>{{item?.LastMonthDaySales | LeoxCurrency}}</td>
+            <td class='width-110 {{getValueChangeStatus(item?.YesterDaySales,item?.LastMonthDaySales)}}  calculatable'>{{item?.YesterDaySales | LeoxCurrency}}</td>
+        </tr>
+    </tbody>
+    <tfoot class="footer-normal">
+        <td colspan="3"></td>
+        <td class="width-110 calculatable"></td>
+        <td class="width-110 calculatable"></td>
+        <td class="width-110 calculatable"></td>
+    </tfoot>    
+</table>
+
+
+</div>
+</div>
+
+
+
+<!-- REGION SALES -->
+
+<div  *ngIf="dailyRegionSales?.length>0"  class="card" style="width:680px; margin:20px; float: left;">
+<div class="card-header">
+    REGION 
+    <span class="badge badge-secondary pull-right">{{dailyRegionSales.length}}</span>
+    
+</div>
+<div class="card-body">
+    
+<table id="tblDailyRegion" class="table table-left table-font-md table-bordered table-centered" style="width:auto;margin:10px auto;">
+    <thead>
+        <tr>
+            <th class='width-30'>SN</th>
+            <th class='width-60'>Code</th>
+            <th class='width-200'>Location</th>            
+            <th class='width-110 text-sm'>{{lastYearDate | date:'EEE dd MMM yy'}}</th>
+            <th class='width-110 text-sm'>{{lastMonthDate | date:'EEE dd MMM yy'}}</th>
+            <th class='width-110 text-sm'>{{salesDate | date:'EEE dd MMM yy'}}</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let item of dailyRegionSales;let i=index">
+            <td class='width-30'>{{i+1}}</td>
+            <td class='width-60'>{{item?.LocationCode}}</td>
+            <td class='width-200 left'>{{item?.LocationName}}</td>
+            <td class='width-110  calculatable'>{{item?.LastYearThisDaySales | LeoxCurrency}}</td>
+            <td class='width-110  calculatable'>{{item?.LastMonthDaySales | LeoxCurrency}}</td>
+            <td class='width-110 {{getValueChangeStatus(item?.YesterDaySales,item?.LastMonthDaySales)}}  calculatable'>{{item?.YesterDaySales | LeoxCurrency}}</td>
+        </tr>
+    </tbody>
+    <tfoot class="footer-normal">
+        <td colspan="3"></td>
+        <td class="width-110 calculatable"></td>
+        <td class="width-110 calculatable"></td>
+        <td class="width-110 calculatable"></td>
+    </tfoot>    
+</table>
+
+
+</div>
+</div>
+        
+        
+        
+
+<!-- AREA SALES -->
+
+<div  *ngIf="dailyAreaSales?.length>0"  class="card" style="width:680px; margin:20px; float: left;">
+<div class="card-header">
+    AREA 
+    <span class="badge badge-secondary pull-right">{{dailyAreaSales.length}}</span>
+    
+</div>
+<div class="card-body">
+    
+<table id="tblDailyArea" class="table table-left table-font-md table-bordered table-centered" style="width:auto;margin:10px auto;">
+    <thead>
+        <tr>
+            <th class='width-30'>SN</th>
+            <th class='width-60'>Code</th>
+            <th class='width-200'>Location</th>            
+            <th class='width-110 text-sm'>{{lastYearDate | date:'EEE dd MMM yy'}}</th>
+            <th class='width-110 text-sm'>{{lastMonthDate | date:'EEE dd MMM yy'}}</th>
+            <th class='width-110 text-sm'>{{salesDate | date:'EEE dd MMM yy'}}</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let item of dailyAreaSales;let i=index">
+            <td class='width-30'>{{i+1}}</td>
+            <td class='width-60 link' (click)="getChemistList(item, item?.LocationCode, item?.LocationName)">{{item?.LocationCode}}</td>
+            <td class='width-200 left'>{{item?.LocationName}}</td>
+            <td class='width-110  calculatable'>{{item?.LastYearThisDaySales | LeoxCurrency}}</td>
+            <td class='width-110  calculatable'>{{item?.LastMonthDaySales | LeoxCurrency}}</td>
+            <td class='width-110 {{getValueChangeStatus(item?.YesterDaySales,item?.LastMonthDaySales)}}  calculatable'>{{item?.YesterDaySales | LeoxCurrency}}</td>
+        </tr>
+    </tbody>
+    <tfoot class="footer-normal">
+        <td colspan="3"></td>
+        <td class="width-110 calculatable"></td>
+        <td class="width-110 calculatable"></td>
+        <td class="width-110 calculatable"></td>
+    </tfoot>    
+</table>
+
+
+</div>
+</div>
+        
+        
+        
+
+
+<!-- TERRITORY SALES -->
+
+<div  *ngIf="dailyTerritorySales?.length>0"  class="card" style="width:680px; margin:20px; float: left;">
+<div class="card-header">
+    TERRITORY 
+    <span class="badge badge-secondary pull-right">{{dailyTerritorySales.length}}</span>
+    
+</div>
+<div class="card-body">
+    
+<table id="tblDailyTerritory" class="table table-left table-font-md table-bordered table-centered" style="width:auto;margin:10px auto;">
+    <thead>
+        <tr>
+            <th class='width-40'>SN</th>
+            <th class='width-60'>Code</th>
+            <th class='width-200'>Location</th>            
+            <th class='width-110 text-sm'>{{lastYearDate | date:'EEE dd MMM yy'}}</th>
+            <th class='width-110 text-sm'>{{lastMonthDate | date:'EEE dd MMM yy'}}</th>
+            <th class='width-110 text-sm'>{{salesDate | date:'EEE dd MMM yy'}}</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let item of dailyTerritorySales;let i=index">
+            <td class='width-40'>{{i+1}}</td>
+            <td class='width-60 link' (click)="getChemistList(item, item?.LocationCode, item?.LocationName)">{{item?.LocationCode}}</td>
+            <td class='width-200 left' >{{item?.LocationName}}</td>
+            <td class='width-110  calculatable'>{{item?.LastYearThisDaySales | LeoxCurrency}}</td>
+            <td class='width-110  calculatable'>{{item?.LastMonthDaySales | LeoxCurrency}}</td>
+            <td class='width-110 {{getValueChangeStatus(item?.YesterDaySales,item?.LastMonthDaySales)}}  calculatable'>{{item?.YesterDaySales | LeoxCurrency}}</td>
+        </tr>
+    </tbody>
+    <tfoot class="footer-normal">
+        <td colspan="3"></td>
+        <td class="width-110 calculatable"></td>
+        <td class="width-110 calculatable"></td>
+        <td class="width-110 calculatable"></td>
+    </tfoot>    
+</table>
+
+
+</div>
+</div>
+            
+
+
+</div>
+
+
+
+
+<div *ngIf="chemistList" class="rightPanel fullScreenTable" style="width:45%; min-width:800px; max-width: 900px;" >
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="chemistList=null" title="Close this panel"></i>
+    
+    <strong>Chemist Details</strong>
+    
+    <i class='fa fa-print pull-right' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divChemistDetails','Chemist Sales Details')"></i>                                                          
+</div>
+
+<div id="divChemistDetails" class="rightPanel-content" style="max-height: 85vh; overflow: auto; text-align: center">
+    
+   
+    <strong>{{selectedLocation.LocationName}} &nbsp;  <small>{{selectedLocation.LocationCode}}</small> </strong>
+
+    <table class="table table-left table-font-md table-bordered table-centered" style="width:640px;margin:15px auto;">
+        <div  class='rptDiv'>
+        <thead>
+            <tr>
+                <th class='width-40'>SN</th>
+                <th class='width-90'>Chemist ID</th>
+                <th class='width-250'>Chemist Name [{{chemistList.length}}]</th>
+                <th class='width-300'>Address</th>
+            </tr>
+        </thead>
+        </div>
+        <div  class='rptDiv vh-Max' style='overflow: auto;'>
+        <tbody>
+            <tr *ngFor="let item of chemistList;let i=index">
+                <td class='width-40'>{{i+1}}</td>
+                <td class='width-90 left'>{{item?.ChemistID}}</td>
+                <td class='width-250 left'>{{item?.ChemistName}}</td>
+                <td class='width-300 left'>{{item?.Address}}</td>
+            </tr>
+        </tbody>
+        </div>
+    
+    </table>
+
+</div>
+</div>
+ 
+        

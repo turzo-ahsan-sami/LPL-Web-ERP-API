@@ -1,0 +1,584 @@
+<div>
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs" role="tablist">   
+
+<li class="nav-item">
+    <a *ngIf="hasFullAccessSCM" class="nav-link active" href="#divReview" aria-controls="profile" role="tab" data-toggle="tab" onclick="return false;" (click)="getCSWaitingforReview()">
+        CS waiting for Review <span *ngIf="CSWaitingforReview?.length > 0" class="badge badge-secondary ml-1">{{CSWaitingforReview?.length}}</span>
+    </a>
+    <a *ngIf="hasFullAccessAccounts" class="nav-link active" href="#divApproval" aria-controls="profile" role="tab" data-toggle="tab" onclick="return false;" (click)="getCSWaitingforApproval()">
+        CS waiting for Review <span *ngIf="CSWaitingforApproval?.length > 0" class="badge badge-secondary ml-1">{{CSWaitingforApproval?.length}}</span>
+    </a>
+    <a *ngIf="IsMarketingGM" class="nav-link active" href="#divVerification" aria-controls="profile" role="tab" data-toggle="tab" onclick="return false;" (click)="getCSWaitingforVerification()">
+        CS waiting for Review <span *ngIf="CSWaitingforVerification?.length > 0" class="badge badge-secondary ml-1">{{CSWaitingforVerification?.length}}</span>
+    </a>
+    <a *ngIf="IsManagingDirector" class="nav-link active" href="#divManagementApproval" aria-controls="profile" role="tab" data-toggle="tab" onclick="return false;" (click)="getCSWaitingforManagementApproval()">
+        CS waiting for Review <span *ngIf="CSWaitingforManagementApproval?.length > 0" class="badge badge-secondary ml-1">{{CSWaitingforManagementApproval?.length}}</span>
+    </a>
+</li>
+    
+</ul>
+<!--End of Nav tabs -->
+
+
+<!-- TAB PANES -->
+<div class="tab-content mt-2">
+
+
+
+
+<!-- COMMERCIAL -->
+<div *ngIf="hasFullAccessSCM" id="divReview" role="tabpanel" class="tab-pane active">
+
+<NoDataFound *ngIf="CSWaitingforReview?.length == 0" [Message]="'No CS waiting for Review'"></NoDataFound>
+
+<div class="report" *ngIf="CSWaitingforReview?.length > 0">
+<table class="table table-left table-font-md table-bordered table-centered">
+    <div  class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm"> 
+            <th class="width-30">SN</th>
+            <th class='width-120 back1'>CS Code</th>
+            <th class='width-80'>Requisition</th>
+            <th class='width-300'>Material</th>
+            <!-- <th class='width-100'>Grade</th>
+            <th class='width-50'>UOM</th> -->
+            <th class='width-100 back1'>Quantity</th>
+            <th class='width-60'>Rate</th>
+            <!-- <th class='width-90' title="Delivery Mode">Del. Mode</th> -->
+            <th class='width-200 group'>Selected Indentor</th>
+
+            <th class='width-100'>Reviewed</th>
+            <th class='width-100'>Accounts</th>
+            <th class='width-120'>Marketing GM</th>
+            <th class='width-100 group'>Management</th>
+
+            <!-- <th class='width-100'>Remarks</th>
+            <th class='width-100'>Created On</th>
+            <th class='width-150'>Created By</th> -->
+            <th class='width-200'>Raised by</th>
+        </tr>
+    </thead>
+    </div>
+    <div  class='rptDiv vh-6'>
+    <tbody>
+        <tr *ngFor="let item of CSWaitingforReview; let i=index" class="v-middle"> 
+            <td class='width-30'> {{i+1}} </td>      
+            <td class='width-120 back1 link left' (click)="loadCSReport(item?.CSCode, item?.ID)">{{item?.CSCode}}</td>
+            <!-- <td class='width-300 left hoverlink ' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialName}}</td> -->
+            <td class='width-80 left hoverlink' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+
+            <td class='width-300 left hoverlink left' (click)="setReferenceModule('',item?.MaterialCode)">
+                <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+            </td>
+
+            <td class='width-100 back1 text-right'>
+                <DF [Type]="'qty-l'" [Value]="item?.Quantity" [UOM]="item?.UOM"></DF>
+            </td>
+            <td class='width-60 right'>{{item?.Rate |  number:'1.2-2'}}</td>
+
+            <!-- <td class='width-100 left'>{{item?.MaterialGrade}}</td>
+            <td class='width-50'>{{item?.UOM}}</td>
+            <td class='width-100 back1 text-right'>{{item?.Quantity | number:'1.0-4'}}</td>
+            <td class='width-60'>{{item?.Rate |  number:'1.0-4'}}</td>
+            <td class='width-90'>{{item?.DeliveryMode}}</td> -->
+            <td class='width-200 hoverlink left group' (click)="setReferenceModule('',item?.IndentorID)">{{item?.IndentorName}}</td>
+
+            <td class='width-100'>{{item?.ReviewedOn | date: 'dd MMM yyyy'}}</td>
+            <td class='width-100'>{{item?.AccountsApprovedOn | date: 'dd MMM yyyy'}}</td>
+            <td class='width-120'>{{item?.MarketingGMVerifiedOn | date: 'dd MMM yyyy'}}</td>
+            <td class='width-100 group'>{{item?.ManagementApprovedOn | date: 'dd MMM yyyy'}}</td>
+
+            <!-- <td class='width-100 left'>{{item?.Remarks}}</td>
+            <td class='width-100'>{{item?.CreatedOn | date: 'dd MMM yyyy'}}</td>
+            <td class='width-150 left'>{{item?.CreatedBy | ShortName}}</td> -->
+
+            <td  class='width-200 left'>
+                <span>{{item?.CreatedBy | ShortName}} &nbsp; {{item?.CreatedOn | date: 'dd MMM yyyy'}}</span>                            
+                <small>{{item?.Remarks}}</small>
+            </td>
+        </tr>
+    </tbody>
+    </div>
+
+</table>
+</div>
+
+
+</div>  
+<!-- END of COMMERCIAL -->
+
+
+
+
+
+<!-- Accounts -->
+<div *ngIf="hasFullAccessAccounts" id="divApproval" role="tabpanel" class="tab-pane active">
+
+<NoDataFound *ngIf="CSWaitingforApproval?.length == 0" [Message]="'No CS waiting for Review'"></NoDataFound>
+
+<div class="report" *ngIf="CSWaitingforApproval?.length > 0">
+
+<table class="table table-sm table-font-md table-bordered table-centered">
+<div  class='rptDiv'>
+<thead>
+    <tr class="v-middle header-sm">
+        <th class="width-30">SN</th>
+        <th class="width-30"></th>
+             
+        <th class='width-120 back1'>CS Code</th>
+        <th class='width-80'>R. Code</th>
+        <th class='width-300'>Material Name</th>
+        <!-- <th class='width-50'>UOM</th> -->
+        <th class='width-100 back1'>Quantity</th>
+        <th class='width-60'>Rate</th>
+        <th class='width-90' title="Delivery Mode">Del. Mode</th>
+        <th class="width-200">Approval Remarks</th>
+
+        <th class='width-200 group'>Selected Indentor</th>
+
+        <th class='width-100'>Reviewed</th>
+        <th class='width-100'>Accounts</th>
+        <th class='width-120'>Marketing GM</th>
+        <th class='width-100 group'>Management</th>
+
+        <th class='width-100'>Remarks</th>
+        <th class='width-100'>Created On</th>
+        <th class='width-150'>Created By</th>
+    </tr>
+</thead>
+</div>
+<div  class='rptDiv vh-5'>
+<tbody>
+    <tr *ngFor="let item of CSWaitingforApproval; let i=index" class="v-middle"> 
+        <td class='width-30'> {{i+1}} </td>      
+        <td class='width-30'>
+            <input style=" margin: 0 auto;" class="form-check-input position-static" type="checkbox" [(ngModel)]="item.IsSelected" (click)="IsSelected(CSWaitingforApproval, i)">
+        </td>  
+        
+        <td class='width-120 back1 link' (click)="setReferenceModule('',item?.CSCode)">{{item?.CSCode}}</td>
+        <td class='width-80 link' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+        <td class='width-300 left hoverlink' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialName}}</td>
+        <!-- <td class='width-50'>{{item?.UOM}}</td> -->
+        <td class='width-100 back1 text-right'>
+            <!-- {{item?.Quantity | number:'1.0-4'}} -->
+                <DF [Type]="'qty-l'" [Value]="item?.Quantity" [UOM]="item?.UOM"></DF>
+        </td>
+        <td class='width-60'>{{item?.Rate |  number:'1.0-4'}}</td>
+        <td class='width-90'>{{item?.DeliveryMode}}</td>
+        <td class="width-200">
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="item.Remarks" style="font-size: 12px;">
+        </td>
+
+        <td class='width-200 link left group' (click)="setReferenceModule('',item?.IndentorID)">{{item?.IndentorName}}</td>
+
+        <td class='width-100'>{{item?.ReviewedOn | date: 'dd MMM yyyy'}}</td>
+        <td class='width-100'>{{item?.AccountsApprovedOn | date: 'dd MMM yyyy'}}</td>
+        <td class='width-120'>{{item?.MarketingGMVerifiedOn | date: 'dd MMM yyyy'}}</td>
+        <td class='width-100 group'>{{item?.ManagementApprovedOn | date: 'dd MMM yyyy'}}</td>
+
+        <td class='width-100 left'>{{item?.Remarks}}</td>
+        <td class='width-100'>{{item?.CreatedOn | date: 'dd MMM yyyy'}}</td>
+        <td class='width-150 left'>{{item?.CreatedBy | ShortName}}</td>
+    </tr>
+</tbody>
+</div>
+
+</table>
+
+
+<!-- REMARKS -->
+<!-- <input class="form-control form-control-sm mt-2 mb-2" type="text" name="" id="" placeholder="Enter your remarks here" [(ngModel)]="ApprovalRemarks">     -->
+<button *ngIf="hasFullAccessAccounts" class="btn btn-sm btn-success pull-left mb-5" (click)="saveAccountApprovedCSImport()">Review CS Now</button>
+<button *ngIf="hasFullAccessAccounts" class="btn btn-sm btn-primary pull-left mb-5 ml-2" (click)="loadRequestForCorrectionPanel()">Request for correction</button>
+</div>
+
+
+</div>  
+<!-- END of Accounts -->
+
+
+
+
+
+<!-- Marketing -->
+<div *ngIf="IsMarketingGM" id="divVerification" role="tabpanel" class="tab-pane active">
+
+<NoDataFound *ngIf="CSWaitingforVerification?.length == 0" [Message]="'No CS waiting for Verification'"></NoDataFound>
+
+<div class="report" *ngIf="CSWaitingforVerification?.length > 0">
+
+<table class="table table-sm table-font-md table-bordered table-centered">
+<div  class='rptDiv'>
+<thead>
+<tr class="v-middle header-sm">
+    <th class="width-30">SN</th>
+    <th class="width-30"></th>
+            
+    <th class='width-120 back1'>CS Code</th>
+    <th class='width-80'>R. Code</th>
+    <th class='width-300'>Material Name</th>
+    <!-- <th class='width-50'>UOM</th> -->
+    <th class='width-100 back1'>Quantity</th>
+    <th class='width-60'>Rate</th>
+    <th class='width-90' title="Delivery Mode">Del. Mode</th>
+    <th class="width-200">Approval Remarks</th>
+
+    <th class='width-200 group'>Selected Indentor</th>
+
+    <th class='width-100'>Reviewed</th>
+    <th class='width-100'>Accounts</th>
+    <th class='width-120'>Marketing GM</th>
+    <th class='width-100 group'>Management</th>
+
+    <th class='width-100'>Remarks</th>
+    <th class='width-100'>Created On</th>
+    <th class='width-150'>Created By</th>
+</tr>
+</thead>
+</div>
+<div  class='rptDiv vh-6'>
+<tbody>
+<tr *ngFor="let item of CSWaitingforVerification; let i=index" class="v-middle"> 
+    <td class='width-30'> {{i+1}} </td>      
+    <td class='width-30'>
+        <input style=" margin: 0 auto;" class="form-check-input position-static" type="checkbox" [(ngModel)]="item.IsSelected" (click)="IsSelected(CSWaitingforVerification, i)">
+    </td>       
+            
+    <td class='width-120 back1 link' (click)="setReferenceModule('',item?.CSCode)">{{item?.CSCode}}</td>
+    <td class='width-300 left hoverlink' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialName}}</td>
+    <!-- <td class='width-50'>{{item?.UOM}}</td> -->
+    <td class='width-100 back1 text-right'>
+        <!-- {{item?.Quantity | number:'1.0-4'}} -->
+        <DF [Type]="'qty-l'" [Value]="item?.Quantity" [UOM]="item?.UOM"></DF>
+    </td>
+    <td class='width-60'>{{item?.Rate |  number:'1.0-4'}}</td>
+    <td class='width-90'>{{item?.DeliveryMode}}</td>
+    <td class="width-200">
+        <input type="text" class="form-control form-control-sm" [(ngModel)]="item.Remarks" style="font-size: 12px;">
+    </td>
+
+    <td class='width-200 link left group' (click)="setReferenceModule('',item?.IndentorID)">{{item?.IndentorName}}</td>
+    
+    <td class='width-100'>{{item?.ReviewedOn | date: 'dd MMM yyyy'}}</td>
+    <td class='width-100'>{{item?.AccountsApprovedOn | date: 'dd MMM yyyy'}}</td>
+    <td class='width-120'>{{item?.MarketingGMVerifiedOn | date: 'dd MMM yyyy'}}</td>
+    <td class='width-100 group'>{{item?.ManagementApprovedOn | date: 'dd MMM yyyy'}}</td>
+
+    <td class='width-80 link' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+    <td class='width-100 left'>{{item?.Remarks}}</td>
+    <td class='width-100'>{{item?.CreatedOn | date: 'dd MMM yyyy'}}</td>
+    <td class='width-150 left'>{{item?.CreatedBy | ShortName}}</td>
+</tr>
+</tbody>
+</div>
+
+</table>
+
+
+<!-- REMARKS -->
+<!-- <input class="form-control form-control-sm mt-2 mb-2" type="text" name="" id="" placeholder="Enter your remarks here" [(ngModel)]="VerificationRemarks">     -->
+<button *ngIf="IsMarketingGM" class="btn btn-sm btn-success pull-left mb-5" (click)="saveMarketingVerifiedCSImport()">Verify CS Now</button>
+
+</div>
+
+
+</div>  
+<!-- END of Marketing -->
+
+
+
+
+<!-- Management -->
+<div *ngIf="IsManagingDirector" id="divManagementApproval" role="tabpanel" class="tab-pane active">
+
+<NoDataFound *ngIf="CSWaitingforManagementApproval?.length == 0" [Message]="'No CS waiting for Approval'"></NoDataFound>
+
+<div class="report" *ngIf="CSWaitingforManagementApproval?.length > 0">
+
+<table class="table table-sm table-font-md table-bordered table-centered">
+<div  class='rptDiv'>
+<thead>
+<tr class="v-middle header-sm">
+    <th class="width-30">SN</th>
+    <th class="width-30">
+        <input style="margin: 0 auto;" class="form-check-input position-static" type="checkbox" (click)="SelectAll(CSWaitingforManagementApproval)">
+    </th>
+            
+    <th class='width-120 back1'>CS Code</th>
+    <th class='width-80'>R. Code</th>
+    <th class='width-300'>Material Name</th>
+    <!-- <th class='width-50'>UOM</th> -->
+    <th class='width-100 back1'>Quantity</th>
+    <th class='width-60'>Rate</th>
+    <th class='width-90' title="Delivery Mode">Del. Mode</th>
+    <th class="width-200">Approval Remarks</th>
+
+    <th class='width-200 group'>Selected Indentor</th>
+
+    <th class='width-100'>Reviewed</th>
+    <th class='width-100'>Accounts</th>
+    <th class='width-120'>Marketing GM</th>
+    <th class='width-100 group'>Management</th>
+
+    <th class='width-100'>Remarks</th>
+    <th class='width-100'>Created On</th>
+    <th class='width-150'>Created By</th>
+</tr>
+</thead>
+</div>
+<div  class='rptDiv vh-6'>
+<tbody>
+<tr *ngFor="let item of CSWaitingforManagementApproval; let i=index" class="v-middle"> 
+    <td class='width-30'> {{i+1}} </td>      
+    <td class='width-30'>
+        <input style=" margin: 0 auto;" class="form-check-input position-static" type="checkbox" [(ngModel)]="item.IsSelected" (click)="IsSelected(CSWaitingforManagementApproval, i)">
+    </td>       
+            
+    <td class='width-120 back1 link' (click)="setReferenceModule('',item?.CSCode)">{{item?.CSCode}}</td>
+    <td class='width-80 link' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+    <td class='width-300 left hoverlink' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialName}}</td>
+    <!-- <td class='width-50'>{{item?.UOM}}</td> -->
+    <td class='width-100 back1 text-right'>
+        <!-- {{item?.Quantity | number:'1.0-4'}} -->
+        <DF [Type]="'qty-l'" [Value]="item?.Quantity" [UOM]="item?.UOM"></DF>
+    </td>
+    <td class='width-60'>{{item?.Rate |  number:'1.0-4'}}</td>
+    <td class='width-90'>{{item?.DeliveryMode}}</td>
+    <td class="width-200">
+        <input type="text" class="form-control form-control-sm" [(ngModel)]="item.Remarks" style="font-size: 12px;">
+    </td>
+
+    <td class='width-200 link left group' (click)="setReferenceModule('',item?.IndentorID)">{{item?.IndentorName}}</td>
+    
+    <td class='width-100'>{{item?.ReviewedOn | date: 'dd MMM yyyy'}}</td>
+    <td class='width-100'>{{item?.AccountsApprovedOn | date: 'dd MMM yyyy'}}</td>
+    <td class='width-120'>{{item?.MarketingGMVerifiedOn | date: 'dd MMM yyyy'}}</td>
+    <td class='width-100 group'>{{item?.ManagementApprovedOn | date: 'dd MMM yyyy'}}</td>
+
+    <td class='width-100 left'>{{item?.Remarks}}</td>
+    <td class='width-100'>{{item?.CreatedOn | date: 'dd MMM yyyy'}}</td>
+    <td class='width-150 left'>{{item?.CreatedBy | ShortName}}</td>
+</tr>
+</tbody>
+</div>
+
+</table>
+
+
+<!-- REMARKS -->
+<!-- <input class="form-control form-control-sm mt-2 mb-2" type="text" name="" id="" placeholder="Enter your remarks here" [(ngModel)]="VerificationRemarks">     -->
+<button *ngIf="IsManagingDirector" class="btn btn-sm btn-success pull-left mb-5" (click)="saveManagementApprovalCSImport()">Approve CS Now</button>
+
+</div>
+
+
+</div>  
+<!-- END of Management -->
+
+
+
+</div>
+<!-- // END of TAB PANES -->
+
+
+
+
+</div>
+
+
+
+
+
+
+<!-- CS Report Right Panel -->
+
+<div *ngIf="selectedCSCode" class="rightPanel fullScreenTable NoFooter" style="height: 95%; min-width: 85%; max-width: 1300px; overflow: auto;">
+    
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="selectedCSCode = '' " title="Close this panel"></i>
+        <strong class='title'>Comparative Study Report: {{selectedCSCode}} 
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divCSdetails', 'CS Details')"></i>
+        </strong>
+    </div>
+    
+<div id="divCSdetails" class="rightPanel-content">
+    
+
+<!-- CS Details -->
+<div style="width:1200px; margin:30px 20px;">
+
+
+
+<span class="">CS Code : <strong>{{CSDetails[0]?.CSCode}}</strong> </span>
+<span class="ml-5">Amount : <strong>{{CSDetails[0]?.CSAmount | LeoxCurrency}}</strong> </span>
+<span class="ml-5">Total Material : {{CSDetails[0]?.TotalMaterial}}</span>
+<span class="ml-5">Date : {{CSDetails[0]?.CreatedOn | date:'dd MMM, yyyy'}} </span>
+
+
+</div>
+<!--End of CS Details -->
+
+<!-- Material Details -->
+<div style="width:1200px; margin:30px 20px;">
+
+
+    <ng-container *ngFor="let material of MaterialDetails | sort: 'MaterialName'; let i=index">       
+    
+                
+        <div style="margin:10px 0px;">
+            <strong class="">{{i+1}}.</strong>
+            <strong class="ml-2 link" (click)="setReferenceModule('',material?.MaterialCode)">{{material?.MaterialName}}</strong>
+            <span class="ml-5" *ngIf="material?.MaterialGrade">Grade: {{material?.MaterialGrade}}</span>
+            <span class="ml-3" *ngIf="material?.Reference">Reference: {{material?.Reference}}</span>
+        </div>
+
+        <table class="table table-sm table-font-md table-bordered table-centered printTable" style="width: 1100px; margin:10px 0px 40px;">
+            <thead>
+                <tr class="v-middle header-md">                                   
+                    <th rowspan="2">SN</th>
+                    <th rowspan="2">Participated Indentor</th>                        
+    
+                    <th colspan="3">Invited</th>
+                    <th colspan="5">Offered</th>
+                    <th colspan="4">Selected</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th>UOM</th>
+                    <th>MoS</th>
+                    <th>Quantity</th>
+                    
+                    <th>MoS</th>       
+                    <th>Currency</th>
+                    <th>Quantity</th>
+                    <th>FOB Rate</th>
+                    <th>CPT Rate</th>
+                    
+                    <th>Del. Mode</th>
+                    <th>Quantity</th>
+                    <th>Rate</th>
+                    <th>Amount in BDT</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let quotation of material.QuotationDetails; let j = index">
+                    <tr class="v-middle">  
+                        <td class="width-30">{{j+1}}</td>                                    
+                        <td class="width-300 left" >
+                            <span [class.font-weight-bold]="quotation?.IsSelected"> {{quotation?.IndentorName}}</span>
+                            <br>
+                            <span class="ml-3 font-size-10">S: {{quotation?.SupplierName}}</span>
+                            <br>
+                            <span class="ml-3 font-size-10">M: {{quotation?.ManufacturerName}}</span>
+
+                        </td>
+
+                        <td class="width-50">{{quotation?.UOM}}</td>
+                        <td class="width-50">{{quotation?.InvitedModeOfShipment}}</td>   
+                        <td class="width-70 text-right">{{quotation?.InvitedQuantity | number:'1.0-4'}}</td>
+
+                        <td class="width-50">{{quotation?.OfferedModeOfShipment}}</td>  
+                        <td class="width-60">{{quotation?.OfferedCurrencyName}}</td>
+                        <td class="width-70 text-right">{{quotation?.OfferedQuantity | number:'1.0-4'}}</td>
+                        <td class="width-60 text-right">{{quotation?.OfferedFOBRate | number: '1.2-4'}}</td>
+                        <td class="width-60 text-right">{{quotation?.OfferedCPTRate | number: '1.2-4'}}</td>
+                        
+                        <td class="width-60">{{material?.DeliveryMode}}</td>
+                        <td class="width-70 text-right"> <span *ngIf="quotation?.IsSelected"> <strong>{{material?.Quantity | number:'1.0-4'}}</strong></span> </td>
+                        <td class="width-60 text-right"> 
+                            <span *ngIf="quotation?.IndentorCode == material?.IndentorCode">
+                                <input type="number" class="form-control form-control-sm" [(ngModel)]="material.Rate" (keyup)="calculateTotalAmount()">
+                            </span> 
+                        </td>
+                        <td class="width-100 text-right"> <span *ngIf="quotation?.IndentorCode == material?.IndentorCode"><strong>{{quotation?.AmountInBDT | LeoxCurrency}}</strong></span> </td>
+
+                    </tr>
+                </ng-container>
+                <tr>
+                    <td class="text-right" colspan="13">Total = </td>
+                    <td class="width-100 text-right font-weight-bold"> {{material?.TotalAmountInBDT | LeoxCurrency}} </td>
+                </tr>
+            </tbody>
+        </table>
+
+        
+    </ng-container>
+
+
+    <div *ngIf="MaterialDetails?.length > 0"  style="width: 1100px; margin:10px 0px 40px;">     
+        <input class="form-control form-control-sm mt-2 mb-2" type="text" name="" id="" placeholder="Enter your remarks here" [(ngModel)]="Remarks">
+    </div>
+
+</div>
+<!-- End of Material Details -->
+
+
+</div>  
+
+
+<div class="rightPanel-footer">
+    <button class="btn btn-sm btn-success mt-2" (click)="saveCSImportReview()">
+        <i class="fa fa-floppy-o" style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true"></i>
+        Review Now
+    </button>
+</div>
+
+</div>
+    
+
+
+
+
+
+
+
+<!-- // Request For Correction -->
+
+<div *ngIf="requestForCorrectionEntry?.Code" class="rightPanel fullScreenTable" style="min-width: 60%; max-width: 800px; overflow: auto">
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="requestForCorrectionEntry.Code = '';" title="Close this panel"
+            style="float:left"></i>
+        <strong class='title'>Request for correction</strong>
+    </div>
+    
+    <div class="rightPanel-content" >
+    
+        <form class="form-horizontal">
+            <div class="form-group">
+                <label class="control-label">Reason</label>
+                <textarea class="form-control" [(ngModel)]="requestForCorrectionEntry.Remarks" [ngModelOptions]="{standalone: true}" style="height: 30em"></textarea>
+            </div>
+        </form>
+    
+    </div>
+    
+    <div class="rightPanel-footer" >
+        <div class="btn-group btn-selection">
+            <button class="btn btn-sm btn-success" (click)="RequestForCorrection()" style="color: #eee">Send</button>
+            <button class="btn btn-sm btn-danger" (click)="requestForCorrectionEntry.Code = ''; requestForCorrectionEntry.Remarks = ''">Cancel</button>
+        </div>
+    </div>
+    
+    </div>
+    
+    
+    <!-- // -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

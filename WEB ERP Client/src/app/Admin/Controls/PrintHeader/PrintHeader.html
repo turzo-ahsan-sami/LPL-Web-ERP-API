@@ -1,0 +1,44 @@
+<!-- <div *ngIf="Token == 'PrintHeader'"  class="text-center showInPrint" style="margin: 20px">
+    
+<div style="display:inline-block;width:100%;position: relative;">
+        
+    <img *ngIf="IsPrintLogo" style="position:absolute;top:10px;left:10px;" src="assets/img/logoLPL.jpg">
+    
+    <p style="font-size: 20pt; font-weight: bold;margin:0px;">Labaid Pharmaceuticals Limited</p>
+    <span style="margin-top: -20px">House#13/A, Road#35, Gulshan-2, Dhaka-1212</span>
+
+    <p *ngIf="Title" style="font-size: 15pt;text-decoration:underline;font-weight: bold;text-align: center;margin:25px 0px 10px">{{Title}}</p>
+    <p *ngIf="Title2" style="font-size: 13pt;text-decoration:underline;font-weight: bold;text-align: center;margin:5px 0px">{{Title2}}</p>
+    <p *ngIf="AdditionalMessage" style="margin:10px 0px; "> Code: <strong style="font-size:18px;">{{AdditionalMessage}}</strong></p>
+ 
+</div>
+</div> -->
+
+
+<div *ngIf="Token == 'PrintHeader'" class="showInPrint">
+
+    <div class="printHeader">
+
+        <div *ngIf="IsPrintLogo" class="printLogo">
+            <img src="assets/img/logoLPL.jpg">
+        </div>
+
+        <div class="printTitle">
+
+            <p>
+                <strong class="font-size-20">Labaid Pharmaceuticals Limited</strong> 
+                <br>
+                <span class="font-size-14">{{companyConstants.Company_Address}}</span>
+                <br>
+                <span *ngIf="Title" class="font-size-18"> <strong> {{Title}} </strong></span>
+                <br>
+                <span *ngIf="Title2" class="font-size-16"> <strong> {{Title2}}</strong> </span>
+                <br>
+                <span *ngIf="AdditionalMessage" class="font-size-14">  Code: <strong> {{AdditionalMessage}} </strong> </span>
+            </p>    
+            
+        </div>
+
+    </div>
+
+</div>

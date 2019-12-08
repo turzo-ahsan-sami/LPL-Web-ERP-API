@@ -1,0 +1,63 @@
+
+
+<div id="divTrasitTerritoryStatusReport" class="content table-responsive" style="width:96%;margin:30px auto;">
+
+
+        <div class="text-center mb-3 ">
+            Employee Name: <strong>{{EmployeeName}}</strong>
+        </div>
+
+        <table class="table table-hover table-striped  table-bordered subReportBG" style="padding:0px;">
+    
+            <div class="rptDiv">
+            <thead>
+                <tr>
+                    <th class="width-200">Allocation ID 
+                        <i style='font-size:20px;' class='fa fa-print pull-right' aria-hidden='true' onclick="printTableContent('divTrasitTerritoryStatusReport')"></i>
+                        <span class="badge badge-secondary pull-right">{{territoryTransits?.length}}</span>
+                    </th>
+                    <th class="width-60">Ter. ID</th>
+                    <th class="width-200">Territory Name</th>
+                    <th class="width-80">MPOID</th>
+                    <th class="width-300">MPO Name</th>
+                    <th class="width-90">No. Invoice</th>
+                    <th class="width-150">Mobile</th>
+                    <th class="width-150">Joining Date</th>
+                </tr>
+            </thead>
+        </div>
+            <div class="rptDiv vh-Max" style="max-height:68vh;overflow:auto">
+    
+            <tbody>
+            <ng-container *ngFor="let territoryTransit of territoryTransits;let i=index">
+                <tr >
+                    <td class="width-200 link" [class.subOpen]="territoryTransit.IsOpen" (click)="showAllocationReport(i)">{{territoryTransit?.AllocationID}}</td>
+                    <td class="width-60">{{territoryTransit?.TerritoryID}}</td>
+                    <td class="width-200 text-left">{{territoryTransit?.TerritoryName}}</td>
+                    <td class="width-80">{{territoryTransit?.MPOID}}</td>
+                    <td class="width-300 text-left">{{territoryTransit?.MPOName}}</td>
+                    <td class="width-90 text-center">{{territoryTransit?.NoOfInvoice}}</td>
+                    <td class="width-150">{{territoryTransit?.Mobile}}</td>
+                    <td class="width-150">{{territoryTransit?.DOJ | date:'dd MMM yyyy'}}</td>
+                </tr>
+                <tr *ngIf="territoryTransit.IsOpen">
+                    <td colspan="8" class="subReportBG-2" style="padding:30px 0px;">
+                        <DepotTransitAllocationDetails [AllocationID]="territoryTransit?.AllocationID"></DepotTransitAllocationDetails>
+                    </td>
+                </tr>
+            </ng-container>
+            </tbody>
+            <tfoot>
+                <td colspan='5' style="text-align:right">Total = </td>
+                <td class="text-center">{{totalAmount | LeoxCurrency}}</td>
+                <td></td>
+                <td></td>
+            </tfoot>
+            </div>
+        
+        </table>
+        
+    </div>
+        
+    
+    

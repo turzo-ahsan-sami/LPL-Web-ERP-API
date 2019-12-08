@@ -1,0 +1,94 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i></li>
+        <li class="breadcrumb-item">Vendor Quotation Entry</li>
+        <li class="breadcrumb-item active">{{TOKEN}}</li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<div class="row">
+<div class="col-md-12">  
+
+    
+    
+    <div *ngIf="DataArray?.length > 0" style="margin: 20px">
+        <table class="table table-sm table-bordered table-centered" style="font-size: 13px">
+            <thead>
+                <tr class="v-middle upperText-md text-center">
+                    <th colspan="7">Quotation Entry</th>
+                </tr>
+                <tr class="v-middle header-md">
+                    <th rowspan="1" colspan="4" class="group">Material</th>                   
+                    <th rowspan="2" colspan="1" class="width-90">Quantity</th>
+                    <th rowspan="2" colspan="1" class="width-70">Rate</th>
+                    <th rowspan="2" colspan="1" class="width-90">Amount</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th class="width-350">Name</th>
+                    <th class="width-70">Grade</th>
+                    <th class="width-50">Version</th>
+                    <th class="width-50 group">UOM</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let item of DataArray; let i = index">
+                    <tr class="v-middle">
+
+                        <td class="width-350 text-left">
+                            <strong>{{item?.MaterialName}}</strong>
+                            <div class="info-text">{{item?.ShortSpec}}</div>
+                        </td>
+                        <td class="width-70">{{item?.MaterialGrade}}</td>                        
+                        <td class="width-50">{{item?.Version}}</td>                        
+                        <td class="width-50 group">{{item?.UOM}}</td>
+
+                        <td class="width-90">
+                            <input type="number" class="width-80 form-control form-control-sm text-center"
+                                placeholder="0" [(ngModel)]="item.Quantity" (keyup)="calculateAmount()" style="font-size: 12px">
+                        </td>
+                        <td class="width-70">
+                            <input type="number" class="width-60 form-control form-control-sm text-center"
+                                placeholder="0" [(ngModel)]="item.Rate" (keyup)="calculateAmount()" style="font-size: 12px">
+                        </td>
+
+                        <td class="width-90 text-right">{{item?.Amount | LeoxCurrency}}</td>
+                        
+                    </tr>
+                </ng-container>
+
+                <tr>
+                    <td colspan="6" class="text-right">Total Amount : </td>
+                    <td class="width-90 text-right">{{DataArray?.TotalAmount | LeoxCurrency}}</td>
+                </tr>
+
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <td colspan="7" class="text-left"> 
+                        <label for="remarks" style="font-weight: normal">Terms & Conditions:</label>
+                        <textarea id="remarks" name="remarks" class="form-control form-control-sm" rows="6" [(ngModel)]="vendorTermsAndConditions"></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="7" class="text-left"> 
+                        <label for="remarks" style="font-weight: normal">Remarks:</label>
+                        <textarea id="remarks" name="remarks" class="form-control form-control-sm" rows="2" [(ngModel)]="vendorRemarks"></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="7" class="text-left"><button class="btn btn-sm btn-success" (click)="submitVendorEntry()" style="font-size: 12px"><i class="fa fa-envelope-open-o mr-2" aria-hidden="true"></i>Submit</button></td>
+                </tr>
+            </tfoot>            
+        
+        </table>
+    
+        
+
+    </div>
+
+
+</div>
+</div>

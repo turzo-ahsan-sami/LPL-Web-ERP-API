@@ -1,0 +1,458 @@
+<nav  aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Home</li>
+    <li  class="breadcrumb-item">HRMS</li>
+    <li  class="breadcrumb-item active">Employee Information</li>
+    <li class="ml-auto">
+
+        <div class="topSearch" >
+            <input style="height: 31px !important;" class="form-control form-control-sm" type="text" placeholder="Type and click search" (keydown)="searchEmployeeOnEnter($event)"  [(ngModel)]="searchText">
+            <i class="fa fa-search"></i>
+        </div>
+
+        <div class="pull-right">
+            <button class="btn btn-sm btn-outline-success" (click)="CreateUser()"> Create User</button>
+        </div>
+
+    </li>
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<div class="mainContent row">
+
+<div class="col-sm-2 col-md-2 col-lg-2">
+
+        
+<!-- departments select -->
+<div style="max-height: 40vh; overflow: auto;">
+    <ul class="list-group list-sm">
+        <ng-container *ngFor="let department of departments">
+            <li (click)="getDepartmentEmployees(department?.DepartmentName);" [class.active]="department.IsSelected == true" class="list-group-item font-size-11">{{department?.DepartmentName}}</li>
+        </ng-container>
+    </ul>
+</div>
+<!-- end of departments -->
+<hr>
+<!-- office locations select -->
+<div style="max-height: 38vh; overflow: auto;">
+    <ul class="list-group list-sm">
+        <ng-container *ngFor="let location of locations">
+            <li (click)="getOfficeEmployees(location);" [class.active]="location?.IsSelected == true" class="list-group-item font-size-11">{{location?.LocationName}}</li>
+        </ng-container>
+    </ul>
+</div>
+<!-- end of office locations -->
+
+</div>
+
+
+<div class="col-sm-10 col-md-10 col-lg-10">
+
+
+<!-- EMPLOYEE LIST WHO HAS NO ACCOUNT  -->
+<table *ngIf="noUserEmployees?.length>0" class="table table-sm table-font-md table-bordered">
+
+<div class="rptDiv">
+<thead>
+    <tr>
+        <th colspan="6">EMPLOYEE LIST WHO HAS NO ACCOUNT [{{users?.length}}]</th>
+    </tr>
+    <tr class="v-middle header-md">
+        <th class="width-300">Name</th>
+        <th class="width-120">Mobile</th>
+        <th class="width-100">Location</th>
+        <th class="width-200">Designation</th>
+    </tr>
+</thead>
+</div>
+
+<div class="rptDiv vh-3">
+<tbody>
+    <tr *ngFor="let user of noUserEmployees; let i=index" class="v-middle">
+        <td class="width-300 left link" (click)="createUserAccount(user)">{{user?.EmployeeName | ShortName}} <span class="pull-right">{{user?.EmployeeCode}}</span></td>        
+        <td class="width-120">{{user?.Mobile}}</td>
+        <td class="width-100 left">{{user?.Location}}</td>
+        <td class="width-200 left">{{user?.Designation}}</td>
+    </tr>
+</tbody>
+</div>
+
+</table>
+    
+
+
+
+<!-- MIS USER LIST -->
+<table class="table table-sm table-font-md table-bordered searchable">
+
+<div class="rptDiv">
+<thead>
+    <tr>
+        <th colspan="8">MIS User Employees [{{users?.length}}]</th>
+    </tr>
+    <tr class="v-middle header-md">
+        <th class="width-40" (click)="sortData(users, 'UserId')">ID</th>
+        <th class="width-300" (click)="sortData(users, 'EmployeeName')">Name</th>
+        <th class="width-120">Mobile</th>
+        <th class="width-100">User Name</th>
+        <th class="width-100">Password</th>
+        <th class="width-150" (click)="sortData(users, 'Designation')">Designation</th>
+        <th class="width-120" (click)="sortData(users, 'Location')">Location</th>
+        <th class="width-100"></th>
+    </tr>
+</thead>
+</div>
+
+<div class="rptDiv vh-6">
+<tbody>
+    <tr *ngFor="let user of users; let i=index" class="v-middle" [class.less-important]="!user.UserId">
+        <td class="width-40">
+            <span *ngIf="user.UserId">{{user?.UserId}}</span>
+            <button *ngIf="!user.UserId" class="btn btn-sm btn-outline-success font-size-10" (click)="createUserAccount(user)" title="Create New User">C.</button>
+        </td>
+        <td class="width-300 link text-left">            
+            <div class="profile " (click)="setITLogin(user);">
+                <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{user?.ProfileImageName}}" alt="">
+            </div>
+            <div class="profile-content ml-2 link" (click)="setITLogin(user);">
+                {{user?.EmployeeName | ShortName}} <br> <small>{{user?.EmployeeID}}</small>
+             </div>
+            <i class="fa fa-paper-plane pull-right" style="font-size: 15px;margin-top:10px;" aria-hidden="true" data-toggle="modal" data-target="#divSendUserCred"  (click)="setSMSData(user)"></i>
+        </td>        
+        <td class="width-120">{{user?.Mobile}}</td>
+        <td class="width-100 left">{{user?.UserCode}}</td>
+        <td class="width-100" (click)="showPassword(user)">{{user?.ShowPassword}}</td>
+        <td class="width-150 left font-size-11" style="word-wrap:break-word">{{user?.Designation}} <br/> <small>{{user?.Department}}</small></td> 
+        <td class="width-120 left font-size-11">{{user?.Location}}</td>
+        <td class="width-100"><button class="btn btn-sm btn-outline-secondary font-size-11" (click)="getUserPrivileges(user)">Set Privilege</button></td>
+    </tr>
+</tbody>
+</div>
+
+</table>
+
+
+
+
+
+</div>
+
+</div>
+
+
+
+
+<!-- RIGHT PANEL | Employee List-->
+<div *ngIf="isUserListPanel" class="rightPanel fullScreenTable" style="min-width: 800px; max-width: 65%; overflow: auto">
+    
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="isUserListPanel=false" title="Close this panel"></i>
+    <strong>User List</strong>
+    <div class="topSearch pull-right">
+        <input class="form-control form-control-sm" [(ngModel)]="employeeSearchText" (keyup)="SearchEmployeesByText()">
+        <i class="fa fa-search"></i>
+    </div>
+</div>
+
+<div class="rightPanel-content">
+
+<table id="tblDailyReport" class="table table-font-md table-bordered table-centered searchable">
+    
+    <div class='rptDiv'>
+        <thead>
+            <tr class="v-middle header-sm">
+                <th class="width-300" (click)="sortData(employees, 'EmployeeName')">Employee [{{employees?.length}}]</th>
+                <th class="width-200">Phone</th>
+                <th class="width-200" (click)="sortData(employees, 'Designation')">Designation</th>
+            </tr>
+        </thead>
+    </div>
+    
+    <div class='rptDiv vh-8'>
+        <tbody>
+            <ng-container *ngFor="let user of employees | sort:'Designation'; let i=index">
+            <tr [class.less-important]="user.IsUser" class="v-middle" [class.back1]="user.IsSelected">
+                <td class="width-300 text-left" (click)="createUserAccount(user)">
+                    
+                    <div class="profile ">
+                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{user?.ProfileImagename}}" alt="">
+                    </div>
+
+                    <div class="profile-content ml-2">
+                        {{user?.EmployeeName | ShortName}}
+                        <br>
+                        <small>{{user?.EmployeeID}}</small>
+                    </div>                            
+                </td>
+                <td class="width-200 left">{{user?.Mobile}} <br> <small>{{user?.Email}}</small></td>
+                <td class="width-200 left" style="word-wrap: break-word;">{{user?.Designation}} <br> <small>{{user?.Department}}</small></td>
+            </tr>
+            </ng-container>
+        </tbody>
+    </div>
+
+</table>
+
+</div>
+
+</div>
+    
+
+
+
+
+
+
+<!-- RIGHT PANEL | User Info Form-->
+<div *ngIf="selectedUserForNewAccount" class="rightPanel fullScreenTable" style="min-width: 500px; max-width: 40%; overflow: auto">
+    
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="selectedUserForNewAccount = null" title="Close this panel"></i>
+        <strong>Create New User</strong>        
+    </div>
+    
+
+    <div style="width:80%; margin: 10px auto">
+        
+        <table class="table table-bordered table-centered table-font-md-2">
+            
+            
+            <tr>
+                <td class="width-150 text-left">Employee</td>
+                <td class="width-200 text-left">{{selectedUserForNewAccount?.EmployeeName | ShortName}}</td>
+            </tr>
+            <tr>
+                <td class="text-left">ID</td>
+                <td class="text-left">{{selectedUserForNewAccount?.EmployeeID}}</td>
+            </tr>
+            <tr>
+                <td class="text-left">Designation</td>
+                <td class="text-left">{{selectedUserForNewAccount?.Designation}}</td>
+            </tr>
+            <tr>
+                <td class="text-left">Location</td>
+                <td class="text-left">{{selectedUserForNewAccount?.Location}}</td>
+            </tr>
+            <tr>
+                <td class="text-left">User Name</td>
+                <td class="text-left">
+                    <input style="width: 200px" class="form-control form-control-sm left" type="text" [(ngModel)]="selectedUserForNewAccount['UserName']">
+                </td>
+            </tr>
+            <tr>
+                <td class="text-left">Password</td>
+                <td class="text-left">
+                    <input style="width: 200px" class="form-control form-control-sm left" type="password" [(ngModel)]="selectedUserForNewAccount['Password']">
+                </td>
+            </tr>
+            
+        </table>    
+        
+        <button class="btn btn-sm btn-success" (click)="saveNewUser()">
+            <i class="fa fa-floppy-o" aria-hidden="true"></i>
+            Save
+        </button>
+    </div>
+
+    <div *ngIf="SMSContent != ''" style="width:80%; margin: 10px auto">        
+        
+        <div class="subOpen" style="margin-top:5px;">SMS Content</div>
+        <div class="input-group">
+            <textarea class="form-control form-control-sm" rows="4" [(ngModel)]="SMSContent" style="min-height: 200px;"></textarea>
+        </div>       
+        
+        <button class="btn btn-sm btn-outline-success mt-2" (click)="sendSMStoNewUser()">
+            <i class="fa fa-paper-plane" aria-hidden="true"></i>
+            Send
+        </button>
+        
+    </div>
+
+
+
+
+</div>
+
+
+
+
+
+<!-- right panel -->
+<div *ngIf="privileges?.length > 0" class="rightPanel fullScreenTable" style="min-width:90%; max-width: 1100px; overflow: auto !important;" >
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" title="Close this panel" (click)="privileges = [];"></i>
+    <strong>Privilege Setup
+        <div class="topSearch" style="float: right; top: 2px">
+            <input class="form-control form-control-sm" type="text" placeholder="Type and click search" [(ngModel)]="menuSearch">
+            <i class="fa fa-search"></i>
+        </div>
+    </strong>                            
+</div>
+
+
+<div class="rightPanel-content">
+
+<div style="display: inline-flex">
+
+<div class="report vh-6" style="width: 30%">
+
+<table class="table table-sm table-left noBorder">
+    <tr>
+        <td class="pl-4 left"> <strong>{{selectedUserForPrivileges['EmployeeName'] | ShortName}}</strong> </td>
+    </tr>
+    <tr>
+        <td class="pl-4 left">{{selectedUserForPrivileges['Designation']}},</td>
+    </tr>
+    <tr>
+        <td class="pl-4 left">{{selectedUserForPrivileges['Department']}}</td>
+    </tr>
+</table>
+
+<table class="table table-sm table-font-md-2 table-left table-info">
+    <tr class="v-middle header-md">
+        <td class="text-center font-size-16"> <strong>Priviledged Menu List [{{selectedUserForPrivileges['totalPrivileges']}}]</strong> </td>
+    </tr>
+    <tr class="v-middle" *ngFor="let item of privileges | sort:'MenuName'">
+        <td *ngIf="item?.HasFullAccess" class="left font-size-12"> <span>{{item?.MenuName}}</span> <i class="fa fa-ban text-danger font-size-12 pull-right ml-2 pt-1" (click)="removePrivilege(item)"></i>  </td>
+    </tr>    
+</table>
+
+</div>
+
+<div id="divT" class="report ml-2" style="width:70%">
+
+<table class="table table-sm table-font-md-2 table-centered table-bordered">
+<div class="rptDiv">
+<thead>
+    <tr class="header-sm v-middle">
+        <th class="width-300 left"></th>
+        <th class="width-60 center" title="View Only">View</th>
+        <th class="width-60 center">Add</th>
+        <th class="width-60 center">Update</th>
+        <th class="width-60 center">Delete</th>
+        <th class="width-60 center">Print</th>
+        <th class="width-60 center" title="Full Access">F.A.</th>
+        <th class="width-60 center" title="Total Request">T.R.</th>
+        <th class="width-180 center">Updated by</th>            
+    </tr>
+</thead>
+</div>
+<div class="rptDiv vh-7">
+    <tbody>
+        <tr *ngFor="let menu of privileges | searchFilter: menuSearch; let i=index">
+            <td class="width-300 left font-size-14">
+                <span [class.menuname]="menu?.IsParentMenu==false" [class.font-size-11]="menu?.IsParentMenu==false" [class.text-success]="menu?.HasViewOnly || menu?.HasInsert || menu?.HasUpdate || menu?.HasDelete || menu?.HasPrint || menu?.HasFullAccess"> {{menu?.MenuName}}</span>
+            </td>            
+            <td class="width-60 center font-size-12" (click)="setPrivilege(menu,5)" > 
+                <span *ngIf="!menu?.IsParentMenu" [class.tick-success]="menu?.HasViewOnly" class="tick fa fa-check font-size-14"></span>
+            </td>
+            <td class="width-60 center font-size-12" (click)="setPrivilege(menu,0)" > 
+                <span *ngIf="!menu?.IsParentMenu" [class.tick-success]="menu?.HasInsert" class="tick fa fa-check font-size-14"></span>
+            </td>
+            <td class="width-60 center font-size-12" (click)="setPrivilege(menu,1)" > 
+                <span *ngIf="!menu?.IsParentMenu" [class.tick-success]="menu?.HasUpdate" class="tick fa fa-check font-size-14"></span>
+            </td>
+            <td class="width-60 center font-size-12" (click)="setPrivilege(menu,2)" > 
+                <span *ngIf="!menu?.IsParentMenu" [class.tick-success]="menu?.HasDelete"class="tick fa fa-check font-size-14"></span>
+            </td>
+            <td class="width-60 center font-size-12" (click)="setPrivilege(menu,3)"> 
+                <span *ngIf="!menu?.IsParentMenu" [class.tick-success]="menu?.HasPrint"  class="tick fa fa-check font-size-14"></span>
+            </td>
+            <td class="width-60 center font-size-12"  (click)="setPrivilege(menu,4)"> 
+                <span *ngIf="!menu?.IsParentMenu" [class.tick-success]="menu?.HasFullAccess" class="tick fa fa-check font-size-14"></span>
+            </td>
+            <td class="width-60 center font-size-12">{{menu?.TotalRequest}}</td>
+            <td class="width-180 faded left font-size-12"> <small *ngIf="menu?.UpdatedBy">{{menu?.UpdatedBy | ShortName}}, {{menu?.UpdatedOn | date}} </small> </td>
+        </tr>              
+    </tbody>
+</div>
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<!-- end of right panel  -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SEND SMS -->
+
+<div id='divSendUserCred' class='modal fade' role='dialog' >
+<div class='modal-dialog' style="max-width:420px;">
+<div class='modal-content'>
+        
+
+    
+<div class='modal-header' style="padding:3px 10px;">   
+    <i id="closeSMSCred" class="fa fa-times-circle fa-close" style="font-size: 22px;cursor: pointer;" aria-hidden="true" data-dismiss='modal' title="Close this panel"></i>
+    <h6 class='title' style="margin: 0 auto">Send SMS</h6>      
+</div>
+    
+<div class='modal-body'>
+
+
+<div class="row">
+<div class="col-md-3 text-center" style="display: bloack;">
+    <img style="font-size:26px;vertical-align:middle;height:90px;width:90px;border-radius: 180px;margin-top:0px" aria-hidden="true" src="https://www.lplmis.com/lplmis/attachment/profileimage/{{userShortDetails?.ProfileImageName}}" />
+</div>
+<div class="col-md-9">
+    
+
+<!-- EMPLOYEE FORM -->
+<form *ngIf="userShortDetails" class="form-horizontal" style="margin-left: 10px">
+    
+    <strong> {{userShortDetails?.EmployeeName}}</strong><br>
+    {{userShortDetails?.Designation}} <br>
+    {{userShortDetails?.Mobile}}
+    {{userShortDetails?.Email}}
+
+</form>
+
+</div>
+</div>
+
+
+
+    
+    <div class="subOpen mb-1" style="margin-top:5px;">SMS Content</div>
+        <div class="input-group mb-2">
+        <textarea class="form-control" aria-label="With textarea" [(ngModel)]="SMSContent" style="min-height: 280px;"></textarea>
+    </div>
+    
+    
+    <button class="btn btn-sm btn-outline-success" type="button" (click)="sendSMS()"><i class="fa fa-paper-plane" aria-hidden="true"></i>send
+    </button>
+
+
+</div>
+
+
+
+</div>
+</div>
+</div>
+
+
+
+        
+               

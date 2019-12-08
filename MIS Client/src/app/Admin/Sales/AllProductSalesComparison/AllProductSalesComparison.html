@@ -1,0 +1,115 @@
+<nav  aria-label="breadcrumb">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Sales & Distribution</li>
+    <li  class="breadcrumb-item">Report</li>
+    <li  class="breadcrumb-item active">Product Sales Comparison</li>
+    <li class="collapsed ml-auto">                
+        <i class="fa fa-font large " aria-hidden="true"></i>
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        <i class='fa fa-desktop' aria-hidden='true' onclick="setProjection()"></i>                         
+                            
+    </li>
+
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+
+
+
+<!-- MAIN CONTENT -->
+
+<div class="row">
+<div class="col-md-7 col-lg-7">
+    
+
+<div *ngIf="topSellingProducts" class="pull-left" style="width: 98%;overflow: auto;">
+
+    <input id="divChartValues" type="hidden" value="{{chartValues}}"/>
+    <div id="divTopProducts" ></div>
+
+</div>
+
+</div>
+<div class="col-md-5 col-lg-5">
+
+
+
+
+<div *ngIf="topSellingProducts" class="card bg-light mr-3 pull-right" style="max-width: 1460px">
+<div class="card-header"style="padding: 7px">Product Sales Comparison<small>(Current month upto)</small> </div>
+<div class="card-body " style="padding: 7px">
+    
+    <div class="btn-group btn-group-toggle  btn-sm" data-toggle="buttons">
+        <label class="btn btn-light active btn-sm" (click)="loadTopSellingProducts(3)">
+            <input type="radio" name="options" id="option1" autocomplete="off" checked> Order by Sales Value
+        </label>
+        <label class="btn btn-light btn-sm" (click)="loadTopSellingProducts(2)">
+            <input type="radio" name="options" id="option2" autocomplete="off"> Order by Quantity
+        </label>
+    
+    </div>
+    
+
+
+
+    <table class="table table-left table-font-md table-bordered table-centered mt-1 pull-right" style="width:auto">
+    <div  class='rptDiv'>
+        <thead>
+            <tr class="v-middle">
+                <th rowspan="2" class='width-30'>SN</th>
+                <th rowspan="2" class='width-180'>Product Name</th>
+                <th rowspan="2" class='width-50'>TP</th>
+                <th colspan="2">{{prevMonth}}</th>    
+                <th colspan="2">{{currMonth}}</th>    
+                <th rowspan="2" class='width-70'>Growth</th>    
+            </tr>
+            <tr>
+                <th class="width-80">Quantity</th>
+                <th class="width-100">Value</th>
+                <th class="width-80">Quantity</th>
+                <th class="width-100">Value</th>
+            </tr>
+        </thead>
+    </div>
+	<div  class='rptDiv' style='max-height:75vh; overflow: auto;'>
+        <tbody>
+            <tr *ngFor="let item of topSellingProducts;let i=index">
+                <td class='width-30'>{{i+1}}</td>
+                <td class='width-180 left'>{{item?.ProductName}}</td>
+                <td class='width-50'>{{item?.TP | LeoxCurrency}}</td>
+                <td class='width-80'>{{item?.LastMonthQuantity | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.LastMonthSales | LeoxCurrency}}</td>
+                <td class='width-80'>{{item?.TotalQuantity | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.TotalSales | LeoxCurrency}}</td>
+
+                <td class="width-70 " *ngIf="item?.Growth >= 0"><span class="badge badge-success">{{item?.Growth | LeoxCurrency}}%</span></td>
+                <td class="width-70" *ngIf="item?.Growth < 0" ><span class="badge badge-danger">{{item?.Growth | LeoxCurrency}}%</span></td>
+        
+
+            </tr>
+        </tbody>        
+    </div>
+    </table>
+    
+    
+    
+        
+    
+</div>
+</div>
+
+
+
+
+</div>
+</div>
+
+
+   
+
+

@@ -1,0 +1,335 @@
+<div class="rightPanel fullScreenTable" style="height: 98%; min-width: 1100px; max-width: 90%; overflow: auto; z-index: 999999;">
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="closePanel()" title="Close this panel"></i>
+        <strong class='title'>Supplier Profile
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblSupplierDetails', 'Supplier Profile')"></i>
+        </strong>
+    </div>
+
+    <div id="tblSupplierDetails" class="rightPanel-content" style="padding: 10px; overflow: auto;">
+
+        
+        <!-- // Summary -->
+
+        <div class="text-center">
+            <div style="width: 50%; margin: auto; padding: 5px; background-color: #eee; font-weight: bold">
+                {{supplierDetails?.SupplierName}}
+                <i *ngIf="hasEditAuth"  class="fa fa-pencil pull-right font-size-16" aria-hidden="true" (click)="editSupplierContact()"></i>
+            </div>
+        </div>
+
+        <div *ngIf="!isEdit" style="text-align: center">
+            <div style="display: inline-block; margin: 0px auto">
+                <div class="form-inline">
+                    <div class="form-group ml-3">                        
+                        <div class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small> ID: <span> {{supplierDetails?.SupplierID}} </span> </small>
+                        </div>                        
+                        <div class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small> Category <span> {{supplierDetails?.SupplierCategory}} </span> </small>
+                        </div>
+                        <div class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small> Type: <span> {{supplierDetails?.SupplierType}} </span> </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="!isEdit" style="text-align: center">
+            <div style="display: inline-block; margin: 0px auto">
+                <div class="form-inline">
+                    <div class="form-group ml-3">
+                        <div *ngIf="supplierDetails?.ContactPerson" class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small> Contact: <span> {{supplierDetails?.ContactPerson}} </span> </small>
+                        </div>
+                        <div *ngIf="supplierDetails?.Email" class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small> Email: <span> {{supplierDetails?.Email}} </span> </small>
+                        </div>
+                        <div *ngIf="supplierDetails?.Phone" class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small> Phone: <span> {{supplierDetails?.Phone}} </span> </small>
+                        </div>                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div *ngIf="isEdit" style="text-align: center">
+        
+            <table class="table table-sm" style="width:1000px; margin-top:30px; margin-left:30px;">
+                <tbody>                    
+                    <tr>
+                        <td  class="width-100 back1">Contact Person</td>
+                        <td style="width:85%;" class="pl-4">
+                            <input type="text" class="form-control form-control-sm pull-left text-left mr-2"  placeholder="contact person" [(ngModel)]="supplier_contact" (keyup)="calculateNetPayable()">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="width-100 back1">Phone</td>
+                        <td class="pl-4">
+                            <input type="text" class="form-control form-control-sm pull-left text-left mr-2" placeholder="phone number" [(ngModel)]="supplier_phone" (keyup)="calculateNetPayable()">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="width-100 back1">Email</td>
+                        <td class="pl-4">
+                            <input type="text" class="form-control form-control-sm pull-left text-left mr-2" placeholder="email" [(ngModel)]="supplier_email" (keyup)="calculateNetPayable()">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="width-100 back1">Fax</td>
+                        <td class="pl-4">
+                            <input type="text" class="form-control form-control-sm pull-left text-left mr-2" placeholder="fax" [(ngModel)]="supplier_fax" (keyup)="calculateNetPayable()">
+                        </td>
+                    </tr>                    
+                    <tr>
+                        <td class="width-100 back1">Address</td>
+                        <td class="pl-4">
+                            <textarea class="form-control form-control-sm text-left" rows="6" [(ngModel)]="supplier_address"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="max-width:120px;"></td>
+                        <td class="pl-4">
+                            <div class="btn-group" style="margin:10px auto;">
+                                <button class="btn btn-sm btn-success" (click)="updateSupplierContact()">
+                                    <i class='fa fa-floppy-o pull-right'></i>
+                                    Update 
+                                </button>
+                                <button class="btn btn-sm btn-dark" (click)="isEdit=false">Cancel</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+
+
+        
+
+        
+
+        <!-- Purchase History -->
+        <div *ngIf="purchaseHistory?.length > 0" style="overflow:auto">
+            <table class="table table-left table-font-md table-bordered table-centered" style="width: auto; margin:10px auto;">
+                <div class="rptDiv">
+                <thead>
+                    <tr  class="v-middle header-sm">
+                        <td rowspan="1" colspan="6" class="text-center">Purchase History</td>
+                    </tr>
+                    <tr class="v-middle header-sm">
+                        <th rowspan="1" colspan="2">Material</th>
+                        <th rowspan="2" colspan="1" class='width-100'>GRN Date</th>
+                        <th rowspan="2" colspan="1" class='width-100'>Quantity</th>
+                        <th rowspan="2" colspan="1" class='width-80'>Rate</th>
+                        <th rowspan="2" colspan="1" class='width-80'>FC Rate</th>
+                    </tr>
+                    <tr  class="v-middle header-sm">
+                        <th class="width-350">Name</th>
+                        <th class="width-100">Code</th>
+                    </tr>
+                </thead>
+                </div>
+                <div class="rptDiv vh-40" style="overflow: auto">
+                <tbody>
+                    <ng-container *ngFor="let item of purchaseHistory;let i=index">
+                        <tr [class.groupRow]="item.MaterialCode.length > 0">
+                            <td class='width-350 left'>{{item?.MaterialName}}</td>
+                            <td class='width-100'>{{item?.MaterialCode}}</td>
+                            
+                            <td class='width-100'>{{item?.GRNDate | date: 'dd MMM yyyy'}}</td>
+                            <td class='width-100'>{{item?.ReceiveQty | number:'1.0-4'}}</td>
+                            
+                            <td class='width-80'>{{item?.Rate }}</td>
+                            <td class='width-80'>{{item?.FCRate }}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+                </div>
+            </table>
+        </div>
+
+        <div *ngIf="purchaseHistory?.length == 0">
+            <NoDataFound [Message]="'No Purchase history Found'"></NoDataFound>
+        </div>
+
+        <!-- Pending Bills -->
+        <div class="mt-2 mb-3" *ngIf="pendingBills?.length > 0" style="overflow:auto">
+            <table class="table table-left table-font-md table-bordered table-centered" style="width: auto; margin:10px auto;">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle upperText-md">
+                            <th rowspan="1" colspan="15">Pending Bills <span class="badge badge-success ml-2">{{pendingBills?.length}}</span></th>
+                        </tr>
+                        <tr class="v-middle header-sm">
+                            <th rowspan="1" colspan="9" class="group">Bill Description</th>
+                            <th rowspan="1" colspan="3" class="group">Charges</th>
+                            <th rowspan="1" colspan="3">Accounts Receive</th>
+                        </tr>
+                        <tr class="v-middle header-sm">
+                            <th class="width-100">Supplier Bill No.</th>
+                            <th class="width-80 back1">ID</th>
+                            <th class="width-80">Date</th>
+                            <th class="width-150">Group</th>
+    
+                            <th class="width-80 back1">Amount</th>
+                            <th class="width-80">Paid</th>
+                            <th class="width-80">Due</th>
+    
+                            <th class="width-120">Submitted By</th>
+                            <th class="width-100 group">Remarks</th>
+    
+                            <th class="width-60">Carrying</th>
+                            <th class="width-60">Loading</th>
+                            <th class="width-60 group">Other</th>
+    
+                            <th class="width-150">Received By</th>
+                            <th class="width-80">Date</th>
+                            <th class="width-100">Remarks</th>
+                        </tr>
+                    </thead>
+                </div>
+                <div class="rptDiv vh-40" style="overflow: auto">
+                <tbody>
+                    <tr class="v-middle header-sm" *ngFor="let item of pendingBills; let i = index">
+                        <td class="width-100 "  style="word-break: break-word;">{{item?.SupplierBillNo}}</td>
+                        <td class="width-80 back1 "  style="word-break: break-word;">{{item?.BillID}}</td>
+                        <td class="width-80">{{item?.BillDate | date: 'dd MMM yy'}}</td>
+                        <td class="width-150 text-left">{{item?.BillGroup}}</td>
+
+                        <td class="width-80 text-right back1">{{item?.TotalBillAmount | LeoxCurrency}}</td>
+                        <td class="width-80 text-right">{{item?.TotalPaid | LeoxCurrency}}</td>
+                        <td class="width-80 text-right">{{item?.TotalDue | LeoxCurrency}}</td>
+
+                        <td class="width-120 text-left">{{item?.SubmittedBy | ShortName}}</td>
+                        <td class="width-100 group text-left group">{{item?.Remarks}}</td>
+
+                        <td class="width-60 text-right">{{item?.CarryingCharge | LeoxCurrency}}</td>
+                        <td class="width-60 text-right">{{item?.LoadingCharge | LeoxCurrency}}</td>
+                        <td class="width-60 text-right group">{{item?.OtherCharge | LeoxCurrency}}</td>
+
+                        <td class="width-150 text-left">{{item?.AccountsReceiveBy | ShortName}}</td>
+                        <td class="width-80">{{item?.AccountsReceiveDate | date: 'dd MMM yy'}}</td>
+                        <td class="width-100 text-left">{{item?.AccountsRemarks}}</td>
+                    </tr>
+                </tbody>
+                </div>
+                <div class="rptDiv">
+                    <tr class="v-middle header-sm">
+                        <td style="min-width: 410px; max-width: 410px" class="text-right">Total = </td>
+
+                        <td class="width-80 text-right back1">{{pendingBills[0]?.BillAmountTotal | LeoxCurrency}}</td>
+                        <td class="width-80 text-right">{{pendingBills[0]?.PaidTotal | LeoxCurrency}}</td>
+                        <td class="width-80 text-right">{{pendingBills[0]?.DueTotal | LeoxCurrency}}</td>
+
+                        <td class="width-120"></td>
+                        <td class="width-100 group"></td>
+
+                        <td class="width-60 text-right">{{pendingBills[0]?.CarryingChargeTotal | LeoxCurrency}}</td>
+                        <td class="width-60 text-right">{{pendingBills[0]?.LoadingChargeTotal | LeoxCurrency}}</td>
+                        <td class="width-60 text-right group">{{pendingBills[0]?.OtherChargeTotal | LeoxCurrency}}</td>
+
+                        <td class="width-150 text-left"></td>
+                        <td class="width-100 text-left"></td>
+                    </tr>
+                </div>
+            </table>
+        </div>
+
+        <div class="mt-2 mb-3" *ngIf="pendingBills?.length == 0">
+            <NoDataFound [Message]="'No Pending Bills  Found'"></NoDataFound>
+        </div>
+        
+        <!-- Settled Bills -->
+        <div class="mt-2 mb-3" *ngIf="settledBills?.length > 0" style="overflow:auto">
+            <table class="table table-left table-font-md table-bordered table-centered" style="width: auto; margin:10px auto;">
+                <div class="rptDiv">
+                <thead>
+                    <tr class="v-middle upperText-md">
+                        <th rowspan="1" colspan="15" class="text-success">Settled Bills <span class="badge badge-success ml-2">{{settledBills?.length}}</span> </th>
+                    </tr>
+                    <tr class="v-middle header-sm">
+                        <th rowspan="1" colspan="9" class="group">Bill Description</th>
+                        <th rowspan="1" colspan="3" class="group">Charges</th>
+                        <th rowspan="1" colspan="3">Accounts Receive</th>
+                    </tr>
+                    <tr class="v-middle header-sm">
+                        <th class="width-100">Supplier Bill No.</th>
+                        <th class="width-80 back1">ID</th>
+                        <th class="width-80">Date</th>
+                        <th class="width-150">Group</th>
+
+                        <th class="width-80 back1">Amount</th>
+                        <th class="width-80">Paid</th>
+                        <th class="width-80">Due</th>
+
+                        <th class="width-120">Submitted By</th>
+                        <th class="width-100 group">Remarks</th>
+
+                        <th class="width-60">Carrying</th>
+                        <th class="width-60">Loading</th>
+                        <th class="width-60 group">Other</th>
+
+                        <th class="width-150">Received By</th>
+                        <th class="width-80">Date</th>
+                        <th class="width-100">Remarks</th>
+                    </tr>
+                </thead>
+                </div>
+                <div class="rptDiv vh-40" style="overflow: auto">
+                <tbody>
+                    <tr class="v-middle header-sm" *ngFor="let item of settledBills; let i = index">
+                        <td class="width-100 " style="word-break: break-word;">{{item?.SupplierBillNo}}</td>
+                        <td class="width-80 back1 " style="word-break: break-word;">{{item?.BillID}}</td>
+                        <td class="width-80">{{item?.BillDate | date: 'dd MMM yy'}}</td>
+                        <td class="width-150 text-left">{{item?.BillGroup}}</td>
+
+                        <td class="width-80 text-right back1">{{item?.TotalBillAmount | LeoxCurrency}}</td>
+                        <td class="width-80 text-right">{{item?.TotalPaid | LeoxCurrency}}</td>
+                        <td class="width-80 text-right">{{item?.TotalDue | LeoxCurrency}}</td>
+
+                        <td class="width-120 text-left">{{item?.SubmittedBy | ShortName}}</td>
+                        <td class="width-100 group text-left group">{{item?.Remarks}}</td>
+
+                        <td class="width-60 text-right">{{item?.CarryingCharge | LeoxCurrency}}</td>
+                        <td class="width-60 text-right">{{item?.LoadingCharge | LeoxCurrency}}</td>
+                        <td class="width-60 text-right group">{{item?.OtherCharge | LeoxCurrency}}</td>
+
+                        <td class="width-150 text-left">{{item?.AccountsReceiveBy | ShortName}}</td>
+                        <td class="width-80">{{item?.AccountsReceiveDate | date: 'dd MMM yy'}}</td>
+                        <td class="width-100 text-left">{{item?.AccountsRemarks}}</td>
+                    </tr>
+                </tbody>
+                </div>
+                <div class="rptDiv">
+                    <tr class="v-middle header-sm">
+                        <td style="min-width: 410px; max-width: 410px" class="text-right">Total = </td>
+
+                        <td class="width-80 text-right back1">{{settledBills[0]?.BillAmountTotal | LeoxCurrency}}</td>
+                        <td class="width-80 text-right">{{settledBills[0]?.PaidTotal | LeoxCurrency}}</td>
+                        <td class="width-80 text-right">{{settledBills[0]?.DueTotal | LeoxCurrency}}</td>
+
+                        <td class="width-120"></td>
+                        <td class="width-100 group"></td>
+
+                        <td class="width-60 text-right">{{settledBills[0]?.CarryingChargeTotal | LeoxCurrency}}</td>
+                        <td class="width-60 text-right">{{settledBills[0]?.LoadingChargeTotal | LeoxCurrency}}</td>
+                        <td class="width-60 text-right group">{{settledBills[0]?.OtherChargeTotal| LeoxCurrency}}</td>
+
+                        <td class="width-150 text-left"></td>
+                        <td class="width-100 text-left"></td>
+                    </tr>
+                </div>
+            </table>
+        </div>
+
+        <div class="mt-2 mb-3" *ngIf="settledBills?.length == 0">
+            <NoDataFound [Message]="'No Settled Bills  Found'"></NoDataFound>
+        </div>
+
+    </div>
+
+</div>

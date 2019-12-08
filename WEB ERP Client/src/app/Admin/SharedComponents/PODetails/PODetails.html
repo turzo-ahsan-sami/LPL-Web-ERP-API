@@ -1,0 +1,577 @@
+
+<div *ngIf="!DisplayContentOnly" class="rightPanel fullScreenTable" style="width: 85%; max-width: 1300px; overflow: auto;">
+
+<div class="rightPanel-head" style="text-align: center">
+
+    <i class="fa fa-times-circle fa-close" (click)="closePanel()" title="Close this panel"></i>
+    
+    <span class="upperText-md">Purchase Order : {{selectedPurchasedOrderItem?.POID}}</span>
+
+    <button *ngIf="selectedPurchasedOrderItem?.IsVerified && selectedTabCode == 'PO'" class="btn btn-sm btn-secondary pull-right" onclick="printReportById('divPOPrint', 'Purchase Order')">Print <i class='fa fa-print font-size-16'></i></button>
+    <button *ngIf="selectedTabCode == 'Bill'" class="btn btn-sm btn-secondary pull-right" onclick="printReportById('divBillDetails', 'Po Bill Details')">Print <i class='fa fa-print font-size-16'></i></button>
+
+</div>
+
+<div class="rightPanel-content" style="padding: 10px;">
+
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs" role="tablist">
+        
+    <li class="nav-item" (click)="selectedTabCode = 'PO'; getPurchasedOrderDetails()">
+        <a class="nav-link active" href="#divPO" role="tab" data-toggle="tab" onclick="return false;">Purchase Order</a>
+    </li>
+
+    <li class="nav-item" (click)="selectedTabCode = 'Bill'; getBillDetails()">
+        <a class="nav-link" href="#divBill" role="tab" data-toggle="tab" onclick="return false;">Bill Details</a>
+    </li>
+
+    <li class="nav-item" (click)="selectedTabCode = 'GRN'; getGRNDetails()">
+        <a class="nav-link" href="#divGRN" role="tab" data-toggle="tab" onclick="return false;">GRN Details</a>
+    </li>
+    
+        
+</ul>
+<!--End of Nav tabs -->
+    
+<!-- TAB PANES -->
+<div class="tab-content mt-2">
+
+
+
+<!-- TAB - PO -->
+<div id="divPO" role="tabpanel" class="tab-pane active">
+
+    
+    <div>        
+        
+        <!-- // Cancel PO  -->
+        <div class="nonPrintContent" *ngIf="IsCancelPO" id="divCancelPO" style="width: 1000px; margin: 20px auto; border: 2px dashed rgba(255, 0, 0, .3);">
+        
+            <div style="margin: 20px">
+        
+                <form class="form-horizontal">
+                    <div class="form-group">
+                        <label class="control-label">Reason to cancel</label>
+                        <textarea class="form-control" rows="9" [(ngModel)]="commonDataEntry.Remarks" [ngModelOptions]="{standalone: true}"></textarea>
+                    </div>
+                </form>
+        
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-success" (click)="cancelPO()">Submit</button>
+                    <button class="btn btn-sm btn-secondary" (click)="IsCancelPO = false; commonDataEntry.Remarks = ''">Close</button>
+                </div>
+        
+            </div>
+        
+        </div>
+
+        <!-- // Verify PO  -->
+        <div class="nonPrintContent" *ngIf="IsVerifyPO" id="divVerifyPO" style="width: 1000px; margin: 20px auto; border: 2px dashed rgba(0, 255, 0, .3);">
+        
+            <div style="margin: 20px">
+        
+                <form class="form-horizontal">
+                    <div class="form-group">
+                        <label class="control-label">Verification Remarks</label>
+                        <textarea class="form-control" rows="9" [(ngModel)]="commonDataEntry.Remarks" [ngModelOptions]="{standalone: true}"></textarea>
+                    </div>
+                </form>
+        
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-success" (click)="verifyPO()">Submit</button>
+                    <button class="btn btn-sm btn-secondary" (click)="IsVerifyPO = false; commonDataEntry.Remarks = ''">Close</button>
+                </div>
+        
+            </div>
+        
+        </div>
+        
+
+        <div *ngIf="selectedPurchasedOrderItem?.IsPOCanceled" class="text-center nonPrintContent">
+            <Canceled [CanceledBy]="selectedPurchasedOrderItem?.CanceledBy" [Date]="selectedPurchasedOrderItem?.POCanceledOn" [Reason]="selectedPurchasedOrderItem?.POCanceledReason"></Canceled>
+        </div>
+
+        
+        <div *ngIf="selectedPurchasedOrderItem?.POClosedBy" class="text-center nonPrintContent">
+
+            <div class="form-group" style="width: 500px; margin: 0 auto">                    
+                <div class="bd-callout bd-callout-sm bd-callout-success ml-1">                    
+                    <span>Closed by: {{selectedPurchasedOrderItem?.POClosedBy | ShortName}}, On {{selectedPurchasedOrderItem?.POClosedOn | date: 'dd MMM yyyy'}}</span>
+                </div>                                        
+            </div>
+        
+        </div>   
+    
+    </div>
+    
+
+    <!-- PO details  -->
+    <div id="divPOPrint" style="width:1100px; max-width:950px;">
+
+
+        <table class="table table-sm printTable" style="width:950px; margin-top: 150px;">
+            <tr>
+                <td class="width-500">
+                    <table class="printTable no-border" style="margin-top:0px;">
+                        <tr>
+                            <td colspan="3">To</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td class="width-150 left">Company</td>
+                            <td class="col-space-sm">:</td>
+                            <td class="width-200 left hoverlink" (click)="setReferenceModule('', POSupplierDetails?.SupplierID)"> <strong> {{POSupplierDetails?.SupplierName}}</strong></td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td class="width-150 left">Address</td>
+                            <td class="col-space-sm">:</td>
+                            <td class="left">{{POSupplierDetails?.Address}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td class="width-150 left">Contact Person</td>
+                            <td class="col-space-sm">:</td>
+                            <td class="left">{{POSupplierDetails?.ContactPerson}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td class="width-150 left">Phone</td>
+                            <td class="col-space-sm">:</td>
+                            <td class="left">{{POSupplierDetails?.Phone}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td class="width-150 left">Email</td>
+                            <td class="col-space-sm">:</td>
+                            <td class="left">{{POSupplierDetails?.Email}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td class="width-150 left">Manufacturer</td>
+                            <td class="col-space-sm">:</td>
+                            <td class="left">{{selectedPurchasedOrderItem?.ManufacturerID}}</td>
+                        </tr> 
+                    </table> 
+                </td>
+                <td class="width-350">
+                    <table  class="printTable no-border"  style="margin-top:0px;">     
+                        <tr>
+                            <td colspan="3" style="padding:15px"></td>
+                        </tr>                   
+                        <tr class="v-middle">
+                            <td class="width-150 left">Purchase Order No</td>
+                            <td class="col-space-sm">:</td>
+                            <td class="left"><strong> {{selectedPurchasedOrderItem?.POID}}</strong></td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td class="width-150 left">PO Date</td>
+                            <td class="col-space-sm">:</td>
+                            <td class="left">{{selectedPurchasedOrderItem?.PODate | date:'dd-MMM-yyyy'}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td class="width-150 left">Required For</td>
+                            <td class="col-space-sm">:</td>
+                            <td class="left">{{selectedPurchasedOrderItem?.RequiredFor}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td class="width-150 left">Currency</td>
+                            <td class="col-space-sm">:</td>
+                            <td class="left">{{selectedPurchasedOrderItem?.Currency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td class="width-150 left">Approved Comment</td>
+                            <td class="col-space-sm">:</td>
+                            <td class="left"></td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td class="width-200 left">BIN No.</td>
+                            <td class="col-space-sm">:</td>
+                            <td class="left"><strong>{{companyConstants.BIN_NO}}</strong></td>
+                        </tr> 
+                    </table> 
+                </td>
+            </tr>
+        </table>
+
+
+        <div class="back1"  style="width:950px; margin-top: 30px">
+            Subject: {{selectedPurchasedOrderItem?.Subject}}
+        </div>
+        
+
+        <table class="table table-sm table-font-md printTable" style="width:950px; margin-top: 30px">
+            <thead>
+                <tr style="vertical-align: middle; text-align: center">
+                    <td style='width:30px;' >SL</td>
+                    <td style='min-width:130px;'>CS Code </td>
+                    <td style='min-width:280px; max-width:300px;'>Name of The Items</td>
+                    <td style='width:40px;' >Version</td>
+                    <td style='width:80px;'>Origin</td>
+                    <td style='width:80px;'>Quantity</td>
+                    <td style='width:70px;'>Rate</td>
+                    <td style='width:70px;'>VAT</td>
+                    <td style='width:70px;'>Disc</td>
+                    <td style='width:80px;'>Amount</td>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let item of PurchasedOrderDetails; let i = index">
+                    <tr class="v-middle">
+                        <td >{{i+1}}</td>
+                        <td class="text-left">
+                            <span class="font-size-16 hoverlink" (click)="setReferenceModule('', item?.CSCode)">{{item?.CSCode}}</span>
+                            <br>
+                            <span class="font-size-14 hoverlink" (click)="setReferenceModule('', item?.RequisitionCode)">{{item?.RequisitionCode}}</span>
+                            <br>
+                            <span class="font-size-14 hoverlink" (click)="setReferenceModule('', item?.MaterialCode)">{{item?.MaterialCode}}</span>
+                        </td>
+                        <td class="text-left hoverlink" (click)="setReferenceModule('', item?.MaterialCode)"> 
+                            <strong> {{item?.MaterialName}}</strong> 
+                            <br> 
+                            <span  style="font-size: 11px">{{item?.ShortSpec}}</span>
+                        </td>
+                        <td class="">{{item?.VersionNo}}</td>
+                        <td >{{item?.CountryofOrigin}}</td>
+                        <td class="text-right">
+                            <DF [Type]="'qty-l'" [Value]="item?.Qty" [UOM]="item?.UOM"></DF>
+                        </td>
+                        <td class="text-right">{{item?.Rate}}</td>
+                        <td class="text-right">{{item?.Vat}}</td>
+                        <td class="text-right">{{item?.Discount}}</td>
+                        <td class="text-right">{{item?.Amount | LeoxCurrency}}</td>
+                    </tr>
+                </ng-container>
+                    <tr>
+                        <td colspan="9" class="text-right">Total</td>
+                        <td class="text-right">{{TotalAmount | LeoxCurrency}}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="9"  class="text-right">(+) VAT</td>
+                        <td class="text-right">{{TotalVAT | LeoxCurrency}}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="9"  class="text-right">(-) Discount</td>
+                        <td class="text-right">{{TotalDiscount | LeoxCurrency}}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="9" class="text-right" >Grand Total </td>
+                        <td class="text-right">{{POAmount | LeoxCurrency}}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="10" style="text-transform: capitalize"><strong>In Words : </strong> {{InWords}}</td>
+                    </tr>
+            </tbody>
+        </table>
+
+
+        <table class="table table-sm printTable" style="width:950px;">
+            <tr>
+                <td class="width-150"> <strong> Delivery Date</strong></td>
+                <td class="width-600 left"><strong> {{selectedPurchasedOrderItem?.DeliveryDate | date: 'EEE dd-MMM-yyyy'}}</strong></td>
+            </tr>
+            <tr>
+                <td>Mode of Payment</td>
+                <td class="left">{{selectedPurchasedOrderItem?.ModeofPayment}}</td>
+            </tr>
+            <tr>
+                <td>Terms & Conditions</td>
+                <td class="left">{{selectedPurchasedOrderItem?.TermsConditions}}</td>
+            </tr>
+        </table>
+
+
+        <table class="printTable no-border" style="width:950px; margin-top:80px;" >
+            <tr>
+                <td class="width-320">
+                    <u><strong>Prepared by</strong></u>
+                    <br>
+                    <br>{{selectedPurchasedOrderItem?.CreatedBy | ShortName}}
+                    <br>{{selectedPurchasedOrderItem?.Designation}}
+                    <br>{{selectedPurchasedOrderItem?.PODate | date:'dd-MMM-yyyy'}}
+                </td>
+                <td class="width-320">
+                    <u><strong>Verified by</strong></u>
+                    <br>
+                    <br>{{selectedPurchasedOrderItem?.VerifiedBy | ShortName}}
+                    <br>{{selectedPurchasedOrderItem?.VerifiedDesignation}}
+                    <br>{{selectedPurchasedOrderItem?.VerifiedOn | date:'dd-MMM-yyyy'}}
+                </td>
+                <td class="text-center">
+                    <strong>--------------------------------</strong>
+                    <br><strong>Approved by</strong>      
+                    <br> &nbsp;
+                    <br> &nbsp;              
+                    <br> &nbsp;            
+                </td>
+                <!-- <td style="text-align: center">
+                    <div style="margin-left:500px;">
+                    --------------------------------
+                    <br><strong>Approved by</strong>
+                    </div>
+                </td> -->
+            </tr>
+        </table>
+
+
+        <div class="watermark showInPrint" style="width:950px; margin-top: 10px">{{PrintDate}}</div>
+
+    </div>
+
+</div>
+<!-- // END of TAB PO -->
+
+
+
+<!-- TAB - BILL -->
+<div id="divBill" role="tabpanel" class="tab-pane">
+
+    <div class="report" *ngIf="selectedTabCode=='Bill'" id="divBillDetails">
+
+        <BillReport [BillCode]="billID" [DisplayContentOnly]="true"></BillReport>
+    
+    </div>
+
+
+</div>
+
+
+
+<!-- TAB - GRN -->
+<div id="divGRN" role="tabpanel" class="tab-pane">
+    <div class="report">
+        <!-- <table class="printTable table table-sm table-font-md table-bordered mt-2">
+            <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th class="width-30">SL</th>
+                </tr>
+            </thead>
+            </div>
+            <div class="rptDiv vh-6">
+            <tbody>
+                <tr class="v-middle">
+                    <td class="width-30">1</td>
+                </tr>
+            </tbody>
+            </div>
+        </table> -->
+    </div>
+</div>
+
+
+</div>
+<!-- // END of TAB PANES -->
+
+
+</div>
+<!-- // END of Right Panel Content -->
+
+
+<div *ngIf="userPermission?.HasFullAccess && selectedTabCode == 'PO'"  class="rightPanel-footer">
+    <div class="pull-left">
+        <button *ngIf="selectedPurchasedOrderItem?.IsApproved" class="btn btn-sm btn-secondary ml-2" (click)="UnlockPO()">Unlock</button>
+        <button class="btn btn-sm btn-danger ml-2" (click)="openCancelPOPanel()">Cancel</button>
+        <button *ngIf="!selectedPurchasedOrderItem?.IsVerified" class="btn btn-sm btn-success ml-2" (click)="openVerifyPOPanel()">Verify</button>
+    </div>
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div *ngIf="DisplayContentOnly" style="width:1100px; max-width:900px;">
+
+
+<table class="table table-sm printTable" style="width:900px; margin-top: 150px;">
+    <tr>
+        <td class="width-500">
+            <table class="printTable no-border" style="margin-top:0px;">
+                <tr>
+                    <td colspan="3">To</td>
+                </tr>
+                <tr class="v-middle">
+                    <td class="width-150 left">Company</td>
+                    <td class="col-space-sm">:</td>
+                    <td class="width-200 left hoverlink" (click)="setReferenceModule('', POSupplierDetails?.SupplierID)"> <strong> {{POSupplierDetails?.SupplierName}}</strong></td>
+                </tr>
+                <tr class="v-middle">
+                    <td class="width-150 left">Address</td>
+                    <td class="col-space-sm">:</td>
+                    <td class="left">{{POSupplierDetails?.Address}}</td>
+                </tr>
+                <tr class="v-middle">
+                    <td class="width-150 left">Contact Person</td>
+                    <td class="col-space-sm">:</td>
+                    <td class="left">{{POSupplierDetails?.ContactPerson}}</td>
+                </tr>
+                <tr class="v-middle">
+                    <td class="width-150 left">Phone</td>
+                    <td class="col-space-sm">:</td>
+                    <td class="left">{{POSupplierDetails?.Phone}}</td>
+                </tr>
+                <tr class="v-middle">
+                    <td class="width-150 left">Email</td>
+                    <td class="col-space-sm">:</td>
+                    <td class="left">{{POSupplierDetails?.Email}}</td>
+                </tr>
+                <tr class="v-middle">
+                    <td class="width-150 left">Manufacturer</td>
+                    <td class="col-space-sm">:</td>
+                    <td class="left">{{selectedPurchasedOrderItem?.ManufacturerID}}</td>
+                </tr> 
+            </table> 
+        </td>
+        <td class="width-350">
+            <table  class="printTable no-border"  style="margin-top:0px;">     
+                <tr>
+                    <td colspan="3" style="padding:15px"></td>
+                </tr>                   
+                <tr class="v-middle">
+                    <td class="width-150 left">Purchase Order No</td>
+                    <td class="col-space-sm">:</td>
+                    <td class="left"><strong> {{selectedPurchasedOrderItem?.POID}}</strong></td>
+                </tr>
+                <tr class="v-middle">
+                    <td class="width-150 left">PO Date</td>
+                    <td class="col-space-sm">:</td>
+                    <td class="left">{{selectedPurchasedOrderItem?.PODate | date:'dd-MMM-yyyy'}}</td>
+                </tr>
+                <tr class="v-middle">
+                    <td class="width-150 left">Required For</td>
+                    <td class="col-space-sm">:</td>
+                    <td class="left">{{selectedPurchasedOrderItem?.RequiredFor}}</td>
+                </tr>
+                <tr class="v-middle">
+                    <td class="width-150 left">Currency</td>
+                    <td class="col-space-sm">:</td>
+                    <td class="left">{{selectedPurchasedOrderItem?.Currency}}</td>
+                </tr>
+                <tr class="v-middle">
+                    <td class="width-150 left">Approved Comment</td>
+                    <td class="col-space-sm">:</td>
+                    <td class="left"></td>
+                </tr>
+                <tr class="v-middle">
+                    <td class="width-200 left">BIN No.</td>
+                    <td class="col-space-sm">:</td>
+                    <td class="left"><strong>{{companyConstants.BIN_NO}}</strong></td>
+                </tr> 
+            </table> 
+        </td>
+    </tr>
+</table>
+
+
+<div style="width:900px; margin-top: 30px" class="back1" >
+    Subject: {{selectedPurchasedOrderItem?.Subject}}
+</div>
+
+
+<table class="table table-sm table-font-md printTable" style="width:900px; margin-top: 30px">
+    <thead>
+        <tr style="vertical-align: middle; text-align: center">
+            <td style='width:30px;' >SL</td>
+            <td style='min-width:130px;'>CS Code </td>
+            <td style='min-width:280px; max-width:300px;'>Name of The Items</td>
+            <td style='width:40px;' >Version</td>
+            <td style='width:80px;'>Origin</td>
+            <td style='width:80px;'>Quantity</td>
+            <td style='width:70px;'>Rate</td>
+            <td style='width:70px;'>VAT</td>
+            <td style='width:70px;'>Disc</td>
+            <td style='width:80px;'>Amount</td>
+        </tr>
+    </thead>
+    <tbody>
+        <ng-container *ngFor="let item of PurchasedOrderDetails; let i = index">
+            <tr class="v-middle">
+                <td >{{i+1}}</td>
+                <td class="text-left">
+                    <span class="font-size-16 hoverlink" (click)="setReferenceModule('', item?.CSCode)">{{item?.CSCode}}</span>
+                    <br>
+                    <span class="font-size-14 hoverlink" (click)="setReferenceModule('', item?.RequisitionCode)">{{item?.RequisitionCode}}</span>
+                    <br>
+                    <span class="font-size-14 hoverlink" (click)="setReferenceModule('', item?.MaterialCode)">{{item?.MaterialCode}}</span>
+                </td>
+                <td class="text-left hoverlink" (click)="setReferenceModule('', item?.MaterialCode)"> 
+                    <strong> {{item?.MaterialName}}</strong> 
+                    <br> 
+                    <span  style="font-size: 11px">{{item?.ShortSpec}}</span>
+                </td>
+                <td class="">{{item?.VersionNo}}</td>
+                <td >{{item?.CountryofOrigin}}</td>
+                <td class="text-right">
+                    <DF [Type]="'qty-l'" [Value]="item?.Qty" [UOM]="item?.UOM"></DF>
+                </td>
+                <td class="text-right">{{item?.Rate}}</td>
+                <td class="text-right">{{item?.Vat}}</td>
+                <td class="text-right">{{item?.Discount}}</td>
+                <td class="text-right">{{item?.Amount | LeoxCurrency}}</td>
+            </tr>
+        </ng-container>
+            <tr>
+                <td colspan="9" class="text-right">Total</td>
+                <td class="text-right">{{TotalAmount | LeoxCurrency}}</td>
+            </tr>
+            <tr>
+                <td colspan="9"  class="text-right">(+) VAT</td>
+                <td class="text-right">{{TotalVAT | LeoxCurrency}}</td>
+            </tr>
+            <tr>
+                <td colspan="9"  class="text-right">(-) Discount</td>
+                <td class="text-right">{{TotalDiscount | LeoxCurrency}}</td>
+            </tr>
+            <tr>
+                <td colspan="9" class="text-right" >Grand Total </td>
+                <td class="text-right">{{POAmount | LeoxCurrency}}</td>
+            </tr>
+            <tr>
+                <td colspan="10" style="text-transform: capitalize"><strong>In Words : </strong> {{InWords}}</td>
+            </tr>
+    </tbody>
+</table>
+
+
+<table class="table table-sm printTable" style="width:900px;">
+    <tr>
+        <td class="width-150"> <strong> Delivery Date</strong></td>
+        <td class="width-600 left"><strong> {{selectedPurchasedOrderItem?.DeliveryDate | date: 'EEE dd-MMM-yyyy'}}</strong></td>
+    </tr>
+    <tr>
+        <td>Mode of Payment</td>
+        <td class="left">{{selectedPurchasedOrderItem?.ModeofPayment}}</td>
+    </tr>
+    <tr>
+        <td>Terms & Conditions</td>
+        <td class="left">{{selectedPurchasedOrderItem?.TermsConditions}}</td>
+    </tr>
+</table>
+
+
+<table class="printTable no-border" style="width:900px; margin-top:80px;" >
+    <tr>
+    <td>
+        <u><strong>Prepared by</strong></u>
+        <br>
+        <br>{{selectedPurchasedOrderItem?.CreatedBy | ShortName}}
+        <br>{{selectedPurchasedOrderItem?.Designation}}
+        <br>{{selectedPurchasedOrderItem?.PODate | date:'dd-MMM-yyyy'}}
+    </td>
+    <td style="text-align: center">
+        <div style="margin-left:500px;">
+        --------------------------------
+        <br><strong>Approved by</strong>
+        </div>
+    </td>
+</tr>
+</table>
+
+
+<div class="watermark">{{PrintDate}}</div>
+
+</div>

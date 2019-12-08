@@ -1,0 +1,65 @@
+<nav  aria-label="breadcrumb">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Sales & Distribution</li>
+    <li  class="breadcrumb-item">Report</li>
+    <li  class="breadcrumb-item active">Product Sales Analysis</li>
+
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+<!-- ==================================================================================================================================== -->
+
+     
+<div></div>
+<select class="form-control form-control-sm width-300" #selectElem (change)="loadProductReport(selectElem.value)">
+    <option value=""></option>
+    <option *ngFor="let item of Products; let i = index" [value]="item?.ProductID">{{item?.ProductName}}</option>
+</select>  
+
+<div class="form-inline">
+<div class="bd-callout bd-callout-sm bd-callout-warning mr-2">
+    Free Stock: {{TotalFreeStock | LeoxCurrency}}                  
+</div>
+<div *ngIf="InProcessQuantity>0" class="bd-callout bd-callout-sm bd-callout-warning mr-2">
+    In Process: {{InProcessQuantity | LeoxCurrency}}                  
+</div>
+<div *ngIf="InReleaseQuantity>0" class="bd-callout bd-callout-sm bd-callout-warning mr-2">
+    In Release: {{InReleaseQuantity | LeoxCurrency}}                  
+</div>
+
+</div>
+
+<div *ngIf="selectedProduct">
+
+        <table id="tblFreeStockDetails" class="table table-hover table-striped table-bordered table-font-md table-centered td-focus" style="width:auto;margin: 20px auto;">
+            <thead>
+                <tr> <th colspan="4">Depo Sales Status</th> </tr>
+                <tr>
+                    <th class="width-100">Depo</th>
+                    <!-- <th class="width-70">Sold Qty</th> -->
+                    <th class="width-70">Quantity</th>
+                    <th class="width-70">LW Avg</th>
+                    <th class="width-70">6M Avg</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let product of DepoSales;let i=index">
+                    <tr [class.text-danger]="product?.ClosingQuantity < product?.SixMonthAvgQuantity">
+                        <td class="width-100 left">{{product?.DepotName}}</td>
+                        <!-- <td class="width-70">{{product?.SoldQuantity}}</td> -->
+                        <td class="width-70 ">{{product?.ClosingQuantity}}</td>
+                        <td class="width-70 ">{{product?.LastWeekAvgQuantity}}</td>
+                        <td class="width-70 ">{{product?.SixMonthAvgQuantity}}</td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        
+        </table>
+            
+</div>
+                
+                
+
+
+

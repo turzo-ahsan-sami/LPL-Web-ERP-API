@@ -1,0 +1,1735 @@
+<!-- Nav tabs -->
+
+<div class="btn-group btn-selection" style="position:absolute; top:83px; right:20px">
+    <button *ngIf="tabCode=='NCS'" class="btn btn-sm" onclick="printReportById('divCS','Quotations For New CS')"><i class='fa fa-print'></i> Print</button>
+    <button *ngIf="tabCode=='NCS'" class="btn btn-sm" onclick="tableToExcelByID('divCS', 'Quotations For New CS')"><i class='fa fa-file-excel-o'></i> Export to Excel</button>
+    
+    <button *ngIf="tabCode=='WCS'" class="btn btn-sm" onclick="printReportById('divPendingCS','CS Waiting for Review')"><i class='fa fa-print'></i> Print</button>
+    <button *ngIf="tabCode=='WCS'" class="btn btn-sm" onclick="tableToExcelByID('divPendingCS','CS Waiting for Review')"><i class='fa fa-file-excel-o'></i> Export to Excel</button>
+    
+    <button *ngIf="tabCode=='CSSR'" class="btn btn-sm" onclick="printReportById('divCSStatusReport','CS Status Report')"><i class='fa fa-print'></i> Print</button>
+    <button *ngIf="tabCode=='CSSR'" class="btn btn-sm" onclick="tableToExcelByID('divCSStatusReport','CS Status Report')"><i class='fa fa-file-excel-o'></i> Export to Excel</button>
+    
+    <button *ngIf="tabCode=='IA'" class="btn btn-sm" onclick="printReportById('divInternalApproval','Internal Approval')"><i class='fa fa-print'></i> Print</button>
+    <button *ngIf="tabCode=='IA'" class="btn btn-sm" onclick="tableToExcelByID('divInternalApproval','Internal Approval')"><i class='fa fa-file-excel-o'></i> Export to Excel</button>
+    
+    <button *ngIf="tabCode=='IPI'" class="btn btn-sm" onclick="printReportById('divInvitePI','Invite PI/Indent')"><i class='fa fa-print'></i> Print</button>
+    <button *ngIf="tabCode=='IPI'" class="btn btn-sm" onclick="tableToExcelByID('divInvitePI','Invite PI/Indent')"><i class='fa fa-file-excel-o'></i> Export to Excel</button>
+    
+    <button *ngIf="tabCode=='WRPI'" class="btn btn-sm" onclick="printReportById('divwaitingPI','Receive PI')"><i class='fa fa-print'></i> Print</button>
+    <button *ngIf="tabCode=='WRPI'" class="btn btn-sm" onclick="tableToExcelByID('divwaitingPI','Receive PI')"><i class='fa fa-file-excel-o'></i> Export to Excel</button>
+    
+    <button *ngIf="tabCode=='RPI'" class="btn btn-sm" onclick="printReportById('divreceivedPI','Received PI')"><i class='fa fa-print'></i> Print</button>
+    <button *ngIf="tabCode=='RPI'" class="btn btn-sm" onclick="tableToExcelByID('divreceivedPI','Received PI')"><i class='fa fa-file-excel-o'></i> Export to Excel</button>
+</div>
+
+<!-- 
+<div *ngIf="tabCode=='CSSR'" class="btn-group btn-selection" style="position:absolute; top:83px; right:240px">
+    <button class="btn btn-sm" [class.active]="csStatus == '' " (click)="filterCSStatusReport('')" >All</button>
+    <button class="btn btn-sm" [class.active]="csStatus == 'PO' " (click)="filterCSStatusReport('PO')" >  <i class="fa fa-circle text-info font-size-16 mr-2"></i> PO/LC Completed </button>
+    <button class="btn btn-sm" [class.active]="csStatus == 'GRN' " (click)="filterCSStatusReport('GRN')" > <i class="fa fa-circle text-success font-size-16 mr-2"></i> GRN Completed  </button>
+    <button class="btn btn-sm" [class.active]="csStatus == 'Partial' " (click)="filterCSStatusReport('Partial')" > <i class="fa fa-adjust text-warning font-size-16 mr-2"></i> Partial  </button>
+    <button class="btn btn-sm" [class.active]="csStatus == 'Pending' " (click)="filterCSStatusReport('Pending')" >Pending PO/LC</button>   
+</div> -->
+
+<ul class="nav nav-tabs mt-5" role="tablist">
+
+<li class="nav-item">
+    <a onclick="return false;" class="nav-link active" href="#divCS" role="tab" data-toggle="tab" (click)="tabCode = 'NCS'; getQuotations()">
+        Quotations For New CS
+        <span *ngIf="Quotations?.length > 0" class="badge badge-secondary">{{Quotations?.length}}</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a onclick="return false;" class="nav-link" href="#divPendingCS" role="tab" data-toggle="tab" (click)="tabCode = 'WCS'; getPendingCS()">
+        CS Waiting for Review
+        <span *ngIf="CSWaitingforReview?.length > 0" class="badge badge-secondary">{{CSWaitingforReview?.length}}</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a onclick="return false;" class="nav-link" href="#divCSStatusReport" role="tab" data-toggle="tab" (click)="tabCode = 'CSSR'; getCSStatusReport()">CS Status Report
+        <span *ngIf="CSStatusReport?.length > 0" class="badge badge-secondary">{{CSStatusReport?.length}}</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a onclick="return false;" class="nav-link" href="#divInternalApproval" role="tab" data-toggle="tab" (click)="tabCode = 'IA';">
+        Internal Approval
+    </a>
+</li>
+
+<li class="nav-item">
+    <a onclick="return false;" class="nav-link" href="#divInvitePI" role="tab" data-toggle="tab" (click)="tabCode = 'IPI'; getInternalApprovalIndentor()">Invite PI/Indent
+        <span *ngIf="InternalApprovalIndentorList?.length > 0"
+            class="badge badge-secondary">{{InternalApprovalIndentorList?.length}}</span>
+        </a>
+</li>
+
+<li class="nav-item">
+    <a onclick="return false;" class="nav-link" href="#divwaitingPI" role="tab" data-toggle="tab" (click)="tabCode = 'WRPI'; getProformaInvitations()">Waiting for receive PI
+        <span *ngIf="WaitingPIList?.length > 0" class="badge badge-secondary">{{WaitingPIList?.length}}</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a onclick="return false;" class="nav-link" href="#divreceivedPI" role="tab" data-toggle="tab" (click)="tabCode = 'RPI'; getReceivedPI()">Received PI
+        <span *ngIf="ReceivedPIList?.length > 0" class="badge badge-secondary">{{ReceivedPIList?.length}}</span>
+    </a>
+</li>
+
+</ul>
+<!--End of Nav tabs -->
+
+
+
+
+<!-- TABS -->
+<div class="tab-content mt-1">
+
+<!-- TAB 1 | QUOTATIONS FOR NEW CS -->
+<div role="tabpanel" class="tab-pane active" id="divCS">
+
+    
+<div class="report">
+
+<table class="searchable table table-left table-font-md table-bordered table-centered">
+    <div class="rptDiv">                
+        <thead class="v-middle header-sm">
+            <tr>
+                <th class='width-30'></th>
+                <th class='width-150 back1 sortable' (click)="sortData(Quotations, 'QuotationCode')">Quotation Code</th>
+                <th class='width-100 sortable' (click)="sortData(Quotations, 'RequisitionCode')">R. Code</th>
+                <th class='width-400 sortable' (click)="sortData(Quotations, 'MaterialName')">Material</th>
+                <!-- <th class='width-50 sortable' (click)="sortData(Quotations, 'UOM')">UOM</th> -->
+
+                <th class='width-100 back1 sortable' (click)="sortData(Quotations, 'InvitedQuantity')">Invited Qty.</th>
+                <!-- <th class='width-100 sortable' (click)="sortData(Quotations, 'MaterialGrade')">Grade</th> -->
+                <!-- <th class='width-50 sortable' (click)="sortData(Quotations, 'ModeOfShipment')">MoS</th> -->
+                <th class='width-100 sortable' (click)="sortData(Quotations, 'TotalInvitedIndentor')">Total Invited Indentor</th>
+                <th class='width-100 sortable' (click)="sortData(Quotations, 'TotalQuotationReceived')">Total Quotation Received</th>
+                
+                <th class='width-100 sortable' (click)="sortData(Quotations, 'LastReceivedDate')">Last Canceled CS</th>
+                <!-- <th class='width-100 sortable' (click)="sortData(Quotations, 'MaterialCode')">M. Code</th> -->
+
+                <th class='width-200 sortable' (click)="sortData(Quotations, 'CreatedBy')">Created By</th>
+                <!-- <th class='width-100 sortable' (click)="sortData(Quotations, 'CreatedOn')">Created On</th> -->
+            </tr>
+        </thead>
+    </div>
+    <div class="rptDiv vh-6" style="overflow: auto"> 
+        <tbody>
+            <ng-container *ngFor="let item of Quotations; let i=index">
+                <tr class="row-middle">
+                    <td class="width-30"  (click)="canCreate = true; selectQuotations(item, i)"><i *ngIf="item.IsSelected" class="fa fa-check text-success" style="font-size: 14px"></i></td>
+                    <td class='width-150 back1 left link' (click)="canCreate = true; selectQuotations(item, i)">{{item?.QuotationCode}}
+                        <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                    </td>
+                    <td class='width-100 hoverlink' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+                    <!-- <td class='width-300 left hoverlink' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialName}}</td> -->
+                    <td class='width-400 left hoverlink' (click)="setReferenceModule('',item?.MaterialCode)">
+                        <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                    </td>
+                    <!-- <td class='width-50'>{{item?.UOM}}</td> -->
+
+                    <td class='width-100 back1 text-right'>
+                        <DF [Type]="'qty-l'" [UOM]="item?.UOM" [Value]="item?.InvitedQuantity"></DF>
+                    </td>
+                    <!-- <td class='width-100'>{{item?.MaterialGrade}}</td> -->
+                    <!-- <td class='width-50'>{{item?.ModeOfShipment}}</td> -->
+                    <td class='width-100'>{{item?.TotalInvitedIndentor}}</td>
+                    <td class='width-100'>{{item?.TotalQuotationReceived}}</td>
+
+                    <td class='width-100 left hoverlink' (click)="setReferenceModule('',item?.CanceledCSCode)">{{item?.CanceledCSCode}}</td>
+                    <!-- <td class='width-100 hoverlink' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td> -->
+                    
+
+                    <td class='width-200 left'><DF [Type]="'global'" [TopContent]="item?.CreatedBy | ShortName" [BottomContent]="item?.CreatedOn | date: 'dd MMM yy'"></DF></td>
+                    <!-- <td class='width-100'>{{item?.CreatedOn | date: 'dd MMM yyyy'}}</td> -->
+                </tr>
+            </ng-container>
+        </tbody>
+    </div>
+</table>
+
+</div>
+
+
+</div>
+<!-- End TAB 1 | QUOTATIONS FOR NEW CS -->
+
+
+
+<!-- TAB 2 | PENDING CS -->
+<div role="tabpanel" class="tab-pane" id="divPendingCS">
+
+    
+<NoDataFound *ngIf="CSWaitingforReview?.length == 0" [Message]="'No CS found for Review'"></NoDataFound>
+
+<div class="report" *ngIf="CSWaitingforReview?.length > 0">
+
+<table class="searchable printTable table table-left table-font-md table-bordered table-centered">
+    <div  class='rptDiv'>
+    <thead>
+        <tr class="header-sm v-middle">
+            <th class="width-30">SN</th>
+            <th class='width-150 back1'>CS Code</th>
+            <th class='width-80'>R. Code</th>
+            <th class='width-400'>Material</th>
+            <!-- <th class='width-100'>Grade</th>
+            <th class='width-50'>UOM</th> -->
+            <th class='width-100 back1'>Quantity</th>
+            <th class='width-60'>Rate</th>
+            <!-- <th class='width-90' title="Delivery Mode">Del. Mode</th> -->
+            <th class='width-200 group'>Selected Indentor</th>
+
+            <th class='width-100'>Reviewed</th>
+            <th class='width-100'>Accounts</th>
+            <th class='width-120'>Marketing GM</th>
+            <th class='width-100 group'>Management</th>
+
+            <th class='width-400'>Remarks</th>
+            <!-- <th class='width-100'>Created On</th> -->
+            <th class='width-150'>Created By</th>
+        </tr>
+    </thead>
+    </div>
+    <div  class='rptDiv vh-6'>
+    <tbody>
+        <tr *ngFor="let item of CSWaitingforReview; let i=index" class="v-middle"> 
+            <td class='width-30'> {{i+1}} </td>      
+            <td class='width-150 back1 link left' (click)="canCreate = true; loadCSWaitingReviewReport(item)">{{item?.CSCode}}
+                <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+            </td>
+            <td class='width-80 hoverlink left' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+            <td class='width-400 left hoverlink' (click)="setReferenceModule('',item?.MaterialCode)">
+                <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+            </td>
+            <!-- <td class='width-100 left'>{{item?.MaterialGrade}}</td>
+            <td class='width-50'>{{item?.UOM}}</td> -->
+            <td class='width-100 back1 text-right'>
+                <DF [Type]="'qty-l'" [UOM]="item?.UOM" [Value]="item?.Quantity"></DF>
+            </td>
+            <td class='width-60 text-right'>{{item?.Rate |  number:'1.0-4'}}</td>
+            <!-- <td class='width-90'>{{item?.DeliveryMode}}</td> -->
+            <td class='width-200 hoverlink left group' (click)="setReferenceModule('',item?.IndentorID)">{{item?.IndentorName}}</td>
+
+            <td class='width-100'>{{item?.ReviewedOn | date: 'dd MMM yyyy'}}</td>
+            <td class='width-100'>{{item?.AccountsApprovedOn | date: 'dd MMM yyyy'}}</td>
+            <td class='width-120'>{{item?.MarketingGMVerifiedOn | date: 'dd MMM yyyy'}}</td>
+            <td class='width-100 group'>{{item?.ManagementApprovedOn | date: 'dd MMM yyyy'}}</td>
+
+            <td class='width-400 left font-size-10'>{{item?.Remarks}}</td>
+            <!-- <td class='width-100'>{{item?.CreatedOn | date: 'dd MMM yyyy'}}</td> -->
+            <td class='width-150 left'>
+                <DF [Type]="'global'" [TopContent]="item?.CreatedBy | ShortName" [BottomContent]="item?.CreatedOn | date: 'dd MMM yy'"></DF>
+            </td>
+        </tr>
+    </tbody>
+    </div>
+
+</table>
+
+</div>
+            
+
+
+</div>
+<!-- End TAB 2 -->
+
+
+
+
+<!-- TAB 3 | CS Status Report -->
+<div role="tabpanel" class="tab-pane" id="divCSStatusReport">
+
+
+<div class="report">
+
+
+<table class="searchable printTable table table-left table-font-md table-bordered table-centered">
+<div class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm">
+                <th class='width-140 back1 sortable' (click)="sortData(CSStatusReport, 'CSCode')">CS Code</th>
+                <th class='width-80 sortable' (click)="sortData(CSStatusReport, 'RequisitionCode')">R. Code</th>
+    
+                <th class='width-400 sortable' (click)="sortData(CSStatusReport, 'MaterialName')">Material</th>
+                <!-- <th class='width-50 sortable' (click)="sortData(CSStatusReport, 'UOM')">UOM</th> -->
+    
+                <th class='width-120 back1 sortable' (click)="sortData(CSStatusReport, 'Quantity')">Quantity</th>
+                <th class='width-80 sortable' (click)="sortData(CSStatusReport, 'Rate')">Rate</th>
+                
+                <th class='width-300 sortable' (click)="sortData(CSStatusReport, 'IndentorName')">Selected Indentor</th>
+                <!-- <th class='width-100 group sortable' (click)="sortData(CSStatusReport, 'POQuantity')">PO Qty.</th>
+                <th class='width-100 group sortable' (click)="sortData(CSStatusReport, 'GRNQuantity')">GRN Qty.</th> -->
+    
+                <th class='width-130 sortable' (click)="sortData(CSStatusReport, 'QuotationCode')">Q. Code</th>
+    
+                <th class='width-100 sortable' (click)="sortData(CSStatusReport, 'ReviewedOn')">Reviewed</th>
+                <th class='width-100 sortable' (click)="sortData(CSStatusReport, 'AccountsApprovedOn')">Accounts</th>
+                <th class='width-120 sortable' (click)="sortData(CSStatusReport, 'MarketingGMVerifiedOn')">Marketing GM</th>
+                <th class='width-100 group sortable' (click)="sortData(CSStatusReport, 'ManagementApprovedOn')">Management</th>
+    
+                <th class='width-500'>Remarks</th>
+        </tr>
+    </thead>
+</div>
+<div class='rptDiv vh-6'>
+    <tbody>
+        <ng-container *ngFor="let item of CSStatusReport; let i=index" >
+            <tr class="v-middle" > 
+
+                    <td class='width-140 back1 link left' (click)="setReferenceModule('',item?.CSCode)" [class.text-success]="item?.ManagementApprovedOn">{{item?.CSCode}}
+                            <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                    </td>
+                    <td class='width-80 hoverlink left' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+                    
+                    <td class='width-400 left hoverlink' (click)="setReferenceModule('',item?.MaterialCode)">
+                        <!-- {{item?.MaterialName}}
+                        <span class="ml-2 text-success" *ngIf="item?.MaterialGrade">{{item?.MaterialGrade}}</span> -->
+                        <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                    </td>
+    
+                    <!-- <td class='width-50'>{{item?.UOM}}</td> -->
+    
+                    <td class='width-120 text-right back1'>
+                        <!-- <i *ngIf="item?.IsLCComplete == true && item?.IsGRNComplete == false" class="fa fa-circle text-info pull-left font-size-14" aria-hidden="true"></i>
+                        <i *ngIf="item?.IsGRNComplete == true" class="fa fa-circle text-success pull-left font-size-14" aria-hidden="true"></i>
+                        <i *ngIf="item?.POQuantity > 0 && item?.IsGRNComplete==false && item?.IsLCComplete == false" class="fa fa-adjust text-warning pull-left font-size-16" aria-hidden="true"></i> -->
+                        <!-- {{item?.Quantity | number:'1.0-4'}} -->
+                        <DF [Type]="'qty-l'" [Value]="item?.Quantity" [UOM]="item?.UOM" ></DF>
+                    </td>
+                    
+                    <td class='width-80 text-right'>
+                        <!-- {{item?.Rate |  number:'1.0-4'}} -->
+                        <DF *ngIf="item?.Rate" [Type]="'rate'" [Value]="item?.Rate" [Currency]="item?.CurrencyName"></DF>
+                    </td>                        
+                    
+                    <td class='width-300 left hoverlink' (click)="setReferenceModule('',item?.IndentorCode)">
+                        {{item?.IndentorName}}
+                    </td>
+
+                    <!-- <td class='width-100 text-right group hoverlink' (click)="setReferenceModule('',item?.RequisitionCode)">
+                         <DF [Type]="'qty-l'" [UOM]="item?.UOM" [Value]="item?.POQuantity"></DF>
+                    </td>
+                    <td class='width-100 text-right group hoverlink' (click)="setReferenceModule('',item?.RequisitionCode)">
+                         <DF [Type]="'qty-l'" [UOM]="item?.UOM" [Value]="item?.GRNQuantity"></DF>
+                    </td> -->
+    
+                    <td class='width-130 hoverlink left' (click)="setReferenceModule('',item?.QuotationCode)">{{item?.QuotationCode}}</td>
+    
+                    <td class='width-100' [class.less-important]="item?.ManagementApprovedOn">{{item?.ReviewedOn | date:'dd MMM yyyy'}}</td>
+                    <td class='width-100' [class.less-important]="item?.ManagementApprovedOn">{{item?.AccountsApprovedOn | date:'dd MMM yyyy'}}</td>
+                    <td class='width-120' [class.less-important]="item?.ManagementApprovedOn">{{item?.MarketingGMVerifiedOn | date:'dd MMM yyyy'}}</td>
+                    <td class='width-100 group' [class.less-important]="item?.ManagementApprovedOn">{{item?.ManagementApprovedOn | date:'dd MMM yyyy'}}</td>                        
+                    
+                    <td class='width-500 left less-important'>{{item?.Remarks}} <span class="ml-3">{{item?.CreatedBy | ShortName}}, {{item?.CreatedOn | date: 'dd MMM yyyy'}} </span> </td>
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+
+</table>
+
+
+</div>
+
+
+</div>
+<!-- End TAB 3 -->
+
+
+
+<!-- TAB 4 | CS INTERNAL APPROVAL -->
+<div role="tabpanel" class="tab-pane" id="divInternalApproval">
+
+    <InternalApproval [SourceType]="'import'"></InternalApproval>
+   
+</div>
+<!-- End TAB 4 -->
+
+
+<!-- TAB 5 | Invite PI -->
+<div role="tabpanel" class="tab-pane" id="divInvitePI">
+
+<div class="report">
+
+<table class="searchable printTable table table-sm table-font-md table-bordered table-centered">
+<div class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-md">
+            <th class="width-30">SN</th>
+            <th class="width-600">Indentor</th>
+            <th class="width-100">Total Material</th>
+        </tr>
+    </thead>
+</div>
+<div class='rptDiv vh-3'>
+    <tbody>
+        <ng-container *ngFor="let item of InternalApprovalIndentorList; let i=index" >
+            <tr class="v-middle">
+                <td class="width-30">{{i+1}}</td>
+                <td class="width-600 hoverlink left" [class.font-weight-bold]="item.IndentorCode == SelectedIndentorCode" [class.upperText-md]="item.IndentorCode == SelectedIndentorCode" (click)="getInternalApprovalIndentorMaterials(item.IndentorCode)">{{item?.IndentorName}}</td>
+                <td class="width-100">{{item?.TotalMaterial}}</td>
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+</table>
+
+</div>
+
+
+
+
+<div *ngIf="InternalApprovalIndentorMaterials?.length > 0" class="report mt-2">
+<table class="table printTable table-sm table-font-md table-bordered table-centered">
+<div class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm">
+            <th class='width-70'></th>
+    
+            <th class='width-400' (click)="sortData(InternalApprovalMaterialsImport, 'MaterialName')">Material [{{InternalApprovalIndentorMaterials?.length}}]</th>
+            <th class='width-400'  (click)="sortData(InternalApprovalMaterialsImport, 'SupplierName')">Supplier</th>
+
+            <!-- <th class='width-50'>UOM</th> -->
+            <th class='width-90 back1' (click)="sortData(InternalApprovalMaterialsImport, 'Quantity')">Quantity</th>
+            <th class='width-80' (click)="sortData(InternalApprovalMaterialsImport, 'Rate')">Rate</th>
+            <!-- <th class='width-50' title="Mode of Shipment">MoS</th>
+            <th class='width-50' title="Delivery Mode">D.M.</th> -->
+            <!-- <th class='width-60' >Currency</th>  -->
+            <th class='width-80' >Req. Code</th> 
+            <th class='width-120' >CS Code</th> 
+        </tr>
+    </thead>
+</div>
+<div class='rptDiv vh-3'>
+    <tbody>
+        <tr *ngFor="let item of InternalApprovalIndentorMaterials; let i=index" class="v-middle">
+            <td class='width-70'>
+                <button class="btn btn-sm btn-outline-secondary" (click)="getProformaInvoiceDetails(item)">Invite</button>
+            </td>        
+
+            <td class='width-400 left hoverlink' (click)="setReferenceModule('', item?.MaterialCode)">
+                <!-- {{item?.MaterialName}}
+                <strong *ngIf="material?.MaterialGrade" class="text-success">| Grade: {{material?.MaterialGrade}}</strong> -->
+                <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+            </td>
+
+            <td class='width-400 left hoverlink' (click)="setReferenceModule('', item?.SupplierID)">
+                <span>{{item?.SupplierName}}</span> 
+                <br>
+                <span class="ml-2 font-size-10">M: {{item?.ManufacturerName}}</span>
+            </td>
+                
+            <!-- <td class='width-50'>{{item?.UOM}}</td> -->
+            <td class='width-90 back1 text-right'>
+                <!-- {{item?.Quantity | number:'1.0-2'}} -->
+                <DF [Type]="'qty-l'" [UOM]="item?.UOM" [Value]="item?.Quantity"></DF>
+            </td>
+            <td class='width-80 text-right'>
+                <!-- {{item?.Rate | number:'1.0-2'}} -->
+                <DF [Type]="'qty'" [UOM]="item?.CurrencyName" [Value]="item?.Rate"></DF>
+            </td>
+            <!-- <td class='width-50'>{{item?.ModeOfShipment}}</td>
+            <td class='width-50'>{{item?.DeliveryMode}}</td> -->
+            <!-- <td class='width-60'>{{item?.CurrencyName}}</td> -->
+            <td class='width-80 hoverlink' (click)="setReferenceModule('', item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+            <td class='width-120 hoverlink' (click)="setReferenceModule('', item?.CSCode)">{{item?.CSCode}}</td>
+        </tr>
+    </tbody>
+</div>
+</table>
+</div>
+
+</div>
+<!-- End TAB 5 | Invite PI -->
+
+
+<!-- TAB 6 | Waiting for receive PI -->
+<div role="tabpanel" class="tab-pane" id="divwaitingPI">
+
+<div *ngIf="WaitingPIList?.length > 0" class="report mt-2">
+
+<table class="searchable printTable table table-sm table-font-md table-bordered table-centered">
+<div class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm">           
+            <th class='width-100 back1' (click)="sortData(WaitingPIList, 'PICode')">PI Code</th>
+            <th class='width-400' (click)="sortData(WaitingPIList, 'MaterialName')">Material [{{WaitingPIList?.length}}]</th>
+            <th class='width-400' (click)="sortData(WaitingPIList, 'SupplierName')">Supplier</th>
+
+            <!-- <th class='width-50'>UOM</th> -->
+            <th class='width-90 back1' (click)="sortData(WaitingPIList, 'Quantity')">Quantity</th>
+            <th class='width-80' (click)="sortData(WaitingPIList, 'Rate')">Rate</th>
+            <!-- <th class='width-50' title="Mode of Shipment">MoS</th>
+            <th class='width-50' title="Delivery Mode">D.M.</th> -->
+            <!-- <th class='width-70' >Currency</th>  -->
+            <th class='width-80' >Req. Code</th> 
+            <th class='width-120' >CS Code</th>
+        </tr>
+    </thead>
+</div>
+<div class='rptDiv vh-6'>
+    <tbody>
+        <tr *ngFor="let item of WaitingPIList; let i=index" class="v-middle">           
+            <td class='width-100 back1 hoverlink left' (click)="canCreate = true; loadProformaInvoiceEntryForm(item)">{{item?.PICode}}</td>        
+            <td class='width-400 left hoverlink' (click)="setReferenceModule('', item?.MaterialCode)">
+                <!-- {{item?.MaterialName}}
+                <strong *ngIf="material?.MaterialGrade" class="text-success">| Grade: {{material?.MaterialGrade}}</strong> -->
+                <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+            </td>
+
+            <td class='width-400 left hoverlink' (click)="setReferenceModule('', item?.SupplierCode)">
+                <span>{{item?.SupplierName}}</span> 
+                <br>
+                <span class="ml-2 font-size-10">M: {{item?.ManufacturerName}}</span>
+            </td>
+                
+            <!-- <td class='width-50'>{{item?.UOM}}</td> -->
+            <td class='width-90 back1 text-right'>
+                <!-- {{item?.Quantity | number:'1.0-2'}} -->
+                <DF [Type]="'qty-l'" [UOM]="item?.UOM" [Value]="item?.Quantity"></DF>
+            </td>
+            <td class='width-80 text-right'>
+                <!-- {{item?.Rate | number:'1.0-2'}} -->
+                <DF [Type]="'qty-s'" [UOM]="item?.CurrencyName" [Value]="item?.Rate"></DF>
+            </td>
+            <!-- <td class='width-50'>{{item?.ModeOfShipment}}</td>
+            <td class='width-50'>{{item?.DeliveryMode}}</td> -->
+            <!-- <td class='width-70'>{{item?.CurrencyName}}</td> -->
+            <td class='width-80 hoverlink left'  (click)="setReferenceModule('', item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+            <td class='width-120 hoverlink left'  (click)="setReferenceModule('', item?.CSCode)">{{item?.CSCode}}</td>
+        </tr>
+    </tbody>
+</div>
+</table>
+
+</div>
+
+</div>
+<!-- END of TAB 6 | Waiting for receive PI -->
+
+
+<!-- TAB 7 | Received PI -->
+<div role="tabpanel" class="tab-pane" id="divreceivedPI">
+
+<div *ngIf="ReceivedPIList?.length > 0" class="report mt-2">
+
+<table class="searchable printTable table table-sm table-font-md table-bordered table-centered">
+<div class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm">           
+            <th class='width-100' (click)="sortData(ReceivedPIList, 'PICode')">PI Code</th>
+            <th class='width-400' (click)="sortData(ReceivedPIList, 'MaterialName')">Material [{{ReceivedPIList?.length}}]</th>
+            <th class='width-400' (click)="sortData(ReceivedPIList, 'SupplierName')">Supplier</th>
+
+            <!-- <th class='width-50'>UOM</th> -->
+            <th class='width-90 back1' (click)="sortData(ReceivedPIList, 'Quantity')">Quantity</th>
+            <th class='width-80' (click)="sortData(ReceivedPIList, 'Rate')">Rate</th>
+            <!-- <th class='width-50' title="Mode of Shipment">MoS</th>
+            <th class='width-50' title="Delivery Mode">D.M.</th>
+            <th class='width-70' >Currency</th>  -->
+            <th class='width-80' >Req. Code</th> 
+            <th class='width-120' >CS Code</th>
+        </tr>
+    </thead>
+</div>
+<div class='rptDiv vh-6'>
+    <tbody>
+        <tr *ngFor="let item of ReceivedPIList; let i=index" class="v-middle">           
+            <td class='width-100 link left' (click)="setReferenceModule('', item?.PICode)">{{item?.PICode}}</td>        
+            <td class='width-400 left hoverlink' (click)="setReferenceModule('', item?.MaterialCode)">
+                <!-- {{item?.MaterialName}}
+                <strong *ngIf="material?.MaterialGrade" class="text-success">| Grade: {{material?.MaterialGrade}}</strong> -->
+                <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+            </td>
+
+            <td class='width-400 left hoverlink' (click)="setReferenceModule('', item?.SupplierID)">
+                <span>{{item?.SupplierName}}</span> 
+                <br>
+                <span class="ml-2 font-size-10">M: {{item?.ManufacturerName}}</span>
+            </td>
+                
+            <!-- <td class='width-50'>{{item?.UOM}}</td> -->
+            <td class='width-90 back1 text-right'>
+                <!-- {{item?.Quantity | number:'1.0-2'}} -->
+                <DF [Type]="'qty-l'" [UOM]="item?.UOM" [Value]="item?.Quantity"></DF>
+            </td>
+            <td class='width-80 text-right'>
+                <!-- {{item?.Rate | number:'1.0-2'}} -->
+                <DF [Type]="'qty-s'" [UOM]="item?.CurrencyName" [Value]="item?.Rate"></DF>
+            </td>
+            <!-- <td class='width-50'>{{item?.ModeOfShipment}}</td>
+            <td class='width-50'>{{item?.DeliveryMode}}</td>
+            <td class='width-70'>{{item?.CurrencyName}}</td> -->
+            <td class='width-80 hoverlink left' (click)="setReferenceModule('', item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+            <td class='width-120 hoverlink left' (click)="setReferenceModule('', item?.CSCode)">{{item?.CSCode}}</td>
+        </tr>
+    </tbody>
+</div>
+</table>
+
+</div>
+
+</div>
+<!-- END of TAB 7 | PI Receive -->
+
+</div>
+<!-- End of TABS -->
+
+
+
+
+
+
+
+<!-- Right panel | CS DETAILS -->
+
+<div *ngIf="QuotationMaterials?.length>0" class="rightPanel fullScreenTable" style="min-width:85%; max-width: 1300px; overflow: auto;">
+
+<div class="rightPanel-head" style="text-align: center">
+<i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="clearQuotationSelection();" title="Close this panel"></i>
+<strong class='title'>New Comparative Study</strong>
+</div>
+
+<div class="rightPanel-content">
+
+
+
+
+    
+<!-- QUOTATION MATERIALS -->
+<div style="width:800px;">   
+<table class="table printTable table-left table-bordered table-font-md table-centered mt-2" style="width:auto">
+<div  class='rptDiv'>
+<thead>
+    <tr class="header-normal">
+        <th class='width-50'>In CS</th>
+
+        <th class='width-400'>Material</th>
+        <!-- <th class='width-60' title="Mode of Shipment">MoS</th> -->
+        
+        <th class='width-100'>Req. Quantity</th>
+        <th class='width-80' title="Requisition Code">Requisition</th>
+        <!-- <th class='width-80' title="Material Code">M. Code</th> -->
+
+        <!-- <th class='width-100'>Req. Date</th> -->
+        <th class='width-80'>Delivery Date</th>
+        <!-- <th class='width-60'>Days</th> -->
+
+        <!-- <th class='width-50'>UOM</th> -->
+        <th class='width-50'>MOQ</th>
+        <th class='width-80'>Lead Time</th>
+        <th class='width-200'>Lead Time Details</th>
+    </tr>
+</thead>
+</div>
+<div  class='rptDiv vh-Max' style='overflow: auto;'>
+<tbody>
+    <ng-container *ngFor="let item of QuotationMaterials; let i=index">
+        <tr  (click)="getSelectedMaterialSupplier(item);" [class.selected-Row]="item?.IsSelected" [class.less-important]="item?.CSMaterialCode!=null"  class="v-middle header-sm">
+
+            <td class='width-50 text-center'>
+                <i *ngIf="item.InCS" class="fa fa-check text-success mt-2" style="font-size: 15px"></i> 
+            </td>
+
+            <td class='width-400 left'>
+                <!-- {{item?.MaterialName}}  -->
+                <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                <br> <small class="less-important">{{item?.ShortSpec}}</small>
+                <!-- <br>
+                <span *ngIf="item?.MaterialGrade" class="help-text">Grade: {{item?.MaterialGrade}}</span> -->
+            </td>
+            <!-- <td class='width-60 '>{{item?.ModeOfShipment}}</td> -->
+            <td class='width-100 text-right'>
+                <!-- {{item?.RequisitionQuantity | number:'1.0-4'}} -->
+                <DF [Type]="'qty-l'" [Value]="item?.RequisitionQuantity" [UOM]="item?.UOM"></DF>
+            </td>
+            <td class='width-80 left link' (click)="setReferenceModule('',item?.RequisitionCode)">
+                <!-- {{item?.RequisitionCode}} -->
+                <DF [Type]="'global'" [TopContent]="item?.RequisitionCode" [BottomContent]="item?.RequisitionDate | date: 'dd MMM yyyy'"></DF>
+            </td>
+            <!-- <td class='width-80 left link' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td> -->
+
+            <!-- <td class='width-100'>{{item?.RequisitionDate | date: 'dd MMM yyyy'}}</td> -->
+            <td class='width-80'>
+                <!-- {{item?.DeliveryDate | date: 'dd MMM yy'}} -->
+                <DF [Type]="'global'" [TopContent]="item?.DeliveryDate | date: 'dd MMM yy'" [BottomContent]="item?.DeliveryDate | DaysFromDate: 'false'"></DF> <small class="less-important">days</small>
+            </td>
+            <!-- <td class='width-60'>{{item?.DeliveryDate | DaysFromDate: 'false'}}</td> -->
+            
+
+            <!-- <td class='width-50 left'>{{item?.UOM}}</td> -->
+            <td class='width-50'>{{item?.MOQ | number:'1.0-4'}}</td>
+            <td class='width-80'>{{item?.LeadTime}}</td>
+            <td class='width-200 left'>{{item?.LeadTimeDetails}}</td>                   
+        </tr>
+    </ng-container>
+</tbody>
+</div>
+
+</table>
+</div>
+
+
+<!-- message -->
+<!-- <div class="info-text">Please click on material name to select supplier.</div> -->
+
+
+<!-- Currency Conversion Rate -->
+<div style="width:800px;">   
+<table *ngIf="changeRate" class="table printTable table-sm table-font-md table-bordered mt-2">
+<thead>
+    <tr class="v-middle header-sm"> 
+        <th colspan="3"> 
+            <i class="fa fa-times font-size-12 pull-left" aria-hidden="true" (click)="setEditRate()"></i>               
+            <span class="ml-2">Conversion Rate to Bangladeshi TAKA</span>                 
+        </th>
+    </tr>
+    <tr class="v-middle header-sm">
+        <th>Currency</th>
+        <th>Rate</th>
+        <th>Updated On</th>
+    </tr>
+</thead>
+<tbody>
+    <ng-container *ngFor="let currency of CurrencyList">
+        <tr>
+            <td class="width-100">{{currency?.CurrencyName}}</td>
+            <td class="width-80"><input class="form-control text-right form-control-sm" [(ngModel)]="currency.CurrencyConversionRate" (keyup)="CalculateAmount()"></td>
+            <td class="width-120">{{currency?.CreatedOn | date:'dd, MMM yy'}}</td>
+        </tr>
+    </ng-container>
+</tbody>
+</table>
+</div>
+
+<!-- INPUT TABLE -->
+<div style="width:800px;">
+<table class="searchable table table-left table-font-md table-bordered table-centered" style="width:auto;margin-top:25px;">
+<thead>
+    <tr class="v-middle header-sm">
+        <th rowspan="2" class="width-30"></th>
+        <th rowspan="2" class='width-400'>Indentor</th>
+                
+        <th colspan="2" class="group">Invited</th>
+        <th colspan="11" class="group">Offered</th>
+
+        <th rowspan="2" class='width-100'>Updated On</th>
+
+    </tr>
+    <tr class="v-middle header-sm">
+
+        <th class='width-50'>MoS</th>
+        <th class='width-100 group'>Quantity</th>
+
+        <th class='width-90' title="Mode of Shipment">MoS</th>
+        <th class='width-90' title="Delivery Mode">Del. Mode</th>
+
+        <th class='width-90'>Currency</th>
+        <th class='width-100' title="Received Quantity">Quantity</th>
+        
+        
+        <th class='width-80' title="Received FOB Price">FOB Rate </th>
+        <th class='width-80' title="Received CPT Price">CPT Rate </th>
+        <th class='width-80' title="Currency Conversion Rate">CC Rate <i class="fa fa-pencil font-size-12" aria-hidden="true" (click)="setEditRate()"></i></th>
+        <th class='width-100'>FOB Amount (BDT)</th>
+        <th class='width-100'>CPT Amount (BDT)</th>
+        <th class='width-200'>Packaging Info</th>
+        <th class='width-200 group'>Remarks</th>
+    </tr>
+</thead>
+<tbody style="border-bottom-color:black;">
+    <ng-container *ngFor="let item of QuotationSupplierDetails; let i=index">
+        <tr class="v-middle" [class.text-success]="item?.IsLowestRate">
+            <td class="width-30" (click)="selectIndentor(item)">
+                <i *ngIf="item.IsIndentorSelected" class="fa fa-check text-success mt-1" style="font-size: 20px"></i>
+            </td>
+
+            <td class='width-400 left hoverlink' (click)="setReferenceModule('', item?.IndentorCode)">
+                {{item?.IndentorName}}
+                <span *ngIf="item?.IsLowestRate" class="info-text pull-right">Lowest</span>
+                <br>
+                <span class="ml-3 font-size-10">S: {{item?.SupplierName}}</span>
+                <br>
+                <span class="ml-3 font-size-10">M: {{item?.ManufacturerName}}</span>
+            </td>
+            
+            
+            <!-- INVITED -->
+            <td class='width-50'>{{item?.InvitedModeOfShipment}}</td>
+            <td class='width-100 group text-right'>{{item?.InvitedQuantity | number:'1.0-4'}}</td>
+            
+            <!-- OFFERED -->
+            <td class='width-90'>
+                <select style="font-size: 11px" id="mos" class="form-control form-control-sm" [(ngModel)]="item.OfferedModeOfShipment" #selectMoS (change)="item.OfferedModeOfShipment = selectMoS.value;">
+                    <option [value]="'Air'">Air</option>
+                    <option [value]="'Road'">Road</option>
+                    <option [value]="'Sea'">Sea</option>
+                </select>
+            </td>
+            
+            <td class='width-90'>
+                <select style="font-size: 11px" id="mod" class="form-control form-control-sm" [(ngModel)]="item.OfferedDeliveryMode" #selectMoD (change)="item.OfferedDeliveryMode = selectMoD.value;">
+                    <option [value]="'FOB'">FOB</option>
+                    <option [value]="'CPT'">CPT</option>
+                </select>
+            </td>
+            
+            <td class='width-90'>
+                <select style="font-size: 11px" id="sel1" class="form-control form-control-sm" [(ngModel)]="item.OfferedCurrencyID" #selectElem (change)="item.OfferedCurrencyID = selectElem.value; ChangeCurrency(item)">
+                    <ng-container *ngFor="let currency of CurrencyList; let i=index">
+                        <option [value]="currency.ID">
+                            {{currency.CurrencyName}}
+                        </option>
+                    </ng-container>
+                </select>
+            </td>   
+
+            <td class='width-100' >
+                <input class="form-control digitLarge text-right form-control-sm" type="number" [(ngModel)]="item.OfferedQuantity" (keyup)="CalculateAmount()">                                   
+            </td>
+            <td class='width-80'>
+                <input class="form-control digitLarge text-right form-control-sm" type="number" [(ngModel)]="item.OfferedFOBRate" (keyup)="CalculateAmount()">
+            </td>
+            <td class='width-80'>
+                <input class="form-control digitLarge text-right form-control-sm" type="number" [(ngModel)]="item.OfferedCPTRate" (keyup)="CalculateAmount()">
+            </td>
+            <td class='width-70'>
+                {{item?.CurrencyConversionRate}}
+            </td>
+            <td class='width-100 text-right'>{{item?.FOBAmountInBDT | LeoxCurrency}}</td>
+            <td class='width-100 text-right'>{{item?.CPTAmountInBDT | LeoxCurrency}}</td>
+
+
+            <td class='width-200'>
+                <input class="form-control form-control-sm left" type="text" [(ngModel)]="item.PackagingInfo" >
+            </td>
+            <td class='width-200 group'>
+                <input class="form-control form-control-sm left" [(ngModel)]="item.Remarks" >
+            </td>
+            <td class='width-100'>{{item?.UpdatedOn | date: 'dd MMM yyyy' }}</td>
+        </tr>
+    </ng-container>
+</tbody>
+
+</table>
+</div>
+
+
+
+
+
+
+
+
+ <!-- PURCHASE HISTORY -->
+ <div style="width:800px;">
+ <table *ngIf="PurchaseHistory?.length>0" class="table printTable table-left table-font-md table-bordered table-centered mt-5">
+    <thead class="v-middle header-sm">
+        <tr class="v-middle header-md">
+            <th colspan="10">Purchase History</th>
+        </tr>
+        <tr class="v-middle header-sm">
+            <th class='width-300'>Indentor</th>            
+            <th class='width-80'>GRN Date</th>
+            <th class='width-100'>Packing Info</th>
+            <th class='width-50'>Origin</th>
+            <th class='width-50'>MoS</th>
+            <th class='width-100'>Receive Qty</th>
+            <th class='width-100'>Rate</th>
+            <th class='width-100'>FC Rate</th>
+            <th class='width-50'>Currency</th>
+            <th class='width-100'>RT Conv Rate</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let item of PurchaseHistory;let i=index">
+            <td class='width-300 left hoverlink' (click)="setReferenceModule('', item?.IndentorCode)">
+                <span>{{item?.IndentorName}}</span>
+                <br>
+                <span class="ml-3 font-size-10">S: {{item?.SupplierName}}</span>
+                <br>
+                <span class="ml-3 font-size-10">M: {{item?.LCManufacturerName}}</span>
+            </td>
+            
+            <td class='width-80'>{{item?.GRNDate | date: 'dd MMM yy'}}</td>
+            <td class='width-100'>{{item?.PackingInfo}}</td>
+            <td class='width-50'>{{item?.CountryOfOrigin}}</td>
+            <td class='width-50'>{{item?.ShipMode}}</td>
+            <td class='width-100 text-right'>{{item?.ReceiveQty | number:'1.0-4'}}</td>
+            <td class='width-100 text-right'>{{item?.Rate |  number:'1.0-4'}}</td>
+            <td class='width-100 text-right'>{{item?.FCRate |  number:'1.0-4'}}</td>
+            <td class='width-50'>{{item?.Currency}}</td>
+            <td class='width-100 text-right'>{{item?.RTConvRate | number:'1.0-4'}}</td>
+        </tr>
+    </tbody>
+</table>
+ </div>
+
+
+<!-- ADD TO CS -->
+<div *ngIf="QuotationSupplierDetails?.length > 0"  style="margin: 20px 0px; width:1030px">     
+    <input class="form-control form-control-sm mt-2 mb-2" type="text" name="" id="" placeholder="Enter your remarks here" [(ngModel)]="MaterialRemarks">
+    <button class="btn btn-sm btn-secondary" (click)="addMaterialToCS()">Finalize this Material</button>
+</div>
+
+
+
+
+<!-- // Selected Materials for New CS -->
+<div id="tblNewCS">
+
+<table *ngIf="NewComparativeStudy?.length > 0" class="searchable table table-left table-font-md table-bordered table-centered mt-5" style="width:auto">
+
+    <thead>
+        <tr class="v-middle">
+            <th colspan="10">Finalized Materials for New CS</th>
+        </tr>
+        <tr class="v-middle header-md">
+            <th class='width-30' (click)="removeFromCS(-1, 1)"><i class="fa fa-ban text-danger" style="font-size: 14px" aria-hidden="true"></i></th>
+            <th class='width-300'>Material</th>
+            <th class='width-300'>Indentor</th>
+            <th class='width-80'>Quantity</th>
+            <th class='width-90'>Rate</th>
+            <th class='width-50' title="Mode of Shipment">MoS</th>
+            <th class='width-90' title="Delivery Mode">Del. Mode</th>
+            <th class='width-80'>Currency</th>
+            <th class='width-80'>Req. Code</th>
+            <th class='width-80'>Material Remarks</th>
+        </tr>                
+    </thead>
+    
+    <tbody>
+        <ng-container *ngFor="let item of NewComparativeStudy; let i=index">
+            <tr class="v-middle">
+                <td class='width-30' (click)="removeFromCS(i, 0)">
+                    <i class="fa fa-ban text-danger" style="font-size: 14px" aria-hidden="true"></i>
+                </td>
+
+                <td class="width-300 text-left hoverlink" (click)="setReferenceModule('',item?.MaterialCode)">
+                    <!-- {{item?.MaterialName}} 
+                    <small *ngIf="item?.VersionNo" class="ml-2">| v. {{item?.VersionNo}}</small> 
+                    <small class="pull-right">{{item?.MaterialCode}}</small> -->
+                    <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                </td>
+
+                <td class="width-300 text-left hoverlink" (click)="setReferenceModule('',item?.IndentorCode)">
+                    <!-- {{item?.IndentorName}}
+                    <small class="pull-right">{{item?.IndentorCode}}</small> -->
+                    <span>{{item?.IndentorName}}</span>
+                    <br>
+                    <span class="ml-3 font-size-10">S: {{item?.SupplierName}}</span>
+                    <br>
+                    <span class="ml-3 font-size-10">M: {{item?.ManufacturerName}}</span>
+                </td>
+
+                <td class="width-80 text-right">{{item?.Quantity}}</td>
+
+                <td class="width-90" *ngIf="item.OfferedDeliveryMode == 'FOB'">{{item?.OfferedFOBRate}}</td>
+                <td class="width-90" *ngIf="item.OfferedDeliveryMode == 'CPT'">{{item?.OfferedCPTRate}}</td>
+                
+                <td class="width-50">{{item?.ModeOfShipment}}</td>
+                <td class="width-50">{{item?.OfferedDeliveryMode}}</td>
+
+                <td class="width-80">{{item?.CurrencyName}}</td>
+                <td class="width-80 link" (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>                   
+                <td class="width-80 left">{{item?.MaterialRemarks}}</td>                   
+            </tr>
+        </ng-container>
+    </tbody>
+
+</table>
+
+<div *ngIf="NewComparativeStudy?.length > 0"  style="margin: 20px 0px; width:auto">     
+    <input class="form-control form-control-sm mt-2 mb-2" type="text" name="" id="" placeholder="Enter your remarks here" [(ngModel)]="CSDetailsRemarks">
+</div>
+
+</div>
+
+
+
+
+</div>
+
+
+
+<div *ngIf="userPermission?.HasInsert || userPermission?.HasFullAccess" class="rightPanel-footer">
+    <button *ngIf="canCreate" class="btn btn-sm btn-success pull-left ml-2" (click)="saveComparativeStudy()">
+        <i class="fa fa-floppy-o" style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true"></i>
+        Create New CS
+    </button>
+</div>
+</div>
+
+<!-- End of Right panel CS DETAILS -->
+
+
+
+
+
+
+
+<!-- Right panel | CS Waiting For Review DETAILS -->
+
+<div *ngIf="CSWaitingReviewDetails?.length>0" class="rightPanel fullScreenTable" style="min-width:90%; max-width: 1300px;">
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="CSWaitingReviewDetails = [];" title="Close this panel"></i>
+    <strong class='title'>Comparative Study (Import) Review </strong>
+</div>
+
+
+<div class="rightPanel-content">
+
+    
+<!-- // Cancel CS  -->
+<div class="nonPrintContent" *ngIf="IsCancelCS" id="divCancelCS" style="width: 1000px; margin: 20px auto; border: 2px dashed rgba(255, 0, 0, .3);">    
+    <div style="margin: 20px">
+
+        <form class="form-horizontal">
+            <div class="form-group">
+                <label class="control-label">Reason to cancel</label>
+                <textarea class="form-control" rows="9" [(ngModel)]="cancelCSentry.Remarks" [ngModelOptions]="{standalone: true}"></textarea>
+            </div>
+        </form>
+
+        <div class="btn-group">
+            <button class="btn btn-sm btn-success" (click)="cancelCS()">Submit</button>
+            <button class="btn btn-sm btn-secondary" (click)="IsCancelCS = false; cancelCSentry.Remarks = ''">Close</button>
+        </div>
+
+    </div>
+
+</div>
+<!-- //  -->
+
+<!-- CS Details -->
+<div style="width:800px; margin:30px 20px;">
+
+<div class="hoverlink display-inline" (click)="setReferenceModule('',CSDetails[0]?.CSCode)">
+    <div class="width-100">CS Code</div>
+    <div> : <strong>{{CSDetails[0]?.CSCode}}</strong> <span class="ml-5">ID: {{CSDetails[0]?.ID}}</span> </div>
+    <!-- <span class="width-200">CS Code </span>  : <strong>{{CSDetails[0]?.CSCode}}</strong>  -->
+</div>
+
+<br>
+
+<div class="hoverlink display-inline" (click)="setReferenceModule('',CSWaitingReviewDetails[0]?.RequisitionCode)">
+    <div class="width-100">Requisition</div>
+    <div> : <strong>{{CSWaitingReviewDetails[0]?.RequisitionCode}}</strong> </div>
+    <!-- <span class="width-200">Requisition </span>  : <strong>{{CSWaitingReviewDetails[0]?.RequisitionCode}}</strong>  -->
+</div>
+
+<br>
+
+<div class="hoverlink display-inline" (click)="setReferenceModule('',CSWaitingReviewDetails[0]?.MaterialCode)">
+    <div class="width-100">Material</div>
+    <div> : <strong>{{CSWaitingReviewDetails[0]?.MaterialName}} <span *ngIf="CSWaitingReviewDetails[0]?.MaterialGrade">| Grade: {{CSWaitingReviewDetails[0]?.MaterialGrade}}</span> </strong> </div>
+    <!-- <span class="width-200">Material </span>  : <strong>{{CSWaitingReviewDetails[0]?.MaterialName}} <span *ngIf="CSWaitingReviewDetails[0]?.MaterialGrade">| Grade: {{CSWaitingReviewDetails[0]?.MaterialGrade}}</span> </strong>  -->
+</div>
+
+</div>
+<!--End of CS Details -->    
+
+
+<div style="width:800px; margin:30px 20px;">
+
+    <table class="searchable table table-left table-font-md table-bordered table-centered" style="width:auto; margin-top:25px;">
+    <thead>
+    <tr class="v-middle header-sm">
+        <th rowspan="2" class="width-30"></th>
+        <th rowspan="2" class='width-400'>Indentor</th>
+                
+        <th colspan="2" class="group">Invited</th>
+        <th colspan="11" class="group">Offered</th>
+
+        <th rowspan="2" class='width-100'>Updated On</th>
+    </tr>
+    <tr class="v-middle header-sm">
+
+        <th class='width-50'>MoS</th>
+        <th class='width-100 group'>Quantity</th>
+
+        <th class='width-90' title="Mode of Shipment">MoS</th>
+        <th class='width-90' title="Delivery Mode">Del. Mode</th>
+
+        <th class='width-90'>Currency</th>
+        <th class='width-100' title="Received Quantity">Quantity</th>
+        
+        
+        <th class='width-80' title="Received FOB Price">FOB Rate </th>
+        <th class='width-80' title="Received CPT Price">CPT Rate </th>
+        <th class='width-80' title="Currency Conversion Rate">CC Rate</th>
+        <th class='width-100'>FOB Amount (BDT)</th>
+        <th class='width-100'>CPT Amount (BDT)</th>
+        <th class='width-200'>Packaging Info</th>
+        <th class='width-200 group'>Remarks</th>
+    </tr>
+    </thead>
+    <tbody style="border-bottom-color:black;">
+
+        <ng-container *ngFor="let material of CSWaitingReviewDetails | sort: 'MaterialName'; let i=index">   
+        <ng-container *ngFor="let item of material.QuotationDetails; let i=index">
+
+            <tr class="v-middle">
+                <td class="width-30" (click)="selectCSWaitingReview(item)">
+                    <i *ngIf="item.IsSelected" class="fa fa-check text-success mt-1" style="font-size: 20px"></i>
+                </td>
+
+                <td class='width-400 left hoverlink' (click)="setReferenceModule('', item?.IndentorCode)">
+                    {{item?.IndentorName}}
+                    <span *ngIf="item?.IsLowestRate" class="info-text pull-right">Lowest</span>
+                    <br>
+                    <span class="ml-3 font-size-10">S: {{item?.SupplierName}}</span>
+                    <br>
+                    <span class="ml-3 font-size-10">M: {{item?.ManufacturerName}}</span>
+                </td>
+                
+                
+                <!-- INVITED -->
+                <td class='width-50'>{{item?.InvitedModeOfShipment}}</td>
+                <td class='width-100 group text-right'>{{item?.InvitedQuantity | number:'1.0-4'}}</td>
+                
+                <!-- OFFERED -->
+                <td *ngIf="!item.IsSelected" class='width-90'>{{item.OfferedModeOfShipment}}</td>
+                <td *ngIf="item.IsSelected" class='width-90'>
+                    <select style="font-size: 11px" id="mos" class="form-control form-control-sm" [(ngModel)]="item.OfferedModeOfShipment" #selectMoS (change)="item.OfferedModeOfShipment = selectMoS.value;">
+                        <option [value]="'Air'">Air</option>
+                        <option [value]="'Road'">Road</option>
+                        <option [value]="'Sea'">Sea</option>
+                    </select>
+                </td>
+                
+                <td *ngIf="!item.IsSelected" class='width-90'>{{item.OfferedDeliveryMode}}</td>            
+                <td *ngIf="item.IsSelected" class='width-90'>
+                    <select style="font-size: 11px" id="mod" class="form-control form-control-sm" [(ngModel)]="item.OfferedDeliveryMode" #selectMoD (change)="item.OfferedDeliveryMode = selectMoD.value;">
+                        <option [value]="'FOB'">FOB</option>
+                        <option [value]="'CPT'">CPT</option>
+                    </select>
+                </td>
+
+                <td *ngIf="!item.IsSelected" class='width-90'>{{item.OfferedCurrencyName}}</td>   
+                <td *ngIf="item.IsSelected" class='width-90'>
+                    <select style="font-size: 11px" id="sel1" class="form-control form-control-sm" [(ngModel)]="item.OfferedCurrencyID" #selectElem (change)="item.OfferedCurrencyID = selectElem.value; ChangeCSReviewCurrency(item)">
+                        <ng-container *ngFor="let currency of CurrencyList; let i=index">
+                            <option [value]="currency.ID">
+                                {{currency.CurrencyName}}
+                            </option>
+                        </ng-container>
+                    </select>
+                </td> 
+
+                <td *ngIf="!item.IsSelected" class='width-100 text-right'>{{item.OfferedQuantity | number:'1.0-4'}}</td>   
+                <td *ngIf="item.IsSelected" class='width-100' >
+                    <input class="form-control digitLarge text-right form-control-sm" type="number" [(ngModel)]="item.OfferedQuantity" (keyup)="calculateCSReviewAmount()">                                   
+                </td>
+
+                <td *ngIf="!item.IsSelected" class='width-80 text-right'>{{item.OfferedFOBRate | number:'1.0-4'}}</td>  
+                <td *ngIf="item.IsSelected" class='width-80'>
+                    <input class="form-control digitLarge text-right form-control-sm" type="number" [(ngModel)]="item.OfferedFOBRate" (keyup)="calculateCSReviewAmount()">
+                </td>
+
+                <td *ngIf="!item.IsSelected" class='width-80 text-right'>{{item.OfferedCPTRate | number:'1.0-4'}}</td>
+                <td *ngIf="item.IsSelected" class='width-80'>
+                    <input class="form-control digitLarge text-right form-control-sm" type="number" [(ngModel)]="item.OfferedCPTRate" (keyup)="calculateCSReviewAmount()">
+                </td>
+
+
+                <td class='width-70'>{{item?.CurrencyConversionRate}}</td>
+                <td class='width-100 text-right'>{{item?.FOBAmountInBDT | LeoxCurrency}}</td>
+                <td class='width-100 text-right'>{{item?.CPTAmountInBDT | LeoxCurrency}}</td>
+
+
+                <td *ngIf="!item.IsSelected" class='width-200 left'>{{item.PackagingInfo}}</td>
+                <td *ngIf="item.IsSelected" class='width-200'>
+                    <input class="form-control form-control-sm left" [(ngModel)]="item.PackagingInfo" >
+                </td>
+                <td *ngIf="!item.IsSelected" class='width-200 group left'>{{item.Remarks}}</td>
+                <td *ngIf="item.IsSelected" class='width-200 group'>
+                    <input class="form-control form-control-sm left" [(ngModel)]="item.Remarks" >
+                </td>
+                <td class='width-100'>{{item?.UpdatedOn | date: 'dd MMM yyyy' }}</td>
+            </tr>
+
+        </ng-container>
+        </ng-container>
+    </tbody>
+
+    </table>
+
+</div>
+
+
+<!-- Purchase History -->  
+<div *ngIf="purchaseHistory?.length == 0"  style="width:800px; margin:30px 20px;">
+    <NoDataFound [Message]="'No Purchase History Found'"></NoDataFound>
+</div>
+    
+<div *ngIf="purchaseHistory?.length > 0" style="width: 800px; margin:30px 20px;">
+    <table class="searchable table table-left table-font-md table-bordered table-centered">
+        <div class="rptDiv">
+
+        <thead>
+            <tr class="v-middle header-md">
+                <td colspan="5" class="upperText-md text-center">Purchase History</td>
+            </tr>
+            <tr class="header-sm">
+                <th class='width-100'>GRN Date</th>
+                <th class='width-100'>Quantity</th>
+                <th class='width-80'>Rate</th>
+                <th class='width-80'>FC Rate</th>
+                <th class='width-350'>Supplier Name</th>
+            </tr>
+        </thead>
+        </div>
+        <div class="rptDiv vh-3">
+        <tbody>
+            <tr *ngFor="let item of purchaseHistory;let i=index">
+
+                <td class='width-100 text-center'>{{item?.GRNDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 text-right'>{{item?.ReceiveQty | number:'1.0-4'}}</td>
+
+                <td class='width-80 text-right'>{{item?.Rate | number:'1.0-4'}}</td>
+                <td class='width-80 text-right'>{{item?.FCRate | number:'1.0-4'}}</td>
+
+                <td class='width-350 left link'  (click)="getSupplierProfile(item?.SupplierID)">{{item?.SupplierName}}</td>                   
+            </tr>
+        </tbody>
+        </div>
+    </table>
+</div>
+
+
+<!-- <div style="margin: 20px 0px; width:auto">     
+    <input class="form-control form-control-sm mt-2 mb-2" type="text" name="" id="" placeholder="Enter your remarks here" [(ngModel)]="CSReviewRemarks">
+</div> -->
+
+
+<!-- <div style="width:800px; margin:30px 20px;">
+    <span class="width-200">CS Remarks </span>  : <strong>{{CSDetails[0]?.Remarks}}</strong>     
+</div> -->
+
+<div style="width:800px; margin:30px 20px;">
+
+    <div class="info-text" *ngIf="!CSDetails[0]?.Remarks">
+        <div>CS Remarks has not been found</div>
+    </div>
+
+    <div class="display-inline" *ngIf="CSDetails[0]?.Remarks">
+        <div class="width-100"> CS Remarks </div>
+        <div> : <strong>{{CSDetails[0]?.Remarks}}</strong> </div>
+    </div>
+
+</div>
+
+
+
+<div style="width: 800px; margin:30px 20px;">
+    
+<label for="termsandconditions">Review Remarks:</label>
+<textarea style="margin-top: -7px" class="form-control form-control-sm" rows="3" id="csreviewremarks" placeholder="Enter your remarks here" [(ngModel)]="CSReviewRemarks"></textarea>
+
+</div>
+
+
+
+<!-- Remarks & Signature-->
+<div style="width:800px; margin:60px 20px;">
+
+<table class="printTable no-border">              
+<tr>
+    <td>_________________</td>
+    <!-- <td>_________________</td>
+    <td>_________________</td>
+    <td>_________________</td> -->
+</tr>
+<tr>
+    <td style="font-size: 12px">Prepared by</td>
+    <!-- <td style="font-size: 12px">SCM Reviewed by</td>
+    <td style="font-size: 12px">Accounts Reviewed by</td>
+    <td style="font-size: 12px">Approved by</td> -->
+</tr>
+<tr>
+    <td style="font-size: 12px"> {{CSDetails[0]?.CreatedBy | ShortName}}</td>
+    <!-- <td style="font-size: 12px">{{CSDetailsLocal?.ReviewedBy | ShortName}}</td>
+    <td style="font-size: 12px">{{CSDetailsLocal?.AccountsApproveBy | ShortName}}</td>
+    <td style="font-size: 12px">{{CSDetailsLocal?.ManagementApproveBy | ShortName}}</td> -->
+</tr>
+<tr>
+    <td style="font-size: 12px"> {{CSDetails[0]?.PreparedByDesignation}}</td>
+    <!-- <td style="font-size: 12px">Manager, SCM</td>
+    <td style="font-size: 12px">Assistant Manager, Accounts</td>
+    <td style="font-size: 12px">Managing Director</td> -->
+</tr>
+<tr>
+    <td style="font-size: 11px">{{CSDetails[0]?.CreatedOn | date:'dd MMM, yyyy'}}</td>
+    <!-- <td style="font-size: 11px">{{CSDetailsLocal?.ReviewedOn | date:'dd MMM, yyyy'}}</td>
+    <td style="font-size: 11px">{{CSDetailsLocal?.AccountsApprovedOn | date:'dd MMM, yyyy'}}</td>
+    <td style="font-size: 11px">{{CSDetailsLocal?.ManagementApprovedOn | date:'dd MMM, yyyy'}}</td> -->
+</tr>
+</table>
+
+</div>
+<!--End of Remarks & Signature-->
+
+
+
+</div>
+
+
+
+<div *ngIf="userPermission?.HasFullAccess" class="rightPanel-footer">
+<div class="btn-group pull-left">
+    <button class="btn btn-sm btn-success ml-4" (click)="saveReviewCSDetails()">
+        <i class="fa fa-floppy-o" style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true"></i>
+        Review CS
+    </button>
+    <button class="btn btn-sm btn-danger ml-2" (click)="openCancelCSPanel(); IsCancelCS = true;">Cancel CS</button>
+</div>
+</div>
+
+</div>
+<!-- End of Right panel CS Waiting For Review DETAILS -->
+
+
+
+
+
+<!-- Right panel | Internal Approval Indentor Material Details -->
+<div *ngIf="SelectedIAIndentorMaterial" class="rightPanel fullScreenTable" style="min-width:85%; max-width: 1300px; overflow: auto;">
+
+<div class="rightPanel-head" style="text-align: center">
+<i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="SelectedIAIndentorMaterial = null" title="Close this panel"></i>
+<strong class='title'>PROFORMA INVOICE INVITATION</strong>
+</div>
+
+<div class="rightPanel-content">
+
+    <div style="width:800px;">
+        <table class="table printTable table-sm table-centered noBorder">
+            <tr>
+                <td class="width-100 text-left">Material</td>
+                <td class="pl-3 text-left">: {{SelectedIAIndentorMaterial?.MaterialName}}</td>
+            </tr>
+            <tr>
+                <td class="text-left">Indentor</td>
+                <td class="pl-3 text-left">: {{SelectedIAIndentorMaterial?.IndentorName}}</td>
+            </tr>
+            <tr>
+                <td class="text-left">Quantity</td>
+                <td class="pl-3 text-left">: {{SelectedIAIndentorMaterial?.Quantity}} &nbsp; {{SelectedIAIndentorMaterial?.UOM}}</td>
+            </tr>
+            <tr>
+                <td class="text-left">Rate</td>
+                <td class="pl-3 text-left">: {{SelectedIAIndentorMaterial?.Rate}}</td>
+            </tr>
+            <tr>
+                <td class="text-left">Currency</td>
+                <td class="pl-3 text-left">: {{SelectedIAIndentorMaterial?.CurrencyName}}</td>
+            </tr>
+            <tr>
+                <td class="text-left">CS</td>
+                <td class="pl-3 text-left">: {{SelectedIAIndentorMaterial?.CSCode}}</td>
+            </tr>
+            <tr>
+                <td class="text-left">Requisition</td>
+                <td class="pl-3 text-left" (click)="setReferenceModule('',SelectedIAIndentorMaterial?.RequisitionCode)">: {{SelectedIAIndentorMaterial?.RequisitionCode}}</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+
+
+<div *ngIf="userPermission?.HasFullAccess" class="rightPanel-footer">
+    <button *ngIf="canCreate" class="btn btn-sm btn-success pull-left ml-4" (click)="saveProformaInvoiceInvitation()">Invite Proforma Invoice</button>
+</div>
+
+
+</div>
+<!-- END of Internal Approval Indentor Material Details -->
+
+
+
+
+
+
+<!-- Proforma Invoice Entry -->
+<div *ngIf="PIMaterialList?.length > 0" class="rightPanel fullScreenTable" style="min-width:85%; max-width: 1300px; overflow: auto;">
+
+<div class="rightPanel-head" style="text-align: center">
+<i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="PIMaterialList = []" title="Close this panel"></i>
+<strong class='title'>PROFORMA INVOICE ENTRY</strong>
+</div>
+
+<div class="rightPanel-content">
+
+<div style="margin-left: 30px">    
+
+
+<!-- // PI, HS, Date Input -->
+<div style="width:1000px;">
+    <table class="table printTable table-sm table-font-md table-centered noBorder">
+        <tr class="v-middle" style="border-top: hidden">
+            <td class="width-60 text-left">PI No:</td>
+            <td class="width-150 text-left">
+                <input type="text" class="form-control form-control-sm" [(ngModel)]="SelectedPI.PINumber">
+            </td>
+            
+            <td class="width-70 text-right">PI Date:</td>
+            <td class="width-130 text-left">
+                <!-- <input type="date" class="form-control form-control-sm dateInput" [(ngModel)]="SelectedPI.PIDate" style="font-size: 12px"> -->
+                <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="SelectedPI.PIDate">
+            </td>
+        
+            <td class="width-80 text-right">Revise No:</td>
+            <td class="width-100 text-left">
+                <input type="number" class="form-control form-control-sm" [(ngModel)]="SelectedPI.ReviseNumber" style="height: 30px">
+            </td>
+            
+            <td class="width-90 text-right">Revised On:</td>
+            <td class="width-130 text-left">
+                <!-- <input type="date" class="form-control form-control-sm dateInput" [(ngModel)]="SelectedPI.RevisedDate" style="font-size: 12px"> -->
+                <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="SelectedPI.RevisedDate">
+            </td>
+        </tr>              
+    </table>
+</div>
+
+
+<!-- // Raw Material -->
+<div style="width:1000px; margin-top: 20px">
+    <table class="table printTable table-sm table-font-md table-centered table-bordered">
+        <div class="rptDiv">
+        <thead>
+            <tr class="v-middle">
+                <th colspan="9" class="text-center">Pharmaceutical Raw Material</th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class="width-200 text-center">Material</th>
+                <th class="width-100 text-center">HS Code</th>
+                <th class="width-90 text-center">Currency</th>
+                <th class="width-90 text-center" title="Mode Of Shipment">MoS</th>
+                <th class="width-120 text-center">Quantity</th>
+                <th class="width-60 text-center">UOM</th>
+                <th class="width-100 text-center">Unit Price</th>
+                <th class="width-100 text-center">Total Price</th>
+                <th class="width-120 text-center">Total Price (BDT)</th>
+            </tr>
+        </thead>
+        </div>
+        <div class="rptDiv vh-3">
+        <tbody>
+            <tr class="v-middle" *ngFor="let item of PIMaterialList">
+                <td class="width-200 text-left" (click)="setReferenceModule('', item?.MaterialCode)">
+                    <!-- {{item?.MaterialName}} -->
+                    <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                </td>
+                <td class="width-100 text-left"> 
+                    <input type="text" class="form-control form-control-sm width-90 text-right" [(ngModel)]="item.HSCode">
+                </td>
+                <td class="width-90 text-center">
+                    <select style="font-size: 11px" class="form-control form-control-sm" [(ngModel)]="item.CurrencyID" #currency (change)="item.CurrencyID = currency.value; ChangePIReceiveCurrency(item)">
+                        <ng-container *ngFor="let currency of CurrencyList; let i=index">
+                            <option [value]="currency.ID">{{currency.CurrencyName}}</option>
+                        </ng-container>
+                    </select>
+                </td>
+                <td class='width-90 text-center'>
+                    <select style="font-size: 11px" id="mos" class="form-control form-control-sm" [(ngModel)]="item.ModeOfShipment" #selectMoS (change)="item.ModeOfShipment = selectMoS.value;">
+                        <option [value]="'Air'">Air</option>
+                        <option [value]="'Road'">Road</option>
+                        <option [value]="'Sea'">Sea</option>
+                    </select>
+                </td> 
+                <td class="width-120 text-center">
+                    <input type="number" class="form-control form-control-sm width-90 text-right" [(ngModel)]="item.Quantity" (keyup)="calculatePIReceiveTotalAmount(item)">
+                </td>
+                <td class="width-60 text-center">{{item?.UOM}}</td>
+                <td class="width-100 text-center">
+                    <input type="number" class="form-control form-control-sm width-80 text-right" [(ngModel)]="item.Rate" (keyup)="calculatePIReceiveTotalAmount(item)">
+                </td>
+                <td class="width-100 text-left">{{item?.TotalAmount | number:'1.0-2'}}</td>
+                <td class="width-120 text-left">{{item?.TotalAmountInBDT | number:'1.0-2'}}</td>
+            </tr>
+        </tbody>
+        </div>
+    </table>
+</div>
+
+
+<!-- // Credit Terms Input -->
+<div style="width:1000px; margin-top: 40px">
+    <table class="table printTable table-sm table-font-md table-centered table-no-border">
+        <tr>
+            <th colspan="2" class="text-center font-weight-bold">Credit Terms for LC Payment</th>
+        </tr>
+        <tr>
+            <td class="width-200 text-left">Bank of Supplier</td>
+            <td class="pl-3 text-left">
+                <div class="form-inline">
+                    <select class="form-control form-control-sm" style="width: 750px" [(ngModel)]="SelectedPI.BankOfSeller" #bank (change)="SelectedPI.BankOfSeller = bank.value;">
+                        <option *ngFor="let item of BankOfSellerList" [value]="item.BankCode"> {{item.BankName}} </option>                                      
+                    </select>
+                    <i style="margin-left: 20px" class="fa fa-plus font-size-16 text-success" (click)="generateNewBankOfSellerEntryForm()"></i>
+                </div>
+            </td>
+        </tr>                   
+        <tr>
+            <td class="width-200 text-left">Beneficiary</td>
+            <td class="pl-3 text-left">{{SelectedPI.Beneficiary}}</td>
+        </tr>                   
+        <tr>
+            <td class="width-200 text-left">Manufacturer</td>
+            <td class="pl-3 text-left">{{SelectedPI.ManufacturerName}}</td>
+        </tr>                   
+        <tr>
+            <td class="width-200 text-left">Supplier</td>
+            <td class="pl-3 text-left">{{SelectedPI.SupplierName}}</td>
+        </tr>                   
+        <tr>
+            <td class="width-200 text-left">Origin of Goods</td>
+            <td class="pl-3 text-left">
+                <div class="form-inline">
+                    <select class="form-control form-control-sm width-250" [(ngModel)]="SelectedPI.OriginOfGoods" #origin (change)="SelectedPI.OriginOfGoods = origin.value;">
+                        <option [value]="''"></option>
+                        <option *ngFor="let item of PICreditTermList.OriginOfGoods" [value]="item.OriginOfGoods"> {{item.OriginOfGoods}} </option>                                      
+                    </select>
+
+                    <input type="text" class="form-control form-control-sm width-500 ml-2" [(ngModel)]="SelectedPI.OriginOfGoods" placeholder="Origin Of Goods">
+                </div>
+            </td>
+        </tr>                   
+        <tr>
+            <td class="width-200 text-left">Packing</td>
+            <td class="pl-3 text-left">
+                <div class="form-inline">
+                    <select class="form-control form-control-sm width-250" [(ngModel)]="SelectedPI.PackingInfo" #packing (change)="SelectedPI.PackingInfo = packing.value;">
+                        <option [value]="''"></option>
+                        <option *ngFor="let item of PICreditTermList.PackingInfo" [value]="item.PackingInfo"> {{item.PackingInfo}} </option>                     
+                    </select>
+
+                    <input type="text" class="form-control form-control-sm width-500 ml-2" [(ngModel)]="SelectedPI.PackingInfo" placeholder="Packing Info">
+                </div>
+            </td>
+        </tr>                   
+        <tr>
+            <td class="width-200 text-left">Trans Shipment</td>
+            <td class="pl-3 text-left">
+                <div class="form-inline">
+                    <select class="form-control form-control-sm width-250" [(ngModel)]="SelectedPI.TransShipment" #transShipment (change)="SelectedPI.TransShipment = transShipment.value;">
+                        <option [value]="''"></option>
+                        <option *ngFor="let item of PICreditTermList.TransShipment" [value]="item.TransShipment"> {{item.TransShipment}} </option>                    
+                    </select>
+
+                    <input type="text" class="form-control form-control-sm width-500 ml-2" [(ngModel)]="SelectedPI.TransShipment" placeholder="Trans Shipment">
+                </div>
+            </td>
+        </tr>                   
+        <tr>
+            <td class="width-200 text-left">Partial Shipment</td>
+            <td class="pl-3 text-left">
+                <div class="form-inline">
+                    <select class="form-control form-control-sm width-250" [(ngModel)]="SelectedPI.PartShipment" #partShipment (change)="SelectedPI.PartShipment = partShipment.value;">
+                        <option [value]="''"></option>
+                        <option *ngFor="let item of PICreditTermList.PartShipment" [value]="item.PartShipment"> {{item.PartShipment}} </option>                    
+                    </select>
+
+                    <input type="text" class="form-control form-control-sm width-500 ml-2" [(ngModel)]="SelectedPI.PartShipment" placeholder="Part Shipment">
+                </div>
+            </td>
+        </tr>                   
+        <tr>
+            <td class="width-200 text-left">Shelf Life</td>
+            <td class="pl-3 text-left">
+                <div class="form-inline">
+                    <select class="form-control form-control-sm width-250" [(ngModel)]="SelectedPI.ShelfLife" #shelflife (change)="SelectedPI.ShelfLife = shelflife.value;">
+                        <option [value]="''"></option>
+                        <option *ngFor="let item of PICreditTermList.ShelfLife" [value]="item.ShelfLife"> {{item.ShelfLife}} </option>                    
+                    </select>
+
+                    <input type="text" class="form-control form-control-sm width-500 ml-2" [(ngModel)]="SelectedPI.ShelfLife" placeholder="Shelf Life">
+                </div>
+            </td>
+        </tr>                   
+        <tr>
+            <td class="width-200 text-left">Documents for Exporter</td>
+            <td class="pl-3 text-left">
+                <div class="form-inline">
+                    <select class="form-control form-control-sm width-250" [(ngModel)]="SelectedPI.DocumentsForExporter" #document (change)="SelectedPI.DocumentsForExporter = document.value;">
+                        <option [value]="''"></option>
+                        <option *ngFor="let item of PICreditTermList.DocumentsForExporter" [value]="item.DocumentsForExporter"> {{item.DocumentsForExporter}} </option>                    
+                    </select>
+
+                    <input type="text" class="form-control form-control-sm width-500 ml-2" [(ngModel)]="SelectedPI.DocumentsForExporter" placeholder="Documents For Exporter">
+                </div>
+            </td>
+        </tr>                   
+        <tr>
+            <td class="width-200 text-left">Payment</td>
+            <td class="pl-3 text-left">
+                <div class="form-inline">
+                    <select class="form-control form-control-sm width-250" [(ngModel)]="SelectedPI.Payment" #payment (change)="SelectedPI.Payment = payment.value;">
+                        <option [value]="''"></option>
+                        <option *ngFor="let item of PICreditTermList.Payment" [value]="item.Payment"> {{item.Payment}} </option>                    
+                    </select>
+
+                    <input type="text" class="form-control form-control-sm width-500 ml-2" [(ngModel)]="SelectedPI.Payment" placeholder="Payment">
+                </div>
+            </td>
+        </tr>                   
+        <tr>
+            <td class="width-200 text-left">Delivery</td>
+            <td class="pl-3 text-left">
+                <div class="form-inline">
+                    <select class="form-control form-control-sm width-250" [(ngModel)]="SelectedPI.Delivery" #delivery (change)="SelectedPI.Delivery = delivery.value;">
+                        <option [value]="''"></option>
+                        <option *ngFor="let item of PICreditTermList.Delivery" [value]="item.Delivery"> {{item.Delivery}} </option>                    
+                    </select>
+
+                    <input type="text" class="form-control form-control-sm width-500 ml-2" [(ngModel)]="SelectedPI.Delivery" placeholder="Delivery">
+                </div>
+            </td>
+        </tr>                   
+        <tr>
+            <td class="width-200 text-left">Port Of Shipment</td>
+            <td class="pl-3 text-left">
+                <div class="form-inline">
+                    <select class="form-control form-control-sm width-250" [(ngModel)]="SelectedPI.PortOfShipment" #PortOfShipment (change)="SelectedPI.PortOfShipment = PortOfShipment.value;">
+                        <option [value]="''"></option>
+                        <option *ngFor="let item of PICreditTermList.PortOfShipment" [value]="item.PortOfShipment"> {{item.PortOfShipment}} </option>                    
+                    </select>
+
+                    <input type="text" class="form-control form-control-sm width-500 ml-2" [(ngModel)]="SelectedPI.PortOfShipment" placeholder="PortOfShipment">
+                </div>
+            </td>
+        </tr>                   
+        <tr>
+            <td class="width-200 text-left">Delivery Term</td>
+            <td class="pl-3 text-left">
+                <div class="form-inline">
+                    <select class="form-control form-control-sm width-250" [(ngModel)]="SelectedPI.DeliveryTerm" #DeliveryTerm (change)="SelectedPI.DeliveryTerm = DeliveryTerm.value;">
+                        <option [value]="''"></option>
+                        <option *ngFor="let item of PICreditTermList.DeliveryTerm" [value]="item.DeliveryTerm"> {{item.DeliveryTerm}} </option>                    
+                    </select>
+
+                    <input type="text" class="form-control form-control-sm width-500 ml-2" [(ngModel)]="SelectedPI.DeliveryTerm" placeholder="DeliveryTerm">
+                </div>
+            </td>
+        </tr>                   
+                          
+    </table>
+</div>
+
+
+</div>
+
+</div>
+
+<div *ngIf="userPermission?.HasFullAccess" class="rightPanel-footer">
+    <button class="btn btn-sm btn-success pull-left ml-4" (click)="savePIEntry()">Save Proforma Invoice</button>
+</div>
+
+
+</div>
+<!-- END of Proforma Invoice Material Details -->
+
+
+
+
+
+<!-- right panel | Add New Bank -->
+<div *ngIf="NewBankOfSellerEntry.IsNewBank" class="rightPanel fullScreenTable" style="min-width:600px; max-width:650px; overflow: auto !important;" >
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" title="Close this panel" (click)="NewBankOfSellerEntry.IsNewBank = false"></i>
+        <strong>Add New Bank</strong>                              
+    </div>
+        
+    
+<div class="rightPanel-content">
+
+    <div style="width: 600px;margin: 18px auto;">
+
+        <table class="table printTable table-sm table-font-md table-centered noBorder">
+
+            
+            <tr class="v-middle">
+                <td class="left width-120">Bank Name</td>
+                <td class="pl-4 left">
+                    <input type="text" class="form-control form-control-sm text-left width-400" [(ngModel)]="NewBankOfSellerEntry.BankName">
+                </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td class="left width-120">Short Name</td>
+                <td class="pl-4 left">
+                    <input type="text" class="form-control form-control-sm text-left width-400" [(ngModel)]="NewBankOfSellerEntry.ShortName">
+                </td>
+            </tr>
+            <tr class="v-middle">
+                <td class="left width-120">Swift Code</td>
+                <td class="pl-4 left">
+                    <input type="text" class="form-control form-control-sm text-left width-400" [(ngModel)]="NewBankOfSellerEntry.SwiftCode">
+                </td>
+            </tr>
+            <tr class="v-middle">
+                <td class="left width-120">Branch</td>
+                <td class="pl-4 left">
+                    <input type="text" class="form-control form-control-sm text-left width-400" [(ngModel)]="NewBankOfSellerEntry.Branch">
+                </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td class="left">Address</td>
+                <td class="pl-4 left">
+                    <textarea type="text" class="form-control form-control-sm text-left width-400" rows="4" [(ngModel)]="NewBankOfSellerEntry.Address"></textarea>
+                </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td class="left">Country</td>
+                <td class="pl-4 left">
+                    <select  class="form-control form-control-sm font-size-12 width-400"  [(ngModel)]="NewBankOfSellerEntry.Country">
+                        <option *ngFor="let country of CountryList.countries | sort: 'name'" [ngValue]="country.name">{{country?.name}}</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td class="left">Email</td>
+                <td class="pl-4 left">
+                    <input type="text" class="form-control form-control-sm text-left width-400" [(ngModel)]="NewBankOfSellerEntry.Email">
+                </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td class="left">Website</td>
+                <td class="pl-4 left">
+                    <input type="text" class="form-control form-control-sm text-left width-400" [(ngModel)]="NewBankOfSellerEntry.Website">
+                </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td class="left">Remarks</td>
+                <td class="pl-4 left">
+                    <textarea type="text" class="form-control form-control-sm text-left width-400" rows="4" [(ngModel)]="NewBankOfSellerEntry.Remarks"></textarea>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+
+</div>
+
+
+<div *ngIf="userPermission?.HasInsert || userPermission?.HasFullAccess" class="rightPanel-footer">
+    <button class="btn btn-sm btn-success pull-left ml-4" (click)="saveBankOfSupplier()">  <i class="fa fa-floppy-o" aria-hidden="true"></i> Save</button>
+</div>
+        
+</div>

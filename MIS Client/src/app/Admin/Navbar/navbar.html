@@ -1,0 +1,476 @@
+<nav class="navbar navbar-expand-md navbar-dark fixed-top ">
+
+  <div class="menuOpener" style="max-width:30px;font-size: 18px!important;">
+      MENU
+  </div>
+
+  <a class="navbar-brand appSwitcher" href="#" style="margin-left:-10px;font-size: 18px!important;" onclick = "return false;" >
+    <i class="fa fa-exchange" aria-hidden="true" (click)="switchToApp('ERP')"></i>
+    <span class="ml-3" (click)="navToDashboard()" >{{AppName}}</span> 
+  </a>
+
+
+
+  <button class="navbar-toggler hidden-sm" type="button" data-toggle="collapse" data-target="#divNavbar" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  
+
+  <!-- MENU ICONS -->
+  
+  <div class="collapse navbar-collapse" id="divNavbar">
+    <ul class="navbar-nav ml-auto">
+      
+      <li style="margin: auto 4px">
+          <button id="openModal" #openModal [hidden]="true" data-toggle="modal" data-target="#modal-Celebrate"></button>      
+      </li>
+      
+
+      <li style="margin: auto 4px">
+        <i class='hover-link fa fa-cog' style="color:#eee; cursor: pointer; font-size: 19px;"  data-toggle="modal" data-target="#divAppMenu" (click)="getMenu()"></i>
+      </li>
+      
+      <li style="margin: auto 4px">
+        <i class="hover-link fa fa-phone-square" style="color:#eee; cursor: pointer; font-size:19px;"  data-toggle="modal" data-target="#divPhoneList" (click)="getPhoneBook()"></i>
+      </li>
+            
+      <!-- Bell -->
+      <li style="margin: auto 4px">
+        <div class="btn-group">
+          <div style="position: relative; border:none !important; background: transparent" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <i [style.opacity]="totalNewMenu > 0 ? '.7' : '.3'"  class="fa fa-bell" aria-hidden="true" style="font-size:18px; color:#eee; cursor: pointer;"></i>
+              <span *ngIf="totalNewMenu > 0" 
+                style="position: absolute;
+                  font-size: 11px; 
+                  background: rgb(255, 0, 0, .9);
+                  padding: 1px 0px 0px;
+                  z-index: 1;
+                  text-align: center;
+                  height: 18px;
+                  width: 18px;
+                  color: #fff;
+                  margin: -4px 0px 0px -10px;
+                  border-radius: 180px;
+                  opacity: .8;" >{{totalNewMenu}}</span>                
+          </div>
+          <div class="dropdown-menu" style="margin: 5px -70px; width: 240px; font-size: 12px;">            
+              <ng-container *ngFor="let new of newMenus; let i = index">                    
+                <!-- <span class="dropdown-item nav-link link" (click)="navTo(new?.Route)"> <span style="background: white; color: black; font-size: 12px"> {{new.MenuName}} </span> </span> -->
+                <a onclick="return false;" class="dropdown-item nav-link"  href="#" (click)="navTo(new?.Route)"> <span style="background: white; color: black; font-size: 12px"> {{new.MenuName}} </span> </a>
+                <div *ngIf="i < (newMenus?.length - 1)" class="dropdown-divider"></div>
+              </ng-container>
+          </div>
+        </div>
+      </li> 
+
+      <!-- Profile -->
+      <li style="margin: auto 0px" class="nav-item active">
+        <div class="btn-group" style="height: 35px">
+          <button type="button" class="btn btn-sm dropdown-toggle" style="border:none !important; background: transparent" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <img style="font-size:26px;vertical-align:middle;height:32px;width:32px;border-radius: 180px;margin-top:-3px;" aria-hidden="true" src="https://www.lplmis.com/lplmis/attachment/profileimage/{{user?.profileimagename}}" />  <span style="color: white;"> {{loggedUserName | uppercase}} </span> 
+          </button>
+          <div class="dropdown-menu" style="margin: 0px -10px; width: 120px; font-size: 12px;">
+            <a onclick="return false;" class="dropdown-item nav-link"  href="#" [routerLink]="['/user/details']" > <span style="background: white; color: black; font-size: 12px"> Profile </span> </a>
+            <div class="dropdown-divider"></div>
+            <a onclick="return false;" class="dropdown-item nav-link"  href="#" (click)="switchToApp('ERP')" > <span style="background: white; color: black; font-size: 12px"> ERP </span> </a>
+            <div class="dropdown-divider"></div>
+            <a onclick="return false;" class="dropdown-item nav-link"  href="#" (click)="switchToApp('MIS')" > <span style="background: white; color: black; font-size: 12px"> MIS </span> </a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item nav-link" href="#" (click)="logout()"><i style="background: white; color: black;" class="fa fa-sign-out" aria-hidden="true"></i> <span style="background: white; color: black; font-size: 12px"> Logout </span> </a>
+          </div>
+        </div>
+      </li>     
+    </ul>
+  </div>
+
+
+  <!-- QUICK MENU -->
+  <div *ngIf="favMenus" class="favoriteMenu" style="width:50%;left:150px; margin-left:0%;">
+    <ul class="navbar-nav ml-auto">
+      <li *ngFor="let menu of favMenus" class="nav-item" (click)="navTo(menu?.Route)"><a class="nav-link" style="font-size: 11px;">{{getShortForm(menu?.MenuName)}} </a></li>         
+    </ul>
+  </div>
+
+  <div *ngIf="isItLogIn" (click)="logout()" style="position: fixed;top: 0px;right:340px; width:60px; text-align: center;font-size: 18px;cursor: pointer;background-color:#ED7539;padding:4px 4px 5px;" title="Click to log out">
+    IT
+  </div>
+
+</nav>
+
+
+
+<!-- Menu List Popup Open -->
+<div id='divAppMenu' class='modal fade' role='dialog'>
+<div class='modal-dialog' style="max-width:440px;">
+<div class='modal-content'>
+      
+  
+  
+  <div class='modal-header'>   
+      <h6 class='title'>Favorite Menu</h6>      
+  </div>
+      
+  <div class='modal-body'>
+  
+  
+  <div  style="max-height:600px;overflow:auto;">
+  
+        <ul class="list-group list-sm">
+        <ng-container *ngFor="let menu of allMenu; let i=index">
+
+            <li class="list-group-item" [class.active]="menu.IsSelected == true" [class.active]="isExistingMenu(menu.MenuName)" (click)="setAppMenu(i)" title="menu Name"> 
+              <span style="float: left;">{{menu?.MenuName}}</span>
+            </li>
+
+        </ng-container>
+
+    </ul>
+  
+  </div>
+  
+  <div style="margin-top:25px;">
+      <button *ngIf="save" type='button' class='btn btn-secondary mr-2' (click)="clearSelectedMenu()">Clear</button>
+      <button *ngIf="save" type='button' class='btn btn-success mr-2' (click)="saveAppMenu()">Save</button>
+      <button  id='btnCloseModal' type='button' class='btn btn-dark' data-dismiss='modal'>Close</button>
+  </div>
+  
+  </div>
+  
+  
+</div>
+</div>
+</div>
+<!-- END of Menu list -->
+
+
+
+
+
+<!-- Phone List Popup Open -->
+<div id='divPhoneList' class='modal fade' role='dialog'>
+  <div class='modal-dialog' style="max-width:380px;">
+  <div class='modal-content'>
+        
+    
+    
+    <div class='modal-header' style="padding:3px 10px;text-align: center">   
+        <i class="fa fa-times-circle fa-close" style="font-size: 22px;cursor: pointer;" aria-hidden="true" data-dismiss='modal' title="Close this panel"></i>
+        <h6 class='title ml-5'>Phonebook</h6>      
+    </div>
+        
+    <div class='modal-body'>
+    
+        <div class="info-text">For (Corporate Internet Package) dial  *121*3010SN</div>
+    
+    <div>
+    
+        <div class="input-group" style="width:90%;border:2px solid #eeeeee; margin: 5px auto;">
+            <input class="form-control" type="text" placeholder="Type and click search" (keydown)="searchEmployeeOnEnter($event)"  [(ngModel)]="searchText"  id="txtTopSearch">
+            <div class="input-group-prepend " style="cursor: pointer;" (click)="searchEmployee()">
+                <div class="input-group-text" ><span class="fa fa-search"></span> </div>
+            </div>
+        </div>
+
+
+    
+    </div>
+
+    <div  class="input-group input-group-sm mt-2">
+      <div class="btn-group" role="group" style="text-align: center">
+        <button type="button" class="btn btn-secondary btn-sm" (click)="setSearch('ZSM')">ZSM</button>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="setSearch('RSM')">RSM</button>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="setSearch('ASM')">ASM</button>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="setSearch('sales')">Sales</button>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="setSearch('Information Technology')">IT</button>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="setSearch('DIC')">DIC</button>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="setSearch('Head Office')">HO</button>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="setSearch('pmd')">PMD</button>
+        </div>
+    </div>
+
+    <div style="width:150px; margin:15px auto; padding:5px auto;">
+      Show Photo
+      <label class="switch">
+        <input type="checkbox" class="success">
+        <span class="slider round"  (click)="setPhoto()"></span>
+      </label>
+    </div>
+
+
+  <div style="max-height: 70vh;overflow: auto" class="mt-2">
+
+
+     
+
+    <table class="table table-hover table-font-md table-striped mt-3 searchable" style="width:98%;margin:5px auto;">
+        <tbody>
+
+          <ng-container *ngIf="!showPhotos">
+
+            <tr class="v-middle" *ngFor="let user of employees;let i=index">
+                <td *ngIf="user?.Mobile" class="width-250">
+                  <div class="clearfix">
+                    <div class="pull-left" style="width:10%;">
+                        <a class="pull-left" href="tel:+{{user?.Mobile}}"><i *ngIf="user?.Mobile" class="fa fa-phone-square" style="font-size:32px;color:#28A745;" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="pull-left" style="width:85%;margin-left: 10px">
+                        {{user?.EmployeeName}} <small class="pull-right less-important">{{user?.EmployeeID}}</small> <br>
+                        <small class="less-important">{{user?.Designation}}, {{user?.Mobile}}</small> <small class="less-important pull-right">{{user?.Location}}</small> <br>
+                        <small class="less-important">{{user?.Email}}</small>                          
+                    </div>
+                  </div>
+                </td>
+            </tr>
+
+          </ng-container>  
+
+          <ng-container *ngIf="showPhotos">
+
+            <tr class="v-middle" *ngFor="let user of employees;let i=index">
+                <td *ngIf="user?.Mobile" class="width-250">
+                  <div class="clearfix">
+                    <!-- Photo -->
+                    <div class="pull-left profile" style="width:15%;">
+                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{user?.ProfileImagename}}" alt="">
+                    </div>
+                    <!-- Content -->
+                    <div class="pull-left" style="width:70%;margin-left: 10px">
+                        {{user?.EmployeeName}} <small class="pull-right less-important">{{user?.EmployeeID}}</small> <br>
+                        <small class="less-important">{{user?.Designation}}, {{user?.Mobile}}</small> <br>
+                        <small class="less-important">{{user?.Email}}</small> 
+                    </div>
+                    <!-- Dial image -->
+                    <div class="pull-left" style="width:10%;">
+                        <a class="pull-left" href="tel:+{{user?.Mobile}}"><i *ngIf="user?.Mobile" class="fa fa-phone-square" style="font-size:32px;color:#28A745;" aria-hidden="true"></i></a>
+                    </div>
+                  </div>
+                </td>
+            </tr>
+          </ng-container>  
+
+        </tbody>
+
+    </table>
+  </div>
+
+    <!-- <div style="margin-top:25px;">
+        <button *ngIf="save" type='button' class='btn btn-success' (click)="saveAppMenu()">Save</button>
+        <button  id='btnCloseModal' type='button' class='btn btn-dark' data-dismiss='modal'>Close</button>
+    </div> -->
+    
+    </div>
+    
+    
+  </div>
+  </div>
+  </div>
+  <!-- END of Menu list -->
+
+
+
+
+
+
+  <!-- SEND SMS -->
+  <i id="sendSMSCaller" class="fa fa-phone-square pull-left" style="display: none;" data-toggle="modal" data-target="#divSendSMS"></i>
+
+  <div id='divSendSMS' class='modal fade' role='dialog'>
+  <div class='modal-dialog' style="max-width:420px;">
+  <div class='modal-content'>
+          
+  
+      
+  <div class='modal-header' style="padding:3px 10px;">   
+      <i id="closeSMS" class="fa fa-times-circle fa-close" style="font-size: 22px;cursor: pointer;" aria-hidden="true" data-dismiss='modal' title="Close this panel"></i>
+      <h6 class='title'>Send SMS</h6>      
+  </div>
+      
+  <div class='modal-body'>
+
+    <input id="lblEmployeeID" type="hidden" name="">
+    <button id="btnLoadShortDetails" style="display: none" (click)="getEmployeeShortDetails()"></button>
+
+      
+   
+<div class="row">
+    <div class="col-md-3 text-center" style="display: bloack;">
+            <img style="font-size:26px;vertical-align:middle;height:90px;width:90px;border-radius: 180px;margin-top:0px" aria-hidden="true" src="https://www.lplmis.com/lplmis/attachment/profileimage/{{userShortDetails?.ProfileImageName}}" />
+        </div>
+    <div class="col-md-9">
+        
+
+        <!-- EMPLOYEE FORM -->
+        <form *ngIf="userShortDetails" class="form-horizontal" style="margin-left: 10px">
+
+         
+             <strong> {{userShortDetails?.EmployeeName}}</strong><br>
+              {{userShortDetails?.Designation}} <br>
+              {{userShortDetails?.Mobile}}
+              {{userShortDetails?.Email}}
+
+        </form>
+    </div>
+</div>
+
+
+   
+      
+      <div class="subOpen mb-1" style="margin-top:5px;">SMS Content</div>
+      <div class="input-group mb-2">
+        <textarea class="form-control" aria-label="With textarea" [(ngModel)]="SMSContent" style="min-height: 160px;"></textarea>
+      </div>
+      
+      
+      <button class="btn btn-sm btn-outline-success" type="button" (click)="sendSMS()">
+        <i class="fa fa-paper-plane" aria-hidden="true"></i>
+        send
+      </button>
+
+
+  </div>
+
+
+
+  </div>
+  </div>
+  </div>
+
+
+
+
+<!-- NEW MENU List Popup Open -->
+<div *ngIf="isNewMenu" id='divNewMenu' class='modal fade' role='dialog'>
+  <div class='modal-dialog' style="max-width: 280px; left: 42%; top: 1%;">
+    <div class='modal-content'>
+      <div class='modal-header' style="padding:3px 10px;">
+        <i class="fa fa-times-circle fa-close" style="font-size: 22px;cursor: pointer;" aria-hidden="true" data-dismiss='modal' title="Close this panel"></i>
+      </div>
+      <div class='modal-body'>
+        <div style="text-align: left" class="mt-2">
+          <ng-container *ngFor="let new of newMenus">
+            <!-- <a [attr.href]="new.link" class="alert-link" style="font-size: 12px;">{{new.MenuName}}</a> <br/> -->
+            <!-- <a [attr.href]="navTo(new?.Route)" class="alert-link" style="font-size: 12px;">{{new.MenuName}}</a> <br/> -->
+            <span class="alert-link link" style="font-size: 12px;" (click)="navTo(new?.Route)">{{new.MenuName}}</span> <br/>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END of Menu list -->
+
+
+<Alert></Alert>
+
+
+
+
+<!-- // TAG HISTORY -->
+
+<div *ngIf="isTagHistory" class="rightPanel fullScreenTable" style="min-width: 200px; max-width: 400px; overflow: auto; z-index: 999999;">
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close text-center" aria-hidden="true" (click)="isTagHistory = false" title="Close this panel"></i>
+        <strong class='title'>Recent Items</strong>
+    </div>
+
+    <div class="topSearch" style="width:94%;display:inline-block;margin:10px;">
+        <input class="form-control font-size-20" style="height:36px!important;" placeholder="Search here" >
+    </div>
+
+    <div id="tblSupplierDetails" class="rightPanel-content" style="padding: 10px; overflow: auto;">
+        <table class="table table-hover table-striped table-font-md">
+            <tbody>
+                <ng-container *ngFor="let item of TagHistory; let i=index">
+                  <tr *ngIf="item?.GroupRow?.length > 0 && i > 0">
+                      <td class="left"></td>
+                  </tr>
+                  <tr *ngIf="item?.GroupRow?.length > 0">
+                      <td class="left">
+                          <strong> 
+                              {{item?.GroupRow}} 
+                          </strong>
+                      </td>
+                  </tr>
+                  <tr (click)="showTagDetails(item)">
+                      <td class="left">              
+                          <span class="menuname link"> 
+                              {{item?.DisplayName}} 
+                          </span>
+                      </td>
+                  </tr>                  
+                </ng-container>
+            </tbody>        
+        </table>    
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- Celebration Popup Open -->
+<div id='modal-Celebrate' class='modal fade' role='dialog'>
+<div class='modal-dialog' style="max-width: 90%">
+<div class='modal-content'>
+
+
+    <div class='modal-header' style="padding:3px 10px;">
+      <i class="fa fa-times-circle fa-close" style="font-size: 22px;cursor: pointer;" aria-hidden="true" data-dismiss='modal'
+        title="Close this panel"></i>
+      <h6 class='title'></h6>
+    </div>
+
+    <div class='modal-body'>
+    <div>
+
+      <!-- // new year -->
+      <div *ngIf="newYear" class="row col-md-12" style="align-items: center; margin: 10px 0px">        
+          <div class="col-md-6">                      
+              <div style="text-align: center">
+                  <h5 style="font-size:1.5em; padding: 10px;">Dear {{user.employeename | ShortName}},</h5>
+                  <br>
+                  <h5 style="font-size:1.3em; padding: 10px; font-weight: bold">Wishing you a <br> <em>Happy New Year 2019 </em> </h5>
+                  <br>
+                  <h5 style="font-size:1.3em; padding: 10px">LABAID PHARMACEUTICALS LTD.</h5>
+              </div>                
+          </div>            
+          <div class="col-md-6">                
+              <img src="https://images.newsx.com/wp-content/uploads/2018/12/1-1.gif" alt="Happy New Year 2019" style="width:99%;">
+          </div>                
+      </div>
+    
+      <!-- // birthday -->
+      <div *ngIf="birthday" class="row col-md-12" style="align-items: center; margin: 10px 0px">        
+          <div class="col-md-6">                      
+              <div style="text-align: center">
+                  <h5 style="font-size:1.5em; padding: 10px;">Dear {{user.employeename | ShortName}},</h5>
+                  <br>
+                  <h5 style="font-size:1.3em; padding: 10px; font-weight: bold"><em>Happy Birthday.</em> Wishing you all the success in the world.<br></h5>
+                  <br>
+                  <h5 style="font-size:1.3em; padding: 10px">LABAID PHARMACEUTICALS LTD.</h5>
+              </div>                
+          </div>            
+          <div class="col-md-6">                
+              <img src="https://media.giphy.com/media/3o7TKGYmeY2kDqhdU4/giphy.gif" alt="Happy Birthday" style="width:99%;">
+          </div>                
+      </div>
+
+
+
+    </div>
+    </div>
+
+  </div>
+  </div>
+  </div>
+  <!-- END of Celebration -->
+
+
+

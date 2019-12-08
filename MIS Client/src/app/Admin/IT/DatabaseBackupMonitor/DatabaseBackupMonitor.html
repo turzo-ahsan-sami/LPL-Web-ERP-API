@@ -1,0 +1,146 @@
+<nav  aria-label="breadcrumb">
+
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li class="breadcrumb-item">IT</li>
+    <li  class="breadcrumb-item active">Database Backup Monitor</li>
+    <li class="collapsed ml-auto">
+        <button class="btn btn-sm btn-success" (click)="saveDatabaseBackupConfigList()"> <i class="fa fa-floppy-o mr-1 font-size-14"></i> Save</button>
+    </li>
+</ol>
+</nav>
+
+<!-- BREADCRUMB END -->
+
+<div class="report">
+
+<table class="table table-left table-font-md table-bordered table-centered">
+    <div class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm">
+            <th class='width-40'>SN</th>
+            <th class='width-120' (click)="sortData(DBConfigList ,'IPAddress')">IP Address</th>
+            <th class='width-100' (click)="sortData(DBConfigList ,'ServerName')">Server Name</th>
+
+            <th class='width-50'>Active</th>
+            <th class='width-80' (click)="sortData(DBConfigList ,'FirstBackupTime')" title="First Backup Time">1st B.T.</th>
+            <th class='width-80' (click)="sortData(DBConfigList ,'SecondBackupTime')" title="Second Backup Time">2nd B.T.</th>
+
+            <th class='width-150' (click)="sortData(DBConfigList ,'LastBackupTime')" title="Last Backup Time">Last B.T.</th>
+            <th class='width-100' (click)="sortData(DBConfigList ,'LocalBackupDriveFreeSpaceInMB')" title="Local Backup Drive Free Space">Free Space (MB)</th>
+
+            <th class='width-80'>App Ver.</th>
+            <th class='width-100'>App Update Date</th>
+
+            <th class='width-180'>Local Backup Dir</th>
+            <th class='width-270'>Central Backup Dir</th>
+            <th class='width-270'>App Update Dir</th>
+            <th class='width-250'>Database List</th>
+            <th class='width-70'>Order</th>
+            <th class='width-100'>Schedule Code</th>
+            
+            <th class='width-100'>Created On</th>
+        </tr>
+    </thead>
+    </div>
+    <div class='rptDiv vh-7'>
+    <tbody>
+        <tr *ngFor="let item of DBConfigList; let i=index" class="v-middle" [class.text-success]="item?.LastBackupTime == today">
+            <td class='width-40'>{{i+1}}</td>
+            <td class='width-120 left link' (click)="getDatabaseBackupLog(item)" [class.text-danger]="!item?.LastBackupTime || item?.LastBackupTime < today" [attr.title]=" (!item?.LastBackupTime || item?.LastBackupTime < today) ? 'Last Backup Time is Null or less than 1 day' : '' ">{{item?.IPAddress}}</td>
+            <td class='width-100 left' [class.text-danger]="item?.LocalBackupDriveFreeSpaceInMB < 10000" [attr.title]=" item?.LocalBackupDriveFreeSpaceInMB < 10000 ? 'Free space < 10,000 MB' : '' ">{{item?.ServerName}}</td>
+           
+            <td class='width-50' (click)="item.IsBackupActive = !item.IsBackupActive"> 
+                <i class="tick fa fa-check font-size-14" [class.tick-success]="item?.IsBackupActive"></i> 
+            </td>
+
+            <td class="width-80">
+                <input class="form-control form-control-sm text-center" type="text" [(ngModel)]="item.FirstBackupTime" (keyup)="checkInput(item, 1)">
+            </td>
+            <td class='width-80'>
+                <input class="form-control form-control-sm text-center" type="text" [(ngModel)]="item.SecondBackupTime" (keyup)="checkInput(item, 2)">
+            </td>
+
+            
+            <td class='width-150'>{{item?.LastBackupTime | date: 'dd MMM yy hh:mm a'}}</td>
+            <td class='width-100 text-right' [class.text-danger]="item?.LocalBackupDriveFreeSpaceInMB < 10000">{{item?.LocalBackupDriveFreeSpaceInMB | number:'1.0-2'}}</td>
+
+            
+            <td class='width-80 text-right' [class.text-danger]="item?.AppVersionInInt < maxAppversion">{{item?.CurrentAppVersion | RemoveZero}}</td>
+            <td class='width-100'>{{item?.AppUpdatedOn | date: 'dd MMM yyyy'}}</td>
+
+            <td class='width-180 left'>
+                <input type="text" class="form-control form-control-sm text-left font-size-12" [(ngModel)]="item.LocalBackupDir">
+            </td>
+            <td class='width-270 left'>
+                <input type="text" class="form-control form-control-sm text-left font-size-12" [(ngModel)]="item.CentralBackupDir">
+            </td>
+            <td class='width-270 left'>
+                <input type="text" class="form-control form-control-sm text-left font-size-12" [(ngModel)]="item.AppUpdateDir">
+            </td>
+            <td class='width-250 left'>
+                <input type="text" class="form-control form-control-sm text-left font-size-12" [(ngModel)]="item.DatabaseList">
+            </td>
+            <td class='width-70 left'>
+                <input type="text" class="form-control form-control-sm text-left font-size-12" [(ngModel)]="item.OrderNo">
+            </td>
+
+            <td class='width-100'>{{item?.LastScheduleCode}}</td>
+
+            
+            <td class='width-100'>{{item?.CreatedOn | date: 'dd MMM yyyy'}}</td>
+        </tr>
+    </tbody>
+    </div>
+
+</table>
+
+</div>
+
+
+<div *ngIf="DBBackupLog?.length > 0" class="rightPanel fullScreenTable" style="min-width:70%; max-width:800px;">
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="DBBackupLog = []" title="Close this panel"></i>
+    <strong class='title'>DB Backup Log : {{selectedDB?.ServerName}}</strong>
+</div>
+
+<div class="rightPanel-content">
+
+<div class="report">
+    
+    
+    <table class="table table-left table-font-md table-bordered table-centered">
+        <div  class='rptDiv'>
+        <thead>
+            <tr class="v-middle header-sm">
+                <th class="width-120" (click)="sortData(DBBackupLog ,'DatabaseName')">Database Name</th>
+                <th class="width-300" (click)="sortData(DBBackupLog ,'BackupFilename')">Backup File name</th>
+                <th class="width-70" (click)="sortData(DBBackupLog ,'FileSizeInMB')">File Size (MB)</th>
+                <th class="width-90" (click)="sortData(DBBackupLog ,'FileSizeInMB')">Free Space (MB)</th>
+                <th class="width-180" (click)="sortData(DBBackupLog ,'CreatedOn')">Created On</th>
+                <th class="width-80" (click)="sortData(DBBackupLog ,'AppVersion')">App Version</th>
+            </tr>
+        </thead>
+        </div>
+        <div  class='rptDiv vh-8'>
+        <tbody>
+            <tr *ngFor="let item of DBBackupLog; let i=index">
+                <td class="width-120 left">{{item?.DatabaseName}}</td>
+                <td class="width-300 left">{{item?.BackupFilename}}</td>
+                <td class="width-70 text-right">{{item?.FileSizeInMB | number:'1.0-2'}}</td>
+                <td class="width-90 text-right">{{item?.DriveCurrentFreeSpaceInMB | number:'1.0-2'}}</td>
+                <td class="width-180 left">{{item?.CreatedOn  | date: 'dd MMM yyyy hh:mm a'}}</td>
+                <td class="width-80">{{item.AppVersion}}</td>
+            </tr>
+        </tbody>
+        </div>
+    
+    </table>
+    
+</div>
+
+</div>
+
+</div>
+

@@ -1,0 +1,215 @@
+<nav  aria-label="breadcrumb" class="hidden-sm-down">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li  class="breadcrumb-item">Home</li>
+        <li  class="breadcrumb-item">Inventory Management</li>
+        <li  class="breadcrumb-item active">Production Transfer Statement</li>
+        <li class="ml-auto">
+        
+            <button type="button" class="btn btn-outline-dark btn-sm" style="margin-right: 5px;line-height: 1.2;">
+                <span (click)="showFilterPanel()">Filter</span>
+            </button>
+
+            <button type="button" class="btn btn-outline-dark btn-sm" style="margin-right: 5px;line-height: 1.2;" (click)="Reset()">Reset</button>
+
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search"></i>
+            </div>
+        
+            <i class="fa fa-arrows-alt" aria-hidden="true" onclick='setFullWidth()' style='cursor:pointer;font-size:15px;'></i>
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblFTransferProductionStatement', 'Production Transfer Statement')"></i>
+        
+            
+            <i class="fa fa-font large " aria-hidden="true"></i>
+     
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+            <i class="fa fa-search btn-filter pull-right" aria-hidden="true"></i>
+        
+        
+        </li>
+    </ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+<!-- Date range -->
+<form action="" class="form-inline ml-2">
+    <div class="form-group contentTop" style="position:relative;top:0px;left:0px;">
+        <div class="form-group input-group input-group-sm">
+            <div class="input-group input-group-sm">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">From</span>
+                </div>
+                <input id="datepicker" class="form-control form-control-sm" style="width:105px;">
+            </div>
+
+            <div class="input-group input-group-sm ml-2">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">To</span>
+                </div>
+                <input id="datepicker2" class="form-control form-control-sm" style="width:105px;">
+            </div>
+        </div>
+        <div class="form-group ml-1">
+            <button id="btnLoad" type="submit" class="btn btn-outline-secondary btn-sm" (click)="getProductionTransferStatement()">Load</button>
+        </div>
+    </div>
+</form>
+<!-- End of Date Range -->
+
+
+
+<div *ngIf="showFilter" style="width:100%; margin-top:15px;">
+
+    <table>
+        <tr>
+            <td>
+                <div style="width:230px;margin:0px 5px">
+                    <div class="btn-group mr-2" role="group" aria-label="First group">
+                        <button type="button" class="btn btn-sm btn-outline-primary" (click)="filterByStatus(0)">All</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" [class.btn-outline-primary]="status != 1" [class.btn-primary]="status == 1"
+                            (click)="filterByStatus(1)">Released</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" [class.btn-outline-primary]="status != 2" [class.btn-primary]="status == 2"
+                            (click)="filterByStatus(2)">Not Released</button>
+                    </div>
+                </div>
+            </td>            
+            <td>
+                <form action="" class="form-inline">
+                    <div class="form-group contentTop" style="position:relative;top:0px;left:0px;">
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" id="inputGroup-sizing-sm">From</span>
+                            </div>
+                            <input id="datepicker3" class="form-control form-control-sm" style="width:105px;">
+                        </div>
+    
+                        <div class="input-group input-group-sm ml-2">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" id="inputGroup-sizing-sm">To</span>
+                            </div>
+                            <input id="datepicker4" class="form-control form-control-sm" style="width:105px;">
+                        </div>                        
+                    </div>
+                </form>
+            </td>
+            <td>
+                <div style="width:230px;margin:0px 5px">
+                    <div class="btn-group mr-2" role="group" aria-label="First group">
+                        <button type="button" class="btn btn-sm btn-outline-primary" (click)="filterByDate(0)">All</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" [class.btn-outline-primary]="dateType != 1" [class.btn-primary]="dateType == 1"
+                            (click)="filterByDate(1)">Transfer Date</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" [class.btn-outline-primary]="dateType != 2" [class.btn-primary]="dateType == 2"
+                            (click)="filterByDate(2)">Release Date</button>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+
+
+</div>
+
+
+
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="ml-2 mt-2" style="width: 65%;">
+
+
+            <div class="PrintContent">
+
+                <div class="text-center showInPrint" style="max-height: 100px;">
+                    <h6>Transfer Production Statement</h6>
+                </div>
+
+                <div class="table-full-width PrintContent">
+
+                    <table id="tblFTransferProductionStatement" class=" searchable table table-font-md table-bordered table-striped table-centered">
+                        <div id="rptHead" class="rptDiv">
+                            <thead>
+                                <tr class="v-middle header-normal">
+                                    <th rowspan="2" class='width-40' style="min-width: 40px; max-width: 40px;">
+                                        <small class="less-important">[{{transferproductionList?.length}}]</small>
+                                    </th>
+
+                                    <th colspan="3" class="">Product</th>
+
+                                    <th colspan="4" class="group">Transfer</th>
+                                    <th colspan="2">Batch</th>
+
+                                    <th rowspan="2" class='width-70' style="min-width: 70px; max-width: 70px;" title="Master Quantity">Master Qty</th>
+                                    <th rowspan="2" class='width-70 group' style="min-width: 70px; max-width: 70px;" title="Loose Quantity">Loose Qty</th>
+
+                                    <th rowspan="2" class='width-90 sortable' style="min-width: 90px; max-width: 90px;" (click)="sortArray('ReleaseDate')">Release Date</th>
+                                    <th rowspan="2" class='width-90 sortable' style="min-width: 90px; max-width: 90px;" title="Release Status" (click)="sortArray('ReleaseStatus')">Status</th>
+                                </tr>
+
+                                <tr class="header-normal">
+
+                                    <th class='width-200 sortable' style="min-width: 200px; max-width: 200px;" (click)="sortArray('ProductName')">Name</th>
+                                    <th class='width-80' style="min-width: 80px; max-width: 80px;">PackSize</th>
+                                    <th class='width-50 group' style="min-width: 50px; max-width: 50px;">TP</th>
+
+                                    <th class='width-100' style="min-width: 100px; max-width: 100px;" title="Transfer Note No.">Note No.</th>
+                                    <th class='width-100' style="min-width: 100px; max-width: 100px;" title="Transfer Quantity">Qty</th>
+                                    <th class='width-100' style="min-width: 100px; max-width: 100px;" title="Transfer TP">TP</th>
+                                    <th class='width-100 group sortable' style="min-width: 100px; max-width: 100px;" title="Transfer Date" (click)="sortArray('TransferDate')">Date</th>
+
+                                    <th class='width-70' style="min-width: 70px; max-width: 70px;">ID</th>
+                                    <th class='width-70 group' style="min-width: 70px; max-width: 70px;">No</th>
+                                </tr>
+
+                            </thead>
+                        </div>
+
+                        <div style='max-height:64vh; display: block; overflow-y: auto; overflow-x: hidden !important;'>
+                            <tbody>
+                                <ng-container *ngFor="let item of transferproductionList;let i=index">
+                                    <tr [class.groupRow]="item?.ProductID?.length>0">
+
+                                        <td class='width-40' style="min-width: 40px; max-width: 40px;">{{i+1}}</td>
+
+                                        <td class='width-200 text-left' style="min-width: 200px; max-width: 200px;">{{item?.ProductName}}</td>
+                                        <td class='width-80' style="min-width: 80px; max-width: 80px;">{{item?.PackSize}}</td>
+                                        <td class='width-50 group' style="min-width: 50px; max-width: 50px;">{{item?.TP | LeoxCurrency}}</td>
+
+                                        <td class='width-100' style="min-width: 100px; max-width: 100px;">{{item?.TransferNoteNo}}</td>
+                                        <td class='width-100 text-right calculatable' style="min-width: 100px; max-width: 100px;">{{item?.TransferQty | LeoxCurrency}}</td>
+                                        <td class='width-100 text-right calculatable' style="min-width: 100px; max-width: 100px;">{{item?.TransferTP | LeoxCurrency}}</td>
+                                        <td class='width-100 group' style="min-width: 100px; max-width: 100px;">{{item?.TransferDate | date: 'dd MMM yyyy'}}</td>
+
+
+                                        <td class='width-70' style="min-width: 70px; max-width: 70px;">{{item?.BatchID}}</td>
+                                        <td class='width-70' style="min-width: 70px; max-width: 70px;">{{item?.BatchNo}}</td>
+
+                                        <td class='width-70 text-right calculatable' style="min-width: 70px; max-width: 70px;">{{item?.MasterQty | LeoxCurrency}}</td>
+                                        <td class='width-70 text-right calculatable group' style="min-width: 70px; max-width: 70px;">{{item?.LooseQty | LeoxCurrency}}</td>
+
+                                        <td class='width-90' style="min-width: 90px; max-width: 90px;">{{item?.ReleaseDate | date: 'dd MMM yyyy'}}</td>
+                                        <td class='width-90' style="min-width: 90px; max-width: 90px;">{{item?.ReleaseStatus}}</td>
+                                    </tr>
+                                </ng-container>
+                            </tbody>
+                        </div>
+
+                        
+                    </table>
+
+                </div>
+
+
+            </div>
+            <!-- End of print content -->
+
+
+
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,143 @@
+<!-- MAIN CONTENT -->
+
+<div class="mainContent">
+
+
+
+
+<!-- // controls  -->
+
+<div class="col-sm-12 col-md-12 col-lg-12">
+
+    <div class="form-group form-inline">  
+
+        <div class="input-group input-group-sm">   
+    
+            <div class="input-group-prepend">
+                <span class="input-group-text font-size-11">For the Month of</span>   
+            </div>
+    
+            <select class="form-control form-control-sm font-size-11 width-100" [(ngModel)]="selectedMonth" #selectedmonth (change)="selectMonth(selectedmonth.value)">
+                <ng-container *ngFor="let item of months">
+                    <option value="{{item.MonthNo}}">{{item.MonthName}}</option>
+                </ng-container>
+            </select>
+            
+            <select class="form-control form-control-sm font-size-11 width-70" [(ngModel)]="selectedYear" #selectedyear (change)="selectYear(selectedyear.value)">
+                <ng-container *ngFor="let item of years">
+                    <option value="{{item}}">{{item}}</option>
+                </ng-container>
+            </select>    
+            
+            <select class="form-control form-control-sm font-size-11 width-80" [(ngModel)]="selectedCycle" #selectedcycle (change)="selectCycle(selectedcycle.value)">
+                <ng-container *ngFor="let item of cycles">
+                    <option value="{{item.CycleID}}">{{item.CycleName}}</option>
+                </ng-container>
+            </select>
+
+            
+        </div>
+        
+        <div class="input-group input-group-sm ml-2">  
+            <button class="btn btn-sm btn-outline-secondary font-size-11" (click)="loadReport()">Load</button>
+        </div>
+                        
+        <!-- <div class="input-group input-group-sm ml-2">   
+            
+            <div class="btn-group btn-selection">
+                <button class="btn btn-sm font-size-11" [class.active]="!isLabaid" (click)="isLabaid = false; filterData()">All</button>
+                <button class="btn btn-sm font-size-11" [class.active]="isLabaid" (click)="isLabaid = true; filterData()">Labaid</button>
+            </div>
+                        
+        </div> -->
+        
+        <div class="input-group input-group-sm ml-5 border-light">  
+
+            Color Codes: 
+
+            <div style="display: flex; align-items: center; margin-left: 10px;">
+                <div>Labaid</div> <div style="height:15px; width:15px; margin-left: 5px; background: #f6f0cb"></div>
+            </div>
+
+            <div style="display: flex; align-items: center; margin-left: 10px;">
+                <div>LPL Generic</div> <div style="height:15px; width:15px; margin-left: 5px; background: #d1edd3"></div>
+            </div>
+               
+            <!-- <div style="display: flex; align-items: center; margin-left: 10px;">
+                <div>Value</div> <div style="height:15px; width:15px; margin-left: 5px; background: #a8cffe"></div>
+            </div>
+               
+            <div style="display: flex; align-items: center; margin-left: 10px;">
+                <div>Unit</div> <div style="height:15px; width:15px; margin-left: 5px; background: #d1ebed"></div>
+            </div>
+               
+            <div style="display: flex; align-items: center; margin-left: 10px;">
+                <div>Selected</div> <div style="height:15px; width:15px; margin-left: 5px; background: #f8e7e7"></div>
+            </div> -->
+               
+        </div>
+
+    </div>
+
+</div>
+    
+
+
+<!-- // Top  -->
+<div class="col-sm-12 col-md-12 col-lg-12" >
+
+
+
+
+    <table class="printTable searchable table table-left table-font-md table-bordered " id="tblGenericWiseShare"> 
+        
+        <div class="rptDiv">
+            <thead>                
+                <tr class="v-middle header-sm">
+                    <th rowspan="2" class="width-30 font-size-11">SN</th> 
+                    <th rowspan="2" class="width-150 font-size-11">Generic</th> 
+
+                    <ng-container *ngFor="let head of genericCompanyShareHeader; let j = index">
+                        <th *ngIf="head?.CompanyPrefix != 'Total' && head?.CompanyPrefix != 'Others'" class="width-80 group" colspan="2" title="{{head?.CompanyName}}">{{head?.CompanyPrefix}}</th>
+                        <th *ngIf="head?.CompanyPrefix == 'Total' || head?.CompanyPrefix == 'Others'" class="width-80 group" colspan="1" title="{{head?.CompanyName}}">{{head?.CompanyPrefix}}</th>
+                    </ng-container>
+                </tr>      
+                <tr class="v-middle header-sm">
+                    <ng-container *ngFor="let head of genericCompanyShareHeader; let j = index">
+                        <th *ngIf="head?.CompanyPrefix != 'Total' && head?.CompanyPrefix != 'Others'" class="width-30 font-size-11">Rank</th>
+                        <th class="width-50 font-size-11 group" [class.width-80]="head?.CompanyPrefix == 'Total' || head?.CompanyPrefix == 'Others'" title="Share Percentage">Sh <small>%</small></th>
+                    </ng-container>
+                </tr>
+            </thead>
+        </div>
+
+        <div class="rptDiv vh-7"> 
+            <tbody>     
+                <ng-container *ngFor="let item of genericCompanyShare | sort:'IsLabaid':1; let i = index">
+                    <tr class="v-middle">                                 
+                        
+                        <td class="width-30">{{i+1}}</td>
+                        <td [class.td-success]="item?.IsLabaid" class="width-150 left textWrap font-size-11">{{item?.GenericName | titlecase}}</td>
+                        
+                        <ng-container *ngFor="let head of genericCompanyShareHeader; let j = index">
+                            <td [class.td-warning]="j == 0" class="width-30 font-size-11 right" *ngIf="head?.CompanyPrefix != 'Total' && head?.CompanyPrefix != 'Others'" title="{{head?.CompanyName}}">{{item['Company'+j]?.Rank}}</td>
+                            <td [class.td-warning]="j == 0" class="width-50 font-size-11 right group" [class.width-80]="head?.CompanyPrefix == 'Total' || head?.CompanyPrefix == 'Others'" title="{{head?.CompanyName}}">{{item['Company'+j]?.SharePercentage | number:'1.2-2'}}</td>
+                        </ng-container>
+
+                    </tr>
+                </ng-container>           
+            </tbody> 
+        </div>
+
+    </table> 
+
+</div>
+
+
+
+
+
+</div>
+<!-- END of MAIN CONTENT -->
+
+

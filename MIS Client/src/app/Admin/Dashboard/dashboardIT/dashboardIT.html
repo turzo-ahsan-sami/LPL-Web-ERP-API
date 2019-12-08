@@ -1,0 +1,545 @@
+
+<nav aria-label="breadcrumb" role="navigation">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">IT Dashboard</li>
+        <li class="collapsed ml-auto">                
+            
+            <i class="fa fa-font large" aria-hidden="true"></i>            
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>                         
+            <i class="fa fa-search btn-filter" aria-hidden="true"></i>             
+            
+        </li>
+
+    </ol>
+
+</nav>
+
+<!-- BREADCRUMB END -->
+
+
+
+<div class="mainContent" style="max-width:95% !important;">
+
+
+    <form action="" class="form-inline">
+    
+        <!-- MIS SALES VALUE CHECK -->
+        <div class="form-group" >
+          
+            <img src="https://www.lplmis.com/lplmis/staticcontent/images/loader.gif" alt="" style="width:50px;height:50px">
+
+            <div class="bd-callout bd-callout-sm bd-callout-warning mr-2">
+                SD: {{TotalSD | LeoxCurrency}}                  
+            </div>
+            <div class="bd-callout bd-callout-sm bd-callout-warning mr-2">
+                MIS: {{TotalMIS | LeoxCurrency}}                  
+            </div>
+            <div class="bd-callout bd-callout-sm bd-callout-warning mr-2" style="cursor: pointer;" [class.bd-callout-success]="TotalDifference==0" [class.bd-callout-danger]="TotalDifference >= 1000 || TotalDifference <= -1000"  (click)="navTo('it/database/server/monitor')">
+                <span [class.text-danger]="TotalDifference >= 1000 || TotalDifference <= -1000">~: {{TotalDifference | LeoxCurrency}}</span> 
+                <i class="fa fa-retweet pull-right" style="color:black;font-size:18px;" aria-hidden="true"></i>                 
+            </div>
+                
+            <div class="bd-callout bd-callout-sm bd-callout-warning mr-2" [class.bd-callout-success]="RequestStats?.TotalError==0" [class.bd-callout-danger]="RequestStats?.TotalError >0">
+                Server Error: {{RequestStats?.TotalError | LeoxCurrency}}                  
+            </div>
+
+            <div class="bd-callout bd-callout-sm bd-callout-warning mr-2" >
+                Request: {{RequestStats?.TotalRequest | LeoxCurrency}}                  
+            </div>
+
+            
+
+           <div class="bd-callout bd-callout-sm mr-2" (click)="navTo('it/database/backup/monitor')" [class.bd-callout-success]="DBbackupValidation?.BackupPercent >= 100"  [class.bd-callout-danger]="DBbackupValidation?.BackupPercent < 100"  style="cursor: pointer;" title="Backup Percent: {{DBbackupValidation?.BackupPercent}}">
+                DB Backup: {{DBbackupValidation?.TotalBackup}} / {{DBbackupValidation?.TotalServer}}                  
+            </div>
+           
+        </div>
+
+        
+    </form>
+
+
+   
+</div>
+
+
+
+
+
+
+<!-- // ACCORDION -->
+
+<div class="accordian">
+  
+
+<!-- Accordion : Browsing History -->
+<div class="accordian-title" data-target='#divBrowsingHistory' data-toggle="collapse">
+    Browsing History 
+    <span class="accordian-badge">{{browsingHistory?.length}}</span>
+</div>
+<div id="divBrowsingHistory" class="accordian-body">
+
+
+
+<div class="row mt-3" style="padding: 0px;margin: 0px;">
+
+
+<div class="col-md-6 col-lg-7">
+
+   
+
+
+ <!-- Browsing History -->
+
+ <div *ngIf="browsingHistory?.length>0"  style="overflow: auto;">
+
+        <table class="table table-left table-font-md table-bordered table-centered">
+            <div  class='rptDiv'>
+            <thead>
+                <tr class="header-normal">
+                    <th class='width-30'>SN</th>
+                    <th class='width-200'>Employee</th>
+                    <th class='width-250'>Menu Name</th>
+                    <th class='width-250'>Designation</th>
+                    <th class='width-50'>Total</th>
+                    <th class='width-80'>Time</th>
+                    <th class='width-150'>Workstation</th>
+                    <th class='width-60'>Instance</th>
+                    <th class='width-1000 left'>Device Info</th>
+                </tr>
+            </thead>
+            </div>
+            <div  class='rptDiv' style='max-height:70vh; overflow: auto;'>
+            <tbody>
+                <ng-container *ngFor="let item of browsingHistory; let i=index">
+
+                <tr [class.text-info]="item?.Designation=='Deputy General Manager' || item?.Designation=='General Manager'  || item?.Designation=='General Manager, Sales' || item?.Designation=='Manager' || item?.Designation=='GM, Marketing'   || item?.Designation=='Managing Director'">
+                    <td class='width-30'>{{i+1}}</td>
+                    <td class="width-200 left link" (click)="setITLogin(item);" title="User ID: {{item?.UserID}}, LPL ID: {{item?.EmployeeId}}">
+                        {{item?.EmployeeName | ShortName}}
+                    </td>
+                                       
+                    <td class='width-250 left link'  (click)="navTo(item?.Route)">{{item?.MenuName}}</td>
+                    <td class='width-250 left'> 
+                        <span *ngIf="item?.Designation.length>0" style="font-size:11px;">{{item?.Designation}}, {{item?.Location}}</span> 
+                    </td>
+                    <td class='width-50 link' (click)="getUserDetails(item)">{{item?.TotalRequest}}</td>
+                    <td class='width-80'>{{item?.LastRequestOn | date: 'hh:mm aa'}}</td>
+                    <td class='width-150' title="{{item?.DeviceDetails}}">
+
+                        <i *ngIf="item.OS == 'Windows'" class="fa fa-windows pull-left text-info"  aria-hidden="true"></i>
+                        <i *ngIf="item.OS == 'Android'" class="fa fa-android pull-left text-success" style="font-size:15px" aria-hidden="true"></i>
+                        <i *ngIf="item.OS == 'iPhone'" class="fa fa-apple pull-left" style="font-size:15px" aria-hidden="true"></i>
+
+                        {{item?.Resulation}}
+
+                        <i *ngIf="item?.DeviceDetails?.indexOf('Firefox')>0 || item?.DeviceDetails?.indexOf('Mozilla')>0" class="fa fa-firefox pull-right" aria-hidden="true"></i>
+                        <i *ngIf="item?.DeviceDetails?.indexOf('Chrome')>0" class="fa fa-chrome pull-right text-success" aria-hidden="true"></i>
+                        <i *ngIf="item?.DeviceDetails?.indexOf('Safari')>0" class="fa fa-safari pull-right" aria-hidden="true"></i>
+
+                    </td>
+
+                    <td class="width-60 link" (click)="getUserDeviceHistory(item)">{{item?.TotalDevice}}</td>
+                    <td class="width-1000 left">
+                        <small >{{item?.LocationDetails}}</small>
+                    </td>
+                </tr>
+                </ng-container>
+
+            </tbody>
+            </div>
+        
+        </table>
+        
+    </div>
+
+</div>
+
+
+<div class="col-md-3 col-lg-3">
+<!-- LATEST API -->
+
+<div class="report" >
+
+    <table class="table table-hover table-striped  table-font-md  table-bordered" >
+        <div  class='rptDiv'>
+        <thead class="v-middle header-sm">
+            <tr>
+                <th class='width-50'>Time</th>
+                <th class='width-500 left'>Latest API Request List</th>
+                <th class='width-70'>Total</th>
+            </tr>
+        </thead>
+        </div>
+        <div  class='rptDiv vh-7'>
+        <tbody>
+            <tr *ngFor="let item of latestAPIs;let i=index">
+                <td class='width-50'>{{item?.LastRequestedOn | date: 'hh:mm'}}</td>
+                <td class='width-500 left'>{{item?.Route}}</td>
+                <td class='width-70'>{{item?.TotalRequest}}</td>
+            </tr>
+        </tbody>
+        </div>
+
+    </table>
+
+</div>
+
+
+</div>
+<div class="col-md-3 col-lg-2">
+
+<!-- DATA SYNC INFO -->
+<div class="report">
+
+
+<table class="table table-hover table-striped  table-font-md  table-bordered" >
+    <div  class='rptDiv'>
+    <thead>
+        <tr>
+            <th class="width-50">%</th>
+            <th class="width-250" style="text-align:center">Validation</th>
+        </tr>
+    </thead>
+    </div>
+    <div  class='rptDiv vh-7'>
+    <tbody>
+        <tr *ngFor="let item of dataValidation; let i=index" [class.text-danger]="item?.SuccessPercent < 100">
+            <td style="width:50px; text-align: center">{{item?.SuccessPercent | LeoxCurrency}}</td>
+            <td class="width-250 left"> <i *ngIf="item?.SuccessPercent == 100" class="fa fa-check text-success"></i> {{item?.Item}}</td>
+        </tr>
+    </tbody> 
+    </div>       
+</table>
+
+<table class="table table-hover table-striped  table-font-md  table-bordered mt-2" >
+    <div  class='rptDiv'>
+    <thead>
+        <tr>
+            <th class="width-50">Time</th>
+            <th class="width-250" style="text-align:center">Log Details</th>
+        </tr>
+    </thead>
+    </div>
+    <div  class='rptDiv vh-7'>
+    <tbody>
+        <tr *ngFor="let log of syncEvents;let i=index">
+            <td style="width:50px;">{{log?.CreatedOn | date:'hh:mm'}}</td>
+            <td *ngIf="log?.LogDetails=='success'" class="text-left"> <i class="fa fa-check text-success"></i> {{log?.ProcedureName}}</td>
+            <td *ngIf="log?.LogDetails!='success'" class="text-left"> <span class="text-danger"> {{log?.ProcedureName}}</span> <br/>  <span style="background-color:#E5E5E5"> {{log?.LogDetails}} </span> </td>
+        </tr>
+    </tbody> 
+    </div>       
+</table>
+
+
+
+</div>
+
+</div>
+
+    
+        
+
+
+
+
+
+
+</div>
+
+</div>
+
+
+
+<!-- Accordion : Error Logs -->
+<div class="accordian-title" data-target='#divErrorLogs' data-toggle="collapse" (click)="getErrorLogs()">Error Logs</div>
+<div id="divErrorLogs" class="accordian-body collapse" >
+
+
+
+<table class="table table-left table-font-md table-bordered table-centered mt-3">
+    <div  class='rptDiv'>
+    <thead>
+        <tr>
+            <th class='width-30'>SN</th>
+            <th class='width-500'>Route</th>
+            <th class='width-400'>Exception Title</th>
+            <th class='width-200'>Employee Name</th>
+            <th class='width-80'>Is Solved</th>
+            <th class='width-150'>Created On</th>
+            <th class='width-1000'>Exception Details</th>
+        </tr>
+    </thead>
+    </div>
+    <div  class='rptDiv vh-Max' style='overflow: auto;'>
+    <tbody>
+        <tr *ngFor="let item of errorLogs;let i=index">
+            <td class='width-30'>{{i+1}}</td>
+            <td class='width-500 left' style="word-wrap: break-word;">{{item?.Route}}</td>
+            <td class='width-400 left'>{{item?.ExceptionTitle}}</td>
+            <td class='width-200 left'>{{item?.EmployeeName}}</td>
+            <td class='width-80'>{{item?.IsSolved}}</td>
+            <td class='width-150'>{{item?.CreatedOn | date: 'dd MMM yyyy hh:mm'}}</td>
+            <td class='width-1000 left' style="cursor:pointer" (click)="ExceptionDetails=item?.ExceptionDetails">{{item?.ExceptionDetails | LimitText: '500'}}</td>
+        </tr>
+    </tbody>
+    </div>
+
+</table>
+
+</div>
+
+
+<!-- Accordion : Sales Difference -->
+<div class="accordian-title" data-target='#divSalesDifference' data-toggle="collapse" (click)="getTerritorySalesDifference()">Sales Difference</div>
+<div id="divSalesDifference" class="accordian-body collapse" >
+
+
+<table id="tblSalesDifference" class="table table-left table-font-md table-bordered table-centered calculatable mt-2"
+    style="width:auto">
+    <div class='rptDiv'>
+        <thead>
+            <tr class="header-normal v-middle">
+                <th rowspan="2" class='width-40'>SN</th>
+                <th rowspan="2" class='width-100'>Zone Name</th>
+                <th rowspan="2" class='width-150'>Region Name</th>
+                <th rowspan="2" class='width-150'>Area Name</th>
+                <th rowspan="2" class='width-100'>Territory Code</th>
+                <th rowspan="2" class='width-300'>Territory Name</th>
+                <td colspan="3">{{currMonth}}</td>
+                <td colspan="3">{{prevMonth}}</td>
+            </tr>
+            <tr class="header-normal">
+                <th class='width-80'>MIS</th>
+                <th class='width-80'>SD</th>
+                <th class='width-50'>Diff.</th>
+                <th class='width-80'>MIS</th>
+                <th class='width-80'>SD</th>
+                <th class='width-50'>Diff.</th>
+            </tr>
+        </thead>
+    </div>
+    <div class='rptDiv' style='max-height: 65vh; overflow: auto;'>
+        <tbody>
+            <ng-container *ngFor="let item of salesDifference;let i=index">
+                <tr [class.text-danger]="item?.ValueDifference!=0 || item?.LastMonthValueDifference!=0">
+                    <td class='width-40'>{{i+1}}</td>
+                    <td class='width-100 left'>{{item?.ZoneName}}</td>
+                    <td class='width-150 left'>{{item?.RegionName}}</td>
+                    <td class='width-150 left'>{{item?.AreaName}}</td>
+                    <td class='width-100 left'>{{item?.TerritoryCode}}</td>
+                    <td class='width-300 left'>{{item?.TerritoryName}}</td>
+                    <td class='width-80 calculatable'>{{item?.MISTotal | LeoxCurrency}}</td>
+                    <td class='width-80 calculatable'>{{item?.SDTotal | LeoxCurrency}}</td>
+                    <td class='width-50 calculatable'>{{item?.ValueDifference | LeoxCurrency}}</td>
+                    <td class='width-80 calculatable'>{{item?.LastMonthMISTotal | LeoxCurrency}}</td>
+                    <td class='width-80 calculatable'>{{item?.LastMonthSDTotal | LeoxCurrency}}</td>
+                    <td class='width-50 calculatable'>{{item?.LastMonthValueDifference | LeoxCurrency}}</td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </div>
+    <div class='rptDiv'>
+        <tfoot>
+            <tr>
+                <td class="width-40"></td>
+                <td class="width-100"></td>
+                <td class="width-150"></td>
+                <td class="width-150"></td>
+                <td class="width-100"></td>
+                <td class="width-300">Total = </td>
+                <td class="width-80 calculatable" style="font-size: 11px"></td>
+                <td class="width-80 calculatable" style="font-size: 11px"></td>
+                <td class="width-50 calculatable" style="font-size: 11px"></td>
+                <td class="width-80 calculatable" style="font-size: 11px"></td>
+                <td class="width-80 calculatable" style="font-size: 11px"></td>
+                <td class="width-50 calculatable" style="font-size: 11px"></td>
+            </tr>
+        </tfoot>
+    </div>
+
+</table>
+
+
+</div>
+
+
+</div>
+        
+
+
+
+<!-- Exception Details -->
+
+<div *ngIf="ExceptionDetails.length>0" class="rightPanel" style="min-width:900px; max-width:1000px; width:90%; overflow: auto !important;" >
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="ExceptionDetails=''" title="Close this panel"></i>                      
+    </div>
+
+
+    <div class="rightPanel-content ml-2" style="text-align: center">
+
+
+        <textarea name="" id="" cols="30" rows="10" style="margin:10px;width:98%;height:90vh;">{{ExceptionDetails}}</textarea>
+
+    </div>
+
+</div>
+
+
+
+<!-- User Menu History -->
+
+<div *ngIf="isUserMenuHistory" class="rightPanel fullScreenTable NoFooter" style="height: 95%; min-width: 50%; max-width: 900px; overflow: auto;">
+
+    <div class="rightPanel-head" style="text-align: center;">
+        <span style="float: left;"> <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="isUserMenuHistory=null" title="Close this panel"></i> </span>
+        <span style="font-size: 15px;"> <strong>{{selectedEmployee}}</strong> </span>
+    </div>
+
+    <div class="rightPanel-content">
+
+        <!-- // User Menu Browsing History Details -->
+        <div style="width:700px; margin:30px 20px;" class="report">
+        <table class="searchable table table-left table-font-md table-bordered table-centered">
+            <div class="rptDiv">
+                <thead>
+                    <tr class="header-sm v-middle">
+                        <th class="width-50">SN</th>
+                        <th class="width-300 sortable" (click)="sortData( UserMenuHistoryDetails, 'MenuName')">Menu &nbsp; [{{UserMenuHistoryDetails.length}}] </th>
+                        <th class="width-100 sortable" (click)="sortData( UserMenuHistoryDetails, 'TotalRequest')">Total Request</th>
+                        <th class="width-200 sortable" (click)="sortData( UserMenuHistoryDetails, 'LastRequestOn')">Last Request</th>
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv vh-3">
+                <tbody>
+                    <tr *ngFor="let item of UserMenuHistoryDetails;let i=index">
+                        <td class="width-50" >{{i+1}}</td>
+                        <td class="width-300 text-left">{{item?.MenuName}}</td>
+                        <td class="width-100" >{{item?.TotalRequest}}</td>
+                        <td class="width-200">{{item?.LastRequestOn | date: 'dd MMM yy - hh:mm a'}}</td>
+                    </tr>
+                </tbody>
+            </div>
+        </table>
+        </div>
+
+
+        <!-- // User Menu Browsing History -->
+        <div style="width:700px; margin:30px 20px;" class="report">
+        <table class=" searchable table table-left table-font-md table-bordered table-centered">
+        <div class="rptDiv">
+            <thead>
+                <tr class="header-sm v-middle">
+                    <th class="width-50">SN</th>
+                    <th class="width-400 sortable" (click)="sortData( UserMenuHistory, 'MenuName')">Menu &nbsp; [{{UserMenuHistory.length}}] </th>
+                    <th class="width-200 sortable" (click)="sortData( UserMenuHistory, 'RequestedOn')">Requested On</th>
+                </tr>
+            </thead>
+        </div>
+        <div class="rptDiv vh-3">
+            <tbody>
+                <ng-container *ngFor="let item of UserMenuHistory let i=index" >
+                    <tr>
+                        <td class="width-50" >{{i+1}}</td>
+                        <td class="width-400 text-left">{{item?.MenuName}}</td>
+                        <td class="width-200">{{item?.RequestedOn | date: 'dd MMM yy - hh:mm a'}}</td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </div>
+        </table>
+        </div>
+
+
+        <!-- // User Menu Privileges -->
+        <div style="width:700px; margin:30px 20px;" class="report">
+        <table class=" searchable table table-left table-font-md table-bordered table-centered">
+            <div class="rptDiv">
+                <thead>
+                    <tr class="header-sm v-middle">
+                        <th class="width-50">SN</th>
+                        <th class="width-600 sortable" (click)="sortData( UserMenuPrivileges, 'MenuName')">Menu &nbsp; [{{UserMenuPrivileges.length}}]</th>
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv vh-3">
+                <tbody>
+                    <ng-container *ngFor="let item of UserMenuPrivileges | sort:'MenuName'; let i=index" >
+                        <tr [class.text-danger]="!item.IsSelected">
+                            <td class="width-50" >{{i+1}}</td>
+                            <td class="width-600 text-left">{{item?.MenuName}}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+        </table>
+        </div>
+
+    </div>
+
+</div>
+    
+
+
+<!-- Device Details -->
+
+<div *ngIf="UserDeviceHistory?.length > 0" class="rightPanel fullScreenTable" style="height: 98%; width: 90%; min-width: 1100px; overflow: auto; z-index: 999999;">
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="UserDeviceHistory = [] " title="Close this panel"></i>
+    </div>
+    
+    <div id="" class="rightPanel-content" style="padding: 10px; overflow: auto;">                
+        
+
+       
+
+        <div class="content table-full-width" id="tblDataArray">
+            <table id="tblGeneralReport" class="table table-centered table table-sm table-hover table-striped table-font-md table-condensed table-bordered">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle header-md">                            
+                            <th class="width-120">IP Address</th>
+                            <th class="width-80 ">Latitude</th>
+                            <th class="width-80 ">Longitude</th>
+
+                            <th class="width-350">GUID</th>
+                            <th class="width-300">Device Details</th>
+                            <th class="width-500">Location Details</th>
+
+                            <th class="width-150 ">Created On</th>
+                            <th class="width-150 ">Last Login</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let item of UserDeviceHistory; let i = index">
+                            <tr>
+                                <td class="width-120">{{item?.IPAddress}}</td>
+                                <td class="width-80 ">{{item?.Latitude}}</td>
+                                <td class="width-80 ">{{item?.Longitude}}</td>
+
+                                <td class="width-350 text-left" style="word-wrap: break-word;">{{item?.GUID}}</td>
+                                <td class="width-300 text-left" style="word-wrap: break-word;"> <small> {{item?.DeviceDetails}}</small></td>
+                                <td class="width-500 text-left" style="word-wrap: break-word;"><small>{{item?.LocationDetails}}</small></td>
+
+                                <td class="width-150 ">{{item?.CreatedOn | date: 'dd MMM yyyy hh:mm'}}</td> 
+                                <td class="width-150 ">{{item?.LastLoggedOn | date: 'dd MMM yyyy hh:mm'}}</td> 
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+            </table>
+        </div>        
+        
+    </div>
+    
+</div>
+    
+
+
+

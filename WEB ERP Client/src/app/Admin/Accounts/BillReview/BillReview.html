@@ -1,0 +1,2036 @@
+<nav aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb">
+<li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+<li class="breadcrumb-item">Home</li>
+<li class="breadcrumb-item">Inventory Management</li>
+<li class="breadcrumb-item active">Bill Review</li>
+<li class="ml-auto">
+
+    <div class="topSearch">
+        <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+        <i class="fa fa-search"></i>
+    </div>
+
+
+    <i *ngIf="accountReviewSelectedTab == 1" class='fa fa-print' style='cursor:pointer' aria-hidden='true' onclick="printReportById('divpendingForReviewBills', 'Pending For Review Bills')"></i>
+    <i *ngIf="accountReviewSelectedTab == 1" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divpendingForReviewBills', 'Pending For Review Bills')"></i>
+
+    <i *ngIf="accountReviewSelectedTab == 2" class='fa fa-print' style='cursor:pointer' aria-hidden='true' onclick="printReportById('divAccountsReviewedBills', 'Accounts Reviewed Bills')"></i>
+    <i *ngIf="accountReviewSelectedTab == 2" class='fa fa-file-excel-o' style='cursor:pointer' aria-hidden='true' onclick="tableToExcelByID('divAccountsReviewedBills', 'Accounts Reviewed Bills')"></i>
+    
+
+    <i *ngIf="accountVerificationSelectedTab == 1" class='fa fa-print' style='cursor:pointer' aria-hidden='true' onclick="printReportById('divpendingForVerificationBills', 'Pending For Verification Bills')"></i>
+    <i *ngIf="accountVerificationSelectedTab == 1" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divpendingForVerificationBills', 'Pending For Verification Bills')"></i>
+
+    <i *ngIf="accountVerificationSelectedTab == 2" class='fa fa-print' style='cursor:pointer' aria-hidden='true' onclick="printReportById('divAccountsVerifiedBills', 'Accounts Verified Bills')"></i>
+    <i *ngIf="accountVerificationSelectedTab == 2" class='fa fa-file-excel-o' style='cursor:pointer' aria-hidden='true' onclick="tableToExcelByID('divAccountsVerifiedBills', 'Accounts Verified Bills')"></i>
+    
+
+    <i *ngIf="managementApprovalSelectedTab == 1" class='fa fa-print' style='cursor:pointer' aria-hidden='true' onclick="printReportById('divManagementApprovalPendingBills', 'Pending For Approval Bills')"></i>
+    <i *ngIf="managementApprovalSelectedTab == 1" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divManagementApprovalPendingBills', 'Pending For Approval Bills')"></i>
+
+    <i *ngIf="managementApprovalSelectedTab == 2" class='fa fa-print' style='cursor:pointer' aria-hidden='true' onclick="printReportById('divManagementApprovedBills', 'Management Approved Bills')"></i>
+    <i *ngIf="managementApprovalSelectedTab == 2" class='fa fa-file-excel-o' style='cursor:pointer' aria-hidden='true' onclick="tableToExcelByID('divManagementApprovedBills', 'Management Approved Bills')"></i>
+    
+
+
+    <i class="fa fa-arrows-alt" style='cursor:pointer' aria-hidden="true" onclick='setFullWidth()' ></i>
+    <i class="fa fa-crop" aria-hidden="true"></i>
+
+</li>
+</ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+<!-- Accounts Review -->
+
+<div class="maincontent">
+
+
+<div class="controlPanel vh-2" *ngIf="!isAccountsManager && !isManagingDirector && !isCommercialManager" >
+    
+<div  style="width:96%;">
+    <DateRangeControl [ReportDateRangeType]="'year'" [DateRangeType]="'long'" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl>
+</div>
+
+<div class="row mt-1" style="width:96%;">
+<div class="col-md-4">
+    <select style="width: 400px" id="sel1" class="form-control form-control-sm mr-2" #selectElem (change)="setBillReport(selectElem.value)">
+        <option value="">Select a supplier</option>
+        <option value="0">All</option>
+        <option *ngFor="let item of BillSuppliers; let i=index" [value]="item.SupplierID">
+            {{item?.SupplierName}}
+        </option>
+    </select>
+</div>
+<div class="col-md-8">
+
+    <div class="form-inline input-group input-group-sm" style="width:96%;">
+        <div class="btn-group btn-selection" role="group" aria-label="Basic example">
+            <button class="btn btn-sm" [class.active]="selectedBillGroup == 'QC Reagent Items'" (click)="setReportBillGroupType('QC Reagent Items')">QC Reagent</button>
+            <button class="btn btn-sm" [class.active]="selectedBillGroup == 'Store Items'" (click)="setReportBillGroupType('Store Items')">Store</button>
+            <button class="btn btn-sm" [class.active]="selectedBillGroup == 'Service'" (click)="setReportBillGroupType('Service')">Service</button>
+            <button class="btn btn-sm" [class.active]="selectedBillGroup == 'Production Material'" (click)="setReportBillGroupType('Production Material')">Production Material</button>
+            <button class="btn btn-sm" [class.active]="selectedBillGroup == 'Promotional Material'" (click)="setReportBillGroupType('Promotional Material')">Promotional Material</button>
+            <button class="btn btn-sm" [class.active]="selectedBillGroup == 'All'" (click)="setReportBillGroupType('All')">All</button>
+        </div>
+    </div> 
+
+</div>
+</div>
+</div>
+
+<!-- End of Controls -->
+
+
+
+<!-- // ACCOUNT REVIEW -->
+
+<!-- TAB -->
+<div *ngIf="!isAccountsManager && !isManagingDirector && !isCommercialManager" >
+<!-- <div class="col-md-12"> -->
+
+<ul class="nav nav-tabs" role="tablist">
+
+    <li class="nav-item" (click)="getPendingForReviewBills()">
+        <a onclick="return false;" class="nav-link active"  href="#divpendingForReviewBills" role="tab" data-toggle="tab">Pending For Review <span *ngIf="pendingForReviewBills?.length > 0" class="badge badge-secondary ml-2">{{pendingForReviewBills?.length}}</span></a>
+    </li>
+
+    <li class="nav-item" (click)="getAccountsReviewedBills()">
+        <a onclick="return false;" class="nav-link" href="#divAccountsReviewedBills" role="tab" data-toggle="tab">Reviewed Bills <span *ngIf="accountsReviewedBills?.length > 0" class="badge badge-secondary ml-2">{{accountsReviewedBills?.length}}</span></a>
+    </li>
+
+</ul>
+
+
+
+
+<!-- Tab panes -->
+<div class="tab-content">
+
+
+<!-- PENDING FOR REVIEW     -->
+
+<div role="tabpanel" class="tab-pane active" id="divpendingForReviewBills">
+
+<NoDataFound *ngIf="pendingForReviewBills?.length == 0" [Message]="'No Received Bills Found'"></NoDataFound>
+
+<div *ngIf="pendingForReviewBills?.length > 0" id="tblpendingForReviewBills">
+
+<table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+<div class="rptDiv" style="max-height: 100px;margin:0px;">
+    <thead>
+        <tr class="v-middle header-md">
+            <!-- <th class="width-30">SN</th>
+            <th class="width-120 sortable" (click)="sortData(pendingForReviewBills, 'BillID')">ID</th>
+            <th  class="width-300 sortable" (click)="sortData(pendingForReviewBills, 'SupplierName')">Supplier</th>
+
+            <th  class="width-120 sortable" (click)="sortData(pendingForReviewBills, 'TotalBillAmount')">Amount</th>
+            <th  class="width-120 sortable" (click)="sortData(pendingForReviewBills, 'TotalDue')">Due</th>
+            <th  class="width-120 sortable" (click)="sortData(pendingForReviewBills, 'TotalPaid')">Paid</th>
+
+            <th  class="width-80 sortable" (click)="sortData(pendingForReviewBills, 'BillDate')">Bill Date</th>
+            <th  class="width-80 sortable" (click)="sortData(pendingForReviewBills, 'BillAge')">Age (Days)</th>
+            <th  class="width-150 sortable" (click)="sortData(pendingForReviewBills, 'BillGroup')">Group</th>
+            <th  class="width-120 sortable" (click)="sortData(pendingForReviewBills, 'TotalBillAmount')">Submitted by</th>
+
+            <th  class="width-150 sortable" (click)="sortData(pendingForReviewBills, 'SupplierName')">Supplier Bill No.</th>
+            <th  class="width-300 ">Remarks</th>
+
+            <th  class="width-120 sortable" (click)="sortData(pendingForReviewBills, 'AccountsReceiveBy')">Received By</th>
+            <th  class="width-80 sortable" (click)="sortData(pendingForReviewBills, 'AccountsReceiveDate')">Received On</th>
+            <th  class="width-80 ">Receive Remarks</th>
+            <th  class="width-300 ">Bill Description</th>
+
+            <th  class="width-80 ">Carrying Charge</th>
+            <th  class="width-80 ">Loading Charge</th>
+            <th  class="width-80 ">Other Charge</th> -->
+
+            <th class="width-30">SN</th>
+            <th class="width-180 sortable" (click)="sortData(PendingReviewBillsAM, 'BillID')">Bill ID</th>
+            <th class="width-300 sortable" (click)="sortData(PendingReviewBillsAM, 'SupplierName')">Supplier</th>
+
+            <th class="width-80 sortable back1" (click)="sortData(PendingReviewBillsAM, 'TotalBillAmount')">Amount</th>
+            <th class="width-80 sortable" (click)="sortData(PendingReviewBillsAM, 'TotalDue')">Due</th>
+            <th class="width-80 sortable" (click)="sortData(PendingReviewBillsAM, 'TotalPaid')">Paid</th>
+
+            <th class="width-90 sortable" (click)="sortData(PendingReviewBillsAM, 'BillDate')">Bill Date</th>
+            <!-- <th class="width-80 sortable" (click)="sortData(PendingReviewBillsAM, 'BillAge')">Age (Days)</th> -->
+            <!-- <th class="width-150 sortable" (click)="sortData(PendingReviewBillsAM, 'BillGroup')">Group</th> -->
+            <!-- <th class="width-150 sortable" (click)="sortData(PendingReviewBillsAM, 'SupplierName')">Supplier Bill No.</th> -->
+            
+            <!-- <th class="width-60" title="Carrying Charge">C. ch.</th>
+            <th class="width-60" title="Loading Charge">L. ch.</th>
+            <th class="width-60" title="Other Charge">O. ch.</th> -->
+
+            <th class="width-250 sortable" (click)="sortData(PendingReviewBillsAM, 'TotalBillAmount')">Submitted by</th>
+            <th class="width-150 sortable" (click)="sortData(PendingReviewBillsAM, 'AccountsReceiveBy')">Received by</th>
+            <!-- <th class="width-200 ">Remarks</th>
+            <th class="width-10 ">Receive Remarks</th> -->
+
+            <!-- <th  class="width-80 sortable" (click)="sortData(PendingReviewBillsAM, 'AccountsReceiveDate')">Received On</th> -->
+            <!-- <th  class="width-300 ">Bill Description</th> -->
+        </tr>
+    </thead>
+</div>
+<div class="rptDiv vh-5" >
+    <tbody>
+        <ng-container *ngFor="let item of pendingForReviewBills; let i=index">
+            <tr class="v-middle">
+                <!-- <td  class="width-30 ">{{i+1}}</td>
+                <td  class="width-120 link left" (click)="getPendingForReviewBillDetails(item)">{{item?.BillID}}</td>
+                <td  class="width-300 text-left link" (click)="setReferenceModule('',item.SupplierID)">{{item?.SupplierName}}</td>
+
+                <td  class="width-120 text-right">{{item?.TotalBillAmount | LeoxCurrency}}</td>
+                <td  class="width-120 text-right">{{item?.TotalDue | LeoxCurrency}}</td>
+                <td  class="width-120 text-right">{{item?.TotalPaid | LeoxCurrency}}</td>
+
+                <td  class="width-80 ">{{item?.BillDate | date:'dd MMM, yy'}}</td>
+                <td  class="width-80">{{item?.BillAge}}</td>
+                <td  class="width-150 text-left">{{item?.BillGroup}}</td>
+                <td  class="width-120 text-left">{{item?.SubmittedBy | ShortName}}</td>
+
+                <td  class="width-150 text-left">{{item?.SupplierBillNo}}</td>
+                <td  class="width-300 text-left font-size-10">{{item?.Remarks}}</td>
+
+                <td  class="width-120 text-left">{{item?.AccountsReceiveBy | ShortName}}</td>
+                <td  class="width-80 ">{{item?.AccountsReceiveDate | date:'dd MMM, yy'}}</td>
+                <td class="width-80 text-left">{{item?.AccountsRemarks}}</td>
+                <td class="width-300 text-left">{{item?.BillDescription}}</td>
+
+                <td  class="width-80 text-right">{{item?.CarryingCharge}}</td>
+                <td  class="width-80 text-right">{{item?.LoadingCharge}}</td>
+                <td  class="width-80 text-right">{{item?.OtherCharge}}</td> -->
+
+                <td  class="width-30 ">{{i+1}}</td>
+
+                <td  class="width-180 left" (click)="getPendingForReviewBillDetails(item)">
+                    {{item?.BillID}}
+                    <br>
+                    <small class="less-important" title="Supplier Bill Number">S.Bill: {{item?.SupplierBillNo}}</small>
+                </td>
+
+                <td  class="width-300 text-left hoverlink" (click)="setReferenceModule('',item.SupplierID)">
+                    {{item?.SupplierName}}
+                    <small *ngIf="item?.BillGroup" class="less-important"> <br> Group: {{item?.BillGroup}}</small>
+                    <small *ngIf="item?.BillDescription" class="less-important" title="Bill Description"> <br> Des. {{item?.BillDescription}}</small>
+                </td>
+
+                <td  class="width-80 text-right back1">{{item?.TotalBillAmount | LeoxCurrency | RemoveZero}}</td>
+                <td  class="width-80 text-right">{{item?.TotalDue | LeoxCurrency | RemoveZero}}</td>
+                <td  class="width-80 text-right">{{item?.TotalPaid | LeoxCurrency | RemoveZero}}</td>
+
+                <td  class="width-90 left">
+                    {{item?.BillDate | date:'dd MMM, yy'}}
+                    <br>
+                    <small class="less-important"> Age: {{item?.BillAge}} days </small>
+                </td>
+                <!-- <td  class="width-80">{{item?.BillAge}}</td> -->
+                <!-- <td  class="width-150 text-left">{{item?.BillGroup}}</td> -->
+                
+                <!-- <td  class="width-150 text-left">{{item?.SupplierBillNo}}</td> -->
+                
+                <!-- <td  class="width-60 text-right">{{item?.CarryingCharge | LeoxCurrency | RemoveZero}}</td>
+                <td  class="width-60 text-right">{{item?.LoadingCharge | LeoxCurrency | RemoveZero}}</td>
+                <td  class="width-60 text-right">{{item?.OtherCharge | LeoxCurrency | RemoveZero}}</td> -->
+                
+                <td  class="width-250 text-left font-size-10">
+                    <span *ngIf="item?.Remarks">Remarks: {{item?.Remarks}}<br></span>
+                    <span>{{item?.SubmittedBy | ShortName}}</span> 
+                </td>
+                <td  class="width-150 text-left font-size-10">
+                    <!-- {{item?.AccountsReceiveBy | ShortName}} -->
+                    <span *ngIf="item?.AccountsRemarks" class="less-important">{{item?.AccountsRemarks}}<br></span>
+                    <DF [Type]="'global'" [TopContent]="item?.AccountsReceiveBy | ShortName" [BottomContent]="item?.AccountsReceiveDate | date:'dd MMM, yy'"></DF>
+                </td>
+                <!-- <td  class="width-80 ">{{item?.AccountsReceiveDate | date:'dd MMM, yy'}}</td> -->
+                <!-- <td  class="width-100 text-left font-size-10">{{item?.Remarks}}</td>
+                <td class="width-100 text-left font-size-10">{{item?.AccountsRemarks}}</td> -->
+                <!-- <td class="width-300 text-left">{{item?.BillDescription}}</td> -->
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+<!-- <div class="rptDiv">
+    <tfoot>
+        <th style="min-width: 450px; max-width: 450px;" class="text-right">TOTAL = </th>
+        <th class="width-120 text-right back1">{{pendingForReviewBills?.TotalBillAmount| LeoxCurrency}}</th>
+        <th class="width-120 text-right">{{pendingForReviewBills?.TotalDue | LeoxCurrency}}</th>
+        <th class="width-120 text-right">{{pendingForReviewBills?.TotalPaid | LeoxCurrency}}</th>
+    </tfoot>
+</div> -->
+</table>
+
+</div>
+</div>
+
+
+
+<!-- <div *ngIf="IsCreateJournalVoucher" style="width: 1000px; margin: 20px auto; border: 2px solid rgba(0, 0, 0, .3);">
+
+    <div style="margin: 20px auto; text-align: center">
+        <strong>Do you want to create Journal Voucher for bill: {{selectedBillforJV}}?</strong>
+    </div>
+
+    <div style="margin: 20px auto; text-align: center">
+        <button class="btn btn-sm btn-success" (click)="createJournalVoucher()">Create</button>
+        <button class="btn btn-sm btn-secondary ml-2" (click)="IsCreateJournalVoucher = false">Cancel</button>
+    </div>
+
+</div> -->
+
+
+
+<!-- REVIEWED BILLS -->
+<div role="tabpanel" class="tab-pane" id="divAccountsReviewedBills">
+
+<NoDataFound *ngIf="accountsReviewedBills?.length == 0" [Message]="'No Accounts Reviewed Bills Found'"></NoDataFound>
+
+<div *ngIf="accountsReviewedBills?.length > 0" id="tblAccountsReviewedBills">
+
+<table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+<div class="rptDiv" style="max-height: 100px;margin:0px;">
+    <thead>
+        <tr class="v-middle header-md">
+            <th class="width-50"> SL</th>
+
+            <!-- <th class="width-30" title="Roll Back"></th> -->
+            
+            <th class="width-150" (click)="sortData(accountsReviewedBills, 'BillCode')">Bill ID </th>
+            
+            <!-- <th class="width-150" (click)="sortData(accountsReviewedBills, 'JournalVoucherID')">Journal Voucher </th> -->
+
+            <th class="width-250" (click)="sortData(accountsReviewedBills, 'SupplierName')"> Supplier </th>
+
+            <th class="width-80" (click)="sortData(accountsReviewedBills, 'BillAmount')"> Amount </th>
+            <th class="width-60" (click)="sortData(accountsReviewedBills, 'TDS')"> TDS </th>
+            <th class="width-60" (click)="sortData(accountsReviewedBills, 'AdvanceVAT')"> Adv. VAT </th>
+            <!-- <th class="width-80" (click)="sortData(accountsReviewedBills, 'ChallanBillDate')"> Challan Date </th> -->
+            <th class="width-60" (click)="sortData(accountsReviewedBills, 'OthersAddition')"> Addition </th>
+            <th class="width-60" (click)="sortData(accountsReviewedBills, 'OthersDeduction')"> Deduction </th>
+            <th class="width-80 back1" (click)="sortData(accountsReviewedBills, 'TotalPayable')"> Total Payable </th>
+
+            <th class="width-80" (click)="sortData(accountsReviewedBills, 'ChallanBillNo')"> Challan</th>
+            
+            <!-- <th class="width-150" > Bill Group </th> -->
+            <th class="width-100 group" > Remarks </th>
+            <th class="width-100" (click)="sortData(accountsReviewedBills, 'AccountsVerifiedOn')"> Accounts Review</th>
+            <th class="width-100" (click)="sortData(accountsReviewedBills, 'ManagementApprovedOn')"> Management Review </th>
+            <!-- <th class="width-150" (click)="sortData(accountsReviewedBills, 'CreatedOn')"> CreatedOn </th> -->
+        </tr>
+    </thead>
+</div>
+<div class="rptDiv vh-5">
+    <tbody>
+        <ng-container *ngFor="let item of accountsReviewedBills; let i=index">
+            <tr [class.text-success]="item?.IsManagementApproved" [class.groupRow]="item?.IsManagementApproved">
+                <td class="width-50 left"> {{i+1}} 
+                    <i *ngIf="item?.IsAccountVerified" class="fa fa-check text-success ml-2" title="Accounts Verified"></i> 
+                    <i *ngIf="!item?.IsAccountVerified" class="fa fa-undo text-danger pull-right" (click)="rollBackAccountBills(item)"></i> 
+                </td>
+
+                <!-- <td class="width-30">
+                </td> -->
+                
+                <td class="width-150 left"  (click)="getApprovedBillDetails(item.BillCode)">
+                    <span>{{item?.BillCode}}</span> 
+                    <small *ngIf="item?.BillGroup" class="less-important"> <br> {{item?.BillGroup}}</small>
+                    <!-- <i (click)="loadJournalVoucher('JV60106190585')" class="fa fa-files-o text-success pull-right"></i> -->
+                    <!-- <i (click)="setReferenceModule('',item?.JournalVoucherID)" class="fa fa-files-o text-success pull-right"></i> -->
+                </td>
+
+                <!-- <td class="width-150 text-left">
+                    <span (click)="loadJournalVoucher(item?.JournalVoucherID)">{{item?.JournalVoucherID}} </span>
+                    <i *ngIf="!item?.JournalVoucherID" (click)="createJournalVoucherPanel(item?.BillCode)" class="fa fa-files-o text-success pull-right"></i>
+                </td> -->
+
+                <td class="width-250 text-left hoverlink" (click)="setReferenceModule('',item.SupplierCode)">{{item?.SupplierName}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                </td>
+                <td class="width-80 text-right"> {{item?.BillAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-60 text-right"> {{item?.TDS | LeoxCurrency | RemoveZero}} </td>
+                <td class="width-60 text-right"> {{item?.AdvanceVAT | LeoxCurrency | RemoveZero}} </td>
+                <td class="width-60 text-right"> {{item?.OthersAddition | LeoxCurrency | RemoveZero}} </td>
+                <td class="width-60 text-right"> {{item?.OthersDeduction | LeoxCurrency | RemoveZero}} </td>
+                <td class="width-80 text-right back1"> {{item?.TotalPayable | LeoxCurrency | RemoveZero}} </td>
+                
+                <td class="width-80 text-left">                     
+                    <span>{{item?.ChallanBillNo}}</span> 
+                    <span *ngIf="item?.ChallanBillDate" class="less-important"> <br> {{item?.ChallanBillDate | date: 'dd, MMM yy'}}</span>
+                </td>
+                <!-- <td class="width-100 text-right"> {{item?.ChallanBillDate | date: 'dd, MMM yyyy'}} </td> -->
+
+                <!-- <td class="width-150 text-left"> {{item?.BillGroup}} </td> -->
+                <td class="width-100 text-left group"> 
+                    {{item?.Remarks }} 
+                    <span *ngIf="item?.CreatedOn" class="less-important"> <br> {{item?.CreatedOn | date: 'dd, MMM yy'}}</span>
+                </td>
+
+                <td class='width-100 text-right'>
+                    <span class="pull-left">{{item?.AccountsApprovalRemarks}}</span>
+                    <small>{{item?.AccountsVerifiedBy | ShortName}}<br>{{item?.AccountsVerifiedOn | date: 'dd MMM yyyy'}}</small>
+                </td>
+
+                <td class='width-100 text-right'>
+                    <span class="pull-left">{{item?.ManagementRemarks}}</span>
+                    <small>{{item?.ManagementApprovedOn | date: 'dd MMM yyyy'}}</small>
+                </td>                
+                <!-- <td class="width-150"> {{item?.CreatedOn | date: 'dd MMM yyyy'}} </td> -->
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+</table>
+
+</div>
+</div>
+    
+
+</div>
+<!-- End of tab Panes -->
+
+<!-- </div> -->
+</div>
+
+
+
+
+
+
+
+
+<!-- Account Verification -->
+
+
+<!-- TAB -->
+<div *ngIf="isAccountsManager">
+<div class="col-md-12">
+
+
+<div class="controlPanel vh-2">
+
+<div  style="width:96%;">
+    <DateRangeControl [ReportDateRangeType]="'year'" [DateRangeType]="'long'" (fromdate)="getDatePickerValuesAM($event, 1)" (todate)="getDatePickerValuesAM($event, 2)"></DateRangeControl>
+</div>
+
+<div class="row mt-1" style="width:96%;">
+
+<div class="col-md-4">
+    <select style="width: 400px" id="sel1" class="form-control form-control-sm mr-2" #selectElem (change)="setFilterSupplier(selectElem.value)">
+        <option value="">Select a supplier</option>
+        <option value="0">All</option>
+        <option *ngFor="let item of BillSuppliers; let i=index" [value]="item.SupplierID">
+            {{item?.SupplierName}}
+        </option>
+    </select>
+</div>
+<div class="col-md-8">
+
+    <div class="form-inline input-group input-group-sm" style="width:96%;">
+        <div class="btn-group btn-selection" role="group" aria-label="Basic example">
+            <button class="btn btn-sm" [class.active]="filterText == 'QC Reagent Items'" (click)="setFilterText('QC Reagent Items')">QC Reagent</button>
+            <button class="btn btn-sm" [class.active]="filterText == 'Store Items'" (click)="setFilterText('Store Items')">Store</button>
+            <button class="btn btn-sm" [class.active]="filterText == 'Service'" (click)="setFilterText('Service')">Service</button>
+            <button class="btn btn-sm" [class.active]="filterText == 'Production Material'" (click)="setFilterText('Production Material')">Production Material</button>
+            <button class="btn btn-sm" [class.active]="filterText == 'Promotional Material'" (click)="setFilterText('Promotional Material')">Promotional Material</button>
+            <button class="btn btn-sm" [class.active]="filterText == ''" (click)="setFilterText('')">All</button>
+        </div>
+    </div> 
+
+</div>
+</div>
+
+</div>
+
+
+<ul class="nav nav-tabs" role="tablist">
+
+    <li class="nav-item" (click)="selectedTabCode = 'PR'; loadPendingForReviewBillsAM()">
+        <a onclick="return false;" class="nav-link active"  href="#divpendingForReviewBillsAM" role="tab" data-toggle="tab">Pending For Review <span *ngIf="PendingReviewBillsAM?.length > 0" class="badge badge-secondary ml-2">{{PendingReviewBillsAM?.length}}</span></a>
+    </li>
+    
+    <li class="nav-item" (click)="selectedTabCode = 'PV'; loadAccountsVerificationPendingBills()">
+        <a onclick="return false;" class="nav-link"  href="#divpendingForVerificationBills" role="tab" data-toggle="tab">Pending For Verification <span *ngIf="accountsVerificationPendingBills?.length > 0" class="badge badge-secondary ml-2">{{accountsVerificationPendingBills?.length}}</span></a>
+    </li>
+
+    <li class="nav-item" (click)="selectedTabCode = 'VB'; loadAccountsVerifiedBills()">
+        <a onclick="return false;" class="nav-link" href="#divAccountsVerifiedBills" role="tab" data-toggle="tab">Verified Bills <span *ngIf="accountsVerifiedBills?.length > 0" class="badge badge-secondary ml-2">{{accountsVerifiedBills?.length}}</span></a>
+    </li>
+
+</ul>
+
+
+<!-- TABS -->
+<div class="tab-content">
+
+<!-- Pending For Review Bills -->
+<div role="tabpanel" class="tab-pane active" id="divpendingForReviewBillsAM">
+
+<NoDataFound *ngIf="PendingReviewBillsAM?.length == 0" [Message]="'No Received Bills Found'"></NoDataFound>
+
+<div *ngIf="PendingReviewBillsAM?.length > 0" id="tblpendingForReviewBills">
+
+<table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+<div class="rptDiv" style="max-height: 100px;margin:0px;">
+    <thead>
+        <tr class="v-middle header-md">
+            <th class="width-30">SN</th>
+            <th class="width-180 sortable" (click)="sortData(PendingReviewBillsAM, 'BillID')">Bill ID</th>
+            <th class="width-300 sortable" (click)="sortData(PendingReviewBillsAM, 'SupplierName')">Supplier</th>
+
+            <th class="width-80 sortable back1" (click)="sortData(PendingReviewBillsAM, 'TotalBillAmount')">Amount</th>
+            <th class="width-80 sortable" (click)="sortData(PendingReviewBillsAM, 'TotalDue')">Due</th>
+            <th class="width-80 sortable" (click)="sortData(PendingReviewBillsAM, 'TotalPaid')">Paid</th>
+
+            <th class="width-90 sortable" (click)="sortData(PendingReviewBillsAM, 'BillDate')">Bill Date</th>
+            <!-- <th class="width-80 sortable" (click)="sortData(PendingReviewBillsAM, 'BillAge')">Age (Days)</th> -->
+            <!-- <th class="width-150 sortable" (click)="sortData(PendingReviewBillsAM, 'BillGroup')">Group</th> -->
+            <!-- <th class="width-150 sortable" (click)="sortData(PendingReviewBillsAM, 'SupplierName')">Supplier Bill No.</th> -->
+            
+            <!-- <th class="width-60" title="Carrying Charge">C. ch.</th>
+            <th class="width-60" title="Loading Charge">L. ch.</th>
+            <th class="width-60" title="Other Charge">O. ch.</th> -->
+
+            <th class="width-250 sortable" (click)="sortData(PendingReviewBillsAM, 'TotalBillAmount')">Submitted by</th>
+            <th class="width-150 sortable" (click)="sortData(PendingReviewBillsAM, 'AccountsReceiveBy')">Received by</th>
+            <!-- <th class="width-200 ">Remarks</th>
+            <th class="width-10 ">Receive Remarks</th> -->
+
+            <!-- <th  class="width-80 sortable" (click)="sortData(PendingReviewBillsAM, 'AccountsReceiveDate')">Received On</th> -->
+            <!-- <th  class="width-300 ">Bill Description</th> -->
+        </tr>
+    </thead>
+</div>
+<div class="rptDiv vh-6" >
+    <tbody>
+        <ng-container *ngFor="let item of PendingReviewBillsAM; let i=index">
+            <tr class="v-middle">
+                <td  class="width-30 ">{{i+1}}</td>
+
+                <td  class="width-180 left" (click)="getPendingForReviewBillDetails(item)">
+                    {{item?.BillID}}
+                    <br>
+                    <small class="less-important" title="Supplier Bill Number">S.Bill: {{item?.SupplierBillNo}}</small>
+                </td>
+
+                <td  class="width-300 text-left hoverlink" (click)="setReferenceModule('',item.SupplierID)">
+                    {{item?.SupplierName}}
+                    <small *ngIf="item?.BillGroup" class="less-important"> <br> Group: {{item?.BillGroup}}</small>
+                    <small *ngIf="item?.BillDescription" class="less-important" title="Bill Description"> <br> Des. {{item?.BillDescription}}</small>
+                </td>
+
+                <td  class="width-80 text-right back1">{{item?.TotalBillAmount | LeoxCurrency | RemoveZero}}</td>
+                <td  class="width-80 text-right">{{item?.TotalDue | LeoxCurrency | RemoveZero}}</td>
+                <td  class="width-80 text-right">{{item?.TotalPaid | LeoxCurrency | RemoveZero}}</td>
+
+                <td  class="width-90 left">
+                    {{item?.BillDate | date:'dd MMM, yy'}}
+                    <br>
+                    <small class="less-important"> Age: {{item?.BillAge}} days </small>
+                </td>
+                <!-- <td  class="width-80">{{item?.BillAge}}</td> -->
+                <!-- <td  class="width-150 text-left">{{item?.BillGroup}}</td> -->
+                
+                <!-- <td  class="width-150 text-left">{{item?.SupplierBillNo}}</td> -->
+                
+                <!-- <td  class="width-60 text-right">{{item?.CarryingCharge | LeoxCurrency | RemoveZero}}</td>
+                <td  class="width-60 text-right">{{item?.LoadingCharge | LeoxCurrency | RemoveZero}}</td>
+                <td  class="width-60 text-right">{{item?.OtherCharge | LeoxCurrency | RemoveZero}}</td> -->
+                
+                <td  class="width-250 text-left font-size-10">
+                    <span *ngIf="item?.Remarks">Remarks: {{item?.Remarks}}<br></span>
+                    <span>{{item?.SubmittedBy | ShortName}}</span> 
+                </td>
+                <td  class="width-150 text-left font-size-10">
+                    <!-- {{item?.AccountsReceiveBy | ShortName}} -->
+                    <span *ngIf="item?.AccountsRemarks" class="less-important">{{item?.AccountsRemarks}}<br></span>
+                    <DF [Type]="'global'" [TopContent]="item?.AccountsReceiveBy | ShortName" [BottomContent]="item?.AccountsReceiveDate | date:'dd MMM, yy'"></DF>
+                </td>
+                <!-- <td  class="width-80 ">{{item?.AccountsReceiveDate | date:'dd MMM, yy'}}</td> -->
+                <!-- <td  class="width-100 text-left font-size-10">{{item?.Remarks}}</td>
+                <td class="width-100 text-left font-size-10">{{item?.AccountsRemarks}}</td> -->
+                <!-- <td class="width-300 text-left">{{item?.BillDescription}}</td> -->
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+<!-- <div class="rptDiv">
+    <tfoot>
+        <th style="min-width: 450px; max-width: 450px;" class="text-right">TOTAL = </th>
+        <th class="width-120 text-right back1">{{pendingForReviewBills?.TotalBillAmount| LeoxCurrency}}</th>
+        <th class="width-120 text-right">{{pendingForReviewBills?.TotalDue | LeoxCurrency}}</th>
+        <th class="width-120 text-right">{{pendingForReviewBills?.TotalPaid | LeoxCurrency}}</th>
+    </tfoot>
+</div> -->
+</table>
+
+</div>
+</div>
+
+
+<!-- Verification Pending Bills -->
+<div role="tabpanel" class="tab-pane" id="divpendingForVerificationBills">
+
+<NoDataFound *ngIf="accountsVerificationPendingBills?.length == 0" [Message]="'No Pending for Verification Bills Found'"></NoDataFound>
+
+<div *ngIf="accountsVerificationPendingBills?.length > 0">
+
+<table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+<div class="rptDiv" style="max-height: 100px;margin:0px;">
+    <thead>
+        <tr class="v-middle header-md">
+            <!-- <th class="width-40"> SL</th> 
+            <th class="width-100" (click)="sortData(accountsVerificationPendingBills, 'BillCode')"> Bill ID </th>          
+            <th class="width-350" (click)="sortData(accountsVerificationPendingBills, 'SupplierName')"> Supplier </th>
+            <th class="width-120" (click)="sortData(accountsVerificationPendingBills, 'BillAmount')"> Amount </th>
+            <th class="width-100" (click)="sortData(accountsVerificationPendingBills, 'TDS')"> TDS </th>
+            <th class="width-100" (click)="sortData(accountsVerificationPendingBills, 'AdvanceVAT')"> Advance VAT </th>
+            <th class="width-100" (click)="sortData(accountsVerificationPendingBills, 'OthersAddition')"> Other Addition </th>
+            <th class="width-100" (click)="sortData(accountsVerificationPendingBills, 'OthersDeduction')"> Other Deduction </th>
+            <th class="width-120 back1" (click)="sortData(accountsVerificationPendingBills, 'TotalPayable')"> Total Payable </th>
+            <th class="width-150" > Bill Group </th>
+            <th class="width-200 group" > Remarks </th>
+            <th class="width-250 group" (click)="sortData(accountsVerificationPendingBills, 'AccountsVerifiedOn')"> Accounts Review</th>
+            <th class="width-250 group" (click)="sortData(accountsVerificationPendingBills, 'ManagementApprovedOn')"> Management Review </th>
+            <th class="width-150" (click)="sortData(accountsVerificationPendingBills, 'CreatedOn')"> CreatedOn </th> -->
+            <th class="width-30"> SL</th>
+
+            <!-- <th class="width-30" title="Roll Back"></th> -->
+            
+            <th class="width-150" (click)="sortData(accountsVerificationPendingBills, 'BillCode')">Bill ID </th>
+            
+            <!-- <th class="width-150" (click)="sortData(accountsReviewedBills, 'JournalVoucherID')">Journal Voucher </th> -->
+
+            <th class="width-250" (click)="sortData(accountsVerificationPendingBills, 'SupplierName')"> Supplier </th>
+
+            <th class="width-80" (click)="sortData(accountsVerificationPendingBills, 'BillAmount')"> Amount </th>
+            <th class="width-60" (click)="sortData(accountsVerificationPendingBills, 'TDS')"> TDS </th>
+            <th class="width-60" (click)="sortData(accountsVerificationPendingBills, 'AdvanceVAT')"> Adv. VAT </th>
+            <!-- <th class="width-80" (click)="sortData(accountsReviewedBills, 'ChallanBillDate')"> Challan Date </th> -->
+            <th class="width-60" (click)="sortData(accountsVerificationPendingBills, 'OthersAddition')"> Addition </th>
+            <th class="width-60" (click)="sortData(accountsVerificationPendingBills, 'OthersDeduction')"> Deduction </th>
+            <th class="width-80 back1" (click)="sortData(accountsVerificationPendingBills, 'TotalPayable')"> Total Payable </th>
+
+            <th class="width-80" (click)="sortData(accountsVerificationPendingBills, 'ChallanBillNo')"> Challan</th>
+            
+            <!-- <th class="width-150" > Bill Group </th> -->
+            <th class="width-100 group" > Remarks </th>
+            <th class="width-100" (click)="sortData(accountsVerificationPendingBills, 'AccountsVerifiedOn')"> Accounts Review</th>
+            <th class="width-100" (click)="sortData(accountsVerificationPendingBills, 'ManagementApprovedOn')"> Management Review </th>
+            <!-- <th class="width-150" (click)="sortData(accountsReviewedBills, 'CreatedOn')"> CreatedOn </th> -->
+        </tr>
+    </thead>
+</div>
+<div class="rptDiv vh-6">
+    <tbody>
+        <ng-container *ngFor="let item of accountsVerificationPendingBills; let i=index">
+            <tr [class.text-success]="item?.IsManagementApproved" [class.groupRow]="item?.IsManagementApproved">
+                <td class="width-30">{{i+1}}</td>
+                <!-- <td class="width-100 left link" (click)="getAccountVerificationPendingBillDetails(item)">{{item?.BillCode}} </td>
+                <td class="width-350 text-left hoverlink" (click)="setReferenceModule('', item.SupplierCode)">{{item?.SupplierName}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                </td>
+                <td class="width-120 text-right"> {{item?.BillAmount | LeoxCurrency}}</td>
+                <td class="width-100 text-right"> {{item?.TDS | LeoxCurrency}} </td>
+                <td class="width-100 text-right"> {{item?.AdvanceVAT | LeoxCurrency}} </td>
+                <td class="width-100 text-right"> {{item?.OthersAddition | LeoxCurrency}} </td>
+                <td class="width-100 text-right"> {{item?.OthersDeduction | LeoxCurrency}} </td>
+                <td class="width-120 text-right back1"> {{item?.TotalPayable | LeoxCurrency}} </td>  
+                <td class="width-150 text-left"> {{item?.BillGroup}} </td>
+                <td class="width-200 text-left group"> {{item?.Remarks }} </td>
+                <td class='width-250 text-right group'>
+                    <span class="pull-left">{{item?.AccountsApprovalRemarks}}</span>
+                    <small>{{item?.AccountsVerifiedBy | ShortName}}<br>{{item?.AccountsVerifiedOn | date: 'dd MMM yyyy'}}</small>
+                </td>
+                <td class='width-250 text-right group'>
+                    <span class="pull-left">{{item?.ManagementRemarks}}</span>
+                    <small>{{item?.ManagementApprovedOn | date: 'dd MMM yyyy'}}</small>
+                </td>                
+                <td class="width-150"> {{item?.CreatedOn | date: 'dd MMM yyyy'}} </td> -->
+                <td class="width-150 left"  (click)="getAccountVerificationPendingBillDetails(item)">
+                        <span>{{item?.BillCode}}</span> 
+                        <small *ngIf="item?.BillGroup" class="less-important"> <br> {{item?.BillGroup}}</small>
+                        <!-- <i (click)="loadJournalVoucher('JV60106190585')" class="fa fa-files-o text-success pull-right"></i> -->
+                        <!-- <i (click)="setReferenceModule('',item?.JournalVoucherID)" class="fa fa-files-o text-success pull-right"></i> -->
+                    </td>
+    
+                    <!-- <td class="width-150 text-left">
+                        <span (click)="loadJournalVoucher(item?.JournalVoucherID)">{{item?.JournalVoucherID}} </span>
+                        <i *ngIf="!item?.JournalVoucherID" (click)="createJournalVoucherPanel(item?.BillCode)" class="fa fa-files-o text-success pull-right"></i>
+                    </td> -->
+    
+                    <td class="width-250 text-left hoverlink" (click)="setReferenceModule('',item.SupplierCode)">{{item?.SupplierName}}
+                        <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                    </td>
+                    <td class="width-80 text-right"> {{item?.BillAmount | LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-60 text-right"> {{item?.TDS | LeoxCurrency | RemoveZero}} </td>
+                    <td class="width-60 text-right"> {{item?.AdvanceVAT | LeoxCurrency | RemoveZero}} </td>
+                    <td class="width-60 text-right"> {{item?.OthersAddition | LeoxCurrency | RemoveZero}} </td>
+                    <td class="width-60 text-right"> {{item?.OthersDeduction | LeoxCurrency | RemoveZero}} </td>
+                    <td class="width-80 text-right back1"> {{item?.TotalPayable | LeoxCurrency | RemoveZero}} </td>
+                    
+                    <td class="width-80 text-left">                     
+                        <span>{{item?.ChallanBillNo}}</span> 
+                        <span *ngIf="item?.ChallanBillDate" class="less-important"> <br> {{item?.ChallanBillDate | date: 'dd, MMM yy'}}</span>
+                    </td>
+                    <!-- <td class="width-100 text-right"> {{item?.ChallanBillDate | date: 'dd, MMM yyyy'}} </td> -->
+    
+                    <!-- <td class="width-150 text-left"> {{item?.BillGroup}} </td> -->
+                    <td class="width-100 text-left group"> 
+                        {{item?.Remarks }} 
+                        <span *ngIf="item?.CreatedOn" class="less-important"> <br> {{item?.CreatedOn | date: 'dd, MMM yy'}}</span>
+                    </td>
+    
+                    <td class='width-100 text-right'>
+                        <span class="pull-left">{{item?.AccountsApprovalRemarks}}</span>
+                        <small>{{item?.AccountsVerifiedBy | ShortName}}<br>{{item?.AccountsVerifiedOn | date: 'dd MMM yyyy'}}</small>
+                    </td>
+    
+                    <td class='width-100 text-right'>
+                        <span class="pull-left">{{item?.ManagementRemarks}}</span>
+                        <small>{{item?.ManagementApprovedOn | date: 'dd MMM yyyy'}}</small>
+                    </td>                
+                    <!-- <td class="width-150"> {{item?.CreatedOn | date: 'dd MMM yyyy'}} </td> -->
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+</table>
+
+<!-- <div class="mt-2">
+    <button class="btn btn-sm btn-success" (click)="VerifyAccountBills()">Verify</button>
+</div> -->
+
+</div>
+
+</div>
+
+
+<!-- Verified Bills -->
+<div role="tabpanel" class="tab-pane" id="divAccountsVerifiedBills">
+
+<NoDataFound *ngIf="accountsVerifiedBills?.length == 0" [Message]="'No Accounts Verified Bills Found'"></NoDataFound>
+
+<div *ngIf="accountsVerifiedBills?.length > 0">
+
+<table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+<div class="rptDiv" style="max-height: 100px;margin:0px;">
+    <thead>
+        <tr class="v-middle header-md">
+            <th class="width-30"> SL</th>            
+            <th class="width-30"></th>            
+            <!-- <th class="width-100" (click)="sortData(accountsVerifiedBills, 'BillCode')"> Bill ID </th>          
+            <th class="width-350" (click)="sortData(accountsVerifiedBills, 'SupplierName')"> Supplier </th>
+            <th class="width-120" (click)="sortData(accountsVerifiedBills, 'BillAmount')"> Amount </th>
+            <th class="width-100" (click)="sortData(accountsVerifiedBills, 'TDS')"> TDS </th>
+            <th class="width-100" (click)="sortData(accountsVerifiedBills, 'AdvanceVAT')"> Advance VAT </th>
+            <th class="width-100" (click)="sortData(accountsVerifiedBills, 'OthersAddition')"> Other Addition </th>
+            <th class="width-100" (click)="sortData(accountsVerifiedBills, 'OthersDeduction')"> Other Deduction </th>
+            <th class="width-120 back1" (click)="sortData(accountsVerifiedBills, 'TotalPayable')"> Total Payable </th>
+            <th class="width-150" > Bill Group </th>
+            <th class="width-200 group" > Remarks </th>
+            <th class="width-250 group" (click)="sortData(accountsVerifiedBills, 'AccountsVerifiedOn')"> Accounts Review</th>
+            <th class="width-250 group" (click)="sortData(accountsVerifiedBills, 'ManagementApprovedOn')"> Management Review </th>
+            <th class="width-150" (click)="sortData(accountsVerifiedBills, 'CreatedOn')"> CreatedOn </th> -->
+
+            <th class="width-150" (click)="sortData(accountsVerifiedBills, 'BillCode')">Bill ID </th>
+            
+            <!-- <th class="width-150" (click)="sortData(accountsReviewedBills, 'JournalVoucherID')">Journal Voucher </th> -->
+
+            <th class="width-250" (click)="sortData(accountsVerifiedBills, 'SupplierName')"> Supplier </th>
+
+            <th class="width-80" (click)="sortData(accountsVerifiedBills, 'BillAmount')"> Amount </th>
+            <th class="width-60" (click)="sortData(accountsVerifiedBills, 'TDS')"> TDS </th>
+            <th class="width-60" (click)="sortData(accountsVerifiedBills, 'AdvanceVAT')"> Adv. VAT </th>
+            <!-- <th class="width-80" (click)="sortData(accountsReviewedBills, 'ChallanBillDate')"> Challan Date </th> -->
+            <th class="width-60" (click)="sortData(accountsVerifiedBills, 'OthersAddition')"> Addition </th>
+            <th class="width-60" (click)="sortData(accountsVerifiedBills, 'OthersDeduction')"> Deduction </th>
+            <th class="width-80 back1" (click)="sortData(accountsVerifiedBills, 'TotalPayable')"> Total Payable </th>
+
+            <th class="width-80" (click)="sortData(accountsVerifiedBills, 'ChallanBillNo')"> Challan</th>
+            
+            <!-- <th class="width-150" > Bill Group </th> -->
+            <th class="width-100 group" > Remarks </th>
+            <th class="width-100" (click)="sortData(accountsVerifiedBills, 'AccountsVerifiedOn')"> Accounts Review</th>
+            <th class="width-100" (click)="sortData(accountsVerifiedBills, 'ManagementApprovedOn')"> Management Review </th>
+            <!-- <th class="width-150" (click)="sortData(accountsReviewedBills, 'CreatedOn')"> CreatedOn </th> -->
+        </tr>
+    </thead>
+</div>
+<div class="rptDiv vh-6">
+    <tbody>
+        <ng-container *ngFor="let item of accountsVerifiedBills; let i=index">
+            <tr [class.text-success]="item?.IsManagementApproved" [class.groupRow]="item?.IsManagementApproved">
+                <td class="width-30 left"> {{i+1}}</td>                
+                <td class="width-30" (click)="rollbackVerifiedBill(item)"><i class="fa fa-undo text-danger font-size-12"></i></td>
+
+                <!-- <td class="width-100 left link" (click)="getAccountVerificationPendingBillDetails(item)">{{item?.BillCode}} </td>
+                <td class="width-350 text-left hoverlink" (click)="setReferenceModule('',item.SupplierCode)">{{item?.SupplierName}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                </td>
+                <td class="width-120 text-right"> {{item?.BillAmount | LeoxCurrency}}</td>
+                <td class="width-100 text-right"> {{item?.TDS | LeoxCurrency}} </td>
+                <td class="width-100 text-right"> {{item?.AdvanceVAT | LeoxCurrency}} </td>
+                <td class="width-100 text-right"> {{item?.OthersAddition | LeoxCurrency}} </td>
+                <td class="width-100 text-right"> {{item?.OthersDeduction | LeoxCurrency}} </td>
+                <td class="width-120 text-right back1"> {{item?.TotalPayable | LeoxCurrency}} </td>                
+                <td class="width-150 text-left"> {{item?.BillGroup}} </td>
+                <td class="width-200 text-left group"> {{item?.Remarks }} </td>
+                <td class='width-250 text-right group'>
+                    <span class="pull-left">{{item?.AccountsApprovalRemarks}}</span>
+                    <small>{{item?.AccountsVerifiedBy | ShortName}}<br>{{item?.AccountsVerifiedOn | date: 'dd MMM yyyy'}}</small>
+                </td>
+                <td class='width-250 text-right group'>
+                    <span class="pull-left">{{item?.ManagementRemarks}}</span>
+                    <small>{{item?.ManagementApprovedOn | date: 'dd MMM yyyy'}}</small>
+                </td>                
+                <td class="width-150"> {{item?.CreatedOn | date: 'dd MMM yyyy'}} </td> -->
+
+                <td class="width-150 left"  (click)="getAccountVerificationPendingBillDetails(item)">
+                    <span>{{item?.BillCode}}</span> 
+                    <small *ngIf="item?.BillGroup" class="less-important"> <br> {{item?.BillGroup}}</small>
+                    <!-- <i (click)="loadJournalVoucher('JV60106190585')" class="fa fa-files-o text-success pull-right"></i> -->
+                    <!-- <i (click)="setReferenceModule('',item?.JournalVoucherID)" class="fa fa-files-o text-success pull-right"></i> -->
+                </td>
+
+                <!-- <td class="width-150 text-left">
+                    <span (click)="loadJournalVoucher(item?.JournalVoucherID)">{{item?.JournalVoucherID}} </span>
+                    <i *ngIf="!item?.JournalVoucherID" (click)="createJournalVoucherPanel(item?.BillCode)" class="fa fa-files-o text-success pull-right"></i>
+                </td> -->
+
+                <td class="width-250 text-left hoverlink" (click)="setReferenceModule('',item.SupplierCode)">{{item?.SupplierName}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                </td>
+                <td class="width-80 text-right"> {{item?.BillAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-60 text-right"> {{item?.TDS | LeoxCurrency | RemoveZero}} </td>
+                <td class="width-60 text-right"> {{item?.AdvanceVAT | LeoxCurrency | RemoveZero}} </td>
+                <td class="width-60 text-right"> {{item?.OthersAddition | LeoxCurrency | RemoveZero}} </td>
+                <td class="width-60 text-right"> {{item?.OthersDeduction | LeoxCurrency | RemoveZero}} </td>
+                <td class="width-80 text-right back1"> {{item?.TotalPayable | LeoxCurrency | RemoveZero}} </td>
+                
+                <td class="width-80 text-left">                     
+                    <span>{{item?.ChallanBillNo}}</span> 
+                    <span *ngIf="item?.ChallanBillDate" class="less-important"> <br> {{item?.ChallanBillDate | date: 'dd, MMM yy'}}</span>
+                </td>
+                <!-- <td class="width-100 text-right"> {{item?.ChallanBillDate | date: 'dd, MMM yyyy'}} </td> -->
+
+                <!-- <td class="width-150 text-left"> {{item?.BillGroup}} </td> -->
+                <td class="width-100 text-left group"> 
+                    {{item?.Remarks }} 
+                    <span *ngIf="item?.CreatedOn" class="less-important"> <br> {{item?.CreatedOn | date: 'dd, MMM yy'}}</span>
+                </td>
+
+                <td class='width-100 text-right'>
+                    <span class="pull-left">{{item?.AccountsApprovalRemarks}}</span>
+                    <small>{{item?.AccountsVerifiedBy | ShortName}}<br>{{item?.AccountsVerifiedOn | date: 'dd MMM yyyy'}}</small>
+                </td>
+
+                <td class='width-100 text-right'>
+                    <span class="pull-left">{{item?.ManagementRemarks}}</span>
+                    <small>{{item?.ManagementApprovedOn | date: 'dd MMM yyyy'}}</small>
+                </td>                
+                <!-- <td class="width-150"> {{item?.CreatedOn | date: 'dd MMM yyyy'}} </td> -->
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+</table>
+
+</div>
+
+</div>
+
+
+
+</div>
+<!-- END of TABS -->
+
+</div>
+</div>
+
+
+<!-- END of Verification -->
+
+
+
+
+<!-- Management Approval -->
+
+
+<!-- TAB -->
+<div *ngIf="isManagingDirector">
+<div class="col-md-12">
+        
+
+<ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item" (click)="loadManagementApprovalPendingBills()">
+        <a onclick="return false;" class="nav-link active"  href="#divManagementApprovalPendingBills" role="tab" data-toggle="tab">Pending For Approval <span *ngIf="managementApprovalPendingBills?.length > 0" class="badge badge-secondary ml-2">{{managementApprovalPendingBills?.length}}</span></a>
+    </li>
+    <li class="nav-item" (click)="loadManagementApprovedBills()">
+        <a onclick="return false;" class="nav-link" href="#divManagementApprovedBills" role="tab" data-toggle="tab">Approved Bills <span *ngIf="managementApprovedBills?.length > 0" class="badge badge-secondary ml-2">{{managementApprovedBills?.length}}</span></a>
+    </li>
+</ul>
+        
+        
+<!-- TABS -->
+<div class="tab-content">
+
+<!-- Verification Pending Bills -->
+<div role="tabpanel" class="tab-pane active" id="divManagementApprovalPendingBills">
+
+<NoDataFound *ngIf="managementApprovalPendingBills?.length == 0" [Message]="'No Pending for Approval Bills Found'"></NoDataFound>
+
+<div *ngIf="managementApprovalPendingBills?.length > 0">
+
+<table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+<div class="rptDiv" style="max-height: 100px;margin:0px;">
+    <thead>
+        <tr class="v-middle header-md">
+            <th class="width-40"> SL</th> 
+            <th class="width-40"> 
+                <div class="form-check">
+                    <input class="form-check-input position-static" type="checkbox" (click)="selectAllManagementApprovalPendingBills()">
+                </div>    
+            </th> 
+            <th class="width-100" (click)="sortData(managementApprovalPendingBills, 'BillCode')"> ID </th>          
+            <th class="width-350" (click)="sortData(managementApprovalPendingBills, 'SupplierName')"> Supplier </th>
+            <th class="width-120" (click)="sortData(managementApprovalPendingBills, 'BillAmount')"> Amount </th>
+            <th class="width-100" (click)="sortData(managementApprovalPendingBills, 'TDS')"> TDS </th>
+            <th class="width-100" (click)="sortData(managementApprovalPendingBills, 'AdvanceVAT')"> Advance VAT </th>
+            <th class="width-100" (click)="sortData(managementApprovalPendingBills, 'OthersAddition')"> Other Addition </th>
+            <th class="width-100" (click)="sortData(managementApprovalPendingBills, 'OthersDeduction')"> Other Deduction </th>
+            <th class="width-120 back1" (click)="sortData(managementApprovalPendingBills, 'TotalPayable')"> Total Payable </th>
+            <th class="width-150" > Bill Group </th>
+            <th class="width-200 group" > Remarks </th>
+            <th class="width-250 group" (click)="sortData(managementApprovalPendingBills, 'AccountsVerifiedOn')"> Accounts Review</th>
+            <th class="width-250 group" (click)="sortData(managementApprovalPendingBills, 'ManagementApprovedOn')"> Management Review </th>
+            <th class="width-150" (click)="sortData(managementApprovalPendingBills, 'CreatedOn')"> CreatedOn </th>
+        </tr>
+    </thead>
+</div>
+<div class="rptDiv vh-6">
+    <tbody>
+        <ng-container *ngFor="let item of managementApprovalPendingBills; let i=index">
+            <tr [class.text-success]="item?.IsManagementApproved" [class.groupRow]="item?.IsManagementApproved">
+                <td class="width-40"> {{i+1}} <i *ngIf="item?.IsAccountVerified" class="fa fa-check text-success ml-2" title="Accounts Verified"></i> </td>
+                <td class="width-40">
+                    <div class="form-check">
+                        <input class="form-check-input position-static" type="checkbox" [(ngModel)]="item.Verify">
+                    </div>
+                </td>
+                <td class="width-100 left">{{item?.BillCode}} </td>
+                <td class="width-350 text-left link hoverlink" (click)="setReferenceModule('',item.SupplierCode)">{{item?.SupplierName}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                </td>
+                <td class="width-120 text-right"> {{item?.BillAmount | LeoxCurrency}}</td>
+                <td class="width-100 text-right"> {{item?.TDS | LeoxCurrency}} </td>
+                <td class="width-100 text-right"> {{item?.AdvanceVAT | LeoxCurrency}} </td>
+                <td class="width-100 text-right"> {{item?.OthersAddition | LeoxCurrency}} </td>
+                <td class="width-100 text-right"> {{item?.OthersDeduction | LeoxCurrency}} </td>
+                <td class="width-120 text-right back1"> {{item?.TotalPayable | LeoxCurrency}} </td>  
+                <td class="width-150 text-left"> {{item?.BillGroup}} </td>
+                <td class="width-200 text-left group"> {{item?.Remarks }} </td>
+                <td class='width-250 text-right group'>
+                    <span class="pull-left">{{item?.AccountsApprovalRemarks}}</span>
+                    <small>{{item?.AccountsVerifiedBy | ShortName}}<br>{{item?.AccountsVerifiedOn | date: 'dd MMM yyyy'}}</small>
+                </td>
+                <td class='width-250 text-right group'>
+                    <span class="pull-left">{{item?.ManagementRemarks}}</span>
+                    <small>{{item?.ManagementApprovedOn | date: 'dd MMM yyyy'}}</small>
+                </td>                
+                <td class="width-150"> {{item?.CreatedOn | date: 'dd MMM yyyy'}} </td>
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+</table>
+
+<div class="mt-2">
+    <button class="btn btn-sm btn-success" (click)="ApproveAccountBills()">Approve</button>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Verified Bills -->
+<div role="tabpanel" class="tab-pane" id="divManagementApprovedBills">
+
+<NoDataFound *ngIf="managementApprovedBills?.length == 0" [Message]="'No Management Approved Bills Found'"></NoDataFound>
+
+<div *ngIf="managementApprovedBills?.length > 0">
+
+<table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+<div class="rptDiv" style="max-height: 100px;margin:0px;">
+    <thead>
+        <tr class="v-middle header-md">
+            <th class="width-40"> SL</th>            
+            <th class="width-100 left" (click)="sortData(managementApprovedBills, 'BillCode')"> ID </th>          
+            <th class="width-350" (click)="sortData(managementApprovedBills, 'SupplierName')"> Supplier </th>
+            <th class="width-120" (click)="sortData(managementApprovedBills, 'BillAmount')"> Amount </th>
+            <th class="width-100" (click)="sortData(managementApprovedBills, 'TDS')"> TDS </th>
+            <th class="width-100" (click)="sortData(managementApprovedBills, 'AdvanceVAT')"> Advance VAT </th>
+            <th class="width-100" (click)="sortData(managementApprovedBills, 'OthersAddition')"> Other Addition </th>
+            <th class="width-100" (click)="sortData(managementApprovedBills, 'OthersDeduction')"> Other Deduction </th>
+            <th class="width-120 back1" (click)="sortData(managementApprovedBills, 'TotalPayable')"> Total Payable </th>
+            <th class="width-150" > Bill Group </th>
+            <th class="width-200 group" > Remarks </th>
+            <th class="width-250 group" (click)="sortData(managementApprovedBills, 'AccountsVerifiedOn')"> Accounts Review</th>
+            <th class="width-250 group" (click)="sortData(managementApprovedBills, 'ManagementApprovedOn')"> Management Review </th>
+            <th class="width-150" (click)="sortData(managementApprovedBills, 'CreatedOn')"> CreatedOn </th>
+        </tr>
+    </thead>
+</div>
+<div class="rptDiv vh-7">
+    <tbody>
+        <ng-container *ngFor="let item of managementApprovedBills; let i=index">
+            <tr [class.text-success]="item?.IsManagementApproved" [class.groupRow]="item?.IsManagementApproved">
+                <td class="width-40"> {{i+1}} <i *ngIf="item?.IsAccountVerified" class="fa fa-check text-success ml-2" title="Accounts Verified"></i> </td>                
+                <td class="width-100">{{item?.BillCode}} </td>
+                <td class="width-350 text-left link hoverlink" (click)="setReferenceModule('',item.SupplierCode)">{{item?.SupplierName}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                </td>
+                <td class="width-120 text-right"> {{item?.BillAmount | LeoxCurrency}}</td>
+                <td class="width-100 text-right"> {{item?.TDS | LeoxCurrency}} </td>
+                <td class="width-100 text-right"> {{item?.AdvanceVAT | LeoxCurrency}} </td>
+                <td class="width-100 text-right"> {{item?.OthersAddition | LeoxCurrency}} </td>
+                <td class="width-100 text-right"> {{item?.OthersDeduction | LeoxCurrency}} </td>
+                <td class="width-120 text-right back1"> {{item?.TotalPayable | LeoxCurrency}} </td>                
+                <td class="width-150 text-left"> {{item?.BillGroup}} </td>
+                <td class="width-200 text-left group"> {{item?.Remarks }} </td>
+                <td class='width-250 text-right group'>
+                    <span class="pull-left">{{item?.AccountsApprovalRemarks}}</span>
+                    <small>{{item?.AccountsVerifiedBy | ShortName}}<br>{{item?.AccountsVerifiedOn | date: 'dd MMM yyyy'}}</small>
+                </td>
+                <td class='width-250 text-right group'>
+                    <span class="pull-left">{{item?.ManagementRemarks}}</span>
+                    <small>{{item?.ManagementApprovedOn | date: 'dd MMM yyyy'}}</small>
+                </td>                
+                <td class="width-150"> {{item?.CreatedOn | date: 'dd MMM yyyy'}} </td>
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+</table>
+
+</div>
+
+</div>
+
+
+
+</div>
+<!-- END of TABS -->
+    
+
+</div>
+</div>
+<!-- END of Approval -->
+
+
+
+
+
+
+
+
+
+<!-- RIGHT PANEL | Review Account Bill Details -->
+
+<div *ngIf="selectedPendingForReviewBill" class="rightPanel fullScreenTable" style="width: 85%; height: 96%; overflow: auto">
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="selectedPendingForReviewBill = null; isRequestForCorrection = false;"
+        title="Close this panel"></i>
+
+    <span *ngIf="pendingForReviewBills?.length > 0 || PendingReviewBillsAM?.length > 0" class='title'>Bill ID:
+        <strong>{{selectedPendingForReviewBill?.BillID}}</strong>
+        &nbsp; Bill Group: <strong>{{selectedPendingForReviewBill?.BillGroup}}</strong></span>
+    <span *ngIf="accountsReviewedBills?.length > 0" class='title'>Bill ID:
+        <strong>{{selectedPendingForReviewBill?.BillCode}}</strong></span>
+
+    <button class="btn btn-sm btn-secondary pull-right ml-2 mr-2"
+        onclick="printReportById('divPendingBillDetails', 'Pending for Review Bill Details')">
+        Print <i class='fa fa-print pull-right' style='cursor:pointer; font-size: 16px; padding: 2px'
+            aria-hidden="true"></i>
+    </button>
+</div>
+
+<div class="rightPanel-content" style="width: auto; padding: 10px;" id="divPendingBillDetails">
+
+    <div class="text-center">
+        <div style="width: 50%; margin: auto; padding: 5px; background-color: #eee; font-weight: bold">
+            {{selectedPendingForReviewBill?.SupplierName}}</div>
+    </div>
+
+    <!-- // Send for Correction Bill  -->
+    <div class="nonPrintContent" *ngIf="isRequestForCorrection" style="width: 1000px; margin: 20px auto; border: 2px dashed rgba(255, 0, 0, .3);">    
+
+        <div style="margin: 20px">
+
+            <form class="form-horizontal">
+                <div class="form-group">
+                    <label class="control-label">Reason for correction</label>
+                    <textarea class="form-control" rows="3" [(ngModel)]="requestForCorrectionEntry.Remarks" [ngModelOptions]="{standalone: true}"></textarea>
+                </div>
+            </form>
+
+            <div>
+                <button class="btn btn-sm btn-success" (click)="RequestForCorrection()" style="color: #eee">Send</button>
+                <button class="btn btn-sm btn-secondary ml-2" (click)="isRequestForCorrection = false; requestForCorrectionEntry.Code = ''; requestForCorrectionEntry.Remarks = ''">Close</button>
+            </div>
+
+        </div>
+
+    </div>
+    <!-- //  -->
+
+
+    
+
+    <NoDataFound *ngIf="pendingForReviewBillDetails?.length == 0" [Message]="'No Bill Details To Show'"></NoDataFound>
+
+    <div *ngIf="selectedPendingForReviewBill?.BillGroup == 'Service'"
+        class="report content table-responsive table-full-width ">
+        <table class="printTable table table-left table-font-md table-bordered table-centered searchable"
+            style="margin:10px auto;">
+            <div class='rptDiv'>
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th class='width-30'> SL </th>
+                        <th class='width-200'> Service Type </th>
+                        <th class='width-90'> Service ID </th>
+                        <th class='width-80'> Service Date </th>
+                        <th class='width-150'> LC Document No </th>
+                        <th class='width-100'> Invoice No </th>
+                        <th class='width-150'> Item Name </th>
+                        <th class='width-80'> Loading Point </th>
+                        <th class='width-80'> Document Value </th>
+                        <th class='width-80'> Amount </th>
+                        <th class='width-80'> Discount</th>
+                        <th class='width-80'> Net Payable</th>
+                        <th class='width-80'> Remarks </th>
+                    </tr>
+                </thead>
+            </div>
+            <div class='rptDiv vh-60' style='overflow: auto;'>
+                <tbody>
+                    <tr *ngFor="let item of pendingForReviewBillDetails;let i=index">
+                        <td class='width-30'> {{item?.SLNo}} </td>
+                        <td style="word-wrap:break-word" class='width-200 text-left'> {{item?.ServiceType}}
+                        </td>
+                        <td style="word-wrap:break-word" class='width-90'> {{item?.ServiceID}} </td>
+                        <td class='width-80'> {{item?.ServiceDate | date:'dd MMM, yy'}}</td>
+                        <td style="word-wrap:break-word" class='width-150'> {{item?.LCDocumentNo}} </td>
+                        <td style="word-wrap:break-word" class='width-100'> {{item?.InvoiceNo}} </td>
+                        <td style="word-wrap:break-word" class='width-150 text-left'> {{item?.ItemName}} </td>
+                        <td style="word-wrap:break-word" class='width-80'> {{item?.LoadingPoint}} </td>
+                        <td class='width-80'> {{item?.DocumentValue}}</td>
+                        <td class='width-80'> {{item?.BillAmount}} </td>
+                        <td class='width-80'> {{item?.DiscountAmt}} </td>
+                        <td class='width-80'> {{item?.NetPayableAmount}}</td>
+                        <td class='width-80 text-left'> {{item?.OthersInfo}} </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="8" class="text-right"> Total = </td>
+                        <td class='width-80'>{{pendingForReviewBillDetails?.totalDocumentValue}}</td>
+                        <td class='width-80'>{{pendingForReviewBillDetails?.totalBillAmount}}</td>
+                        <td class='width-80'>{{pendingForReviewBillDetails?.totalDiscountAmt}}</td>
+                        <td class='width-80'>{{pendingForReviewBillDetails?.totalNetPayableAmount}}</td>
+                        <td class='width-80'></td>
+                    </tr>
+                </tfoot>
+            </div>
+        </table>
+    </div>
+
+    <div *ngIf="selectedPendingForReviewBill?.BillGroup != 'Service'"
+        class="report content table-responsive table-full-width mt-3 searchable">
+        <table class="printTable table table-left table-font-md table-bordered table-centered ">
+            <div class='rptDiv'>
+                <thead>
+                    <tr class="header-md v-middle">
+                        <th class='width-30'> SL</th>
+                        <th class='width-80'> Item ID</th>
+                        <th class='width-300'> Item Name</th>
+                        <th class='width-90'> Quantity</th>
+                        <th class='width-60'> Rate</th>
+                        <th class='width-90'> Amount</th>
+                        <th class='width-90'> Advance VAT</th>
+                        <th class='width-60'> AIT Amt</th>
+                        <th class='width-150'> Challan ID</th>
+                        <th class='width-120'> PO ID</th>
+                        <th class='width-120'> GRN ID</th>
+                        <th class='width-80'> Remarks</th>
+                    </tr>
+                </thead>
+            </div>
+            <div class='rptDiv' style='max-height:40vh; overflow: auto;'>
+                <tbody>
+                    <tr *ngFor="let item of pendingForReviewBillDetails;let i=index">
+                        <td class='width-30'>{{item?.SLNo}}</td>
+                        <td class='width-80 text-left'>{{item?.ItemID}}</td>
+                        <td class='width-300 text-left'>{{item?.ItemName}}</td>
+                        <td class='width-90 text-right'>{{item?.BillQty | LeoxCurrency}}</td>
+                        <td class='width-60 text-right'>{{item?.Rate | number:'1.0-2'}}</td>
+                        <td class='width-90 text-right'>{{item?.BillAmount | LeoxCurrency}}</td>
+                        <td class='width-90 text-right'>{{item?.VatAmt | number:'1.0-2'}}</td>
+                        <td class='width-60 text-right'>{{item?.AITAmt | LeoxCurrency}}</td>
+                        <td class='width-150 text-left'>{{item?.ChallanID}}</td>
+                        <td class='width-120 text-left'>{{item?.POID}}</td>
+                        <td class='width-120 text-left'>{{item?.GRNID}}</td>
+                        <td class='width-80 text-left'>{{item?.BillRemarks}}</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="5" class='text-right'>TOTAL = </td>
+                        <td class='width-90 text-right'>
+                            {{pendingForReviewBillDetails?.totalBillAmount | LeoxCurrency}}</td>
+                        <td class='width-90 text-right'>
+                            {{pendingForReviewBillDetails?.totalVatAmt | number:'1.0-2'}}</td>
+                        <td class='width-60 text-right'>{{pendingForReviewBillDetails?.totalAITAmt | LeoxCurrency}}
+                        </td>
+                        <td class='width-150 text-right'></td>
+                        <td class='width-100 text-right'></td>
+                        <td class='width-100 text-right'></td>
+                        <td class='width-80'></td>
+                    </tr>
+                </tfoot>
+            </div>
+        </table>
+    </div>
+
+    <div class="row report">
+
+        <div>
+
+        <table *ngIf="pendingForReviewBillAmountDetails?.length > 0" class="printTable table table-sm"
+            style="width:550px; margin-top:30px; margin-left:30px;">
+            <tbody>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Amount</td>
+                    <td class="pl-4">
+                        <input type="number" min="0"
+                            class="nonPrintContent form-control width-150 form-control-sm pull-right text-right mr-2"
+                            [(ngModel)]="pendingForReviewBillAmountDetails[0].TotalBillAmount"
+                            (keyup)="calculateNetPayable()">
+                        <span
+                            class="showInPrint pull-right text-right mr-2">{{pendingForReviewBillAmountDetails[0]?.TotalBillAmount}}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Advance Paid</td>
+                    <td class="pl-4">
+                        <input type="number" min="0"
+                            class="nonPrintContent form-control width-150 form-control-sm pull-right text-right mr-2"
+                            [(ngModel)]="pendingForReviewBillAmountDetails[0].AdvancePaid"
+                            (keyup)="calculateNetPayable()">
+                        <span
+                            class="showInPrint pull-right text-right mr-2">{{pendingForReviewBillAmountDetails[0]?.AdvancePaid}}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Carrying Charge</td>
+                    <td class="pl-4">
+                        <input type="number" min="0"
+                            class="nonPrintContent form-control width-150 form-control-sm pull-right text-right mr-2"
+                            [(ngModel)]="pendingForReviewBillAmountDetails[0].CarryingCharge"
+                            (keyup)="calculateNetPayable()">
+                        <span
+                            class="showInPrint pull-right text-right mr-2">{{pendingForReviewBillAmountDetails[0]?.CarryingCharge}}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Loading Charge</td>
+                    <td class="pl-4">
+                        <input type="number" min="0"
+                            class="nonPrintContent form-control width-150 form-control-sm pull-right text-right mr-2"
+                            [(ngModel)]="pendingForReviewBillAmountDetails[0].LoadingCharge"
+                            (keyup)="calculateNetPayable()">
+                        <span
+                            class="showInPrint pull-right text-right mr-2">{{pendingForReviewBillAmountDetails[0]?.LoadingCharge}}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Other Charges</td>
+                    <td class="pl-4">
+                        <input type="number" min="0"
+                            class="nonPrintContent form-control width-150 form-control-sm pull-right text-right mr-2"
+                            [(ngModel)]="pendingForReviewBillAmountDetails[0].OtherCharge"
+                            (keyup)="calculateNetPayable()">
+                        <span
+                            class="showInPrint pull-right text-right mr-2">{{pendingForReviewBillAmountDetails[0]?.OtherCharge}}</span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="max-width:120px;" class="back1">TDS</td>
+                    <td class="pl-4">
+                        <input type="number" min="0"
+                            class="nonPrintContent form-control width-150 form-control-sm pull-right text-right mr-2"
+                            [(ngModel)]="accountBill.TDS" (keyup)="calculateNetPayable()">
+                        <span class="showInPrint pull-right text-right mr-2">{{accountBill?.TDS}}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Advance VAT</td>
+                    <td class="pl-4">
+                        <input type="number" min="0"
+                            class="nonPrintContent form-control width-150 form-control-sm pull-right text-right mr-2"
+                            [(ngModel)]="accountBill.AdvanceVAT" (keyup)="calculateNetPayable()">
+                        <span class="showInPrint pull-right text-right mr-2">{{accountBill?.AdvanceVAT}}</span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="max-width:120px;" class="back1">Other Deductions</td>
+                    <td class="pl-4">
+                        <input type="number" min="0"
+                            class="nonPrintContent form-control width-150 form-control-sm pull-right text-right mr-2"
+                            [(ngModel)]="accountBill.OtherDeduction" (keyup)="calculateNetPayable()">
+                        <span class="showInPrint pull-right text-right mr-2">{{accountBill?.OtherDeduction}}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Other Addition</td>
+                    <td class="pl-4">
+                        <input type="number" min="0"
+                            class="nonPrintContent form-control width-150 form-control-sm pull-right text-right mr-2"
+                            [(ngModel)]="accountBill.OtherAddition" (keyup)="calculateNetPayable()">
+                        <span class="showInPrint pull-right text-right mr-2">{{accountBill?.OtherAddition}}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Payable to Supplier</td>
+                    <td class="pr-4 text-right" style="font-weight: bold; font-size:15px;">
+                        {{accountBill?.NetPayable | LeoxCurrency}}</td>
+                </tr>
+
+                <tr>
+                    <td style="max-width:120px;" class="back1">Challan Bill No.</td>
+                    <td class="pl-4">
+                        <input type="text"
+                            class="nonPrintContent form-control width-150 form-control-sm pull-right text-right mr-2"
+                            [(ngModel)]="accountBill.ChallanBillNo">
+                        <span class="showInPrint pull-right text-right mr-2">{{accountBill?.ChallanBillNo}}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Challan Bill Date</td>
+                    <td class="pl-4">
+                        <!-- <input type="date"
+                            class="nonPrintContent dateInput form-control width-150 form-control-sm pull-right text-center mr-2"
+                            [(ngModel)]="accountBill.ChallanBillDate"
+                            style="min-width: 150px !important; height: 30px;"> -->
+
+                        <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="accountBill.ChallanBillDate">
+                        <span class="showInPrint pull-right text-right mr-2">{{accountBill?.ChallanBillDate | date: 'dd MMM yyyy'}}</span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="max-width:120px;" class="back1">Remarks</td>
+                    <td class="pl-4">
+                        <textarea class="nonPrintContent form-control form-control-sm" rows="2"
+                            [(ngModel)]="accountBill.Remarks"></textarea>
+                        <span class="showInPrint text-left">{{accountBill?.Remarks}}</span>
+                    </td>
+                </tr>
+                <!-- <tr>
+                    <td style="max-width:120px;"></td>
+                    <td class="pl-4">
+                        <button class="btn btn-sm btn-success mt-2" (click)="saveBillPayable()"><i class='fa fa-floppy-o mr-2 font-size-16'></i>Save</button> 
+                    </td>
+                </tr> -->
+            </tbody>
+        </table>
+
+        </div>
+
+        <div>
+        
+        <table class="printTable table table-sm" style="width:400px; margin-top:30px; margin-left:30px;">
+            <tbody>
+                <tr>
+                    <td class="text-left back1">Last Financial Year Total Amount</td>
+                    <td class="text-right">{{LastFinancialAmount | LeoxCurrency}}</td>
+                </tr>
+                <tr>
+                    <td class="text-left back1">Current Financial Year Total Amount</td>
+                    <td class="text-right">{{CurrentFinancialAmount | LeoxCurrency}}</td>
+                </tr>
+                <ng-container *ngFor="let item of TDSDetails">
+                    <tr>
+                        <td class="text-left back1">Bill Group</td>
+                        <td class="text-right">{{item?.BillGroupName}}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-left back1">TDS (%)</td>
+                        <td class="text-right pl-3"><input type="number" min="0"
+                                class="pull-right form-control width-100 form-control-sm text-right" placeholder="0"
+                                [(ngModel)]="item.TDSPercent" (keyup)="calculateNetPayable()"></td>
+                    </tr>
+                </ng-container>
+                <tr>
+                    <td></td>
+                    <td class="pl-4">
+                        <button class="btn btn-sm btn-success mt-2" (click)="saveSupplierTDS()">Update</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        </div>
+
+    </div>
+
+    <!-- card info -->
+
+    <div class="card card-body" style="width:auto; margin: 20px 0px;">
+        <span>Payable To Supplier = <small>Amount <b style="font-size:16px">-</b> Advance Paid <b
+                    style="font-size:16px">+</b> Carrying Charge <b style="font-size:16px">+</b> Loading Charge <b
+                    style="font-size:16px">+</b> Other Charges <b style="font-size:16px">-</b> TDS <b
+                    style="font-size:16px">+</b> Advance VAT <b style="font-size:16px">-</b> Other Deduction <b
+                    style="font-size:16px">+</b> Other Addition </small> </span>
+    </div>
+
+</div>
+
+<div class="rightPanel-footer">
+    <div class="pull-left mt-1">
+        <button class="btn btn-sm btn-success ml-4" (click)="saveBillPayable()"><i class='fa fa-floppy-o mr-2 font-size-16'></i>Save</button>
+        <button *ngIf="isAccountsManager" class="btn btn-sm btn-primary ml-2" (click)="loadRequestForCorrectionPanel()">Request for correction</button>
+    </div>
+</div>
+</div>
+
+
+
+
+<!-- RIGHT PANEL | Account Reviewed Bill Details -->
+
+<div *ngIf="selectedReviewedBill" class="rightPanel fullScreenTable" style="width: 85%; max-width: 1100px; height: 96%; overflow: auto">
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="selectedReviewedBill = null"
+        title="Close this panel"></i>
+
+    <span class='title'>Bill Review Summary: <strong>{{selectedReviewedBill[0]?.BillID}}</strong></span>
+
+    <button class="btn btn-sm btn-secondary pull-right ml-2 mr-2"
+        onclick="printReportById('divReviewedBillDetails', 'Bill review Summary')">
+        Print <i class='fa fa-print pull-right' style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true"></i>
+    </button>
+</div>
+
+<div class="rightPanel-content" style="width: auto; padding: 10px;" id="divReviewedBillDetails">
+
+    <div style="width: 800px">
+        <PrintHeader [Token]="'PrintHeader'" [AdditionalMessage]="selectedReviewedBill[0]?.BillID" [Title]="'Bill Review Summary'"></PrintHeader>
+    </div>
+
+    <div class="text-center">
+
+        <table class="table table-sm table-bordered table-left" style="width:900px; margin: 30px">
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px;">Supplier Name</td>
+                <td style="width:70%; text-align: left; font-size:17px; padding: 10px;">
+                    {{selectedReviewedBill[0]?.SupplierName}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px">Item Name</td>
+                <td style="text-align: left; font-size:17px; padding: 10px">{{selectedReviewedBill[0]?.ItemName}}
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px">Bill Group</td>
+                <td style="text-align: left; font-size:17px; padding: 10px">{{selectedReviewedBill[0]?.BillGroup}}
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px">Bill No</td>
+                <td class="hoverlink" style="text-align: left; font-size:17px; padding: 10px" (click)="setReferenceModule('', selectedReviewedBill[0]?.BillID)">{{selectedReviewedBill[0]?.BillID}}
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px">GRN No</td>
+                <td style="text-align: left; font-size:17px; padding: 10px">{{selectedReviewedBill[0]?.GRNID}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px;">GRN Quantity</td>
+                <td style="width:70%; text-align: left; font-size:17px; padding: 10px;">
+                    {{selectedReviewedBill[0]?.BillQty |  number:'1.0-2'}}&nbsp;{{selectedReviewedBill[0]?.UOM}}
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px">PO No</td>
+                <td style="text-align: left; font-size:17px; padding: 10px">{{selectedReviewedBill[0]?.POID}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px">Challan Bill No</td>
+                <td style="text-align: left; font-size:17px; padding: 10px">
+                    {{selectedReviewedBill[0]?.ChallanBillNo}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px">Challan Bill Date</td>
+                <td style="text-align: left; font-size:17px; padding: 10px">
+                    {{selectedReviewedBill[0]?.ChallanBillDate | date: 'dd MMM yyyy'}}</td>
+            </tr>
+        </table>
+
+
+        <table class="table table-sm table-bordered table-left" style="width:900px; margin: 30px">
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px">Invoice Price</td>
+                <td style="text-align: left; font-size:17px; padding: 10px">
+                    {{selectedReviewedBill[0]?.BillAmount | LeoxCurrency}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px;">Advance</td>
+                <td style="width:70%; text-align: left; font-size:17px; padding: 10px;">
+                    {{selectedReviewedBill[0]?.AdvancePaid |  LeoxCurrency}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px">Advance VAT</td>
+                <td style="text-align: left; font-size:17px; padding: 10px">
+                    {{selectedReviewedBill[0]?.AdvanceVAT | number:'1.0-2'}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px">AIT</td>
+                <td style="text-align: left; font-size:17px; padding: 10px">
+                    {{selectedReviewedBill[0]?.TDS | number:'1.0-2'}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px">Other Addition</td>
+                <td style="text-align: left; font-size:17px; padding: 10px">
+                    {{selectedReviewedBill[0]?.OthersAddition |  number:'1.0-2'}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px">Other Deduction</td>
+                <td style="text-align: left; font-size:17px; padding: 10px">
+                    {{selectedReviewedBill[0]?.OthersDeduction |  number:'1.0-2'}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px">Payable to Supplier
+                </td>
+                <td style="text-align: left; font-size:17px; padding: 10px">
+                    {{selectedReviewedBill[0]?.TotalPayable | LeoxCurrency}}</td>
+            </tr>
+        </table>
+
+        <!-- <table class="table table-sm table-bordered table-centered" style="width:900px; margin: 30px">
+                    <tr class="v-middle header-md">
+                        <th style="font-size:17px; padding: 10px">GRN Quantity</th>
+                        <th style="font-size:17px; padding: 10px">Invoice Price</th>
+                        <th style="font-size:17px; padding: 10px">VAT</th>
+                        <th style="font-size:17px; padding: 10px">AIT</th>
+                        <th style="font-size:17px; padding: 10px">Other Addition</th>
+                        <th style="font-size:17px; padding: 10px">Other Deduction</th>
+                        <th style="font-size:17px; padding: 10px">Payable to Supplier</th>
+                    </tr>
+                    <tr>
+                        <td style="font-size:17px; padding: 10px">{{selectedReviewedBill[0]?.BillQty |  number:'1.0-2'}}&nbsp;{{selectedReviewedBill[0]?.UOM}}</td>
+                        <td style="font-size:17px; padding: 10px">{{selectedReviewedBill[0]?.BillAmount | LeoxCurrency}}</td>
+                        <td style="font-size:17px; padding: 10px">{{selectedReviewedBill[0]?.VDS | number:'1.0-2'}}</td>
+                        <td style="font-size:17px; padding: 10px">{{selectedReviewedBill[0]?.TDS | number:'1.0-2'}}</td>
+                        <td style="font-size:17px; padding: 10px">{{selectedReviewedBill[0]?.OthersAddition |  number:'1.0-2'}}</td>
+                        <td style="font-size:17px; padding: 10px">{{selectedReviewedBill[0]?.OthersDeduction |  number:'1.0-2'}}</td>
+                        <td style="font-size:17px; padding: 10px">{{selectedReviewedBill[0]?.TotalPayable | LeoxCurrency}}</td>
+                    </tr>
+                </table> -->
+
+        <table *ngIf="selectedReviewedBill[0]?.Remarks" class="table table-sm table-bordered table-left"
+            style="width:900px; margin: 30px">
+            <tr>
+                <td style="text-align: left; max-width:120px; font-size:17px; padding: 10px;">Remarks</td>
+                <td style="width:70%; text-align: left; font-size:17px; padding: 10px;">
+                    {{selectedReviewedBill[0]?.Remarks}}</td>
+            </tr>
+        </table>
+
+        <table class="printTable no-border" style="width:900px; margin: 30px">
+            <tr>
+                <td class="text-left" style="font-size:17px; padding: 10px">
+                    <u><strong>Reviewed by</strong></u>
+                    <br />{{selectedReviewedBill[0]?.EmployeeName}}
+                    <br />{{selectedReviewedBill[0]?.CreatedOn | date:'EEEE, dd-MMM-yyyy'}}
+                </td>
+                <td>
+                </td>
+            </tr>
+        </table>
+
+        <div class="watermark">{{PrintDate | date:'dd-MMM-yyyy'}}</div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+
+
+<!-- RIGHT PANEL | Accounts Bill for Verification Details -->
+
+<div *ngIf="selectedAccountApprovalBill" class="rightPanel fullScreenTable" style="width: 85%; max-width: 1100px; height: 96%; overflow: auto">
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="selectedAccountApprovalBill = null; isRequestForCorrection = false;"
+        title="Close this panel"></i>
+
+    <span class='title'>Bill Review Summary: <strong>{{selectedAccountApprovalBill[0]?.BillID}}</strong></span>
+
+    <button class="btn btn-sm btn-secondary pull-right ml-2 mr-2"
+        onclick="printReportById('divAccountApprovalBillDetails', 'Bill review Summary')">
+        Print <i class='fa fa-print pull-right' style='cursor:pointer; font-size: 16px; padding: 2px'
+            aria-hidden="true"></i>
+    </button>
+
+</div>
+
+<div class="rightPanel-content" style="width: auto; padding: 10px;" id="divAccountApprovalBillDetails">
+
+    <div style="width: 800px">
+        <PrintHeader [Token]="'PrintHeader'" [AdditionalMessage]="selectedAccountApprovalBill[0]?.BillID"
+            [Title]="'Bill Review Summary'"></PrintHeader>
+    </div>
+
+
+    <!-- // Cancel Bill  -->
+    <div class="nonPrintContent" *ngIf="isRequestForCorrection" style="width: 1000px; margin: 20px auto; border: 2px dashed rgba(255, 0, 0, .3);">    
+
+        <div style="margin: 20px">
+
+            <form class="form-horizontal">
+                <div class="form-group">
+                    <label class="control-label">Reason to cancel bill</label>
+                    <textarea class="form-control" rows="6" [(ngModel)]="requestForCorrectionEntry.Remarks" [ngModelOptions]="{standalone: true}"></textarea>
+                </div>
+            </form>
+
+            <div>
+                <button class="btn btn-sm btn-success" (click)="RequestForCorrection()" style="color: #eee">Send</button>
+                <button class="btn btn-sm btn-danger ml-2" (click)="isRequestForCorrection = false; requestForCorrectionEntry.Code = ''; requestForCorrectionEntry.Remarks = ''">Cancel</button>
+            </div>
+
+        </div>
+
+    </div>
+    <!-- //  -->
+
+
+    <div class="text-center">
+
+        <table class="table table-sm table-font-md table-bordered table-left"
+            style="width:900px; margin-top: 10px; margin-left: 30px">
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px;">Supplier</td>
+                <td style="width:70%; text-align: left; padding: 10px; font-weight: bold; font-size: 14px;">
+                    {{selectedAccountApprovalBill[0]?.SupplierName}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px">Item</td>
+                <td style="text-align: left; padding: 10px">{{selectedAccountApprovalBill[0]?.ItemName}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px">Bill Group</td>
+                <td style="text-align: left; padding: 10px">{{selectedAccountApprovalBill[0]?.BillGroup}} </td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px">Bill No</td>
+                <td style="text-align: left; padding: 10px" class="hoverlink" (click)="setReferenceModule('', selectedAccountApprovalBill[0]?.BillID)">{{selectedAccountApprovalBill[0]?.BillID}} </td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px">GRN No</td>
+                <td style="text-align: left; padding: 10px">{{selectedAccountApprovalBill[0]?.GRNID}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px;">GRN Quantity</td>
+                <td style="width:70%; text-align: left; padding: 10px;">
+                    {{selectedAccountApprovalBill[0]?.BillQty |  number:'1.0-2'}}&nbsp;{{selectedAccountApprovalBill[0]?.UOM}}
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px">PO No</td>
+                <td style="text-align: left; padding: 10px">{{selectedAccountApprovalBill[0]?.POID}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px">Challan Bill No</td>
+                <td style="text-align: left; padding: 10px">{{selectedAccountApprovalBill[0]?.ChallanBillNo}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px">Challan Bill Date</td>
+                <td style="text-align: left; padding: 10px">
+                    {{selectedAccountApprovalBill[0]?.ChallanBillDate | date: 'dd MMM yyyy'}}</td>
+            </tr>
+        </table>
+
+
+        <table class="table table-sm table-font-md table-bordered table-left"
+            style="width:900px; margin-top: 10px; margin-left: 30px">
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px">Invoice Price</td>
+                <td style="text-align: left; padding: 10px">
+                    {{selectedAccountApprovalBill[0]?.BillAmount | LeoxCurrency}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px;">Advance</td>
+                <td style="width:70%; text-align: left; padding: 10px;">
+                    {{selectedAccountApprovalBill[0]?.AdvancePaid |  LeoxCurrency}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px">Advance VAT</td>
+                <td style="text-align: left; padding: 10px">
+                    {{selectedAccountApprovalBill[0]?.AdvanceVAT | number:'1.0-2'}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px">AIT</td>
+                <td style="text-align: left; padding: 10px">{{selectedAccountApprovalBill[0]?.TDS | number:'1.0-2'}}
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px">Other Addition</td>
+                <td style="text-align: left; padding: 10px">
+                    {{selectedAccountApprovalBill[0]?.OthersAddition |  number:'1.0-2'}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px">Other Deduction</td>
+                <td style="text-align: left; padding: 10px">
+                    {{selectedAccountApprovalBill[0]?.OthersDeduction |  number:'1.0-2'}}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px;">Payable to Supplier</td>
+                <td style="text-align: left; padding: 10px; font-weight: bold; font-size: 14px;">
+                    {{selectedAccountApprovalBill[0]?.TotalPayable | LeoxCurrency}}</td>
+            </tr>
+        </table>
+
+        <table *ngIf="selectedAccountApprovalBill[0]?.Remarks"
+            class="table table-sm table-font-md table-bordered table-left"
+            style="width:900px; margin-top: 10px; margin-left: 30px">
+            <tr>
+                <td style="text-align: left; max-width:120px; padding: 10px;">Remarks</td>
+                <td style="width:70%; text-align: left; padding: 10px;">{{selectedAccountApprovalBill[0]?.Remarks}}
+                </td>
+            </tr>
+        </table>
+
+        <table class="table table-sm table-font-md printTable no-border"
+            style="width:900px; margin-top: 50px; margin-left: 30px">
+            <tr>
+                <td class="text-left" style="padding: 10px">
+                    <u><strong>Reviewed by</strong></u>
+                    <br />{{selectedAccountApprovalBill[0]?.EmployeeName}}
+                    <br />{{selectedAccountApprovalBill[0]?.CreatedOn | date:'EEEE, dd-MMM-yyyy'}}
+                </td>
+                <td>
+                </td>
+            </tr>
+        </table>
+
+        <div class="watermark">{{PrintDate | date:'dd-MMM-yyyy'}}</div>
+
+    </div>
+
+</div>
+
+
+<div *ngIf="accountVerificationSelectedTab == 1" class="rightPanel-footer">
+    <div class="pull-left mt-1">
+        <button class="btn btn-sm btn-success ml-4" (click)="VerifyAccountBill()">Verify Now</button>
+        <button class="btn btn-sm btn-primary ml-2" (click)="loadRequestForCorrectionPanel()">Request for correction</button>
+        <!-- <button class="btn btn-sm btn-danger ml-2 pt-5" (click)="selectedAccountApprovalBill = null">Cancel</button> -->
+    </div>
+</div>
+
+</div>
+        
+        
+
+
+<!-- RIGHT PANEL | Create Journal Voucher -->
+<div *ngIf="isJVDetails" class="rightPanel fullScreenTable"
+    style="width: 92%; max-width: 1300px; height: 96%; overflow: auto">
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="isJVDetails = false"
+            title="Close this panel"></i>
+
+        <span class='title'>Journal Voucher: <strong>{{JournalVoucherDetails?.VoucherMaster?.VoucherID}}</strong></span>
+
+        <button class="btn btn-sm btn-secondary pull-right ml-2 mr-2"
+            onclick="printReportById('divJournalVoucher', 'Journal Voucher')">
+            Print <i class='fa fa-print pull-right' style='cursor:pointer; font-size: 16px; padding: 2px'
+                aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <div class="rightPanel-content" style="width: auto; padding: 10px;" id="divJournalVoucher">
+            <div style="width: 800px">
+                <PrintHeader [Token]="'PrintHeader'" [AdditionalMessage]="selectedBillforJV?.BillCode" [Title]="'Journal Voucher'">
+                </PrintHeader>
+            </div>
+
+        <div class="text-center">
+
+            <!-- // Voucher Master -->
+            <table class="printTable table table-sm table-font-md table-bordered table-left"
+                style="width:700px !important; margin: 10px 10px">
+                <tr>
+                    <td class="width-130 text-left" style="border:none">Reference NO.</td>
+                    <td class="text-left pl-4" style="width:70%; border:none">:
+                        {{JournalVoucherDetails?.VoucherMaster?.RefNo}}</td>
+                    <td class="width-120 text-left" style="border:none">Voucher ID</td>
+                    <td class="text-left pl-4" style="width:70%; border:none">:
+                        {{JournalVoucherDetails?.VoucherMaster?.VoucherID}}</td>
+                </tr>
+                <tr>
+                    <td class="text-left" style="border:none">Reference Date</td>
+                    <td class="text-left pl-4" style="width:70%; border:none">:
+                        {{JournalVoucherDetails?.VoucherMaster?.RefDate | date: 'dd MMM yyyy'}}</td>
+                    <td class="text-left" style="border:none">Voucher NO.</td>
+                    <td class="text-left pl-4" style="width:70%; border:none">:
+                        {{JournalVoucherDetails?.VoucherMaster?.VoucherNo}}</td>
+                </tr>
+                <tr>
+                    <td class="text-left" style="border:none">Total Amount</td>
+                    <td class="text-left pl-4" style="width:70%; border:none">:
+                        {{JournalVoucherDetails?.VoucherMaster?.Amount | LeoxCurrency}}</td>
+                    <td class="text-left" style="border:none">Voucher Date</td>
+                    <td class="text-left pl-4" style="width:70%; border:none">:
+                        {{JournalVoucherDetails?.VoucherMaster?.VoucherDate | date:'dd MMM yyyy'}}</td>
+                </tr>
+                <tr>
+                    <td class="text-left" style="border:none">Amount In Word</td>
+                    <td colspan="3" class="text-left pl-4" style="border:none; text-transform: capitalize;">:
+                        {{JournalVoucherDetails?.VoucherMaster?.Amount | AmountInWords}}</td>
+                </tr>
+                <tr>
+                    <td class="text-left" style="border:none">Narration</td>
+                    <td colspan="3" class="text-left pl-4" style="border:none">:
+                        {{JournalVoucherDetails?.VoucherMaster?.Narration}}</td>
+                </tr>
+            </table>
+            <!-- // -->
+
+
+            <!-- // Voucher Details -->
+            <table id="tblVoucherDetails" class="printTable table table-sm table-font-md table-bordered table-left"
+                style="width:700px !important; margin: 20px 10px">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle header-md">
+                            <th colspan="1" rowspan="2" class="width-100">Accounts Code</th>
+                            <th colspan="1" rowspan="2" class="width-250">Accounts Title</th>
+                            <th colspan="1" rowspan="2" class="width-150">Cost Center</th>
+                            <th colspan="2" rowspan="1" class="group">Debit Amount</th>
+                            <th colspan="2" rowspan="1" class="group">Credit Amount</th>
+                        </tr>
+                        <tr class="v-middle header-md">
+                            <th class="width-80">Control</th>
+                            <th class="width-80 group">Subsidiary</th>
+                            <th class="width-80">Control</th>
+                            <th class="width-80 group">Subsidiary</th>
+                        </tr>
+                    </thead>
+                </div>
+                <div class="rptDiv">
+                    <tbody>
+                        <ng-container *ngFor="let item of JournalVoucherDetails?.VoucherDetails; let i = index">
+                            <tr>
+                                <td class="width-100">{{item?.ACode}}</td>
+                                <td class="width-250 text-left">{{item?.AccountsTitle}}</td>
+                                <td class="width-150 text-left">{{item?.CostCenterID}} Company General</td>
+                                <td class="width-80 text-right calculatable">{{item?.Debit | LeoxCurrency}}</td>
+                                <td class="width-80 text-right group" style="padding-top: 15px;">
+                                    {{item?.Debit | LeoxCurrency}}</td>
+                                <td class="width-80 text-right calculatable">{{item?.Credit | LeoxCurrency}}</td>
+                                <td class="width-80 text-right group" style="padding-top: 15px;">
+                                    {{item?.Credit | LeoxCurrency}}</td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                    <tfoot>
+                        <td colspan="2" class="text-right">Total:</td>
+                        <td colspan="3" class="text-right group calculatable"></td>
+                        <td colspan="2" class="text-right group calculatable"></td>
+                    </tfoot>
+                </div>
+            </table>
+            <!-- // -->
+
+
+            <!-- // GRN Transaction -->
+            <table id="tblGRNTransaction" class="printTable table table-sm table-font-md table-bordered table-left"
+                style="width:700px !important; margin: 20px 10px">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th colspan="11" class="text-center">GRN Details of Inventory</th>
+                    </tr>
+                    <tr class="v-middle header-sm">
+                        <th class="width-80">Acc. Code</th>
+                        <th class="width-80">GRN ID</th>
+                        <th class="width-80">Material Code</th>
+                        <th class="width-150">Material Name</th>
+                        <th class="width-60">LC ID</th>
+                        <th class="width-60">Project CD</th>
+                        <th class="width-60">Receive Qty</th>
+                        <th class="width-60">QC Qty</th>
+                        <th class="width-60">Unit Price</th>
+                        <th class="width-60">Debit</th>
+                        <th class="width-60">Credit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let item of JournalVoucherDetails?.GRNTransaction; let i = index">
+                        <tr>
+                            <td class="">{{item?.ACode}}</td>
+                            <td class="">{{item?.GRNID}}</td>
+                            <td class="">{{item?.MaterialCode}}</td>
+                            <td class="text-left">{{item?.MaterialName}}</td>
+                            <td class="">{{item?.LCID}}</td>
+                            <td class=""></td>
+                            <td class="text-right">{{item?.ReceiveQty | number: '1.2-4'}}</td>
+                            <td class="text-right">{{item?.QCQty}}</td>
+                            <td class="text-right">{{item?.UnitPrice}}</td>
+                            <td class="text-right calculatable">{{item?.Debit | LeoxCurrency}}</td>
+                            <td class="text-right calculatable">{{item?.Credit | LeoxCurrency}}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+                <tfoot>
+                    <td colspan="9" class="text-right">Total:</td>
+                    <td class="text-right calculatable"></td>
+                    <td class="text-right calculatable"></td>
+                </tfoot>
+            </table>
+            <!-- // -->
+
+
+            <!-- // Bill Transaction -->
+            <table id="tblBILLTransaction" class="printTable table table-sm table-font-md table-bordered table-left"
+                style="width:700px !important; margin: 20px 10px">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th colspan="8">Bill Tran Details</th>
+                    </tr>
+                    <tr class="v-middle header-sm">
+                        <th class="width-80">Acc. Code</th>
+                        <th class="width-80">Supplier ID</th>
+                        <th class="width-200">Supplier Name</th>
+                        <th class="width-100">PO NO.</th>
+                        <th class="width-100">Ref NO.</th>
+                        <th class="width-100">Ref Date</th>
+                        <th class="width-80">Debit</th>
+                        <th class="width-80">Credit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let item of JournalVoucherDetails?.BillTransaction; let i = index">
+                        <tr>
+                            <td class="">{{item?.ACode}}</td>
+                            <td class="">{{item?.SupplierID}}</td>
+                            <td class="text-left">{{item?.SupplierName}}</td>
+                            <td class="">{{item?.PONo}}</td>
+                            <td class="">{{item?.RefNo}}</td>
+                            <td class="">{{item?.RefDate | date:'dd MMM yyyy'}}</td>
+                            <td class="text-right calculatable">{{item?.Debit | LeoxCurrency}}</td>
+                            <td class="text-right calculatable">{{item?.Credit | LeoxCurrency}}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+                <tfoot>
+                    <td colspan="6" class="text-right">Total:</td>
+                    <td class="text-right calculatable"></td>
+                    <td class="text-right calculatable"></td>
+                </tfoot>
+            </table>
+            <!-- // -->
+
+
+            <!-- // VAT Transaction -->
+            <table id="tblVATTransaction" class="printTable table table-sm table-font-md table-bordered table-left"
+                style="width:700px !important; margin: 20px 10px">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th colspan="5" class="text-center">AIT VAT Details</th>
+                    </tr>
+                    <tr class="v-middle header-sm">
+                        <th class="width-100 text-center">Accounts Code</th>
+                        <th class="width-100 text-center">Challan NO.</th>
+                        <th class="width-100 text-center">Challan Date</th>
+                        <th class="width-100 text-center">Debit</th>
+                        <th class="width-100 text-center">Credit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let item of JournalVoucherDetails?.VATTransaction; let i = index">
+                        <tr>
+                            <td class="text-center">{{item?.ACode}}</td>
+                            <td class="text-center">{{item?.ChallanBLNo}}</td>
+                            <td class="text-center">{{item?.ChallanBLDate | date: 'dd MMM yyyy'}}</td>
+                            <td class="text-right calculatable">{{item?.Debit | LeoxCurrency}}</td>
+                            <td class="text-right calculatable">{{item?.Credit | LeoxCurrency}}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+                <tfoot>
+                    <td colspan="3" class="text-right">Total:</td>
+                    <td class="text-right calculatable"></td>
+                    <td class="text-right calculatable"></td>
+                </tfoot>
+            </table>
+            <!-- // -->
+
+
+            <!-- // Signatures -->
+            <table class="table table-no-border table-left"
+                style="width:700px !important; margin: 170px 10px; border: 0px !important;">
+                <tr class="v-middle font-weight-bold">
+                    <td class="width-180" style="border:none; text-align: center">
+                        ____________
+                        <br> <strong>Received By</strong>
+                        <br>
+                        <br>
+                    </td>
+                    <td class="width-180" style="border:none; text-align: center">
+                        ____________
+                        <br> <strong>Prepared By</strong>
+                        <br> {{JournalVoucherDetails?.VoucherMaster?.CreatedBy}}
+                        <br> {{JournalVoucherDetails?.VoucherMaster?.CreatedOn | date:'dd MMM yyyy'}}
+                    </td>
+                    <td class="width-180" style="border:none; text-align: center">
+                        ____________
+                        <br> <strong>Checked By</strong>
+                        <br>
+                        <br>
+                    </td>
+                    <td class="width-180" style="border:none; text-align: center">
+                        ____________
+                        <br> <strong>Authorized By</strong>
+                        <br>
+                        <br>
+                    </td>
+                    <td class="width-180" style="border:none; text-align: center">
+                        ____________
+                        <br> <strong>Approved By</strong>
+                        <br>
+                        <br>
+                    </td>
+                </tr>
+            </table>
+            <!-- // -->
+
+        </div>
+
+    </div>
+
+</div>
+

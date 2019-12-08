@@ -1,0 +1,173 @@
+import { Component,OnInit } from '@angular/core';
+import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+
+
+declare var $ :any;
+//Service
+import { UserService } from '../../services/user.service';
+import { Library } from '../../library/library';
+import { AuthorizedUser } from '../../library/AuthorizedUser';
+import { strict } from 'assert';
+
+
+@Component({
+	templateUrl: 'login.html'
+})
+export class Login implements OnInit {
+
+
+	signInForm : FormGroup;
+	
+	message: string="";
+	errors: string="";
+	user: any;
+
+	
+
+	constructor(private _fb: FormBuilder, private userService: UserService, private router: Router){
+		
+		this.signInForm = this._fb.group({
+			'usercode' : [null,Validators.compose([Validators.required, Validators.min(2), Validators.maxLength(100) ])],
+			'password' : [null,Validators.compose([Validators.required, Validators.minLength(5), Validators.maxLength(20)])]
+		});
+
+	}
+
+	ngOnInit() {
+
+		setTimeout("getBrowserDetails()",100);
+
+	}
+
+		
+	signIn(user){
+		this.errors = this.message = "";
+
+		setTimeout("showLoader()",100);
+
+		this.userService.signIn(user.usercode, user.password, "")
+		.subscribe(
+			response => this.setSignIn(response),
+			error => this.setErrorMessage(error)
+		);		
+	}
+
+	setSignIn(res){
+		
+		console.log('sign in response...', res);
+
+		setTimeout("hideLoader()",100);
+
+		var token= res['access_token'];
+		var err= res['error'];
+
+		this.userService.setToken(res);
+			
+        if(token==null || token==undefined || token.length==0){
+            this.errors =  "Invalid email or password";
+        }
+        else if(err!=undefined && err.length>0) {
+            this.errors = err;
+        }
+        else {
+
+			localStorage.setItem('token',token);
+			this.user = this.userService.getLoggedUser(); 
+			
+			var GUID = $('#divGUID').text(); 
+			var deviceInfo = $('#divDeviceInfo').text();
+			var locationInfo = $('#divLocationInfo').text();
+						
+
+			this.userService.updateLog(this.user['userid'], GUID, deviceInfo, locationInfo)
+			.subscribe(
+				error => this.setErrorMessage(error)
+			);
+
+			this.userService.getUserFavoriteMenus(this.user['userid'])
+			.subscribe(
+				data => this.setUserFavoriteMenu(data),
+				error => this.setErrorMessage(error)
+			);
+
+			if(this.checkOneTimeNotify()) return;
+
+			var url = window.location.href.toLowerCase();
+			// if(url.indexOf('localhost')>-1) {console.log('url ',url); return;}
+
+			if(!AuthorizedUser.isSalesDepartment(this.user) && url.indexOf('localhost') == -1) {
+
+				var getUrl = window.location;
+				var newURL = "https://www.lplmis.com";
+
+				if(getUrl.hostname == "www.lplmis.com") newURL = "https://www.lplmis.com/erp";
+				else newURL = "https://www.lplmis.com"; //getUrl .protocol + "//" + getUrl.host + "/" + "erp/";				
+
+				window.location.replace(newURL);
+				return;
+			}
+
+			var backTo = localStorage.getItem('backto');
+			backTo = this.checkBackURL(backTo);
+
+			// Ignore list
+			if(backTo=="hrms/addressbook") backTo = "";
+			// console.log(backTo);
+			
+
+			if(Library.isNullOrEmpty(backTo)) this.router.navigate(['/dashboard']);
+			else this.router.navigate([backTo]);
+
+        }
+	}
+	
+	checkOneTimeNotify(): boolean{
+		var oneTimeNotify = localStorage.getItem('one_time_notify');
+		// console.log('oneTimeNotify',oneTimeNotify);
+		if(Library.isNullOrEmpty(oneTimeNotify)){
+			localStorage.setItem('one_time_notify','1');
+			this.router.navigate(['celebrate']);
+			return true;
+		}
+
+		return false;
+	}
+
+	
+
+
+	setErrorMessage(error){		 
+		setTimeout("hideLoader()",100);
+		console.log(error);
+		if( error!=null && error['_body']!=null && error['_body'].indexOf('invalid_grant')>-1) this.errors = "Invalid user code or password";
+		else this.errors = "Unable to log in.";
+    }
+		
+	setUserFavoriteMenu(data){
+		localStorage.setItem('favmenu',Library.encode(data));
+	}
+
+	checkBackURL(url: string): string{
+		try{
+
+			// console.log(url);
+
+			// Ignored list
+			if(!Library.isNullOrEmpty(url) &&  (url.indexOf('accessdenied')>-1 || url.indexOf('login')>-1)) return  "";
+
+			url = url.substr(url.indexOf('.com')+5);
+			if(Library.isNullOrEmpty(url)) return "";
+			url = url.substr(url.indexOf('#')+2);
+			if(Library.isNullOrEmpty(url)) return "";
+			url = url.trim();
+			if(Library.isNullOrEmpty(url)) return ""; 
+			if(url=="/") return "";
+			return url;
+		}
+		catch(e){
+			console.log(e.message);
+		}
+	}
+
+}

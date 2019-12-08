@@ -1,0 +1,273 @@
+<div class="mt-1">
+
+    <!-- <div class="form-inline mb-2" style="margin: 0 auto">
+
+        <div class="input-group input-group-sm">
+            
+            <div class="input-group-prepend">
+                <div class="input-group-text">Date</div>
+            </div>
+            <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="expensedate">
+
+        </div>    
+
+        <div class="form-group ml-2">
+
+            <button class="btn btn-sm btn-outline-secondary" (click)="getAccountsExpense()">
+                <i class="fa fa-refresh" aria-hidden="true"></i> Load
+            </button>
+                        
+            <button class="btn btn-sm btn-secondary ml-2" [disabled]="!isValid" (click)="setEditOption()">
+                    <i class='fa fa-floppy-o mr-2 font-size-16'></i> Edit
+            </button>
+
+            <button *ngIf="isValid" class="btn btn-sm btn-success ml-2" [disabled]="!canSubmit" (click)="saveAccountsExpense()">
+                    <i class='fa fa-floppy-o mr-2 font-size-16'></i> Save
+            </button>
+            
+            <button class="btn btn-sm btn-secondary ml-2"  onclick="printReportById('divAccountExpense','Receipts & Payment Accounts')">
+                <i class='fa fa-print' aria-hidden='true'></i>Print
+            </button>
+
+        </div>
+
+    </div> -->
+
+
+<div id="divAccountExpense" style="width: 1100px">
+
+    <!-- <div style="width: 1100px; text-align: center">
+        <PrintHeader [Token]="'PrintHeader'" [IsPrintLogo]="false" [Title]="'Receipts & Payment Accounts'" [Title2]="expensedate"></PrintHeader>
+    </div> -->
+
+    <div class="display-inline nonPrintContent ml-4">
+
+        <div class="form-inline">
+
+            <div class="input-group input-group-sm">
+                
+                <div class="input-group-prepend">
+                    <div class="input-group-text">Date</div>
+                </div>
+                
+                <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="expensedate">
+                
+            </div>   
+
+            <button class="btn btn-sm btn-outline-secondary ml-2" (click)="getAccountsExpense()">
+                <i class="fa fa-refresh" aria-hidden="true"></i> Load
+            </button>
+                        
+            <button class="btn btn-sm btn-secondary ml-2" [disabled]="!isValid" (click)="setEditOption()">
+                    <i class='fa fa-floppy-o mr-2 font-size-16'></i> Edit
+            </button>
+    
+            <button *ngIf="isValid" class="btn btn-sm btn-success ml-2" [disabled]="!canSubmit" (click)="saveAccountsExpense()">
+                    <i class='fa fa-floppy-o mr-2 font-size-16'></i> Save
+            </button>
+            
+            <button class="btn btn-sm btn-secondary ml-2"  onclick="printReportById('divAccountExpense','Receipts & Payment Accounts')">
+                <i class='fa fa-print' aria-hidden='true'></i>Print
+            </button>
+
+        </div>
+
+        
+
+    </div>
+
+
+    <table class="printTable table table-sm table-font-md table-bordered mt-2 ml-4" >
+        
+        <div class="rptDiv">
+            <thead>
+                <tr class="v-middle" class="text-center font-weight-bold showInPrint">
+                    <th colspan="4" class="text-center">
+                        <span class="font-size-16">Labaid Pharmaceuticals LTD.</span>
+                        <br>
+                        <span>Receipts & Payment Accounts</span>
+                        <br>
+                        <span>Dated: {{expensedate | date: 'dd.MM.yy'}}</span>
+                    </th>
+                </tr>    
+                <tr class="v-middle" class="text-center font-weight-bold">
+                    <th class="width-30  text-center">SN</th>
+                    <th class="width-400 text-center">Particulars</th>
+                    <th class="width-150 text-center">Amount</th>
+                    <th class="width-150 text-center nonPrintContent">Depot Amt.</th>
+                    <th class="width-300 text-center">Remarks</th>
+                </tr>
+            </thead>
+        </div>
+
+        <div class="rptDiv vh-4">
+            <tbody>
+                <tr class="v-middle font-weight-bold font-size-13">
+                    <th class="width-30 ">A.</th>
+                    <th class="width-400 text-left">Source of Fund </th>
+                    <th class="width-150"></th>
+                    <th class="width-150 nonPrintContent"></th>
+                    <th class="width-300"></th>
+                </tr>            
+        
+                <tr>
+                    <td>1</td>
+                    <td class="text-left">Collection Against Sales</td>
+                    <td></td>
+                    <td class="nonPrintContent"></td>
+                    <td></td>
+                </tr>
+        
+                <tr *ngFor="let item of CollectionAgainstSales; let i = index">
+                    <td class="text-right font-size-11">{{i+1 | NumberToRoman}}</td>
+                    <td class="text-right">{{item?.HeadName}}</td>
+                    <td class="text-right">
+                        <span class="showInPrint">{{item?.Amount | number:'1.2-2' | RemoveZero}}</span>
+        
+                        <span *ngIf="!isEdit" class="nonPrintContent">{{item?.Amount | number:'1.2-2' | RemoveZero}}</span>
+                        <input *ngIf="isEdit" type="number" class="numberInput nonPrintContent form-control form-control-sm width-130 text-right" [(ngModel)]="item.Amount" (keyup)="calculateTotal()">
+                    </td>
+        
+                    <td class="text-right nonPrintContent" [class.text-danger]="item?.DepoAmount != item?.Amount">{{item?.DepoAmount | number:'1.2-2' | RemoveZero}}</td>
+        
+                    <td class="text-left">
+                        <span class="showInPrint">{{item?.Remarks}}</span>
+        
+                        <span *ngIf="!isEdit" class="nonPrintContent">{{item?.Remarks}}</span>
+                        <input *ngIf="isEdit" type="text" class="nonPrintContent form-control form-control-sm width-320 text-left" [(ngModel)]="item.Remarks">
+                    </td>
+                </tr>
+        
+                <tr *ngFor="let item of SourceOfFund; let i = index">
+                    <td>{{i+2}}</td>
+                    <td class="text-left">{{item?.HeadName}}</td>
+                    <td class="text-right">
+                        <span class="showInPrint">{{item?.Amount | number:'1.2-2' | RemoveZero}}</span>
+        
+                        <span *ngIf="!isEdit" class="nonPrintContent">{{item?.Amount | number:'1.2-2' | RemoveZero}}</span>
+                        <input *ngIf="isEdit" type="number" class="numberInput nonPrintContent form-control form-control-sm width-130 text-right" [(ngModel)]="item.Amount" (keyup)="calculateTotal()">
+                    </td>
+        
+                    <td class="text-right nonPrintContent" [class.text-danger]="item?.DepoAmount != item?.Amount">{{item?.DepoAmount | number:'1.2-2' | RemoveZero}}</td>
+        
+                    <td class="text-left">
+                        <span class="showInPrint">{{item?.Remarks}}</span>
+        
+                        <span *ngIf="!isEdit" class="nonPrintContent">{{item?.Remarks}}</span>
+                        <input *ngIf="isEdit" type="text" class="nonPrintContent form-control form-control-sm width-320 text-left" [(ngModel)]="item.Remarks">
+                    </td>
+                </tr>
+        
+                <tr>
+                    <td colspan="2" class="text-right font-weight-bold">Total Receipts (Tk.)</td>
+                    <td class="text-right font-weight-bold">{{totalReceipts | number:'1.2-2' | RemoveZero}}</td>
+                    <td class="nonPrintContent"></td>
+                    <td></td>
+                </tr>
+        
+        
+                <tr class="v-middle font-weight-bold font-size-13">
+                    <th>B.</th>
+                    <th class="text-left">Application of Fund</th>
+                    <th></th>
+                    <th class="nonPrintContent"></th>
+                    <th></th>
+                </tr> 
+        
+                <tr *ngFor="let item of ApplicationOfFund; let i = index">
+                    <td>{{i+1}}</td>
+                    <td class="text-left">{{item?.HeadName}}</td>
+                    <td class="text-right">
+                        <span class="showInPrint">{{item?.Amount | number:'1.2-2' | RemoveZero}}</span>
+                        <span *ngIf="!isEdit" class="nonPrintContent">{{item?.Amount | number:'1.2-2' | RemoveZero}}</span>
+                        <input *ngIf="isEdit" type="number" class="numberInput nonPrintContent form-control form-control-sm width-130 text-right" [(ngModel)]="item.Amount" (keyup)="calculateTotal()">
+                    </td>
+        
+                    <td class="text-right nonPrintContent" [class.text-danger]="item?.DepoAmount != item?.Amount">{{item?.DepoAmount | number:'1.2-2' | RemoveZero}}</td>
+        
+                    <td class="text-left">
+                        <span class="showInPrint">{{item?.Remarks}}</span>
+                        
+                        <span *ngIf="!isEdit" class="nonPrintContent">{{item?.Remarks}}</span>
+                        <input *ngIf="isEdit" type="text" class="nonPrintContent form-control form-control-sm width-320 text-left" [(ngModel)]="item.Remarks">
+                    </td>
+                </tr>
+            </tbody>
+        </div>
+
+        <div class="rptDiv">   
+                      
+                <tr>
+                    <td class="width-30"></td>
+                    <td class="width-400 text-right font-weight-bold">Total Payment (Tk.)</td>
+                    <td class="width-150 text-right font-weight-bold">{{totalPayment | number:'1.2-2' | RemoveZero}}</td>
+                    <td class="width-150 nonPrintContent"></td>
+                    <td class="width-300"></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td class="text-right font-weight-bold">Surplus/Deficit (Tk.)</td>
+                    <td class="text-right font-weight-bold">{{surplus_deficit | number:'1.2-2' | RemoveZero}}</td>
+                    <td class="nonPrintContent"></td>
+                    <td></td>
+                </tr>        
+                 
+        </div>
+
+    </table>
+
+    <!-- Breakdown Surplus Deficit -->
+
+    <table class="printTable table table-sm table-font-md table-bordered mt-1 ml-4" >
+
+        <div class="rptDiv">
+
+            <tr class="v-middle font-weight-bold font-size-13">
+                <th colspan="5" class="text-center nonPrintContent">Breakdown of Surplus/Deficit</th>                
+                <th colspan="4" class="text-center showInPrint">Breakdown of Surplus/Deficit</th>                
+            </tr>
+
+            <tr class="v-middle" class="text-center font-weight-bold">
+                <th class="width-30  text-center">SN</th>
+                <th class="width-400 text-center">Particulars</th>
+                <th class="width-150 text-center">Amount</th>
+                <th class="width-150 text-center nonPrintContent">Depot Amt.</th>
+                <th class="width-300 text-center">Remarks</th>
+            </tr>
+
+            <tr *ngFor="let item of BreakdownSurplusDeficit; let i = index">
+                <td>{{i+1}}</td>
+                <td class="text-left">{{item?.HeadName}}</td>
+                <td class="text-right">
+                    <span class="showInPrint">{{item?.Amount | number:'1.2-2' | RemoveZero}}</span>
+                    <span *ngIf="!isEdit" class="nonPrintContent">{{item?.Amount | number:'1.2-2' | RemoveZero}}</span>
+                    <input *ngIf="isEdit" type="number" class="numberInput nonPrintContent form-control form-control-sm width-130 text-right" [(ngModel)]="item.Amount" (keyup)="calculateTotal()">
+                </td>
+
+                <td class="text-right nonPrintContent" [class.text-danger]="item?.DepoAmount != item?.Amount">{{item?.DepoAmount | number:'1.2-2' | RemoveZero}}</td>
+
+                <td class="text-left">
+                    <span class="showInPrint">{{item?.Remarks}}</span>
+                    
+                    <span *ngIf="!isEdit" class="nonPrintContent">{{item?.Remarks}}</span>
+                    <input *ngIf="isEdit" type="text" class="nonPrintContent form-control form-control-sm width-320 text-left" [(ngModel)]="item.Remarks">
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" class="text-right font-weight-bold">Grand Total (Tk.)</td>
+                <td class="text-right font-weight-bold">{{grandTotal | number:'1.2-2' | RemoveZero}}</td>
+                <td class="nonPrintContent"></td>
+                <td></td>
+            </tr>
+
+
+        </div>
+
+    </table>
+        
+</div>
+    
+
+</div>
+

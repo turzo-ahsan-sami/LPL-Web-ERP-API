@@ -1,0 +1,305 @@
+<nav  aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Home</li>
+    <li  class="breadcrumb-item">Inventory Management</li>
+    <li  class="breadcrumb-item">Report</li>
+    <li  class="breadcrumb-item active">Material Procurement Status</li>
+    <li class="ml-auto">
+        
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+            <i class="fa fa-search"></i>
+        </div>
+        
+
+        <i class="fa fa-font large " aria-hidden="true"></i>
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+
+        <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divMaterialProcurementStatus', 'Material Procurement Status')"></i>                                                          
+        <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divMaterialProcurementStatus', 'Material Procurement Status')"></i>
+    </li>
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+<div class="display-inline mt-2">
+
+    <div class="width-80">
+
+        <select class="form-control form-control-sm font-size-12" #selectSource [(ngModel)]="sourceType" (change)="loadReportBySourceType(selectSource.value)">
+            <option [value]="'local'">Local</option>
+            <option [value]="'import'">Import</option>
+        </select>
+
+    </div>   
+
+    <div class="ml-2">
+
+        <DateRangeControl [ReportDateRangeType]="'year'" [DateRangeType]="'long'" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl>
+
+    </div>
+
+    <div class="ml-4 width-160">
+
+        <select class="form-control form-control-sm font-size-12" #selectStatus [(ngModel)]="selectedRequisitionStatus" (change)="filterByRequisitionStatus(selectStatus.value)">
+            <option [value]="'0'">All</option>
+            <option [value]="'REQUISITION_PENDING'">Requisition Pending</option>
+            <option [value]="'REQUISITION_REMAINING'">Requisition Remaining</option>
+
+            <option [value]="'CS_NOT_DONE'">CS Not Done</option>
+            <option [value]="'CS_PARTIAL'">CS Partial</option>
+            <option [value]="'CS_COMPLETED'">CS Completed</option>
+
+            <option *ngIf="sourceType == 'local'" [value]="'PO_NOT_DONE'">PO Not Done</option>
+            <option *ngIf="sourceType == 'local'" [value]="'PO_PARTIAL'">PO Partial</option>
+            <option *ngIf="sourceType == 'local'" [value]="'PO_COMPLETED'">PO Completed</option>
+
+            <option *ngIf="sourceType == 'import'" [value]="'LC_NOT_DONE'">LC Not Done</option>
+            <option *ngIf="sourceType == 'import'" [value]="'LC_PARTIAL'">LC Partial</option>
+            <option *ngIf="sourceType == 'import'" [value]="'LC_COMPLETED'">LC Completed</option>
+
+            <option [value]="'GRN_NOT_DONE'">GRN Not Done</option>
+            <option [value]="'GRN_PARTIAL'">GRN Partial</option>
+            <option [value]="'GRN_COMPLETED'">GRN Completed</option>
+        </select>
+
+    </div>
+
+    <div class="ml-2 width-210">
+
+        <select class="form-control form-control-sm font-size-12" #selectSupplier [(ngModel)]="selectedSupplier" (change)="filterBySupplier(selectSupplier.value)">
+            <option [value]="'0'">All</option>
+            <ng-container *ngFor="let item of SupplierList | sort:'SupplierName'">
+                <option [value]="item.SupplierCode">{{item?.SupplierName}}</option>           
+            </ng-container>
+        </select>
+
+    </div>
+
+    <div class="ml-2">
+        <div class="bd-callout bd-callout-sm bd-callout-success" style="margin-top: 0px !important; height: 30px;">
+            {{RequisitionStatus?.length}}
+        </div>
+    </div>
+   
+
+</div>
+
+<div class="report mt-2">     
+
+<table class="printTable searchable table table-left table-sm table-font-md table-bordered table-centered">
+
+    <div class='rptDiv'>
+
+        <thead>
+            <tr class="v-middle header-sm">
+
+                <th class='width-40'>SN </th>
+
+                <th class='width-100' (click)="sortData(RequisitionStatus,'RequisitionID')">Req. ID</th>
+                
+                <th class='width-80' (click)="sortData(RequisitionStatus,'RequisitionDate')">Req. Date</th>
+                
+                <th class='width-40' (click)="sortData(RequisitionStatus,'RequisitionAge')" title="Requisition Age">Age</th>
+
+                <th class='width-350' (click)="sortData(RequisitionStatus,'MaterialName')">Material</th>
+                
+                <th class='width-120 back1' (click)="sortData(RequisitionStatus,'Quantity')">Req. Quantity</th>
+
+
+                <th class='width-130' (click)="sortData(RequisitionStatus,'QuotationCode')" title="Quotation Code">Quotation</th>
+
+                <th class='width-130' (click)="sortData(RequisitionStatus,'CSQuantity')">CS</th>
+
+                <th *ngIf="userPermission?.HasFullAccess" class='width-80' (click)="sortData(RequisitionStatus,'CSRate')">CS Rate</th>
+
+                <th *ngIf="sourceType == 'local'" class='width-130' (click)="sortData(RequisitionStatus,'POQuantity')">PO</th>
+                
+                <th *ngIf="sourceType == 'import'" class='width-130' (click)="sortData(RequisitionStatus,'LCQuantity')">LC</th>
+                
+                <th class='width-130 back1' (click)="sortData(RequisitionStatus,'GRNQuantity')">GRN</th>
+
+                <th class='width-120' (click)="sortData(RequisitionStatus,'RequisitionPendingQuantity')">Req. Remaining</th>
+
+                <th class='width-300' (click)="sortData(RequisitionStatus,'SupplierName')">Supplier/Indentor</th>
+                
+            </tr>
+        </thead>
+
+    </div>
+
+    <div class='rptDiv vh-7'>
+
+        <tbody>    
+            <ng-container *ngFor="let item of RequisitionStatus; let i=index">    
+                <tr class="v-middle" [class.less-important]="isGRNComplete(item) || item.IsRequisitionClosed">
+
+                    <td class='width-40'>{{i+1}}</td>
+
+                    <td class='width-100 left hoverlink' (click)="setReferenceModule('',item?.RequisitionID)" >
+                        <span>{{item?.RequisitionID}}</span>
+                        <img *ngIf="IsNewData(item?.RequisitionDate)" class="newItem pull-right ml-1" src="assets/img/new.png"/>
+                        <i *ngIf="isGRNComplete(item) || item.IsRequisitionClosed" class="fa fa-check-circle pull-right ml-1 text-success font-size-14"></i>
+                    </td>
+
+                    <td class='width-80'>{{item?.RequisitionDate | date: 'dd MMM yy'}}</td>
+
+                    <td class='width-40'>{{item?.RequisitionAge}}</td>
+
+                    <td class='width-350 hoverlink left font-size-12' (click)="setReferenceModule('',item?.MaterialCode)" >
+                        <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                    </td>
+
+                    <td class='width-120 back1 right' (click)="setReferenceModule('',item?.RequisitionID)">
+                        <DF [Type]="'qty-l'" [Value]="item?.Quantity" [UOM]="item?.UOM"></DF>
+                    </td>
+
+                    <td class='width-130 hoverlink left' (click)="setReferenceModule('',item?.QuotationCode)">
+                        <span> <DF [Type]="'global'" [TopContent]="item?.QuotationCode" [BottomContent]="item?.QuotationDate | date: 'dd MMM yy'"></DF> </span>
+                        <img class="newItem pull-right" *ngIf="IsNewData(item?.QuotationDate)" src="assets/img/new.png"/>
+                    </td>
+                    
+                    <td class='width-130 right hoverlink' (click)="setReferenceModule('',item?.CSCode)" title="CS Date: {{item?.CSDate | date: 'dd MMM yy'}}">
+                        <img class="pull-left newItem" *ngIf="IsNewData(item?.CSDate)" src="assets/img/new.png"/>                    
+                        <DF [Type]="'qty-uom-code'" [Value]="item?.CSQuantity" [UOM]="item?.UOM" [Code]="item?.CSCode"></DF> 
+                    </td>           
+
+                    <td *ngIf="userPermission?.HasFullAccess" class='width-80 right'>{{item?.CSRate | number: '1.2-2'}}</td>
+                
+                    <td *ngIf="sourceType == 'local'" class='width-130 right hoverlink' (click)="setReferenceModule('',item?.POID)" title="PO Date: {{item?.PODate | date: 'dd MMM yy'}}">
+                        <img class="pull-left newItem" *ngIf="IsNewData(item?.PODate)" src="assets/img/new.png"/>
+                        <DF [Type]="'qty-uom-code'" [Value]="item?.POQuantity" [UOM]="item?.UOM" [Code]="item?.POID"></DF> 
+                    </td>
+
+                    <td *ngIf="sourceType == 'import'" class='width-130 right hoverlink' (click)="setReferenceModule('',item?.LCID)" title="LC Date: {{item?.LCDate | date: 'dd MMM yy'}}">
+                        <img class="pull-left newItem" *ngIf="IsNewData(item?.LCDate)" src="assets/img/new.png"/>
+                        <DF [Type]="'qty-uom-code'" [Value]="item?.LCQuantity" [UOM]="item?.UOM" [Code]="item?.LCID"></DF> 
+                    </td>
+                                
+                    <td class='width-130 right hoverlink back1' (click)="setReferenceModule('',item?.GRNID)" title="GRN Date: {{item?.GRNDate | date: 'dd MMM yy'}}">
+                        <img class="pull-left newItem" *ngIf="IsNewData(item?.GRNDate)" src="assets/img/new.png"/>
+                        <DF [Type]="'qty-uom-code'" [Value]="item?.GRNQuantity" [UOM]="item?.UOM" [Code]="item?.GRNID"></DF> 
+                    </td>
+
+                    <td class='width-120 right' (click)="setReferenceModule('',item?.RequisitionID)">
+                        <DF [Type]="'qty-l'" [Value]="item?.RequisitionPendingQuantity" [UOM]="item?.UOM"></DF>
+                    </td>
+                    
+                    <td class='width-300 hoverlink left font-size-12' (click)="setReferenceModule('',item?.SupplierCode)">{{item?.SupplierName}} </td>
+                    
+                </tr> 
+            </ng-container>    
+        </tbody> 
+
+    </div> 
+
+</table>
+
+</div>
+
+
+
+<div class="report mt-2 showInPrint" id="divMaterialProcurementStatus">     
+
+<table class="printTable searchable table table-left table-sm table-font-md table-bordered table-centered">
+
+    <div class='rptDiv'>
+
+        <thead>
+            <tr class="v-middle header-sm">
+                <th class='width-40'>SN</th>
+                
+                <th class='width-80'>Req. ID</th>                
+                <th class='width-80'>Req. Date</th>
+                <th class='width-80'>Req. Age</th>
+                
+                <th class='width-100'>Material Code</th>                
+                <th class='width-350'>Material</th>
+                <th class='width-40'>UOM</th>                
+                <th class='width-50'>Source</th>
+                <th class='width-50'>Version</th>
+                <th class='width-50'>Grade</th>
+
+                <th class='width-120'>Req. Quantity</th>                
+
+                <th class='width-130'>Quotation</th>
+                <th class='width-100'>Quotation Date</th>
+
+                <th class='width-100'>CS Code</th>
+                <th class='width-120'>CS Quantity</th>
+                <th *ngIf="userPermission?.HasFullAccess" class='width-80'>CS Rate</th>
+                <th class='width-100'>CS Date</th>
+
+                <th *ngIf="sourceType == 'local'" class='width-100'>PO Code</th>
+                <th *ngIf="sourceType == 'local'" class='width-120'>PO Quantity</th>
+                <th *ngIf="sourceType == 'local'" class='width-100'>PO Date</th>
+                
+                <th *ngIf="sourceType == 'import'" class='width-100'>LC Code</th>
+                <th *ngIf="sourceType == 'import'" class='width-120'>LC Quantity</th>
+                <th *ngIf="sourceType == 'import'" class='width-100'>LC Date</th>
+                
+                <th class='width-100'>GRN Code</th>
+                <th class='width-120'>GRN Quantity</th>
+                <th class='width-100'>GRN Date</th>
+
+                <th class='width-120'>Req. Remaining</th>
+
+                <th class='width-300'>Supplier/Indentor</th>                
+            </tr>
+        </thead>
+
+    </div>
+
+    <div class='rptDiv vh-7'>
+
+        <tbody>
+            <ng-container *ngFor="let item of RequisitionStatus; let i=index"> 
+                <tr class="v-middle">
+                    <td class='width-40'>{{i+1}}</td>
+
+                    <td class='width-80 left' >{{item?.RequisitionID}}</td>
+                    <td class='width-80'>{{item?.RequisitionDate | date: 'dd MMM yy'}}</td>
+                    <td class='width-80'>{{item?.RequisitionAge}}</td>
+                    
+                    <td class='width-100 left'> {{item?.MaterialCode}}</td>
+                    <td class='width-350 left font-size-12'> {{item?.MaterialName}}</td>
+                    <td class='width-40'>{{item?.UOM}}</td>
+                    <td class='width-50'>{{item?.Source}}</td>
+                    <td class='width-50'>{{item?.VersionNo}}</td>
+                    <td class='width-50'>{{item?.MaterialGrade}}</td>
+
+                    <td class='width-120 back1 right'>{{item?.Quantity | number:'1.2-4'}}</td>
+                        
+                    <td class='width-130 left'> {{item?.QuotationCode}} </td>                    
+                    <td class="width-100">{{item?.QuotationDate | date: 'dd MMM yy'}}</td>
+                    
+                    <td class='width-100 left'> {{item?.CSCode}}</td>
+                    <td class='width-120 right'> {{item?.CSQuantity | number:'1.2-4'}} </td>         
+                    <td *ngIf="userPermission?.HasFullAccess" class='width-80 right'>{{item?.CSRate | number: '1.2-2'}}</td>
+                    <td class="width-100">{{item?.CSDate | date: 'dd MMM yy'}}</td>           
+                
+                    <td *ngIf="sourceType == 'local'" class='width-100 left'> {{item?.POID}}</td>
+                    <td *ngIf="sourceType == 'local'" class='width-120 right'> {{item?.POQuantity | number:'1.2-4'}} </td>
+                    <td *ngIf="sourceType == 'local'" class="width-100">{{item?.PODate | date: 'dd MMM yy'}}</td>                    
+
+                    <td *ngIf="sourceType == 'import'" class='width-100 left'> {{item?.LCID}}</td>
+                    <td *ngIf="sourceType == 'import'" class='width-120 right'> {{item?.LCQuantity | number:'1.2-4'}} </td> 
+                    <td *ngIf="sourceType == 'import'" class="width-100">{{item?.LCDate | date: 'dd MMM yy'}}</td>                   
+                                
+                    <td class='width-100 left'> {{item?.GRNID}}</td>                    
+                    <td class='width-120 right'> {{item?.GRNQuantity | number:'1.2-4' | RemoveZero}} </td>  
+                    <td class="width-100">{{item?.GRNDate | date: 'dd MMM yy'}}</td>        
+                    
+                    <td class='width-120 right'> {{item?.RequisitionPendingQuantity | number:'1.2-4' | RemoveZero}} </td> 
+                 
+                    <td class='width-300 left font-size-12'>{{item?.SupplierName}} </td>                    
+                </tr>   
+            </ng-container>            
+        </tbody> 
+
+    </div> 
+
+</table>
+            
+</div>

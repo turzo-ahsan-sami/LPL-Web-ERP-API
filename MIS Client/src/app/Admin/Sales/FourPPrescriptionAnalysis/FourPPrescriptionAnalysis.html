@@ -1,0 +1,80 @@
+
+<nav  aria-label="breadcrumb">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li  class="breadcrumb-item">Sales & Distribution</li>
+        <li  class="breadcrumb-item">Report</li>
+        <li  class="breadcrumb-item active">Four P Prescription Analysis</li>
+    </ol>        
+</nav>
+<!-- BREADCRUMB END -->
+    
+
+
+
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs" role="tablist" style="margin-top: -5px; margin-bottom: 5px; margin-left: 15px">
+
+    <li class="nav-item"><a onclick="return false;" class="nav-link active" href="#divGenericWise" aria-controls="home" role="tab" data-toggle="tab" (click)="loadGenericWiseReport()">
+        Generic Wise Share </a></li>
+
+    <li class="nav-item"><a onclick="return false;" class="nav-link" href="#divDoctorWise" aria-controls="profile" role="tab" data-toggle="tab" (click)="loadDoctorWiseReport()"> 
+        Doctor Wise Share </a></li>    
+        
+    </ul>
+
+    
+    <div class="input-group input-group-sm ml-2 border-light" style="position: absolute; top: 75px; right: 50px;">  
+
+        Color Codes: 
+
+        <div style="display: flex; align-items: center; margin-left: 10px;">
+            <div>Labaid</div> <div style="height:15px; width:15px; margin-left: 5px; background: #f6f0cb"></div>
+        </div>
+
+        <div style="display: flex; align-items: center; margin-left: 10px;">
+            <div>LPL Share</div> <div style="height:15px; width:15px; margin-left: 5px; background: #d1edd3"></div>
+        </div>
+            
+        <div style="display: flex; align-items: center; margin-left: 10px;">
+            <div>Value</div> <div style="height:15px; width:15px; margin-left: 5px; background: #a8cffe"></div>
+        </div>
+            
+        <div style="display: flex; align-items: center; margin-left: 10px;">
+            <div>Unit</div> <div style="height:15px; width:15px; margin-left: 5px; background: #d1ebed"></div>
+        </div>
+            
+        <div style="display: flex; align-items: center; margin-left: 10px;">
+            <div>Selected</div> <div style="height:15px; width:15px; margin-left: 5px; background: #f8e7e7"></div>
+        </div>
+            
+    </div>
+
+
+
+<!-- Tab panes -->
+<div class="tab-content" >
+
+    <div role="tabpanel" class="tab-pane active" id="divGenericWise" aria-labelledby="tab1">
+
+        <div *ngIf="tabCode == 'generic'">
+
+            <GenericWiseShare></GenericWiseShare>
+
+        </div>
+
+    </div>
+   
+    <div role="tabpanel" class="tab-pane active" id="divDoctorWise" aria-labelledby="tab1">
+
+        <div *ngIf="tabCode == 'doctor'">
+
+            <DoctorWiseShare></DoctorWiseShare>
+
+        </div>
+
+    </div>
+
+</div>
+

@@ -1,0 +1,326 @@
+
+<nav aria-label="breadcrumb" role="navigation">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">Sales Dashboard</li>
+        <li class="collapsed ml-auto">                
+            <i class="fa fa-font large " aria-hidden="true"></i>
+            <i class='fa fa-thumb-tack'  aria-hidden='true' onclick="setFixedContent()"></i>                         
+            <i class="fa fa-search btn-filter pull-right" aria-hidden="true"></i>             
+        </li>
+
+    </ol>
+
+</nav>
+
+<!-- BREADCRUMB END -->
+
+<div class="mainContent">
+
+
+<div class="row">
+<div class="col-md-9 col-lg-10">
+
+
+<!-- BRAND RANK -->
+<div *ngIf="brandZoneSales?.length > 0" class="mt-3" style="max-width: 1460px">
+
+<!-- ZONAL -->
+<div class="report">
+    <table class="table table-left table-font-md table-bordered table-centered">
+        <thead>
+            <tr>
+                <th colspan="15" class="text-upper"><span class="pull-left">ZONE</span>{{openedBrandName}}</th>
+            </tr>
+            <tr class="v-middle header-md">                    
+                <th rowspan="2" class='width-50'>Rank</th>
+                <th rowspan="2" class='width-50'>Code</th>
+                <th rowspan="2" class='width-150'>Location</th>
+                <th rowspan="2" class='width-220'>Employee</th>
+                <th rowspan="1" colspan="3"  class="link sortable"  (click)="sortBrandWiseSalesDate('CurrentMonthAVG')">{{currentMonth | date: 'MMMM, yyyy'}}</th>
+                <th rowspan="1" colspan="3"  class="link sortable font-weight-bold"  (click)="sortBrandWiseSalesDate('PreviousMonth1Sales')">{{PreviousMonth1 | date: 'MMMM, yyyy'}}</th>
+                <th rowspan="1" colspan="2" class="width-80 link sortable font-weight-bold"  (click)="sortBrandWiseSalesDate('PreviousMonth2Sales')" >{{PreviousMonth2 | date: 'MMMM, yyyy'}}</th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-90'>AVG</th>
+                <th class='width-80'>Sales</th>
+                <th class='width-40 back1'>G(%)</th>
+
+                <th class='width-90'>AVG</th>
+                <th class='width-80'>Sales</th>
+                <th class='width-40 back1'>G(%)</th>
+
+                <th class='width-90'>AVG</th>
+                <th class='width-80'>Sales</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let brand of brandZoneSales; let i = index">
+                <td class='width-50 text-center'>{{i+1}}</td>
+                <td class='width-50 text-left'>{{brand.LocationCode}}</td>
+                <td class='width-150 text-left'>{{brand.LocationName}}<small class="pull-right less-important">{{brand.STPercent}}</small></td>
+                <td class='width-220 text-left'>{{brand.EmployeeName | ShortName}}</td>
+
+                <td class='width-90 text-right' >{{brand.CurrentMonthAVG | LeoxCurrency}}</td>
+                <td class='width-80 text-right' [class.text-danger]="brand.CurrentMonthSales < brand.PreviousMonth1Sales">{{brand.CurrentMonthSales | LeoxCurrency}}</td>
+                <td class='width-40 back1' [class.text-danger]="brand.CurrentMonthGrowth < 0" [class.font-weight-bold]="brand.CurrentMonthGrowth < 0">{{brand.CurrentMonthGrowth | LeoxCurrency}}</td>
+
+                <td class='width-90 text-right' >{{brand.PreviousMonth1AVG | LeoxCurrency}}</td>
+                <td class='width-80 text-right' [class.text-danger]="brand.PreviousMonth1Sales < brand.PreviousMonth2Sales">{{brand.PreviousMonth1Sales | LeoxCurrency}}</td>
+                <td class='width-40 back1' [class.text-danger]="brand.PreviousMonth1Growth < 0" [class.font-weight-bold]="brand.PreviousMonth1Growth < 0">{{brand.PreviousMonth1Growth | LeoxCurrency}}</td>
+
+                <td class='width-90 text-right' >{{brand.PreviousMonth2AVG | LeoxCurrency}}</td>
+                <td class='width-80 text-right'>{{brand.PreviousMonth2Sales | LeoxCurrency}}</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td class='width-50 text-left'  style="border-right: none"></td>
+                <td class='width-50 text-left'  style="border-right: none"></td>
+                <td class='width-150 text-left'  style="border-right: none"></td>
+                <td class='width-220 text-right' style="border-left: none">Total = </td>
+
+                <td class='width-90 text-right' ></td>
+                <td class='width-80 text-right' [class.text-danger]="brandWiseCurrentMonthSalestotal < brandWisePreviousMonth1Salestotal">{{brandWiseCurrentMonthSalestotal | ValueInShort}}</td>
+                <td class='width-40 back1' [class.text-danger]="brandWiseCurrentMonthGrowth < 0" [class.font-weight-bold]="brandWiseCurrentMonthGrowth < 0">{{brandWiseCurrentMonthGrowth | LeoxCurrency}}</td>
+
+                <td class='width-90 text-right' ></td>
+                <td class='width-80 text-right' [class.text-danger]="brandWisePreviousMonth1Salestotal < brandWisePreviousMonth2Salestotal">{{brandWisePreviousMonth1Salestotal | ValueInShort}}</td>
+                <td class='width-40 back1' [class.text-danger]="brandWisePreviousMonth1Growth < 0" [class.font-weight-bold]="brandWisePreviousMonth1Growth < 0">{{brandWisePreviousMonth1Growth | LeoxCurrency}}</td>
+
+                <td class='width-90 text-right' ></td>
+                <td class='width-80 text-right'>{{brandWisePreviousMonth2Salestotal | ValueInShort}}</td>
+            </tr>
+        </tfoot>        
+    </table> 
+
+</div>
+
+<!-- REGION -->
+<div class="report mt-5">
+
+    
+
+    <table class="table table-left table-font-md table-bordered table-centered">
+        <thead>
+            <tr>
+                <th colspan="15" class="text-upper"><span class="pull-left">REGION</span>{{openedBrandName}}</th>
+            </tr>
+            <tr class="v-middle header-md">                    
+                <th rowspan="2" class='width-50'>Rank</th>
+                <th rowspan="2" class='width-50'>Code</th>
+                <th rowspan="2" class='width-150'>Location</th>
+                <th rowspan="2" class='width-220'>Employee</th>
+                <th rowspan="1" colspan="3"  class="link sortable"  (click)="sortBrandWiseSalesDate('CurrentMonthAVG')">{{currentMonth | date: 'MMMM, yyyy'}}</th>
+                <th rowspan="1" colspan="3"  class="link sortable font-weight-bold"  (click)="sortBrandWiseSalesDate('PreviousMonth1Sales')">{{PreviousMonth1 | date: 'MMMM, yyyy'}}</th>
+                <th rowspan="1" colspan="2" class="width-80 link sortable font-weight-bold"  (click)="sortBrandWiseSalesDate('PreviousMonth2Sales')" >{{PreviousMonth2 | date: 'MMMM, yyyy'}}</th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-90'>AVG</th>
+                <th class='width-80'>Sales</th>
+                <th class='width-40 back1'>G(%)</th>
+
+                <th class='width-90'>AVG</th>
+                <th class='width-80'>Sales</th>
+                <th class='width-40 back1'>G(%)</th>
+
+                <th class='width-90'>AVG</th>
+                <th class='width-80'>Sales</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let brand of brandRegionSales; let i = index">
+                <td class='width-50 text-center'>{{i+1}}</td>
+                <td class='width-50 text-left'>{{brand.LocationCode}}</td>
+                <td class='width-150 text-left'>{{brand.LocationName}}<small class="pull-right less-important">{{brand.STPercent}}</small></td>
+                <td class='width-220 text-left'>{{brand.EmployeeName | ShortName}}</td>
+
+                <td class='width-90 text-right' >{{brand.CurrentMonthAVG | LeoxCurrency}}</td>
+                <td class='width-80 text-right' [class.text-danger]="brand.CurrentMonthSales < brand.PreviousMonth1Sales">{{brand.CurrentMonthSales | LeoxCurrency}}</td>
+                <td class='width-40 back1' [class.text-danger]="brand.CurrentMonthGrowth < 0" [class.font-weight-bold]="brand.CurrentMonthGrowth < 0">{{brand.CurrentMonthGrowth | LeoxCurrency}}</td>
+
+                <td class='width-90 text-right' >{{brand.PreviousMonth1AVG | LeoxCurrency}}</td>
+                <td class='width-80 text-right' [class.text-danger]="brand.PreviousMonth1Sales < brand.PreviousMonth2Sales">{{brand.PreviousMonth1Sales | LeoxCurrency}}</td>
+                <td class='width-40 back1' [class.text-danger]="brand.PreviousMonth1Growth < 0" [class.font-weight-bold]="brand.PreviousMonth1Growth < 0">{{brand.PreviousMonth1Growth | LeoxCurrency}}</td>
+
+                <td class='width-90 text-right' >{{brand.PreviousMonth2AVG | LeoxCurrency}}</td>
+                <td class='width-80 text-right'>{{brand.PreviousMonth2Sales | LeoxCurrency}}</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td class='width-50 text-left'  style="border-right: none"></td>
+                <td class='width-50 text-left'  style="border-right: none"></td>
+                <td class='width-150 text-left'  style="border-right: none"></td>
+                <td class='width-220 text-right' style="border-left: none">Total = </td>
+
+                <td class='width-90 text-right' ></td>
+                <td class='width-80 text-right' [class.text-danger]="brandWiseCurrentMonthSalestotal < brandWisePreviousMonth1Salestotal">{{brandWiseCurrentMonthSalestotal | ValueInShort}}</td>
+                <td class='width-40 back1' [class.text-danger]="brandWiseCurrentMonthGrowth < 0" [class.font-weight-bold]="brandWiseCurrentMonthGrowth < 0">{{brandWiseCurrentMonthGrowth | LeoxCurrency}}</td>
+
+                <td class='width-90 text-right' ></td>
+                <td class='width-80 text-right' [class.text-danger]="brandWisePreviousMonth1Salestotal < brandWisePreviousMonth2Salestotal">{{brandWisePreviousMonth1Salestotal | ValueInShort}}</td>
+                <td class='width-40 back1' [class.text-danger]="brandWisePreviousMonth1Growth < 0" [class.font-weight-bold]="brandWisePreviousMonth1Growth < 0">{{brandWisePreviousMonth1Growth | LeoxCurrency}}</td>
+
+                <td class='width-90 text-right' ></td>
+                <td class='width-80 text-right'>{{brandWisePreviousMonth2Salestotal | ValueInShort}}</td>
+            </tr>
+        </tfoot>        
+    </table> 
+
+</div>
+
+<!-- Area -->
+<div class="report mt-5">
+
+
+        <table class="table table-left table-font-md table-bordered table-centered">
+            <thead>
+                <tr>
+                    <th colspan="15" class="text-upper"><span class="pull-left">AREA</span>{{openedBrandName}}</th>
+                </tr>
+                <tr class="v-middle header-md">                    
+                    <th rowspan="2" class='width-50'>Rank</th>
+                    <th rowspan="2" class='width-50'>Code</th>
+                    <th rowspan="2" class='width-150'>Location</th>
+                    <th rowspan="2" class='width-220'>Employee</th>
+                    <th rowspan="1" colspan="3"  class="link sortable"  (click)="sortBrandWiseSalesDate('CurrentMonthAVG')">{{currentMonth | date: 'MMMM, yyyy'}}</th>
+                    <th rowspan="1" colspan="3"  class="link sortable font-weight-bold"  (click)="sortBrandWiseSalesDate('PreviousMonth1Sales')">{{PreviousMonth1 | date: 'MMMM, yyyy'}}</th>
+                    <th rowspan="1" colspan="2" class="width-80 link sortable font-weight-bold"  (click)="sortBrandWiseSalesDate('PreviousMonth2Sales')" >{{PreviousMonth2 | date: 'MMMM, yyyy'}}</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th class='width-90'>AVG</th>
+                    <th class='width-80'>Sales</th>
+                    <th class='width-40 back1'>G(%)</th>
+    
+                    <th class='width-90'>AVG</th>
+                    <th class='width-80'>Sales</th>
+                    <th class='width-40 back1'>G(%)</th>
+    
+                    <th class='width-90'>AVG</th>
+                    <th class='width-80'>Sales</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let brand of brandAreaSales; let i = index">
+                    <td class='width-50 text-center'>{{i+1}}</td>
+                    <td class='width-50 text-left'>{{brand.LocationCode}}</td>
+                    <td class='width-150 text-left'>{{brand.LocationName}}<small class="pull-right less-important">{{brand.STPercent}}</small></td>
+                    <td class='width-220 text-left'>{{brand.EmployeeName | ShortName}}</td>
+    
+                    <td class='width-90 text-right' >{{brand.CurrentMonthAVG | LeoxCurrency}}</td>
+                    <td class='width-80 text-right' [class.text-danger]="brand.CurrentMonthSales < brand.PreviousMonth1Sales">{{brand.CurrentMonthSales | LeoxCurrency}}</td>
+                    <td class='width-40 back1' [class.text-danger]="brand.CurrentMonthGrowth < 0" [class.font-weight-bold]="brand.CurrentMonthGrowth < 0">{{brand.CurrentMonthGrowth | LeoxCurrency}}</td>
+    
+                    <td class='width-90 text-right' >{{brand.PreviousMonth1AVG | LeoxCurrency}}</td>
+                    <td class='width-80 text-right' [class.text-danger]="brand.PreviousMonth1Sales < brand.PreviousMonth2Sales">{{brand.PreviousMonth1Sales | LeoxCurrency}}</td>
+                    <td class='width-40 back1' [class.text-danger]="brand.PreviousMonth1Growth < 0" [class.font-weight-bold]="brand.PreviousMonth1Growth < 0">{{brand.PreviousMonth1Growth | LeoxCurrency}}</td>
+    
+                    <td class='width-90 text-right' >{{brand.PreviousMonth2AVG | LeoxCurrency}}</td>
+                    <td class='width-80 text-right'>{{brand.PreviousMonth2Sales | LeoxCurrency}}</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td class='width-50 text-left'  style="border-right: none"></td>
+                    <td class='width-50 text-left'  style="border-right: none"></td>
+                    <td class='width-150 text-left'  style="border-right: none"></td>
+                    <td class='width-220 text-right' style="border-left: none">Total = </td>
+    
+                    <td class='width-90 text-right' ></td>
+                    <td class='width-80 text-right' [class.text-danger]="brandWiseCurrentMonthSalestotal < brandWisePreviousMonth1Salestotal">{{brandWiseCurrentMonthSalestotal | ValueInShort}}</td>
+                    <td class='width-40 back1' [class.text-danger]="brandWiseCurrentMonthGrowth < 0" [class.font-weight-bold]="brandWiseCurrentMonthGrowth < 0">{{brandWiseCurrentMonthGrowth | LeoxCurrency}}</td>
+    
+                    <td class='width-90 text-right' ></td>
+                    <td class='width-80 text-right' [class.text-danger]="brandWisePreviousMonth1Salestotal < brandWisePreviousMonth2Salestotal">{{brandWisePreviousMonth1Salestotal | ValueInShort}}</td>
+                    <td class='width-40 back1' [class.text-danger]="brandWisePreviousMonth1Growth < 0" [class.font-weight-bold]="brandWisePreviousMonth1Growth < 0">{{brandWisePreviousMonth1Growth | LeoxCurrency}}</td>
+    
+                    <td class='width-90 text-right' ></td>
+                    <td class='width-80 text-right'>{{brandWisePreviousMonth2Salestotal | ValueInShort}}</td>
+                </tr>
+            </tfoot>        
+        </table> 
+
+
+</div>
+
+
+</div>
+
+
+
+<!-- CHART -->
+
+
+<div *ngIf="topSellingBrands" class="pull-left">
+
+    <input id="divChartValues" type="hidden" value="{{chartValues}}"/>
+    <div id="divTopProducts"></div>
+
+    <a class="link"  [routerLink]="['/sales/product/comparison']">Show for all Brands</a>
+</div>
+
+
+
+</div>
+<div class="col-md-3 col-lg-2">
+
+
+
+
+
+<div *ngIf="topSellingBrands" class="card bg-light mr-3 pull-right" style="max-width: 1460px">
+    <div class="card-header"style="padding: 7px">
+        Top 10 Selling Brands <small>({{currentMonth | date: 'MMMM, yyyy'}} upto)</small> 
+    </div>
+    <div class="card-body " style="padding: 7px">
+        <table class="table table-left table-font-md table-bordered table-centered">
+            <thead>
+                <tr>
+                    <th>SN</th>
+                    <th class='width-180'>Brand Name</th>
+                    <th class='width-130'>{{currMonth}}</th>
+                    <th class='width-130'>{{prevMonth}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let item of topSellingBrands;let i=index">
+                    <tr>
+                        <td>{{i+1}}</td>
+                        <td class='width-180 left link' [class.subOpen]="item.IsSelected" (click)="getBrandWiseSalesDetails(item, i)">{{item?.BrandName}}</td>
+                        <td class='width-130'>{{item?.CurrentMonthSales | LeoxCurrency}}</td>
+                        <td class='width-130'>{{item?.LastMonthSales | LeoxCurrency}}</td>
+                    </tr>
+                </ng-container>
+            </tbody>        
+        </table>
+    </div>
+</div>
+
+
+
+
+
+</div>
+</div>
+
+
+
+
+</div>
+
+
+<!-- Error Message -->
+<div class="alert alert-danger" *ngIf="errors">
+    {{errors}}
+    <a style="margin-left:10px" class="close" (click)="errors=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="message">
+    {{message}}
+    <a style="margin-left:10px" class="close" (click)="message=''" aria-label="close">&times;</a>
+</div>
+    
+        
+        
+
+

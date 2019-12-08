@@ -1,0 +1,46 @@
+<div *ngIf="Type == 'canceled'" style="width: 1000px; margin: 20px auto; border: 2px dashed rgba(255, 0, 0, .3);">
+
+<table class="table table-sm table-no-border table-font-md" style="margin: 20px; border: 0px  !important;">
+
+<tr>
+
+<td style="border:none;">
+    <img src="https://www.lplmis.com/lplmis/staticcontent/images/canceled.png" alt="CANCELED" style="width: 150px; height: 120px;">
+</td>
+
+
+<td style="border:none;">
+    
+<tr>
+    <td style="font-size:16px; border:none; text-align: justify; word-break: break-word;" class="pl-4 left">
+        <div style="padding: 10px; border: 1px solid rgba(0, 0, 0, .1); border-radius: 10px;">{{Reason}}</div>
+        <div style="margin-top: 20px">
+            -<span *ngIf="CanceledBy" style="padding: 10px; font-size: 14px;">{{By | ShortName}},</span> 
+            <span *ngIf="Date" style="padding: 10px; font-size: 12px;">{{Date | date: 'dd MMM yyyy'}}</span>
+        </div>                                                
+    </td>
+</tr>
+
+</td>
+
+</tr>
+</table>
+
+</div>
+
+
+<div *ngIf="Type == 'completed'" >
+
+<table class="table table-sm table-no-border table-font-md" style="margin: 20px; border: 0px  !important;">
+
+<tr>
+
+<td style="border:none;">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzHehlF5MHnJ0NKqOmYICmKDIBOClGmElEvXNxuaHFQawjwE4m" alt="COMPLETED" style="width: 150px; height: 120px;">
+</td>
+
+
+</tr>
+</table>
+
+</div>

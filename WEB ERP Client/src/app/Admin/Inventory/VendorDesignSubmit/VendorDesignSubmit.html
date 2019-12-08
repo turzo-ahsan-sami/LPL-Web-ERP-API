@@ -1,0 +1,442 @@
+<nav aria-label="breadcrumb" class="hidden-sm-down">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">Home</li>
+        <li class="breadcrumb-item">Inventory Management</li>
+        <li class="breadcrumb-item">Operation</li>
+        <li class="breadcrumb-item active">Vendor Design Sumbit</li>
+        <li class="ml-auto">
+
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search"></i>
+            </div>
+
+            <i class="fa fa-arrows-alt" aria-hidden="true" onclick='setFullWidth()' style='cursor:pointer;font-size:15px;'></i>
+
+            <i *ngIf="selectedTabCode == 'WS'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divwaitingDesigns', 'Waiting To Submit Designs')"></i>
+            <i *ngIf="selectedTabCode == 'WS'" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divwaitingDesigns', 'Waiting To Submit Designs')"></i>
+
+            <i *ngIf="selectedTabCode == 'SD'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divsubmittedDesigns', 'Submitted Designs')"></i>
+            <i *ngIf="selectedTabCode == 'SD'" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divsubmittedDesigns', 'Submitted Designs')"></i>
+                       
+            <i *ngIf="selectedTabCode == 'PO'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divPurchasedOrders', 'Purchased Orders')"></i>
+            <i *ngIf="selectedTabCode == 'PO'" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divPurchasedOrders', 'Purchased Orders')"></i>
+
+            <i class="fa fa-font large " aria-hidden="true"></i>
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+<div class="mainContent">
+<div class="row">
+<div class="col-md-12">
+
+<!-- search filters -->
+<div class="btn-group btn-selection">     
+    <button class="btn btn-sm" [class.active]="searchText == ''" (click)="setSearch('')">All</button>
+    <button class="btn btn-sm" [class.active]="searchText == 'Alu-lid'" (click)="setSearch('Alu-lid')">Alu-lid</button>
+    <button class="btn btn-sm" [class.active]="searchText == 'Inner Carton'" (click)="setSearch('Inner Carton')">Inner Carton</button>
+    <button class="btn btn-sm" [class.active]="searchText == 'Catch Cover'" (click)="setSearch('Catch Cover')">Catch Cover</button>
+    <button class="btn btn-sm" [class.active]="searchText == 'Insert'" (click)="setSearch('Insert')">Insert</button>
+    <button class="btn btn-sm" [class.active]="searchText == 'Ampoule'" (click)="setSearch('Ampoule')">Ampoule</button>   
+    <button class="btn btn-sm" [class.active]="searchText == 'Label'" (click)="setSearch('Label')">Label</button>   
+    <button class="btn btn-sm" [class.active]="searchText == 'Literature'" (click)="setSearch('Literature')">Literature</button>   
+    <button class="btn btn-sm" [class.active]="searchText == 'Show Card'" (click)="setSearch('Show Card')">Show Card</button>   
+    <button class="btn btn-sm" [class.active]="searchText == 'Doctor\'s Pad'" (click)="setSearch('Doctor\'s Pad')">Doctor's Pad</button>   
+    <button class="btn btn-sm" [class.active]="searchText == 'Gift'" (click)="setSearch('Gift')">Gift</button>   
+    <button class="btn btn-sm" [class.active]="searchText == 'WFI'" (click)="setSearch('WFI')">WFI</button>   
+</div>
+
+<!-- nav tabs -->
+<ul class="nav nav-tabs mt-2" role="tablist">
+    <li class="nav-item" (click)="loadWaitingDesigns()">
+        <a onclick="return false;" class="nav-link active"  href="#divwaitingDesigns" aria-controls="home"
+            role="tab" data-toggle="tab">Waiting to Submit <span *ngIf="waitingDesigns?.length > 0" class="badge badge-secondary ml-2">{{waitingDesigns?.length}}</span></a>
+    </li>
+
+    <li class="nav-item" (click)="loadSubmittedDesigns()">
+        <a onclick="return false;" class="nav-link" href="#divsubmittedDesigns" aria-controls="home"
+            role="tab" data-toggle="tab">Submitted Designs <span *ngIf="submittedDesigns?.length > 0" class="badge badge-secondary ml-2">{{submittedDesigns?.length}}</span></a>
+    </li>
+
+    <li class="nav-item" (click)="getPurchasedOrders()">
+        <a class="nav-link" href="#divPurchasedOrders" aria-controls="profile" role="tab" data-toggle="tab" onclick="return false;">Purchased Orders
+        <span *ngIf="PurchasedOrderList?.length > 0"  class="badge badge-secondary">{{PurchasedOrderList?.length}}</span></a>
+    </li>
+</ul>
+
+
+
+<!-- tab panes -->
+<div class="tab-content">
+
+
+<!-- tab - waiting designs -->
+<div role="tabpanel" class="tab-pane active" id="divwaitingDesigns">
+
+<NoDataFound *ngIf="waitingDesigns?.length == 0" [Message]="'No Waiting to Submit Designs Found'"></NoDataFound>
+
+<div *ngIf="waitingDesigns?.length > 0" id="tblwaitingDesigns">
+
+<table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+<div class="rptDiv" style="max-height: 100px; margin:0px;">
+    <thead>
+        <tr class="v-middle header-md">
+            <th class="width-30">SN</th>              
+            <th class='width-250 sortable' (click)="sortData(waitingDesigns, 'SupplierCode')">Supplier</th>            
+            <th class='width-300 sortable' (click)="sortData(waitingDesigns, 'MaterialName')">Material</th>
+            <th class='width-50 back1'>Version</th>
+            <th class="width-90 sortable" (click)="sortData(waitingDesigns, 'Quantity')">Quantity</th>            
+            <th class='width-100 sortable' (click)="sortData(waitingDesigns, 'RequisitionDate')"> CS Code</th>
+            <th class='width-100 sortable' (click)="sortData(waitingDesigns, 'RequisitionDate')"> CS Date</th>
+            <th class='width-80 sortable' (click)="sortData(waitingDesigns, 'RequisitionCode')">Req. Code</th>
+            <th class='width-100 group sortable' (click)="sortData(waitingDesigns, 'DeliveryDate')">Delivery Date</th>  
+            <th class='width-100 sortable' (click)="sortData(waitingDesigns, 'MaterialCode')">Material Code</th>
+            <th class='width-100 sortable' (click)="sortData(waitingDesigns, 'CreatedOn')">Created On</th>
+            <th class='width-100 group sortable'>Status Report</th>
+        </tr>
+    </thead>
+</div>
+<div class="rptDiv vh-6" style="overflow-x: hidden; overflow-y: auto;">
+    <tbody>
+        <ng-container *ngFor="let item of waitingDesigns; let i=index">
+            <tr class="v-middle">
+                <td class='width-30'>{{i+1}}</td>
+                <td class='width-250 text-left link' (click)="setReferenceModule('SP', item?.SupplierCode)">{{item?.SupplierName}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                </td>                    
+                <td class='width-300 text-left link' (click)="selectVendorDesignForSubmission(item)"> {{item?.MaterialName}} </td> 
+                <td class='width-50 back1'>{{item?.VersionNo}}</td>
+                <td class="width-90  text-right">{{item?.Quantity | number : '1.2-2'}}</td>                
+                <td class='width-100' (click)="setReferenceModule('',item?.CSCode)">{{item?.CSCode}}</td>
+                <td class='width-100'>{{item?.ReviewedOn | date: 'dd MMM yyyy'}}</td>
+                <td class='width-80'>{{item?.RequisitionCode}}</td>
+                <td class='width-100 group'>{{item?.DeliveryDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 link' (click)="setReferenceModule('MP',item?.MaterialCode)">{{item?.MaterialCode}}</td>
+                <td class='width-100'>{{item?.CreatedOn | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 group text-left link'>
+                    <i class="fa fa-check text-success" (click)="addNewStatusReport(item)"></i>
+                </td>
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+</table>
+
+</div>
+</div>
+<!-- end of tab - waiting designs -->
+
+
+<!-- tab - submitted designs -->
+<div role="tabpanel" class="tab-pane" id="divsubmittedDesigns">
+
+<NoDataFound *ngIf="submittedDesigns?.length == 0" [Message]="'No Submitted Designs Found'"></NoDataFound>
+
+<div *ngIf="submittedDesigns?.length > 0" id="tblsubmittedDesigns">
+
+<table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+<div class="rptDiv" style="max-height: 100px; margin:0px;">
+    <thead>
+        <tr class="v-middle header-md">
+            <th class="width-30">SN</th>              
+            <th class='width-250 sortable' (click)="sortData(submittedDesigns, 'SupplierCode')">Supplier</th>            
+            <th class='width-300 sortable' (click)="sortData(submittedDesigns, 'MaterialName')">Material</th>
+            <th class='width-50 back1'>Version</th>
+            <th class="width-100 sortable" (click)="sortData(submittedDesigns, 'Quantity')">Quantity</th>            
+            <th class='width-80 sortable' (click)="sortData(submittedDesigns, 'RequisitionCode')">Req. Code</th>
+            <th class='width-250 group'>Submitted By</th>
+            <th class='width-100 sortable' (click)="sortData(submittedDesigns, 'RequisitionDate')"> CS Date</th>
+            <th class='width-100 group sortable' (click)="sortData(submittedDesigns, 'DeliveryDate')">Delivery Date</th>
+            <th class='width-100 group sortable' (click)="sortData(submittedDesigns, 'CreatedOn')">Created On</th>
+        </tr>
+    </thead>
+</div>
+<div class="rptDiv vh-6" style="overflow-x: hidden; overflow-y: auto;">
+    <tbody>
+        <ng-container *ngFor="let item of submittedDesigns; let i=index">
+            <tr [class.text-success]="item?.IsEmailSent">
+                <td class='width-30'>{{i+1}}</td>
+                <td class='width-250 text-left link' (click)="setReferenceModule('SP', item?.SupplierCode)">{{item?.SupplierName}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                </td>                
+                <td class='width-300 text-left link' (click)="setReferenceModule('MP',item?.MaterialCode)"> {{item?.MaterialName}} </td> 
+                <td class='width-50 back1'>{{item?.VersionNo}}</td>
+                <td class="width-100  text-right">{{item?.Quantity | number : '1.2-2'}}</td>                
+                <td class='width-80'>{{item?.RequisitionCode}}</td>
+                <td class='width-250 text-left group'>{{item?.CreatedBy | ShortName}} <span class="pull-right less-important">{{item?.CreatedOn | date: 'dd MMM yyyy'}}</span></td>
+                <td class='width-100'>{{item?.ReviewedOn | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 group'>{{item?.DeliveryDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 group'>{{item?.CreatedOn | date: 'dd MMM yyyy'}}</td>
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+</table>
+
+</div>
+</div>
+<!-- end of tab - submitted designs -->
+
+
+
+<!-- tab - purchased orders -->
+<div id="divPurchasedOrders" role="tabpanel" class="tab-pane">
+
+<div class="mt-2">
+    <DateRangeControl [ReportDateRangeType]="'sixMonths'" [DateRangeType]="'long'" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl>
+</div>
+
+<NoDataFound *ngIf="PurchasedOrderList?.length == 0" [Message]="'No Purchased Orders Found'"></NoDataFound>        
+
+
+<div class="form-inline mt-1">   
+
+<div *ngIf="PurchasedOrderList?.length > 0">                    
+    <select style="width: 350px" id="sel1" class="form-control form-control-sm" #selectElem (change)="getSupplierPOMaterials(selectElem.value)">
+        <option value="">Supplier</option>
+        <option value="0">LATEST PO</option>
+        <option *ngFor="let supplier of PurchasedOrderList; let i=index" [value]="supplier.SupplierCode">
+            {{supplier?.SupplierName}}
+        </option>
+    </select>
+</div>   
+
+<div *ngIf="selectedSupplierPOMaterialList" class="bd-callout bd-callout-sm bd-callout-info ml-2">                    
+    <span>PO Amount <strong>: {{selectedSupplierPOMaterialList[0].TotalPOAmount | LeoxCurrency}} </strong></span>
+</div>     
+
+<div *ngIf="selectedSupplierPOMaterialList" class="bd-callout bd-callout-sm bd-callout-info ml-2">                    
+    <span>Total PO <strong>: {{selectedSupplierPOMaterialList[0].TotalPO}} </strong></span>
+</div>                                      
+                                    
+</div>            
+
+
+<div *ngIf="selectedSupplierPOMaterialList" class="content table-full-width mt-1">
+
+<table class="table table-sm table-left table-font-md table-bordered table-centered">
+
+<div class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm">
+            <th class="width-30">SN</th>
+            <th (click)="sortData(selectedSupplierPOMaterialList[0].SupplierPurchaseOrders,'POID')" class="width-120 link sortable">PO Code</th>
+            <th class="width-600">Materials</th>
+
+            <th (click)="sortData(selectedSupplierPOMaterialList[0].SupplierPurchaseOrders,'DeliveryDate')" class="width-100 link sortable">Delivery Date</th>
+            <th (click)="sortData(selectedSupplierPOMaterialList[0].SupplierPurchaseOrders,'ModeofPayment')" class="width-60 link sortable">Payment</th>
+
+            <th class="width-100">R.Code</th>
+            <th class="width-60">Currency</th>
+            <th (click)="sortData(selectedSupplierPOMaterialList[0].SupplierPurchaseOrders,'PODate')" class="width-100 link sortable">PO Date</th>
+            <th (click)="sortData(selectedSupplierPOMaterialList[0].SupplierPurchaseOrders,'CreatedBy')" class="width-300 link sortable">Created By</th>
+        </tr>
+    </thead>
+</div>
+
+<div class='rptDiv vh-5'>
+<tbody>
+    <ng-container *ngFor="let item of selectedSupplierPOMaterialList[0].SupplierPurchaseOrders; let j = index">
+        <tr class="v-middle">
+            <td  class="width-30">{{j+1}}</td>
+            <td class="width-120 link text-left" (click)="setReferenceModule('',item?.POID)">{{item?.POID}}
+                <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png" />
+            </td>
+            <td class='width-600 font-size-10 text-left'>
+                <ng-container *ngFor="let material of item?.Materials">
+                    <div class="item" (click)="setReferenceModule('MP',material?.MaterialCode)">
+                        {{material?.MaterialName}}
+                        <span class="text-success">{{getVersionNo(material?.VersionNo)}}</span>
+                    </div>
+                    <div class="item less-important">
+                        <span>Q: {{material?.Qty}} </span>
+                        <span>R: {{material?.Rate}}</span>
+                        <span>, T = {{material?.Qty * material?.Rate | LeoxCurrency}}
+                        </span>
+                    </div>
+                </ng-container>
+            </td>
+
+            <td class="width-100">{{item?.DeliveryDate | date: 'dd MMM yyyy'}}</td>
+            <td class="width-60">{{item?.ModeofPayment}}</td>
+
+            <td class="width-100 link" (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+
+            <td class="width-60">{{item?.Currency}}</td>
+            <td class="width-100">{{item?.PODate | date: 'dd MMM yyyy'}}</td>
+            <td class="width-300 text-left">{{item?.CreatedBy | ShortName}} <small class="pull-right">{{item?.CreatedOn | date: 'dd MMM yyyy'}}</small>
+            </td>
+        </tr>
+    </ng-container>
+</tbody>
+</div>
+
+</table>
+
+</div>
+
+
+
+</div>
+<!-- end of tab - purchased orders -->
+
+
+</div>
+<!-- end of tab panes -->
+
+
+</div>
+</div>
+</div>
+
+
+
+
+
+
+<!-- right panel - submit vendor designs -->
+<div *ngIf="selectedVendor" class="rightPanel fullScreenTable" style="width: 85%; max-width: 1100px; height: 95%; overflow: auto">
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="selectedVendor = null;" title="Close this panel"></i>
+        <strong class='title'>Send Design : {{selectedVendor?.MaterialCode}}
+        </strong>
+    </div>
+
+    <div id="tblselectedVendorDesign" class="rightPanel-content" style="width: 99%; padding: 10px; overflow: auto;">
+
+        <div style="text-align: center">
+            <div style="width: 50%; margin: auto; padding: 5px; background-color: #eee; font-weight: bold">Material:
+                {{selectedVendor?.MaterialName}}</div>
+        </div>
+
+        <div>
+
+        <table class="table table-sm" style="width:900px; margin:30px auto;">
+            <tbody>
+                <tr>
+                    <td class="text-center width-60">Remarks</td>
+                    <td class="text-center pl-3">
+                        <textarea *ngIf="hasSendAuth" type="text" class="form-control form-control-sm text-left" rows="2" placeholder="remarks" [(ngModel)]="submissionRemarks"> </textarea>
+                        <span *ngIf="!hasSendAuth">{{submissionRemarks}}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="text-center width-60">Message</td>
+                    <td class="text-left pl-3">
+                        <textarea *ngIf="hasSendAuth" type="text" class="form-control form-control-sm text-left" rows="8" placeholder="message" [(ngModel)]="submissionMessage"> </textarea>
+                        <span *ngIf="!hasSendAuth">{{submissionMessage}}</span>
+                    </td>
+                </tr>
+                <tr *ngIf="hasSendAuth">
+                    <td class="text-center width-60">Send Email</td>
+                    <td class="pl-4">
+                        <div class="form-check">
+                            <input class="form-check-input position-static" type="checkbox" [(ngModel)]="isSendEmail" (click)="sendEmail()">
+                        </div>
+                    </td>
+                </tr>
+                <tr *ngIf="hasSendAuth">
+                    <td></td>
+                    <td class="pl-4">
+                        <button class="btn btn-sm btn-success mt-2" (click)="sendVendorDesign()">Send</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        </div>
+
+    </div>
+
+</div>
+    
+
+
+
+
+
+<!-- right panel - new status report -->
+
+<div *ngIf="selectedItemforStatusReport" class="rightPanel fullScreenTable" style="width: 85%; max-width: 1100px; height: 95%; overflow: auto">
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="selectedItemforStatusReport = null;" title="Close this panel"></i>
+        <strong class='title'>Status Report : {{selectedItemforStatusReport?.MaterialCode}}
+        </strong>
+    </div>
+    
+    <div id="tblselectedVendorDesign" class="rightPanel-content" style="padding: 10px; overflow: auto;">
+
+        <div style="text-align: center">
+            <div style="margin:0 auto; padding: 5px; background-color: #eee; font-weight: bold">Material:{{selectedItemforStatusReport?.MaterialName}}</div>
+        </div>
+
+        <div>
+            <table class="table table-sm" style="margin:10px auto;">
+                <tbody>
+                    <tr>
+                        <td class="text-center width-100">Remarks</td>
+                        <td class="pl-3 width-600">
+                            <textarea type="text" class="form-control form-control-sm text-left" rows="4" placeholder="remarks" [(ngModel)]="statusReportRemarks"> </textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-center">Notification Message</td>
+                        <td class="pl-3">
+                            <textarea type="text" class="form-control form-control-sm text-left" rows="4" placeholder="message" [(ngModel)]="norificationmessage"> </textarea>
+                        </td>
+                    </tr>                    
+                    <tr>
+                        <td class="text-center"></td>
+                        <td class="pl-3">
+                            <div class="btn-group btn-selection">
+                                <button class="btn btn-sm" [class.active]="selectedDepartment == 'PMD'" (click)="loadDepartmentEmployees('PMD')">PMD</button>
+                                <button class="btn btn-sm" [class.active]="selectedDepartment == 'SCM'" (click)="loadDepartmentEmployees('SCM')">SCM</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr *ngIf="departmentEmployees?.length > 0">
+                        <td class="text-center"></td>
+                        <td class="pl-3">                          
+                            <ng-container *ngFor="let item of departmentEmployees">
+                                <div class="clearfix" (click)="selectEmployee(item)" style="padding: 5px">
+                                    <div class="profile pull-left">
+                                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.ProfileImagename}}" alt="">
+                                    </div>                            
+                                    <div class="profile-content pull-left" [ngStyle]="{backgroundColor: item?.EmployeeID == selectedEmployee?.EmployeeID ? 'var(--gray)' : ''}">
+                                        {{item?.EmployeeName | ShortName}} <br/>
+                                        <span class="less-important">{{item?.EmployeeID}}</span>
+                                    </div>                                                                     
+                                </div>
+                            </ng-container>                              
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-center"></td>
+                        <td class="pl-3">
+                            <button class="btn btn-sm btn-success">Save</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+

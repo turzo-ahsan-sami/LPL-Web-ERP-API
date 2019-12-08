@@ -1,0 +1,152 @@
+<div class="rightPanel fullScreenTable" style="height: 98%; min-width: 1100px; max-width: 90%; overflow: auto; z-index: 999999;">
+    
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="closePanel()" title="Close this panel"></i>
+    <strong class='title'>PROFORMA INVOICE
+        <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divProformaInvoice', 'Proforma Invoice')"></i>
+    </strong>
+</div>
+
+<div id="divProformaInvoice" class="rightPanel-content">
+
+    <!-- // Importer Exporter -->
+    <div style="width: 1000px">
+
+        <div style="width: 400px; float: left; text-align: center">
+            <strong>IMPORTER</strong>
+            <br> <strong>Labaid Pharmaceuticals Ltd.</strong>
+            <br> <strong>Factory:</strong> 15 Genda, Savar, Dhaka-1340, Bangladesh.
+            <br> <strong>Office:</strong> 12 Green Square, Green Road, Dhaka-1205, Bangladesh.
+        </div>
+        
+        <div style="width: 400px; float: right; text-align: center">
+            <strong>Exporter</strong>
+            <br> <strong>CHEMO SA</strong>
+            <br> Lugano Branch, Via F Pelli 17,
+            <br> P.O. Box: 6901, Lugano,
+            <br> Switzerland.
+        </div>
+
+        <div style="clear: both;"></div>
+
+    </div>
+
+
+    <!-- // Raw Material -->
+    <div style="width:1000px; margin-top: 20px">
+        <table class="table table-sm table-font-md table-centered table-bordered">
+            <tr class="v-middle">
+                <th colspan="7" class="text-center">Pharmaceutical Raw Material</th>
+            </tr>
+            <tr class="v-middle">
+                <td class="width-350 text-center">Description</td>
+                <td class="width-40 text-center">UOM</td>
+                <td class="width-90 text-center">Currency</td>
+                <td class="width-100 text-center">Quantity</td>
+                <td class="width-100 text-center">Unit Price</td>
+                <td class="width-100 text-center">Total Price</td>
+            </tr>
+            <tr class="v-middle">
+                <td class="text-left">{{SelectedPI?.MaterialName}}</td>
+                <td class="text-left">{{SelectedPI?.UOM}}</td>
+                <td class="text-center">{{SelectedPI?.CurrencyID}}</td>
+                <td class="text-center">{{SelectedPI?.Quantity | number:'1.0-2'}}</td>
+                <td class="text-center">{{SelectedPI?.Rate | number:'1.0-2'}}</td>
+                <td class="text-center">{{SelectedPI?.TotalAmount | number:'1.0-2'}}</td>
+            </tr>
+            <tr>
+                <td class="text-center">
+                    <strong>Total Value: {{SelectedPI?.TotalAmount | number:'1.0-2'}}</strong> 
+                    <strong>In Word:</strong> 
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+
+    <!-- // Credit Terms -->
+    <div style="width:1000px; margin-top: 40px">
+        <table class="table table-sm table-font-md table-centered noBorder">
+            <tr>
+                <th colspan="2" class="text-center font-weight-bold">Credit Terms for LC Payment</th>
+            </tr>
+            <tr>
+                <td class="width-150 text-left">Bank of Seller</td>
+                <td class="pl-3 text-left">{{SelectedPI?.BankOfSeller}}</td>
+            </tr>                   
+            <tr>
+                <td class="text-left">Beneficiary</td>
+                <td class="pl-3 text-left">{{SelectedPI?.Beneficiary}}</td>
+            </tr>                   
+            <tr>
+                <td class="text-left">Manufacturer</td>
+                <td class="pl-3 text-left">{{SelectedPI?.MaterialName}}</td>
+            </tr>                   
+            <tr>
+                <td class="text-left">Supplier</td>
+                <td class="pl-3 text-left">{{SelectedPI?.SupplierName}}</td>
+            </tr>                   
+            <tr>
+                <td class="text-left">Origin of Goods</td>
+                <td class="pl-3 text-left">{{SelectedPI?.OriginOfGoods}}</td>
+            </tr>                   
+            <tr>
+                <td class="text-left">Packing</td>
+                <td class="pl-3 text-left">{{SelectedPI?.PackingInfo}}</td>
+            </tr>                   
+            <tr>
+                <td class="text-left">Trans Shipment</td>
+                <td class="pl-3 text-left">{{SelectedPI?.TransShipment}}</td>
+            </tr>                   
+            <tr>
+                <td class="text-left">Part Shipment</td>
+                <td class="pl-3 text-left">{{SelectedPI?.PartShipment}}</td>
+            </tr>                   
+            <tr>
+                <td class="text-left">Shelf Life</td>
+                <td class="pl-3 text-left">{{SelectedPI?.ShelfLife}}</td>
+            </tr>                   
+            <tr>
+                <td class="text-left">Documents for Exporter</td>
+                <td class="pl-3 text-left">{{SelectedPI?.DocumentsForExporter}}</td>
+            </tr>                   
+            <tr>
+                <td class="text-left">Payment</td>
+                <td class="pl-3 text-left">{{SelectedPI?.Payment}}</td>
+            </tr>                   
+            <tr>
+                <td class="text-left">Delivery</td>
+                <td class="pl-3 text-left">{{SelectedPI?.Delivery}}</td>
+            </tr>                   
+        </table>
+    </div>
+
+
+    <!-- // Signature -->
+    <div style="width: 1000px">
+
+        <div style="width: 400px; float: left; text-align: center">
+            <strong>CHEMO SA</strong>
+            <br>
+            <br>
+            <br>______________
+            <br><strong>AUTHORIZED SIGNATURE</strong>
+        </div>
+        
+        <div style="width: 400px; float: right; text-align: center">
+            <strong>Labaid Pharmaceuticals Ltd.</strong>
+            <br>
+            <br>
+            <br>______________
+            <br><strong>AUTHORIZED SIGNATURE</strong>
+        </div>
+
+        <div style="clear: both;"></div>
+
+    </div>
+    
+</div>
+
+
+
+</div>

@@ -1,0 +1,21 @@
+
+<table class="table table-bordered">
+  <thead>
+      <tr>
+      <th scope="col">SN</th>
+      <th scope="col">Student Name</th>
+      <th scope="col">Department</th>
+      <th scope="col">CGPA</th>
+      </tr>
+  </thead>
+  <tbody>
+
+      <tr *ngFor="let student of studentList; let i=index">
+          <td>{{i+1}}</td>
+          <td class="link" (click)="showSubReport(i)">{{student.StudentName}}</td>
+          <td>{{student.Department}}</td>
+          <td>{{student.CGPA}}</td>
+      </tr>
+        
+  </tbody>
+</table>

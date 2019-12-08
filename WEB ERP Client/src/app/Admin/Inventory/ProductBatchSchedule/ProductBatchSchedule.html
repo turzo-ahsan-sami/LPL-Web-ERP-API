@@ -1,0 +1,213 @@
+<nav  aria-label="breadcrumb" class="hidden-sm-down">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li  class="breadcrumb-item">Home</li>
+        <li  class="breadcrumb-item">Inventory Management</li>
+        <li  class="breadcrumb-item">Report</li>
+        <li  class="breadcrumb-item active">Product Batch Schedule</li>
+        <li class="ml-auto">
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search"></i>
+            </div>
+
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblProductBatchSchedule', 'Product Batch Schedule')"></i>                                                          
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblProductBatchSchedule', 'Product Batch Schedule')"></i>                                                          
+    
+            <i class="fa fa-font large " aria-hidden="true"></i>
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        </li>
+    </ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+
+
+
+
+
+<div class="row">
+<div class="col-md-12">
+
+
+<!-- Table - Product batch schedule -->
+<div class="content table-responsive table-full-width" id="tblProductBatchSchedule">
+    <div class="showInPrint">Product Batch Schedule</div>
+    <table class="table table-left table-font-md table-bordered table-centered searchable">
+        <div  class='rptDiv'>
+        <thead>
+            <tr class="header-normal v-Middle">
+                <th style="min-width: 250px;max-width: 250px;" rowspan="2" class="upperText-sm width-250 group" >Products</th>
+                
+                <th colspan="2" class="width-160 v-middle group" style="min-width: 160px;max-width: 160px;">
+                    <span class="upperText-md">{{MonthTitle1 | date: 'MMM yy'}}</span> 
+                    <span title="Monthly Batch Creation Quantity" class="upperText-sm pull-right" style="margin-top: 6px;">{{batchMonthly?.Month1}}</span>  
+                </th>
+                
+                <th colspan="2" class="width-160 v-middle group" style="min-width: 160px;max-width: 160px;">
+                    <span class="upperText-md">{{MonthTitle2 | date: 'MMM yy'}}</span> 
+                    <span title="Monthly Batch Creation Quantity" class="upperText-sm pull-right" style="margin-top: 6px;">{{batchMonthly?.Month2}}</span>  
+                </th>
+                
+                <th colspan="2" class="width-160 v-middle group" style="min-width: 160px;max-width: 160px;">
+                    <span class="upperText-md">{{MonthTitle3 | date: 'MMM yy'}}</span> 
+                    <span title="Monthly Batch Creation Quantity" class="upperText-sm pull-right" style="margin-top: 6px;">{{batchMonthly?.Month3}}</span>  
+                </th>
+
+                <th colspan="2" class="width-160 v-middle group" style="min-width: 160px;max-width: 160px;">
+                    <span class="upperText-md">{{MonthTitle4 | date: 'MMM yy'}}</span> 
+                    <span title="Monthly Batch Creation Quantity" class="upperText-sm pull-right" style="margin-top: 6px;">{{batchMonthly?.Month4}}</span>  
+                </th>
+
+                <th colspan="2" class="width-160 v-middle group" style="min-width: 160px;max-width: 160px;">
+                    <span class="upperText-md">{{MonthTitle5 | date: 'MMM yy'}}</span> 
+                    <span title="Monthly Batch Creation Quantity" class="upperText-sm pull-right" style="margin-top: 6px;">{{batchMonthly?.Month5}}</span>  
+                </th>
+
+                <th colspan="2" class="width-160 v-middle group" style="min-width: 160px;max-width: 160px;">
+                    <span class="upperText-md">{{MonthTitle6 | date: 'MMM yy'}}</span> 
+                    <span title="Monthly Batch Creation Quantity" class="upperText-sm pull-right" style="margin-top: 6px;">{{batchMonthly?.Month6}}</span>  
+                </th>
+                
+                <th rowspan="2" class="width-100 v-middle group" style="min-width: 100px;max-width: 100px;">
+                    <span class="upperText-md">Total</span> 
+                    <span title="Monthly Batch Creation Quantity" class="upperText-sm pull-right" style="margin-top: 6px;"></span>  
+                </th>
+                
+            </tr>
+            <tr class="header-normal v-Middle">
+
+                <th style="min-width: 100px;max-width: 100px;" class="width-100"> Date</th>
+                <th style="min-width: 60px;max-width: 60px;" class="width-60 group"> Qty</th>
+                
+                <th style="min-width: 100px;max-width: 100px;" class="width-100"> Date</th>
+                <th style="min-width: 60px;max-width: 60px;" class="width-60 group"> Qty</th>
+                
+                <th style="min-width: 100px;max-width: 100px;" class="width-100"> Date</th>
+                <th style="min-width: 60px;max-width: 60px;" class="width-60 group"> Qty</th>
+                
+                <th style="min-width: 100px;max-width: 100px;" class="width-100"> Date</th>
+                <th style="min-width: 60px;max-width: 60px;" class="width-60 group"> Qty</th>
+                
+                <th style="min-width: 100px;max-width: 100px;" class="width-100"> Date</th>
+                <th style="min-width: 60px;max-width: 60px;" class="width-60 group"> Qty</th>
+                
+                <th style="min-width: 100px;max-width: 100px;" class="width-100"> Date</th>
+                <th style="min-width: 60px;max-width: 60px;" class="width-60 group"> Qty</th>
+
+
+            </tr>
+        </thead>
+        </div>
+        <div  class='rptDiv vh-Max' style='overflow: auto;'>
+        <tbody>
+            <tr *ngFor="let item of products; let i=index" class="">
+                <td style="min-width: 250px;max-width: 250px;" class="width-250 group"> <span class="pull-left v-Middle">{{item?.ProductName}}</span> <small class="pull-right less-important">{{item?.ProductCode}}</small> </td>
+               
+               <!-- Month-1 -->
+                <td style="padding: 2px 5px 2px 4px !important;" class="group">
+                    <table class="table table-borderless">
+                        <tr *ngFor="let month of item.Month1; let i = index">
+                                <td style="min-width: 100px;max-width: 100px;" class="less-important width-100" title="{{month?.ScheduleStartDate | date: 'dd MMM yyyy'}}">P{{i+1}}</td>
+                                <td style="min-width: 50px;max-width: 50px;" class="width-50 group font-weight-bold">{{month?.ScheduleQuantity | RemoveZero}}</td>
+                        </tr>
+                    </table>                    
+                </td>
+
+               <!-- Month-2 -->
+               <td style="padding: 2px 5px 2px 4px !important;" class="group">
+                    <table class="table table-borderless">
+                        <tr *ngFor="let month of item.Month2; let i = index">
+                                <td style="min-width: 100px;max-width: 100px;" class="less-important width-100" title="{{month?.ScheduleStartDate | date: 'dd MMM yyyy'}}">P{{i+1}}</td>
+                                <td style="min-width: 50px;max-width: 50px;" class="width-50 group font-weight-bold">{{month?.ScheduleQuantity | RemoveZero}}</td>
+                        </tr>
+                    </table>                    
+                </td>
+
+               <!-- Month-3 -->
+               <td style="padding: 2px 5px 2px 4px !important;" class="group">
+                    <table class="table table-borderless">
+                        <tr *ngFor="let month of item.Month3; let i = index">
+                                <td style="min-width: 100px;max-width: 100px;" class="less-important width-100" title="{{month?.ScheduleStartDate | date: 'dd MMM yyyy'}}">P{{i+1}}</td>
+                                <td style="min-width: 50px;max-width: 50px;" class="width-50 group font-weight-bold">{{month?.ScheduleQuantity | RemoveZero}}</td>
+                        </tr>
+                    </table>                    
+                </td>
+
+               <!-- Month-4 -->
+               <td style="padding: 2px 5px 2px 4px !important;" class="group">
+                    <table class="table table-borderless">
+                        <tr *ngFor="let month of item.Month4; let i = index">
+                                <td style="min-width: 100px;max-width: 100px;" class="less-important width-100" title="{{month?.ScheduleStartDate | date: 'dd MMM yyyy'}}">P{{i+1}}</td>
+                                <td style="min-width: 50px;max-width: 50px;" class="width-50 group font-weight-bold">{{month?.ScheduleQuantity | RemoveZero}}</td>
+                        </tr>
+                    </table>                    
+                </td>
+
+               <!-- Month-5 -->
+               <td style="padding: 2px 5px 2px 4px !important;" class="group">
+                    <table class="table table-borderless">
+                        <tr *ngFor="let month of item.Month5; let i = index">
+                                <td style="min-width: 100px;max-width: 100px;" class="less-important width-100" title="{{month?.ScheduleStartDate | date: 'dd MMM yyyy'}}">P{{i+1}}</td>
+                                <td style="min-width: 50px;max-width: 50px;" class="width-50 group font-weight-bold">{{month?.ScheduleQuantity | RemoveZero}}</td>
+                        </tr>
+                    </table>                    
+                </td>
+
+               <!-- Month-6 -->
+               <td style="padding: 2px 5px 2px 4px !important;" class="group">
+                    <table class="table table-borderless">
+                        <tr *ngFor="let month of item.Month6; let i = index">
+                                <td style="min-width: 100px;max-width: 100px;" class="less-important width-100" title="{{month?.ScheduleStartDate | date: 'dd MMM yyyy'}}">P{{i+1}}</td>
+                                <td style="min-width: 50px;max-width: 50px;" class="width-50 group font-weight-bold">{{month?.ScheduleQuantity | RemoveZero}}</td>
+                        </tr>
+                    </table>                    
+                </td>
+
+                <td style="min-width: 100px;max-width: 100px;" class="width-100 group font-weight-bold"> <span *ngIf="item?.totalQty > 0">{{item?.totalQty}}</span></td>
+
+                    
+            </tr>
+        </tbody>
+        </div>
+        <div>
+            <tfoot>
+                <tr>
+                    <th style="min-width: 250px;max-width: 250px;" rowspan="2" class="upperText-sm width-250 group right" >Total = </th>
+
+                    <th style="min-width: 100px;max-width: 100px;" class="width-100"></th>
+                    <th style="min-width: 60px;max-width: 60px;" class="width-60 group"> {{month1TotalQty}}</th>
+                    
+                    <th style="min-width: 100px;max-width: 100px;" class="width-100"></th>
+                    <th style="min-width: 60px;max-width: 60px;" class="width-60 group"> {{month2TotalQty}}</th>
+                    
+                    <th style="min-width: 100px;max-width: 100px;" class="width-100"></th>
+                    <th style="min-width: 60px;max-width: 60px;" class="width-60 group"> {{month3TotalQty}}</th>
+                    
+                    <th style="min-width: 100px;max-width: 100px;" class="width-100"></th>
+                    <th style="min-width: 60px;max-width: 60px;" class="width-60 group"> {{month4TotalQty}}</th>
+                    
+                    <th style="min-width: 100px;max-width: 100px;" class="width-100"></th>
+                    <th style="min-width: 60px;max-width: 60px;" class="width-60 group"> {{month5TotalQty}}</th>
+                    
+                    <th style="min-width: 100px;max-width: 100px;" class="width-100"></th>
+                    <th style="min-width: 60px;max-width: 60px;" class="width-60 group"> {{month6TotalQty}}</th>
+
+                    <td style="min-width: 100px;max-width: 100px;" class="width-100 group font-weight-bold">{{grandTotalQty}}</td>
+                </tr>
+            </tfoot>
+        </div>                
+    </table>
+
+</div>
+<!--End of Table - Product batch schedule -->
+
+
+
+</div>
+</div>
+
+

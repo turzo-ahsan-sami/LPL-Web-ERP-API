@@ -1,0 +1,199 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">Sales & Distribution</li>
+        <li class="breadcrumb-item">Report</li>
+        <li class="breadcrumb-item active">Daily Depot Sales Closing</li>
+
+        <li class="collapsed ml-auto">
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divPrint','Depot Daily Sales Closing')"></i>
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divPrint', 'Depot Daily Sales Closing')"></i>
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+<!-- <div class="dropdown" style="margin: 10px 15px">
+<button class="btn btn-sm btn-secondary dropdown-toggle" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="min-width: 200px">
+    {{selectedLocation}}
+</button>
+<div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="height: 70vh; overflow: auto; font-size: 14px; padding: 10px 5px">
+    <ng-container *ngFor="let depot of depots; let i=index">
+        <a onclick="return false;" class="dropdown-item" href="#" (click)="selectDepot(i, depot)">{{depot?.DepoName}}</a>
+    </ng-container>
+</div>
+</div> -->
+
+<div class="form-inline"> 
+    
+    <div class="form-group">
+        <select class="form-control form-control-sm width-300" #selectElem (change)="selectLocation(selectElem.value)">
+            <option *ngFor="let depot of depots; let i = index" [value]="i">{{depot?.DepoName}}</option>
+        </select>  
+    </div>
+
+</div>
+
+<div class="btn-group btn-selection" style="position:absolute; top:83px; right:20px">
+    <button class="btn btn-sm" [class.active]="isDetailedView == false" (click)="isDetailedView = false">Short</button>
+    <button class="btn btn-sm" [class.active]="isDetailedView == true" (click)="isDetailedView = true">Detailed</button>
+</div>
+
+<div id="divPrint" class="report mt-3" >
+
+
+<!-- // Distribution Department View  -->
+
+<table *ngIf="!isDetailedView" class="printTable table table-left table-font-md table-bordered table-centered table-value-report no-padding">
+
+<div class="rptDiv">
+    <thead>
+        <tr class="v-middle header-md">
+            <th rowspan="2" colspan="1" class="width-250 group">Product</th>
+
+            <ng-container *ngFor="let depot of depots; let i=index">
+                <ng-container *ngIf="depot.IsSelected && i > 0">
+                    <th rowspan="1" colspan="3" class="text-left group" style="padding-left: 5px !important;" [class.text-danger]="depot?.ClosingDate < dayCloseDate">
+                        {{depot?.DepoName}} 
+                        <small class="pull-right">{{depot?.ClosingDate | date: 'EEE, dd MMM' }} &nbsp;</small> 
+                    </th>
+                </ng-container>
+            </ng-container>
+
+            <ng-container >
+                <th rowspan="1" colspan="3" class="group">Total</th>
+            </ng-container>
+
+
+        </tr>
+        <tr class="v-middle header-sm">
+
+            <ng-container *ngFor="let depot of depots; let i=index">
+                <ng-container *ngIf="depot.IsSelected && i > 0">
+                    <th class="width-60" title="Sold Quantity">Sold</th>
+                    <th class="width-60" title="Transit Quantity">Transit</th>
+                    <th class="width-70 group" title="Total Closing">Closing</th>
+                </ng-container>
+            </ng-container>
+
+            <ng-container >
+                <th class="width-70" title="Sold Quantity">Sold</th>
+                <th class="width-70" title="Transit Quantity">Transit</th>
+                <th class="width-80 group" title="Total Closing">Closing</th>
+            </ng-container>
+            
+        </tr>
+    </thead>
+</div>
+<div class="rptDiv vh-7" >
+    <tbody>
+        <ng-container *ngFor="let sale of rptSalesClosing; let i=index">
+            <tr>
+                <td class="width-250 left group">{{sale?.ProductName}}</td>
+
+                <ng-container *ngFor="let sub of sale.DepotDetails; let j=index">
+                    <ng-container *ngIf="sub.IsSelected">
+                        <td class="width-60 text-right" style="padding-right: 2px !important">{{sub?.SoldQty | LeoxCurrency | RemoveZero}}</td>
+                        <td class="width-60 text-right" style="padding-right: 2px !important">{{sub?.TransitQty | LeoxCurrency | RemoveZero}}</td>
+                        <td class="width-70 text-right group" style="padding-right: 2px !important">{{sub?.TotalClosing | LeoxCurrency | RemoveZero}}</td>
+                    </ng-container>
+                </ng-container>
+
+                <ng-container >
+                    <td class="width-70 text-right" style="padding-right: 2px !important">{{sale?.totalSoldQty | LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-70 text-right" style="padding-right: 2px !important">{{sale?.totalTransitQty | LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-80 text-right group" style="padding-right: 2px !important">{{sale?.totalTotalClosing | LeoxCurrency | RemoveZero}}</td>
+                </ng-container>
+
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+
+
+</table>
+
+
+
+<!-- // Detailed View  -->
+
+<table *ngIf="isDetailedView" class="printTable table table-left table-font-md table-bordered table-centered table-value-report no-padding">
+    
+    <div class="rptDiv">
+        <thead>
+            <tr class="v-middle header-md">
+                <th rowspan="2" colspan="1" class="width-250 group">Product</th>
+
+                <ng-container >
+                    <th rowspan="1" colspan="4" class="group">Total</th>
+                </ng-container>
+
+                <ng-container *ngFor="let depot of depots; let i=index">
+                    <ng-container *ngIf="depot.IsSelected && i > 0">
+                        <th rowspan="1" colspan="4" class="text-left group" style="padding-left: 5px !important;" [class.text-danger]="depot?.ClosingDate < dayCloseDate">
+                            {{depot?.DepoName}} 
+                            <small class="pull-right">{{depot?.ClosingDate | date: 'EEE, dd MMM' }} &nbsp;</small> 
+                        </th>
+                    </ng-container>
+                </ng-container>
+
+            </tr>
+            <tr class="v-middle header-sm">
+
+                <ng-container >
+                    <th class="width-60" title="Received Quantity">Rec.</th>
+                    <th class="width-60" title="Sold Quantity">Sold</th>
+                    <th class="width-60" title="Transit Quantity">Transit</th>
+                    <th class="width-60 group" title="Total Closing">Closing</th>
+                </ng-container>
+
+                <ng-container *ngFor="let depot of depots; let i=index">
+                    <ng-container *ngIf="depot.IsSelected && i > 0">
+                        <th class="width-50" title="Received Quantity">Rec.</th>
+                        <th class="width-50" title="Sold Quantity">Sold</th>
+                        <th class="width-50" title="Transit Quantity">Transit</th>
+                        <th class="width-60 group" title="Total Closing">Closing</th>
+                    </ng-container>
+                </ng-container>
+
+                
+            </tr>
+        </thead>
+    </div>
+    <div class="rptDiv vh-7" >
+        <tbody>
+            <ng-container *ngFor="let sale of rptSalesClosing; let i=index">
+                <tr>
+                    <td class="width-250 left group">{{sale?.ProductName}}</td>
+
+                    <ng-container >
+                        <td class="width-60 text-right" style="padding-right: 2px !important">{{sale?.totalReceiveQty | LeoxCurrency | RemoveZero}}</td>
+                        <td class="width-60 text-right" style="padding-right: 2px !important">{{sale?.totalSoldQty | LeoxCurrency | RemoveZero}}</td>
+                        <td class="width-60 text-right" style="padding-right: 2px !important">{{sale?.totalTransitQty | LeoxCurrency | RemoveZero}}</td>
+                        <td class="width-60 text-right group" style="padding-right: 2px !important">{{sale?.totalTotalClosing | LeoxCurrency | RemoveZero}}</td>
+                    </ng-container>
+                    
+                    <ng-container *ngFor="let sub of sale.DepotDetails; let j=index">
+                        <ng-container *ngIf="sub.IsSelected">
+                            <td class="width-50 text-right" style="padding-right: 2px !important">{{sub?.ReceiveQty | LeoxCurrency | RemoveZero}}</td>
+                            <td class="width-50 text-right" style="padding-right: 2px !important">{{sub?.SoldQty | LeoxCurrency | RemoveZero}}</td>
+                            <td class="width-50 text-right" style="padding-right: 2px !important">{{sub?.TransitQty | LeoxCurrency | RemoveZero}}</td>
+                            <td class="width-60 text-right group" style="padding-right: 2px !important">{{sub?.TotalClosing | LeoxCurrency | RemoveZero}}</td>
+                        </ng-container>
+                    </ng-container>
+                </tr>
+            </ng-container>
+        </tbody>
+    </div>
+
+
+</table>
+
+</div>
+
+
+
+
+

@@ -1,0 +1,335 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i></li>
+        <li class="breadcrumb-item">Sales & Distribution</li>
+        <li class="breadcrumb-item">Report</li>
+        <li class="breadcrumb-item active">Chemist Credit Summary</li>
+        <li class="collapsed ml-auto">
+
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divCreditSummary', 'Chemist Credit Summary')"></i>                                                          
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelbyID('divCreditSummary', 'Chemist Credit Summary')"></i>                                                         
+           
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+<div class="mainContent ml-2" id="divCreditSummary">
+
+    <!-- // Zone -->
+    <div *ngIf="ZoneCreditSummary?.length > 0" id="divZoneCreditSummary" class="mt-2">
+
+        <table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+            <div class="rptDiv" style="max-height: 100px;margin:0px;">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th class="width-250 text-left"> 
+                            <span class="upperText-md">ZONE</span>
+                            <i class='fa fa-print pull-right' style='cursor:pointer; font-size: 20px' aria-hidden='true' onclick="printReportById('divZoneCreditSummary', 'Zone Wise Chemist Credit Summary')"></i>                                                          
+                        </th>
+                        <th class="width-300 group">Employee</th>
+                        <th class="width-150 back1">Credit Amount</th>                   
+                        <th class="width-100">Chemist</th>
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv vh-60" style="overflow-x: hidden; overflow-y: auto;">
+                <tbody>
+                    <ng-container *ngFor="let item of ZoneCreditSummary; let i=index">
+                        <tr class="v-middle" [class.selectedTd]="item?.LocationID == selectedZone">
+                            <td class="width-250 text-left link" (click)="loadRegionWiseCreditSummary(item?.LocationID)">
+                                {{item?.LocationName}}
+                                <span class="pull-right less-important">{{item?.LocationID}}</span>
+                            </td>
+                            <!-- <td class="width-300 text-left group">
+                                {{item?.EmployeeName | ShortName}}
+                                <span class="pull-right less-important">{{item?.EmployeeID}}</span>
+                            </td> -->
+                            <td class="width-300 left group">
+                                <div class="clearfix">
+                                    <div class="profile pull-left">
+                                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.EmployeeID}}.png" alt="">
+                                    </div>
+                            
+                                    <div class="profile-content pull-left">
+                                        {{item?.EmployeeName | ShortName}} <br/>
+                                        <span class="less-important">{{item?.EmployeeID}}</span>
+                                    </div>                    
+                                </div>                    
+                            </td>
+                            <td class="width-150 text-right back1">{{item?.TotalCreditAmount | LeoxCurrency}}</td>
+                            <td class="width-100 text-right">{{item?.TotalChemist | LeoxCurrency}}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+            <div class="rptDiv">
+                <tfoot>     
+                    <td class="width-550 group text-right">TOTAL = </td>  
+                    <td class="width-150 text-right back1">{{ZoneCreditSummary?.GrandTotalCreditAmount | LeoxCurrency}}</td>                            
+                    <td class="width-100 text-right">{{ZoneCreditSummary?.GrandTotalChemist | LeoxCurrency}}</td>
+                </tfoot>
+            </div>
+        </table>
+
+    </div>
+
+
+
+    <!-- // Region -->
+    <div *ngIf="RegionCreditSummary?.length > 0" id="divRegionCreditSummary" class="mt-3">
+
+        <table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+            <div class="rptDiv" style="max-height: 100px;margin:0px;">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th class="width-250 text-left"> 
+                            <span class="upperText-md">Region </span> 
+                            <i class='fa fa-print pull-right' style='cursor:pointer; font-size: 20px' aria-hidden='true' onclick="printReportById('divRegionCreditSummary', 'Region Wise Chemist Credit Summary')"></i>                                                          
+                            <br> 
+                            <span *ngIf="selectedZone else userLocation" class="less-important">(Parent Location: {{selectedZone}})</span> 
+                            <ng-template #userLocation>{{user?.locationname}}</ng-template>
+                        </th>
+                        <th class="width-300 group">Employee</th>
+                        <th class="width-150 back1">Credit Amount</th>                   
+                        <th class="width-100">Chemist</th>
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv vh-60" style="overflow-x: hidden; overflow-y: auto;">
+                <tbody>
+                    <ng-container *ngFor="let item of RegionCreditSummary; let i=index">
+                        <tr class="v-middle" [class.selectedTd]="item?.LocationID == selectedRegion">
+                            <td class="width-250 text-left link" (click)="loadAreaWiseCreditSummary(item?.LocationID)">
+                                {{item?.LocationName}}
+                                <span class="pull-right less-important">{{item?.LocationID}}</span>
+                            </td>
+                            <!-- <td class="width-300 text-left group">
+                                {{item?.EmployeeName | ShortName}}
+                                <span class="pull-right less-important">{{item?.EmployeeID}}</span>
+                            </td> -->
+                            <td class="width-300 left group">
+                                <div class="clearfix">
+                                    <div class="profile pull-left">
+                                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.EmployeeID}}.png" alt="">
+                                    </div>
+                            
+                                    <div class="profile-content pull-left">
+                                        {{item?.EmployeeName | ShortName}} <br/>
+                                        <span class="less-important">{{item?.EmployeeID}}</span>
+                                    </div>                    
+                                </div>                    
+                            </td>
+                            <td class="width-150 text-right back1">{{item?.TotalCreditAmount | LeoxCurrency}}</td>
+                            <td class="width-100 text-right">{{item?.TotalChemist | LeoxCurrency}}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+            <div class="rptDiv">
+                <tfoot>     
+                    <td class="width-550 group text-right">
+                        <button *ngIf="user['locationlevel'] != 'ZM'" class="btn btn-sm btn-outline-secondary pull-left" (click)="RegionCreditSummary = []">Close</button>
+                        TOTAL = 
+                    </td>  
+                    <td class="width-150 text-right back1">{{RegionCreditSummary?.GrandTotalCreditAmount | LeoxCurrency}}</td>                            
+                    <td class="width-100 text-right">{{RegionCreditSummary?.GrandTotalChemist | LeoxCurrency}}</td>
+                </tfoot>
+            </div>
+        </table>      
+
+    </div>
+
+
+
+    <!-- // Area -->
+    <div *ngIf="AreaCreditSummary?.length > 0" id="divAreaCreditSummary" class="mt-3">
+
+        <table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+            <div class="rptDiv" style="max-height: 100px;margin:0px;">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th class="width-250 text-left"> 
+                            <span class="upperText-md">Area</span> 
+                            <i class='fa fa-print pull-right' style='cursor:pointer; font-size: 20px' aria-hidden='true' onclick="printReportById('divAreaCreditSummary', 'Area Wise Chemist Credit Summary')"></i>                                                          
+                            <br> 
+                            <span *ngIf="selectedRegion else userLocation" class="less-important">(Parent Location: {{selectedRegion}})</span>
+                            <ng-template #userLocation>{{user?.locationname}}</ng-template> 
+                        </th>
+                        <th class="width-300 group">Employee</th>
+                        <th class="width-150 back1">Credit Amount</th>                   
+                        <th class="width-100">Chemist</th>
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv vh-60" style="overflow-x: hidden; overflow-y: auto;">
+                <tbody>
+                    <ng-container *ngFor="let item of AreaCreditSummary; let i=index">
+                        <tr class="v-middle" [class.selectedTd]="item?.LocationID == selectedArea">
+                            <td class="width-250 text-left link" (click)="loadTerritoryWiseCreditSummary(item?.LocationID)">
+                                {{item?.LocationName}}
+                                <span class="pull-right less-important">{{item?.LocationID}}</span>
+                            </td>
+                            <!-- <td class="width-300 text-left group">
+                                {{item?.EmployeeName | ShortName}}
+                                <span class="pull-right less-important">{{item?.EmployeeID}}</span>
+                            </td> -->
+                            <td class="width-300 left group">
+                                <div class="clearfix">
+                                    <div class="profile pull-left">
+                                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.EmployeeID}}.png" alt="">
+                                    </div>
+                            
+                                    <div class="profile-content pull-left">
+                                        {{item?.EmployeeName | ShortName}} <br/>
+                                        <span class="less-important">{{item?.EmployeeID}}</span>
+                                    </div>                    
+                                </div>                    
+                            </td>
+                            <td class="width-150 text-right back1">{{item?.TotalCreditAmount | LeoxCurrency}}</td>
+                            <td class="width-100 text-right">{{item?.TotalChemist | LeoxCurrency}}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+            <div class="rptDiv">
+                <tfoot>     
+                    <td class="width-550 group text-right">
+                        <button *ngIf="user['locationlevel'] != 'RM'" class="btn btn-sm btn-outline-secondary pull-left" (click)="AreaCreditSummary = []">Close</button>
+                        TOTAL = 
+                    </td>  
+                    <td class="width-150 text-right back1">{{AreaCreditSummary?.GrandTotalCreditAmount | LeoxCurrency}}</td>                            
+                    <td class="width-100 text-right">{{AreaCreditSummary?.GrandTotalChemist | LeoxCurrency}}</td>
+                </tfoot>
+            </div>
+        </table>      
+
+    </div>
+
+
+
+
+    <!-- // Territory -->
+    <div *ngIf="TerritoryCreditSummary?.length > 0" id="divTerritoryCreditSummary" class="mt-3">
+
+        <table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+            <div class="rptDiv" style="max-height: 100px;margin:0px;">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th class="width-250 text-left"> 
+                            <span class="upperText-md">Territory</span> 
+                            <i class='fa fa-print pull-right' style='cursor:pointer; font-size: 20px' aria-hidden='true' onclick="printReportById('divTerritoryCreditSummary', 'Territory Wise Chemist Credit Summary')"></i>                                                          
+                            <br> 
+                            <span *ngIf="selectedArea else userLocation" class="less-important">(Parent Location: {{selectedArea}})</span> 
+                            <ng-template #userLocation>{{user?.locationname}}</ng-template>
+                        </th>
+                        <th class="width-300 group">Employee</th>
+                        <th class="width-150 back1">Credit Amount</th>                   
+                        <th class="width-100">Chemist</th>
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv vh-60" style="overflow-x: hidden; overflow-y: auto;">
+                <tbody>
+                    <ng-container *ngFor="let item of TerritoryCreditSummary; let i=index">
+                        <tr class="v-middle" [class.selectedTd]="item?.LocationID == selectedTerritory">
+                            <td class="width-250 text-left link" (click)="loadTerritoryWiseChemistDetails(item?.LocationID)">
+                                {{item?.LocationName}}
+                                <span class="pull-right less-important">{{item?.LocationID}}</span>
+                            </td>
+                            <!-- <td class="width-300 text-left group">
+                                {{item?.EmployeeName | ShortName}}
+                                <span class="pull-right less-important">{{item?.EmployeeID}}</span>
+                            </td> -->
+                            <td class="width-300 left group">
+                                <div class="clearfix">
+                                    <div class="profile pull-left">
+                                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.EmployeeID}}.png" alt="">
+                                    </div>
+                            
+                                    <div class="profile-content pull-left">
+                                        {{item?.EmployeeName | ShortName}} <br/>
+                                        <span class="less-important">{{item?.EmployeeID}}</span>
+                                    </div>                    
+                                </div>                    
+                            </td>
+                            <td class="width-150 text-right back1">{{item?.TotalCreditAmount | LeoxCurrency}}</td>
+                            <td class="width-100 text-right">{{item?.TotalChemist | LeoxCurrency}}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+            <div class="rptDiv">
+                <tfoot>     
+                    <td class="width-550 group text-right">
+                        <button *ngIf="user['locationlevel'] != 'AM'" class="btn btn-sm btn-outline-secondary pull-left" (click)="TerritoryCreditSummary = []">Close</button>
+                        TOTAL = 
+                    </td>  
+                    <td class="width-150 text-right back1">{{TerritoryCreditSummary?.GrandTotalCreditAmount | LeoxCurrency}}</td>                            
+                    <td class="width-100 text-right">{{TerritoryCreditSummary?.GrandTotalChemist | LeoxCurrency}}</td>
+                </tfoot>
+            </div>
+        </table>      
+
+    </div>
+
+
+
+
+    <!-- // Chemist -->
+    <div *ngIf="ChemistCreditSummary?.length > 0" id="divChemistCreditSummary" class="mt-3">
+
+        <table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+            <div class="rptDiv" style="max-height: 100px;margin:0px;">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th class="width-200 text-left"> 
+                            <span class="upperText-md">Chemist</span> 
+                            <i class='fa fa-print pull-right' style='cursor:pointer; font-size: 20px' aria-hidden='true' onclick="printReportById('divChemistCreditSummary', 'Territory Chemist Credit Credit Summary')"></i>                                                          
+                            <br> 
+                            <span *ngIf="selectedTerritory else userLocation" class="less-important">(Parent Location: {{selectedTerritory}})</span> 
+                            <ng-template #userLocation>{{user?.locationname}}</ng-template>
+                        </th>
+                        <th class="width-100">ID</th>
+                        <th class="width-300 group">Address</th>
+                        <th class="width-150 back1">Credit Amount</th>                  
+                        <th class="width-100">Duration <small>(day)</small></th>
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv vh-60" style="overflow-x: hidden; overflow-y: auto;">
+                <tbody>
+                    <ng-container *ngFor="let item of ChemistCreditSummary; let i=index">
+                        <tr class="v-middle">
+                            <td class="width-200 text-left">{{item?.ChemistName}}</td>
+                            <td class="width-100">{{item?.ChemistID}}</td>
+                            <td class="width-300 text-left group">{{item?.Address}}</td>
+                            <td class="width-150 text-right back1">{{item?.CreditAmount | LeoxCurrency}}</td>
+                            <td class="width-100 text-right">{{item?.CreditLimit}}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+            <div class="rptDiv">
+                <tfoot>     
+                    <td class="width-600 group text-right">
+                        <button *ngIf="user['locationlevel'] != 'TM'" class="btn btn-sm btn-outline-secondary pull-left" (click)="ChemistCreditSummary = []">Close</button>
+                        TOTAL = 
+                    </td>  
+                    <td class="width-150 text-right back1">{{ChemistCreditSummary?.GrandTotalCreditAmount | LeoxCurrency}}</td>                            
+                    <td class="width-100"></td>
+                </tfoot>
+            </div>
+        </table>      
+
+    </div>
+
+
+</div>
+
+
+
+

@@ -1,0 +1,1020 @@
+<nav aria-label="breadcrumb" class="hidden-sm-down">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">Home</li>
+        <li class="breadcrumb-item">IT</li>
+        <li class="breadcrumb-item active">TEST</li>
+        <li class="ml-auto">         
+
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search"></i>
+            </div>
+
+            <i class="fa fa-font large " aria-hidden="true"></i>
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+
+            <i *ngIf="selectedTab == 1" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divTab1', 'Students')"></i>
+            <i *ngIf="selectedTab == 1" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divTab1', 'Students')"></i>
+           
+            <i *ngIf="selectedTab == 2" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divTab2', 'Students')"></i>
+            <i *ngIf="selectedTab == 2" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divTab2', 'Students')"></i>
+           
+            <i *ngIf="selectedTab == 3" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divTab3', 'Students')"></i>
+            <i *ngIf="selectedTab == 3" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divTab3', 'Students')"></i>
+
+            
+            <button class="btn btn-sm btn-outline-secondary ml-2" > <i class="fa fa-filter" aria-hidden="true"></i> Filter</button>
+
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<div style="display: inline-flex; width: 420px;">
+
+    <div class="input-group input-group-sm">
+        <div class="input-group-prepend">
+            <span class="input-group-text" id="inputGroup-sizing-sm">From</span>
+        </div>
+        <!-- <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD MMMM YYYY" [(ngModel)]="testDateFrom"> -->
+        <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="testDateFrom">
+    </div>
+    <div class="input-group input-group-sm ml-2">
+        <div class="input-group-prepend">
+            <span class="input-group-text" id="inputGroup-sizing-sm">To</span>
+        </div>
+        <!-- <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD MMMM YYYY" [(ngModel)]="testDateTo"> -->
+        <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="testDateTo">
+    </div>
+
+    <button class="btn btn-outline-secondary btn-sm ml-1" (click)="setTestDateFormat()" style="height: 32px">Load</button>
+
+
+</div>
+
+
+
+<div style="margin-top: 500px">
+
+
+
+
+<div style="margin: 10px auto; text-align: center">
+    <h1>this is a test</h1>
+</div>
+
+
+<InlineMessage [Message]="'Hello Inline Message'" [MessageType]="'info'"></InlineMessage>
+<InlineMessage [Message]="'Hello Inline Message'" [MessageType]="'success'"></InlineMessage>
+<InlineMessage [Message]="'Hello Inline Message'" [MessageType]="'warning'"></InlineMessage>
+<InlineMessage [Message]="'Hello Inline Message'" [MessageType]="'danger'"></InlineMessage>
+
+
+
+<!-- <div style="display:none;"> -->
+<div >
+
+<!-- // Accordian -->
+<div class="container">
+<div class="accordian">
+
+    <!-- Accordian 1  | tables-->
+    <div class="accordian-title" data-target='#divAccordian1' data-toggle="collapse">
+        Accordian 1 <span class="accordian-badge">tab-1</span>
+    </div>
+    <div id="divAccordian1" class="accordian-body">
+        <div class="row">
+
+            <table class="table table-sm" style="width:550px; margin-top:30px; margin-left:30px;">
+                <tbody>
+                    <tr>
+                        <td style="max-width:120px;" class="back1">Amount</td>
+                        <td class="pr-4 text-right" style="width:70%; font-weight: bold; font-size:15px;"></td>
+                    </tr>
+                    <tr>
+                        <td style="max-width:120px;" class="back1">TDS</td>
+                        <td class="pl-4">
+                            <input type="text" class="form-control width-150 form-control-sm pull-right text-right mr-2"  placeholder="0">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="max-width:120px;" class="back1">VAT</td>
+                        <td class="pl-4">
+                            <input type="text" class="form-control width-150 form-control-sm pull-right text-right mr-2" placeholder="0">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="max-width:120px;" class="back1">Other Deductions</td>
+                        <td class="pl-4">
+                            <input type="text" class="form-control width-150 form-control-sm pull-right text-right mr-2" placeholder="0">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="max-width:120px;" class="back1">Other Addition</td>
+                        <td class="pl-4">
+                            <input type="text" class="form-control width-150 form-control-sm pull-right text-right mr-2" placeholder="0" >
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="max-width:120px;" class="back1">Payable to Supplier</td>
+                        <td class="pr-4 text-right" style="font-weight: bold; font-size:15px;"></td>
+                    </tr>
+                    <tr>
+                        <td style="max-width:120px;" class="back1">Remarks</td>
+                        <td class="pl-4">
+                            <textarea class="form-control form-control-sm" rows="2"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="max-width:120px;"></td>
+                        <td class="pl-4"><button class="btn btn-sm btn-success"><i class="fa fa-floppy-o" aria-hidden="true"></i> Save</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        
+            <table class="table table-sm" style="width:400px; margin-top:30px; margin-left:30px;">
+                <tbody>
+                    <tr>
+                        <td class="text-left back1" >Last Financial Year Total Amount</td>
+                        <td class="text-center" ></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left back1" >Current Financial Year Total Amount</td>
+                        <td class="text-center" ></td>
+                    </tr>
+                    <ng-container>
+                        <tr>
+                            <td class="text-left back1" >Bill Group</td>
+                            <td class="text-center"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left back1" >TDS (%)</td>
+                            <td class="text-center pl-3"><input type="text" class="form-control width-100 form-control-sm text-center" placeholder="0"></td>
+                        </tr>
+                    </ng-container>            
+                    <tr>
+                        <td ></td>
+                        <td class="pl-4"><button class="btn btn-sm btn-success"><i class="fa fa-bookmark" aria-hidden="true"></i> Update</button></td>
+                    </tr>
+                </tbody>
+            </table>
+                
+        </div>           
+    </div>
+
+    <!-- Accordian 2  -->
+    <div class="accordian-title" data-target='#divAccordian2' data-toggle="collapse">
+        Accordian 2 <span class="accordian-badge">tab-2</span>
+    </div>
+    <div id="divAccordian2" class="accordian-body collapse">
+        <div class="row">    
+            <!-- // aligned ul-li -->
+            <div class="col-md-5">
+                <ul class="list-group list-sm">
+                    <li class="list-group-item">
+                        1. Sync Base Tables
+                        <button class="btn btn-info btn-sm pull-right">Sync</button>
+                    </li>
+                    <li class="list-group-item">
+                        2. Sync Invoice Product
+                        <button class="btn btn-info btn-sm pull-right">Sync</button>
+                    </li>
+                    <li class="list-group-item">
+                        3. Sync Invoice Value
+                        <button class="btn btn-info btn-sm pull-right">Sync</button>
+                    </li>
+                    <li class="list-group-item">
+                        Sync Sales Target
+                        <button class="btn btn-info btn-sm pull-right">Sync</button>
+                    </li>
+                    <li class="list-group-item">
+                        Shrink MIS Log File
+                        <button class="btn btn-danger btn-sm pull-right">Shrink</button>
+                    </li>
+                    <li class="list-group-item text-center">
+                        <button class="btn btn-outline-dark btn-sm mt-2">Reload Running Queries</button>
+                    </li>
+                </ul>
+            </div> 
+            <!-- // nested tables    -->
+            <div class="col-md-7">
+                
+                <div class="content table-responsive table-full-width">
+        
+                        <div *ngIf="PurchasedOrderList?.length > 0" class=" content table-responsive table-full-width mt-2">
+        
+                            <table class="table table-left table-font-md table-bordered table-centered" style="width:auto;">
+                
+                                <div class='rptDiv'>
+                                    <thead>
+                                        <tr class="v-middle header-md">
+                                            <th class="width-30">SN</th>
+                                            <th class="width-70">Code</th>
+                                            <th class="width-500 sortable">Supplier</th>
+                                            <th class="width-150 sortable back1">PO Amount</th>
+                                            <th class="width-100 sortable">Total PO</th>
+                                            <th style="min-width: 1100px; max-width: 1100px;"></th>
+                                        </tr>
+                                    </thead>
+                                </div>
+                                
+                                <div class='rptDiv vh-60' style='overflow: auto;'>
+                                    <tbody>
+                                        <ng-container *ngFor="let supplier of PurchasedOrderList; let i=index">
+                        
+                                            <tr class="v-middle">
+                                                <td  class="width-30">{{i+1}}</td>
+                                                <td class="width-70 link" (click)="getSupplierProfile(supplier.SupplierCode)">{{supplier?.SupplierCode}}</td>
+                                                <td class="width-500 text-left link" [class.subOpen]="supplier?.IsOpen" (click)="supplier.IsOpen = !supplier.IsOpen">{{supplier?.SupplierName}}</td>
+                                                <td class='width-150 text-right back1'>{{supplier?.TotalPOAmount | LeoxCurrency}}</td>
+                                                <td class='width-100'>{{supplier?.TotalPO}}</td>
+                                                <td style="min-width: 1100px; max-width: 1100px;"></td>
+                                            </tr>
+                        
+                                            <tr *ngIf="supplier?.IsOpen" class="back1">
+                                                <td colspan="8" class="back2 subReportBG">
+                                                    <table class="table table-bordered table-center subReportBG" style="width:auto; margin:30px 10px;">
+                                                        <thead>
+                                                            <tr class="v-middle header-sm">
+                                                                <th class="width-30">SN</th>
+                                                                <th class="width-120 link sortable">PO Code</th>
+                                                                <th class="width-600">Materials</th>                        
+                                                                <th class="width-100 link sortable">Delivery Date</th>
+                                                                <th class="width-60 link sortable">Payment</th>                        
+                                                                <th class="width-100">R.Code</th>
+                                                                <th class="width-60">Currency</th>                                                                
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <ng-container *ngFor="let item of supplier.SupplierPurchaseOrders; let j = index">
+                                                                <tr class="v-middle">
+                                                                    <td  class="width-30">{{j+1}}</td>
+                                                                    <td class="width-120 link text-left">{{item?.POID}}
+                                                                        <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png" />
+                                                                    </td>
+                                                                    <td class='width-600 font-size-10 text-left'>
+                                                                        <ng-container *ngFor="let material of item?.Materials">
+                                                                            <div class="item" (click)="getMaterialProfile(material)">
+                                                                                {{material?.MaterialName}} 
+                                                                                <small class="text-success"> | {{material?.VersionNo}}</small>                                                                            </div>
+                                                                            <div class="item less-important">
+                                                                                <span>Q: {{material?.Qty}} </span>
+                                                                                <span>R: {{material?.Rate}}</span>
+                                                                                <span>, T = {{material?.Qty * material?.Rate | LeoxCurrency}}
+                                                                                </span>
+                                                                            </div>
+                                                                        </ng-container>
+                                                                    </td>                        
+                                                                    <td class="width-100">{{item?.DeliveryDate | date: 'dd MMM yyyy'}}</td>
+                                                                    <td class="width-60">{{item?.ModeofPayment}}</td>                        
+                                                                    <td class="width-100">{{item?.RequisitionCode}}</td>                        
+                                                                    <td class="width-60">{{item?.Currency}}</td>                                                                    
+                                                                </tr>
+                                                            </ng-container>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </ng-container>
+                                    </tbody>
+                                </div>
+                        
+                                <div class="rptDiv">
+                                    <tfoot>
+                                        <tr>
+                                            <td style="min-width: 600px; max-width: 600px;" class="text-right">TOTAL = </td>
+                                            <td class="width-150 text-right back1">{{PurchasedOrderList?.TotalPOAmount | LeoxCurrency}}</td>
+                                            <td class="width-100"></td>
+                                            <td style="min-width: 1100px; max-width: 1100px;"></td>
+                                        </tr>
+                                    </tfoot>
+                                </div>
+                            </table>
+                        
+                        </div> 
+
+                </div>
+
+            </div>    
+        </div>
+    </div>
+
+    <!-- Accordion 3 -->
+    <div class="accordian-title" data-target="#divAccordian3" data-toggle="collapse">
+        Accordion 3 <span class="accordian-badge">tab-3</span>
+    </div>
+    <div id="divAccordian3" class="accordian-body collapse">
+
+        <div class="form-inline">        
+            <div class="form-group">
+                <div class="input-group input-group-sm">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">From</span>
+                    </div>
+                    <input type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="fromdate" class="form-control form-control-sm dateInput">
+                </div>        
+                <div class="input-group input-group-sm ml-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">To</span>
+                    </div>
+                    <input type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="todate" class="form-control form-control-sm dateInput">
+                </div>        
+                <div class="form-group ml-1">
+                    <button class="btn btn-outline-secondary btn-sm" (click)="getDepotCollection()">Load</button>
+                </div>
+            </div>       
+        </div> 
+
+        <table class="table table-sm table-font-md tble-bordered table-centered mt-2">
+            <thead>        
+                <tr>
+                    <td class="width-100">Depot</td>
+                    <td class="width-150">Sales</td>
+                    <td class="width-150">Collection</td>
+                </tr>
+            </thead>
+            <tbody>        
+                <tr *ngFor="let item of depotCollection">
+                    <td class="width-100">{{item?.DepotID}}</td>
+                    <td class="width-150 text-right">{{item?.TotalSales | LeoxCurrency}}</td>
+                    <td class="width-150 text-right">{{item?.TotalCollection | LeoxCurrency}}</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>        
+                    <td class="width-100">Total = </td>
+                    <td class="width-150 text-right">{{totalSales | LeoxCurrency}}</td>
+                    <td class="width-150 text-right">{{totalCollection | LeoxCurrency}}</td>
+                </tr>
+            </tfoot>
+        </table>
+
+
+    </div>
+
+</div>
+</div>
+
+
+
+
+
+<div class="container mt-5"></div>
+
+
+
+
+
+<div class="container">
+
+
+    <!-- // location selection -->
+    <div class="row mt-2">
+        <div class="col-md-12 form-inline"> 
+            <div class="form-group">
+                <select class="form-control form-control-sm width-300" #selectElem (change)="selectLocation(selectElem.value)">
+                    <option *ngFor="let location of locations; let i = index" [value]="i">{{location?.LocationName}}</option>
+                </select>  
+            </div>
+        </div>
+    </div>
+
+    <!-- // date selection -->
+    <div class="row mt-2">    
+       
+        <div class="col-md-12 form-inline">        
+
+            <div class="form-group">
+                <div class="input-group input-group-sm">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">From</span>
+                    </div>
+                    <input id="datepicker" class="form-control form-control-sm width-90" style="font-size: 12px">
+                </div>
+        
+                <div class="input-group input-group-sm ml-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">To</span>
+                    </div>
+                    <input id="datepicker2" class="form-control form-control-sm width-90" style="font-size: 12px">
+                </div>
+        
+                <div class="form-group ml-1">
+                    <button id="btnLoad" type="submit" class="btn btn-outline-secondary btn-sm" (click)="loadReportByDate()">Load</button>
+                </div>
+            </div>
+        
+            <div class="ml-2">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-sm" [class.btn-secondary]="ReportDateRangeType=='year'" (click)="setReportDateRangeType('year')">1 Year</button>
+                    <button type="button" class="btn btn-sm" [class.btn-secondary]="ReportDateRangeType=='sixMonths'" (click)="setReportDateRangeType('sixMonths')">6 Months</button>
+                    <button type="button" class="btn btn-sm" [class.btn-secondary]="ReportDateRangeType=='threeMonths'" (click)="setReportDateRangeType('threeMonths')">3 Months</button>
+                    <button type="button" class="btn btn-sm" [class.btn-secondary]="ReportDateRangeType=='currentMonth'"(click)="setReportDateRangeType('currentMonth')">{{currentMonth}}</button>
+                </div>
+            </div>
+
+        </div> 
+        
+        
+    </div>
+
+
+    <!-- // source / location / priority -->
+    <div class="row mt-2">
+     
+        <div class="col-md-12 form-inline">
+
+            <!-- // material source -->
+            <div class="btn-group">
+                <button class="btn btn-sm" [class.btn-secondary]="materialSource == ''" (click)="setSource('')">Local/Import</button>
+                <button class="btn btn-sm" [class.btn-secondary]="materialSource == 'Local'" (click)="setSource('Local')">Local</button>
+                <button class="btn btn-sm" [class.btn-secondary]="materialSource == 'Import'" (click)="setSource('Import')">Import</button>
+            </div>
+
+
+            <!-- // production location -->
+            <div class="btn-group ml-2">
+                <button type="button" class="btn btn-sm"  [class.btn-secondary]="productionLocation == ''"        (click)="setProductionLocation('')">Both</button>
+                <button type="button" class="btn btn-sm"  [class.btn-secondary]="productionLocation == 'General'" (click)="setProductionLocation('General')">General</button>
+                <button type="button" class="btn btn-sm"  [class.btn-secondary]="productionLocation == 'Cepha'"   (click)="setProductionLocation('Cepha')">Cepha</button>
+            </div>
+            
+
+            <!-- // product priority -->
+            <div class="btn-group ml-2">
+                <button title="Product Priority" class="btn btn-sm"  [class.btn-secondary]="productPriority == ''" (click)="setProductPriority('')">All</button>
+                <ng-container *ngFor="let item of productPriorityList; let i = index">
+                    <button title="Product Priority" class="btn btn-sm"  [class.btn-secondary]="productPriority == item.ProductPriorityCode" (click)="setProductPriority(item.ProductPriorityCode)">
+                        {{item.ProductPriorityCode}} 
+                        <span class="ml-2"> <i class="fa fa-minus" [class.text-cyan]="i==0" [class.text-warning]="i==1" [class.text-indigo]="i==2" ></i> </span> 
+                    </button>
+                </ng-container>
+            </div>
+
+        </div>
+            
+    </div>
+
+
+
+    <!-- // material type -->
+    <div class="row mt-2">
+     
+        <div class="col-md-12 form-inline">
+            
+            <div class="btn-group">            
+                <button class="btn btn-sm" [class.btn-secondary]="materialType == ''" (click)="setSearch('')">All</button>
+                <button class="btn btn-sm" [class.btn-secondary]="materialType == 'Alu-lid'" (click)="setSearch('Alu-lid')">Alu-lid</button>
+                <button class="btn btn-sm" [class.btn-secondary]="materialType == 'Inner Carton'" (click)="setSearch('Inner Carton')">Inner Carton</button>
+                <button class="btn btn-sm" [class.btn-secondary]="materialType == 'Catch Cover'" (click)="setSearch('Catch Cover')">Catch Cover</button>
+                <button class="btn btn-sm" [class.btn-secondary]="materialType == 'Insert'" (click)="setSearch('Insert')">Insert</button>
+                <button class="btn btn-sm" [class.btn-secondary]="materialType == 'Ampoule'" (click)="setSearch('Ampoule')">Ampoule</button>                
+                <button class="btn btn-sm" [class.btn-secondary]="materialType == 'Label'" (click)="setSearch('Label')">Label</button>
+            </div>
+      
+        </div>
+            
+    </div>
+    
+    
+    
+    <!-- // callout -->
+    <div class="row mt-2">
+        
+        <div class="col-md-12 form-inline">
+
+            <div class="form-group">                    
+                <div class="bd-callout bd-callout-sm bd-callout-success ml-1">                    
+                    <small>callout success</small>
+                </div>                    
+                <div class="bd-callout bd-callout-sm bd-callout-info ml-1">                    
+                    <small>callout info</small>
+                </div>                              
+                <div class="bd-callout bd-callout-sm bd-callout-warning ml-1">                    
+                    <small>callout warning</small>
+                </div>                    
+                <div class="bd-callout bd-callout-sm bd-callout-danger ml-1">                    
+                    <small>callout danger</small>
+                </div>                    
+                                                
+            </div>
+      
+        </div>            
+    </div>
+
+
+     <!-- // buttons -->
+     <div class="row mt-2">        
+        <div class="col-md-12 form-inline">
+
+            <button class="btn btn-sm btn-secondary"> <i class="fa fa-print" aria-hidden="true"></i> Print</button>
+                &nbsp;
+
+            <button class="btn btn-sm btn-success">  <i class="fa fa-floppy-o" aria-hidden="true"></i> Save</button>
+                &nbsp;
+
+            <button class="btn btn-sm btn-success">  <i class="fa fa-bookmark" aria-hidden="true"></i> Update</button>
+                &nbsp;
+
+            <button class="btn btn-sm btn-danger">  <i class="fa fa-trash" aria-hidden="true"></i> Delete</button>
+                &nbsp;
+
+            <button class="btn btn-sm btn-danger">  <i class="fa fa-undo" aria-hidden="true"></i> Rollback</button>
+        
+        </div>            
+    </div>
+
+
+    <!-- // nav tabs -->
+    <div class="row mt-2">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item">
+                <a onclick="return false;" class="nav-link active" href="#divTab1" aria-controls="home" role="tab" data-toggle="tab" (click)="getTab1Data()">
+                    Tab-1
+                </a>
+            </li>
+            <li class="nav-item">
+                <a onclick="return false;" class="nav-link" href="#divTab2" aria-controls="home" role="tab" data-toggle="tab" (click)="getTab2Data()">
+                    Tab-2
+                </a>
+            </li>
+            <li class="nav-item">
+                <a onclick="return false;" class="nav-link" href="#divTab3" aria-controls="home" role="tab" data-toggle="tab" (click)="getTab3Data()">
+                    Tab-3
+                </a>
+            </li>
+        </ul>
+    </div>        
+    </div>
+    
+
+    <!-- // tab panes -->
+    <div class="row mt-2">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+        <div class="tab-content">
+
+            <!-- // tab-1 -->
+            <div role="tabpanel" class="tab-pane active" id="divTab1">
+                <PrintHeader *ngIf="studentList1?.length == 0" [Message]="'No Students Found'"></PrintHeader>
+                <div *ngIf="studentList1?.length > 0">
+                    <table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+                        <div class="rptDiv" style="max-height: 100px;margin:0px;">
+                            <thead>
+                                <tr class="v-middle header-md">
+                                    <th class="width-30">SN</th>
+                                    <th class="width-100 sortable" (click)="sortData(studentList1, 'ID')">ID</th>
+                                    <th class="width-300 sortable" (click)="sortData(studentList1, 'StudentName')">Student</th>                   
+                                    <th class="width-100 sortable" (click)="sortData(studentList1, 'Department')">Department</th>                   
+                                    <th class="width-100 sortable" (click)="sortData(studentList1, 'CGPA')">CGPA</th>                   
+                                </tr>
+                            </thead>
+                        </div>
+                        <div class="rptDiv vh-60" style="overflow-x: hidden; overflow-y: auto;">
+                            <tbody>
+                                <ng-container *ngFor="let item of studentList1; let i=index">
+                                    <tr class="v-middle">
+                                        <td class="width-30 ">{{i+1}}</td>
+                                        <td class="width-100">{{item?.ID}}</td>
+                                        <td class="width-300 text-left link" (click)="getStudentDetails(item)">{{item?.StudentName}}</td>                    
+                                        <td class="width-100 text-center">{{item?.Department}}</td>
+                                        <td class="width-100 text-right">{{item?.CGPA | number:'1.0-2'}}</td>
+                                    </tr>
+                                </ng-container>
+                            </tbody>
+                        </div>
+                        <div class="rptDiv">
+                            <tfoot>     
+                                <td class="width-30"></td>
+                                <td class="width-100"></td>
+                                <td class="width-300"></td>                    
+                                <td class="width-100"></td>
+                                <td class="width-100"></td>                          
+                            </tfoot>
+                        </div>
+                    </table>
+                </div>
+            </div>
+
+
+            <!-- // tab-2 -->
+            <div role="tabpanel" class="tab-pane" id="divTab2">
+                <NoDataFound *ngIf="studentList2?.length == 0" [Message]="'No Students Found'"></NoDataFound>
+                <div *ngIf="studentList2?.length > 0">
+                    <table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+                        <div class="rptDiv" style="max-height: 100px;margin:0px;">
+                            <thead>
+                                <tr class="v-middle header-md">
+                                    <th class="width-30">SN</th>
+                                    <th class="width-100 sortable" (click)="sortData(studentList2, 'ID')">ID</th>
+                                    <th class="width-300 sortable" (click)="sortData(studentList2, 'StudentName')">Student</th>                   
+                                    <th class="width-100 sortable" (click)="sortData(studentList2, 'Department')">Department</th>                   
+                                    <th class="width-100 sortable" (click)="sortData(studentList2, 'CGPA')">CGPA</th>                   
+                                </tr>
+                            </thead>
+                        </div>
+                        <div class="rptDiv vh-60" style="overflow-x: hidden; overflow-y: auto;">
+                            <tbody>
+                                <ng-container *ngFor="let item of studentList2; let i=index">
+                                    <tr class="v-middle">
+                                        <td class="width-30 ">{{i+1}}</td>
+                                        <td class="width-100">{{item?.ID}}</td>
+                                        <td class="width-300 text-left link" (click)="getStudentDetails(item)">{{item?.StudentName}}</td>                    
+                                        <td class="width-100 text-center">{{item?.Department}}</td>
+                                        <td class="width-100 text-right">{{item?.CGPA | number:'1.0-2'}}</td>
+                                    </tr>
+                                </ng-container>
+                            </tbody>
+                        </div>
+                        <div class="rptDiv">
+                            <tfoot>     
+                                <td class="width-30"></td>
+                                <td class="width-100"></td>
+                                <td class="width-300"></td>                    
+                                <td class="width-100"></td>
+                                <td class="width-100"></td>                          
+                            </tfoot>
+                        </div>
+                    </table>
+                </div>
+            </div>
+
+
+            <!-- // tab-3 -->
+            <div role="tabpanel" class="tab-pane" id="divTab3">
+                <NoDataFound *ngIf="studentList3?.length == 0" [Message]="'No Students Found'"></NoDataFound>
+                <div *ngIf="studentList3?.length > 0">
+                    <table class="table table-hover table-bordered table-font-md table-centered searchable mt-1">
+                        <div class="rptDiv" style="max-height: 100px;margin:0px;">
+                            <thead>
+                                <tr class="v-middle header-md">
+                                    <th class="width-30">SN</th>
+                                    <th class="width-100 sortable" (click)="sortData(studentList3, 'ID')">ID</th>
+                                    <th class="width-300 sortable" (click)="sortData(studentList3, 'StudentName')">Student</th>                   
+                                    <th class="width-100 sortable" (click)="sortData(studentList3, 'Department')">Department</th>                   
+                                    <th class="width-100 sortable" (click)="sortData(studentList3, 'CGPA')">CGPA</th>                   
+                                </tr>
+                            </thead>
+                        </div>
+                        <div class="rptDiv vh-60" style="overflow-x: hidden; overflow-y: auto;">
+                            <tbody>
+                                <ng-container *ngFor="let item of studentList3; let i=index">
+                                    <tr class="v-middle">
+                                        <td class="width-30 ">{{i+1}}</td>
+                                        <td class="width-100 link">{{item?.ID}}</td>
+                                        <td class="width-300 text-left link" (click)="getStudentDetails(item)">{{item?.StudentName}}</td>                    
+                                        <td class="width-100 text-center">{{item?.Department}}</td>
+                                        <td class="width-100 text-right">{{item?.CGPA | number:'1.0-2'}}</td>
+                                    </tr>
+                                </ng-container>
+                            </tbody>
+                        </div>
+                        <div class="rptDiv">
+                            <tfoot>     
+                                <td class="width-30"></td>
+                                <td class="width-100"></td>
+                                <td class="width-300"></td>                    
+                                <td class="width-100"></td>
+                                <td class="width-100"></td>                          
+                            </tfoot>
+                        </div>
+                    </table>
+                </div>
+            </div>
+
+        </div> 
+    </div>
+    </div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- RIGHT PANEL | TAB-1 Details -->
+<div *ngIf="selectedStudent && selectedTab == 1" class="rightPanel fullScreenTable" style="width: 85%; height: 96%; overflow: auto">
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="selectedStudent = null"
+            title="Close this panel"></i>
+
+        
+        <span class='title'>Details of: <strong>{{selectedStudent?.StudentName}}</strong></span>
+
+        <button class="btn btn-sm btn-secondary pull-right ml-2 mr-2" onclick="printReportById('divStudentDetails', 'Student Details')">
+            Print <i class='fa fa-print pull-right' style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <div class="rightPanel-content" style="width: auto; padding: 10px;" id="divStudentDetails">
+
+                   
+        <PrintHeader [Token]="'PrintHeader'" [AdditionalMessage]="selectedStudent?.ID + ' - ' +selectedStudent?.StudentName" [Title]="'Student Details'"></PrintHeader>
+
+
+    </div>
+</div>
+
+
+
+
+
+
+
+<!-- RIGHT PANEL | FILTER -->
+<div *ngIf="showFilter" class="rightPanel" style="width:400px;">
+
+<div class="rightPanel-head text-center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="showFilter = false" title="Close this panel"></i>
+    Filter
+
+    <button type="button" class="btn btn-outline-dark btn-sm pull-right" style="margin-right: 5px;line-height: 1.2;">
+        <span (click)="clearSelection()">Clear Selection</span>   
+    </button>
+
+</div>
+
+<div class="rightPanel-content" style="max-height: 88vh; overflow: auto">
+
+
+
+    <div style="width:320px;margin:5px auto">
+        <div class="btn-group mr-2" role="group" aria-label="First group">
+            <button type="button" class="btn btn-sm btn-outline-primary" (click)="setFilter(0,0)">None</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" [class.btn-outline-primary]="filterSourceType != 1" [class.btn-primary]="filterSourceType==1"
+                (click)="setFilter(0,1)">Local</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" [class.btn-outline-primary]="filterSourceType != 2" [class.btn-primary]="filterSourceType==2"
+                (click)="setFilter(0,2)">Import</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" [class.btn-outline-primary]="filterSourceType != 3" [class.btn-primary]="filterSourceType==3"
+                (click)="setFilter(0,3)">Local/Import</button>
+        </div>
+    </div>
+
+    <p class="text-center font-weight-bold mt-2" >Material Type</p>
+
+    <!-- Material Type -->
+    <div class="content mt-2">
+        <ul class="list-group list-xs" >
+            <li class="list-group-item less-important" value="" [class.active]="'' == filterMaterialType" (click)="setFilter(1,'')">All Materials</li>
+            <li *ngFor="let item of materialTypes | sort:'MaterialName' ; let i = index" class="list-group-item" [class.active]="item.MaterialTypeName == filterMaterialType" (click)="setFilter(1,item.MaterialTypeName)"> {{item?.MaterialTypeName}} </li>
+        </ul>
+    </div>
+    <!--End of Material Type -->
+    
+    <!-- Category Type -->
+
+    <p class="text-center font-weight-bold mt-3" >Category</p>
+
+    <div class="content" style="margin-top: 5px">
+        <ul class="list-group list-xs" >
+            <li class="list-group-item less-important" value="" [class.active]="'' == filterCategoryName" (click)="setFilter(2,'')">All Categories</li>
+            <li *ngFor="let item of materialCategories | sort:'CategoryName'; let i = index" class="list-group-item" [class.active]="item.CategoryName == filterCategoryName" (click)="setFilter(2,item.CategoryName)" > {{item?.CategoryName}} </li>
+        </ul>
+    </div>
+    <!--End of Category Type -->
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="container mt-5">
+
+    <input type="text" name="" id="" [(ngModel)]= "message">
+
+    <testSub [message]='message' (notify)="onNotify($event)"></testSub>
+
+
+    <div class="row mt-2">
+    
+        <div class="col-md-8" style="padding: 10px">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">SN</th>
+                        <th scope="col">Student Name</th>
+                        <th scope="col">Department</th>
+                        <th scope="col">CGPA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let student of studentList; let i=index">
+                        <tr>
+                            <td>{{i+1}}</td>
+                            <td class="link" (click)="showSubReport(i)">{{student.StudentName}}</td>
+                            <td>{{student.Department}}</td>
+                            <td>{{student.CGPA}}</td>
+                        </tr>
+                        <tr *ngIf="student.isOpen">
+                            <td colspan="4" style="background-color:#EEEEEE;padding:20px;">
+                                <subReport [Department]="student.Department"></subReport>
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-4" style="padding: 10px">
+            <button class="btn btn-danger" (click)="generateServerError()">Generate Server Error</button>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+<div style="display: inline-flex">
+
+    <div>
+        <table class="table table-bordered">
+            
+            <thead>
+                <tr>
+                    <th style="min-width: 200px!important">FIXED HEADER</th>                
+                </tr>
+            </thead>
+        
+            <tbody>
+    
+                <tr>
+                    <th style="min-width: 200px!important">FIXED COLUMN</th>                
+                </tr>
+                <tr>
+                    <th style="min-width: 200px!important">FIXED COLUMN</th>                
+                </tr>
+                <tr>
+                    <th style="min-width: 200px!important">FIXED COLUMN</th>                
+                </tr>
+                
+            </tbody>
+            
+            
+        </table>
+    </div>
+
+    <div>
+        <table class="table table-bordered" style="overflow-x: scroll">
+            
+            <thead>
+                <tr>
+                    <th style="min-width: 150px!important">H 1</th>
+                    <th style="min-width: 150px!important">H 2</th>
+                    <th style="min-width: 150px!important">H 3</th>
+                    <th style="min-width: 150px!important">H 4</th>
+                    <th style="min-width: 150px!important">H 5</th>
+                    <th style="min-width: 150px!important">H 6</th>
+                    <th style="min-width: 150px!important">H 7</th>
+                    <th style="min-width: 150px!important">H 8</th>
+                    <th style="min-width: 150px!important">H 9</th>
+                </tr>
+            </thead>
+        
+            <tbody>
+    
+                <tr>
+                    <td style="min-width: 150px!important">Col 1</td>
+                    <td style="min-width: 150px!important">Col 2</td>
+                    <td style="min-width: 150px!important">Col 3</td>
+                    <td style="min-width: 150px!important">Col 4</td>
+                    <td style="min-width: 150px!important">Col 5</td>
+                    <td style="min-width: 150px!important">Col 6</td>
+                    <td style="min-width: 150px!important">Col 7</td>
+                    <td style="min-width: 150px!important">Col 8</td>
+                    <td style="min-width: 150px!important">Col 9</td>
+                </tr>
+                <tr>
+                    <td style="min-width: 150px!important">Col 1</td>
+                    <td style="min-width: 150px!important">Col 2</td>
+                    <td style="min-width: 150px!important">Col 3</td>
+                    <td style="min-width: 150px!important">Col 4</td>
+                    <td style="min-width: 150px!important">Col 5</td>
+                    <td style="min-width: 150px!important">Col 6</td>
+                    <td style="min-width: 150px!important">Col 7</td>
+                    <td style="min-width: 150px!important">Col 8</td>
+                    <td style="min-width: 150px!important">Col 9</td>
+                </tr>
+                <tr>
+                    <td style="min-width: 150px!important">Col 1</td>
+                    <td style="min-width: 150px!important">Col 2</td>
+                    <td style="min-width: 150px!important">Col 3</td>
+                    <td style="min-width: 150px!important">Col 4</td>
+                    <td style="min-width: 150px!important">Col 5</td>
+                    <td style="min-width: 150px!important">Col 6</td>
+                    <td style="min-width: 150px!important">Col 7</td>
+                    <td style="min-width: 150px!important">Col 8</td>
+                    <td style="min-width: 150px!important">Col 9</td>
+                </tr>
+                 
+                               
+            </tbody>
+            
+            
+        </table>
+    </div>
+
+</div>
+
+<div class="jumbotron">
+  <h2>Form with Validations</h2>
+  <form [formGroup]="complexForm" (ngSubmit)="submitForm(complexForm.value)">
+    <div class="form-group"
+      [ngClass]="{'has-error':!complexForm.controls['firstName'].valid && complexForm.controls['firstName'].touched}">
+      <label>First Name:</label>
+      <input class="form-control" type="text" placeholder="John" [formControl]="complexForm.controls['firstName']">
+      <!-- The hasError method will tell us if a particular error exists -->
+      <div *ngIf="complexForm.controls['firstName'].hasError('required') && complexForm.controls['firstName'].touched"
+        class="alert alert-danger">You must include a first name.</div>
+    </div>
+    <div class="form-group"
+      [ngClass]="{'has-error':!complexForm.controls['lastName'].valid && complexForm.controls['lastName'].touched}">
+      <label>Last Name</label>
+      <input class="form-control" type="text" placeholder="Doe" [formControl]="complexForm.controls['lastName']">
+      <!-- The hasError method can work with the built in validators but custom validators as well -->
+      <div *ngIf="complexForm.controls['lastName'].hasError('required') && complexForm.controls['lastName'].touched"
+        class="alert alert-danger">You must include a last name.</div>
+      <div *ngIf="complexForm.controls['lastName'].hasError('minlength') && complexForm.controls['lastName'].touched"
+        class="alert alert-danger">Your last name must be at least 5 characters long.</div>
+      <div *ngIf="complexForm.controls['lastName'].hasError('maxlength') && complexForm.controls['lastName'].touched"
+        class="alert alert-danger">Your last name cannot exceed 10 characters.</div>
+    </div>
+    <div class="form-group">
+      <label>Gender</label>
+      <div class="alert alert-danger"
+        *ngIf="!complexForm.controls['gender'].valid && complexForm.controls['gender'].touched">You must select
+        a gender.</div>
+    </div>
+    <div class="radio">
+      <label>
+        <input type="radio" name="gender" value="Male" [formControl]="complexForm.controls['gender']">
+        Male
+      </label>
+    </div>
+    <div class="radio">
+      <label>
+        <input type="radio" name="gender" value="Female" [formControl]="complexForm.controls['gender']">
+        Female
+      </label>
+    </div>
+    <div class="form-group">
+      <label>Activities</label>
+    </div>
+    <label class="checkbox-inline">
+      <input type="checkbox" value="hiking" name="hiking" [formControl]="complexForm.controls['hiking']"> Hiking
+    </label>
+    <label class="checkbox-inline">
+      <input type="checkbox" value="swimming" name="swimming" [formControl]="complexForm.controls['swimming']">
+      Swimming
+    </label>
+    <label class="checkbox-inline">
+      <input type="checkbox" value="running" name="running" [formControl]="complexForm.controls['running']">
+      Running
+    </label>
+    <div class="form-group">
+      <button type="submit" class="btn btn-primary" [disabled]="!complexForm.valid">Submit</button>
+    </div>
+  </form>
+</div>
+
+
+
+
+
+
+
+
+
+</div>

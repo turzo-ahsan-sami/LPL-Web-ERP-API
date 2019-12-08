@@ -1,0 +1,122 @@
+<nav aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb">
+<li class="breadcrumb-item">
+    <i class="fa fa-home" aria-hidden="true"></i>
+</li>
+<li class="breadcrumb-item">Home</li>
+<li class="breadcrumb-item">Inventory Management</li>
+<li class="breadcrumb-item">Report</li>
+<li class="breadcrumb-item active">Sample Stock Summary</li>
+<li class="ml-auto">
+
+
+<div class="topSearch">
+    <input class="form-control form-control-sm" placeholder="Search Here" id="txtTopSearch">
+</div>
+
+
+<i class="fa fa-font large " aria-hidden="true"></i>
+
+<i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+
+<i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblSampleStock', 'Sample Stock Summary')"></i>                                                                                                                    
+<i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblSampleStock', 'Sample Stock Summary')"></i>                                                                                                                    
+
+
+</li>
+</ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+<!-- Main Content -->
+<div class="maincontent">
+
+
+
+
+
+    
+
+<div id="tblSampleStock" class="content table-responsive table-full-width">
+<table class="table table-left table-font-md table-bordered table-centered searchable">
+<div class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm showInPrint">
+            <th colspan="20" style="text-align: left">Sample Stock Summary <span style="float: right">Print Date: {{printDate}}</span></th>
+        </tr>
+        <tr class="v-middle header-sm">
+            <th rowspan="2" colspan="1" style="min-width: 80px; max-width: 80px;" class="sortable"  (click)="sortSampleStockSummary('BrandName')"> Brand </th>
+            <th rowspan="2" colspan="1" style="min-width: 350px; max-width: 350px;" class="sortable"  (click)="sortSampleStockSummary('ProductName')"> Product </th>
+            <th rowspan="2" colspan="1" style="min-width: 60px; max-width: 60px;" class=""> Pack Size </th>
+            <th rowspan="2" colspan="1" style="min-width: 60px; max-width: 60px;" class=""> TP </th>
+            <th rowspan="2" colspan="1" style="min-width: 80px; max-width: 80px;" class="sortable group" title="Closing Quantity" (click)="sortSampleStockSummary('ClosingQty')">Closing Qty</th>
+
+            <ng-container *ngFor="let month of monthNames; let i=index;">
+                <th rowspan="1" [attr.colspan]=" month.MonthNo <= 2 ? '3' : '2' " class="group"> {{month?.MonthName}}</th>
+            </ng-container>
+
+            <th rowspan="2" colspan="1" style="min-width: 120px; max-width: 120px;" class="back1 sortable group"  (click)="sortSampleStockSummary('forecastTotal')"> Forecast Total</th>
+        </tr>
+        <tr class="v-middle header-sm">
+            <ng-container *ngFor="let month of monthNames; let i=index;">
+                <th style="min-width: 70px; max-width: 70px;" class="">Forecast</th>
+                <th style="min-width: 70px; max-width: 70px;" class="" *ngIf="month.MonthNo <= 2" >Allocation</th>
+                <th style="min-width: 70px; max-width: 70px;" class="" *ngIf="month.MonthNo <= 2" [class.group]="month.MonthNo <= 2" >Dispatched</th>
+                <th style="min-width: 70px; max-width: 70px;" class="group" *ngIf="month.MonthNo > 2" title="Required Quantity">Req. Qty.</th>
+            </ng-container>
+        </tr>
+    </thead>
+</div>
+<div class='vh-7' style="overflow: auto">
+    <tbody>
+        <ng-container *ngFor="let sample of SampleStockSummary; let i = index">
+            <tr [class.groupRow]="sample?.BrandName?.length > 0" [class.less-important]="sample?.RequiredQuantity3 < 0">
+
+                <td style="min-width: 80px; max-width: 80px; text-align: left" class=""> {{sample?.BrandName}}</td>
+                <td style="min-width: 350px; max-width: 350px; text-align: left" class=""> {{sample?.ProductName}}
+                    <small style="float: right" class="less-important pull-right">{{sample?.ProductID}}</small>
+                </td>
+                <td style="min-width: 60px; max-width: 60px;" class="">{{sample?.PackSize}} </td>
+                <td style="min-width: 60px; max-width: 60px; text-align: right" class=""> {{sample?.TP | number:'1.2-2'}} </td>
+                <td style="min-width: 80px; max-width: 80px; text-align: right" class="group"> {{sample?.ClosingQty | LeoxCurrency}} </td>
+                
+                <ng-container *ngFor="let month of monthNames; let i=index;">
+                    <td style="min-width: 70px; max-width: 70px; text-align: right" class="">{{sample[getForecastQuantity(month.MonthNo)] | LeoxCurrency | RemoveZero}}</td>
+                    <td style="min-width: 70px; max-width: 70px; text-align: right" class="" *ngIf="month.MonthNo <= 2" >{{sample[getAllocationQuantity(month.MonthNo)] | LeoxCurrency | RemoveZero}} </td>
+                    <td style="min-width: 70px; max-width: 70px; text-align: right" class="" *ngIf="month.MonthNo <= 2"  [class.group]="month.MonthNo <= 2"> {{sample[getDisptachedQuantity(month.MonthNo)] | LeoxCurrency | RemoveZero}} </td>
+                    <td style="min-width: 70px; max-width: 70px; text-align: right" class="group" *ngIf="month.MonthNo > 2" [class.text-success]="sample[getReqQty(month.MonthNo)] < 0">{{sample[getReqQty(month.MonthNo)] | LeoxCurrency | RemoveZero}} </td>
+                </ng-container>
+                
+                <td style="min-width: 120px; max-width: 120px; text-align: right" class="back1 group">{{ sample?.forecastTotal | LeoxCurrency | RemoveZero}}</td>
+            
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+</table>
+</div>
+    
+    
+    
+
+
+
+</div>
+<!-- END of Main Content -->
+
+
+
+
+
+
+<!-- card info -->
+
+<div class="card card-body" style="width:auto; margin: 20px 0px;" >
+    <span>Required Quantity = ( <small>(Current Month Forecast - Current Month Dispatch) <b style="font-size:16px">+</b> (Month2 Forecast - Month2 Dispatch) <b style="font-size:16px">+</b> Month3 Forecast</small> ) <b style="font-size:16px">-</b> Current Stock Quantity </span>
+    <span>Current Month = January</span>
+    <span>Month2 = February </span>
+    <span>Month3 = March </span>
+</div>

@@ -1,0 +1,27 @@
+<table id="tblOA" class="table table-left table-bordered table-centered" style="margin: 50px 0px 20px 60px; width:auto">
+    <thead>
+        <tr class="v-middle header-normal">
+            <th class="width-30">SL</th>
+            <th class="">Product Code</th>
+            <th class="">Product Name</th>
+            <th class="" title="Standard Quantity">Std. Qty</th>
+            <th class="" title="Booking Quantity">Booking Qty</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let product of products; let j=index">
+            <td class="width-30">{{j+1}}</td>
+            <td class="">{{product?.ProductCode}}</td>
+            <td class="text-left">{{product?.ProductName}}</td>
+            <td class="text-right">{{product?.StandardQuantity  | number:'1.0-4'}}</td>
+            <td class="text-right">{{product?.BookingQuantity  | number:'1.0-4'}}</td>
+        </tr>
+    </tbody>
+    <tfoot>
+        <tr class="footer-normal">
+            <td colspan="3" class="text-right"> Total =  </td>
+            <td class="text-right text-dark" style="font-weight: 700; "> <strong>{{totalStandardQuantity  | number:'1.0-4'}}</strong> </td>
+            <td class="text-right text-dark" style="font-weight: 700;"> <strong>{{totalBookingQuantity  | number:'1.0-4'}}</strong> </td>
+        </tr>
+    </tfoot>
+</table>

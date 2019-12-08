@@ -1,0 +1,640 @@
+<div  class="rightPanel" style="width: 80%; max-width: 1300px;">
+    
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="closePanel()" title="Close this panel"></i>
+
+        <!-- <i class="fa fa-list" aria-hidden="true" onclick="minimizeThis('')"></i> -->
+
+        <strong class='title'>Material Profile : {{materialDetails?.MaterialCode}}
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblFreeStock', 'Material Free Stock')"></i>
+        </strong>
+    </div>
+
+    <div id="tblFreeStock" class="rightPanel-content">
+
+        <div style="text-align: center">            
+            <div style="width: 99%; margin:10px auto; padding: 5px; background-color: #eee; font-weight: bold">
+                <span [class.text-danger]="ActualFreeStock < totalStandardQuantity"> {{MaterialName}}</span>
+                <i *ngIf="hasEditAuth"  class="fa fa-pencil pull-right font-size-16" aria-hidden="true" (click)="editMaterialProfile()"></i>
+            </div>
+        </div>
+      
+        <div *ngIf="actualQualifiedBatch == 0" style="text-align: center">
+            <span style="font-size:16px;color:red;"> Failed to qualify for all products <b>1</b> batch required
+                quantity [{{totalStandardQuantity}} {{UOM}}]</span>
+        </div>
+
+        <div *ngIf="actualQualifiedBatch > 0" style="text-align: center; margin-top: 20px; margin-bottom: 10px">
+            <span style="font-size:14px;color:green; border: 1px inset; padding: 5px 40px"> {{actualQualifiedBatch}}
+                Batch Qualified </span>
+        </div>
+        
+
+        <div *ngIf="isEdit" style="text-align: center">
+        
+            <table class="table table-sm" style="margin: 10px auto;width:800px;">
+                <tbody>                    
+                    <tr>
+                        <td class="width-100 back1">MOQ</td>
+                        <td class="pl-4 width-350" style="width:80%;">
+                            <input type="text" class="width-150 form-control form-control-sm pull-left text-center"  [(ngModel)]="materialDetails.MOQ">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="width-100 back1">MSL</td>
+                        <td class="pl-4" style="width:80%;">
+                            <input type="text" class="width-150 form-control form-control-sm pull-left text-center"  [(ngModel)]="materialDetails.MSL">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="width-100 back1">Grade</td>
+                        <td class="pl-4" style="width:80%;">
+                            <input type="text" class="width-150 form-control form-control-sm pull-left text-center"  [(ngModel)]="materialDetails.MaterialGrade">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="width-100 back1">Source</td>
+                        <td class="pl-4" style="width:80%;">
+                            <div class="btn-group btn-selection pull-left">
+                                <button class="btn btn-sm" [class.active]="materialDetails.SourceType == 'Local'" (click)="setMaterialSource('Local')">Local</button>
+                                <button class="btn btn-sm" [class.active]="materialDetails.SourceType == 'Import'" (click)="setMaterialSource('Import')">Import</button>
+                                <button class="btn btn-sm" [class.active]="materialDetails.SourceType == 'Local/Import'" (click)="setMaterialSource('Local/Import')">Local/Import</button>
+                            </div>
+                        </td>
+                    </tr>                                       
+                    <tr>
+                        <td class="width-100 back1">Short Spec</td>
+                        <td class="pl-4" style="width:80%;">
+                            <textarea style="width:100%" class="form-control form-control-sm text-left" rows="6" [(ngModel)]="materialDetails.ShortSpec"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="max-width:120px;"></td>
+                        <td class="pl-4" style="width:80%;">
+                            <div class="btn-group" style="margin:10px auto;">
+                                <button class="btn btn-sm btn-success" (click)="updateInventoryMaterial()">Update <i class='fa fa-floppy-o pull-right'></i></button>
+                                <button class="btn btn-sm btn-dark" (click)="isEdit=false">Cancel</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+        
+
+        <!-- // material details -->
+
+        <div *ngIf="materialDetails" style="text-align: center">
+            <div style="display: inline-block; margin: 10px auto">
+                <div class="form-inline">
+                    <div class="form-group ml-3">
+                        <div class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small>MOQ: <strong> {{materialDetails?.MOQ}} </strong></small>
+                        </div>
+                        <div class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small>MSL: <strong> {{materialDetails?.MSL}} </strong></small>
+                        </div>                                                
+                        <div class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small>Source: <strong> {{materialDetails?.SourceType}} </strong></small>
+                        </div>                                                
+                        <div *ngIf="materialDetails?.SourceType == 'Import' || materialDetails?.SourceType == 'Local/Import' " class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small>Grade: <strong> {{materialDetails?.MaterialGrade}} </strong></small>
+                        </div>                                                                                            
+                        <div *ngIf="materialDetails?.SourceType == 'Local' || materialDetails?.SourceType == 'Local/Import' " class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small>Version: <strong> {{materialDetails?.VersionNo}} </strong></small>
+                        </div>                                                                                            
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="materialDetails?.ShortSpec"   class="info-text" style="max-width:480px;margin:0px auto;display:block;">
+             {{materialDetails?.ShortSpec}} 
+        </div>
+
+        
+        <!-- // Summary -->
+
+        <div *ngIf="freeStockDetails?.length > 0" style="text-align: center">
+            <div style="display: inline-block; margin: 10px auto">
+                <div class="form-inline">
+                    <div class="form-group ml-3">
+                        <div class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small>Free Stock: <strong> {{totalAvailableQty | number:'1.0-4' }} {{UOM}} </strong>
+                            </small>
+                        </div>
+                        <div class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small>Requisition: <strong> {{RequisitionQuantity | number:'1.0-4' }} {{UOM}} </strong>
+                            </small>
+                        </div>
+                        <div class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small>Quarantine: <strong> {{QuarantineQuantity | number:'1.0-4' }} {{UOM}} </strong>
+                            </small>
+                        </div>
+                        <div class="bd-callout bd-callout-sm bd-callout-warning ml-1">
+                            <small>Booking: <strong> {{totalBookingQuantity | number:'1.0-4' }} {{UOM}} </strong>
+                            </small>
+                        </div>
+                        <div [class.bd-callout-info]="ActualFreeStock>0 && ActualFreeStock>=totalStandardQuantity"
+                            [class.bd-callout-danger]="ActualFreeStock<=0 || ActualFreeStock < totalStandardQuantity"
+                            class="bd-callout bd-callout-sm  ml-1">
+                            <small>Actual Stock: <strong> {{ActualFreeStock | number:'1.0-4' }} {{UOM}} </strong>
+                            </small>
+                        </div>                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- // TABLES -->
+
+        <div *ngIf="freeStockDetails?.length == 0" class="text-center mt-3">
+            <span class="info-text"> 'No Free Stock Details Found' </span>
+        </div>
+
+        <!-- // Free Stock Details -->
+        <table *ngIf="freeStockDetails?.length > 0" class="table table-centered table-font-md table-bordered" style="width:auto; margin-left:30px; margin-top: 20px;">
+            <div class='rptDiv'>
+                <thead>
+                    <tr class="v-middle header-normal">
+                        <th colspan="7">Free Stock Details</th>
+                    </tr>
+                    <tr class="v-middle header-sm">
+                        <th class='width-100'>GRN ID [{{freeStockDetails?.length}}]</th>
+                        <th class='width-100'>GRN Date</th>
+                        <th class='width-150'>Lab Ref ID</th>
+                        <th class='width-150'>Available Qty</th>
+                        <th class='width-100'>Expiry Date</th>
+                        <th class='width-100'>Max Retest Date</th>
+                        <th class='width-50'>Version</th>
+                    </tr>
+                </thead>
+            </div>
+            <div class='rptDiv vh-3'>
+                <tbody>
+                    <tr *ngFor="let item of freeStockDetails;let i=index">
+                        <td class='width-100 left'>{{item?.GRNID}}</td>
+                        <td class='width-100'>{{item?.GRNDate | date: 'dd MMM yyyy'}}</td>
+                        <td class='width-150 left'>{{item?.LabRefID}}</td>
+                        <td class='width-150 text-right'>
+                            <!-- {{item?.AvailableQty | number:'1.0-4'}} -->
+                            <DF [Type]="'qty-l'" [Value]="item?.AvailableQty" [UOM]="UOM"></DF>
+                        </td>
+                        <td class='width-100'>{{item?.ExpiryDate | date: 'dd MMM yyyy'}}</td>
+                        <td class='width-100'>{{item?.MaxRetestDate | date: 'dd MMM yyyy'}}</td>
+                        <td class='width-50'>{{item?.VersionNo}}</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="footer-normal">
+                        <td colspan="3" class="text-right">Total = </td>
+                        <td class='width-150 text-right'>
+                            <DF [Type]="'qty-l'" [Value]="totalAvailableQty" [UOM]="UOM"></DF>
+                        </td>
+                        <td colspan="3"></td>
+                    </tr>
+                </tfoot>
+            </div>
+        </table>
+
+
+        <!-- // Production Floor Stock Details -->
+
+        <div *ngIf="productionFloorStock?.length == 0" class="text-center">
+            <span class="info-text">'No Production Floor Stock Found'</span>
+        </div>
+
+        <table *ngIf="productionFloorStock?.length > 0" class="table table-centered table-font-md table-bordered" style="width:auto; margin-left:30px; margin-top: 20px;">
+        <div class='rptDiv'>
+            <thead>
+                <tr class="v-middle header-normal">
+                    <th colspan="11">Production Floor Stock Details</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th class='width-80'>Issue ID</th>
+                    <th class='width-90'>Issue Date</th>
+                    <th class='width-120'>Issue Type</th>
+                    <th class='width-90'>Issue To</th>
+                    <th class='width-90'>Material Code</th>
+                    <th class='width-80'>GRN ID</th>
+                    <th class='width-120'>LabRef ID</th>
+                    <th class='width-70'>Handover Qty</th>
+                    <th class='width-70'>Issue Qty</th>
+                    <th class='width-70'>Product Floor Stock</th>
+                </tr>
+            </thead>
+            </div>
+            <div  class='rptDiv vh-3'>
+            <tbody>
+                <tr *ngFor="let item of productionFloorStock;let i=index">
+                    <td class='width-80 left'>{{item?.IssueID}}</td>
+                    <td class='width-90'>{{item?.IssueDate | date: 'dd MMM yyyy'}}</td>
+                    <td class='width-120 left'>{{item?.IssueType}}</td>
+                    <td class='width-90 left'>{{item?.IssueTo}}</td>
+                    <td class='width-90 left'>{{item?.MaterialCode}}</td>
+                    <td class='width-80 left'>{{item?.GRNID}}</td>
+                    <td class='width-120 left'>{{item?.LabRefID}}</td>
+                    <td class='width-70'>{{item?.HandoverQty | number:'1.0-4' }}</td>
+                    <td class='width-70'>{{item?.Issueqty | number:'1.0-4' }}</td>
+                    <td class='width-70'>{{item?.ProductFloorStock | number:'1.0-4' }}</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="footer-normal">
+                    <td colspan="7" class="text-right">Total = </td>
+                    <td class='width-150'>{{productionFloorStock[0].totalHandoverQty | number : '1.0-4' }} {{UOM}}</td>
+                    <td class='width-150'>{{productionFloorStock[0].totalIssueqty | number : '1.0-4' }} {{UOM}}</td>
+                    <td colspan="1"></td>
+                </tr>
+            </tfoot>
+        </div>
+        </table>
+    
+
+        <!-- // Requisition Details -->
+        <!-- <div *ngIf="requisitionQuantity?.length == 0" class="text-center mt-3">
+            <span class="info-text" >'No Requisition Quantity Found'</span>
+        </div>
+    
+        <table *ngIf="requisitionQuantity?.length > 0" class="table table-centered table-font-md table-bordered" style="width:auto; margin:20px auto;">
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th colspan="8">Requisition Details</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th class="width-30">{{requisitionQuantity?.length}}</th>
+                    <th class="width-100">Material Code</th>
+                    <th class="width-100">Req. ID</th>
+                    <th class="width-100">Req. Date</th>
+                    <th class="width-100">Req. Qty</th>
+                    <th class="width-100">Order Qty</th>
+                    <th class="width-100">PO ID</th>
+                    <th class="width-100">GRN PO</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of requisitionQuantity;let i=index">
+                    <td class="width-30 ">{{i+1}}</td>
+                    <td class="width-100">{{item?.MaterialCode}}</td>
+                    <td class="width-100 link"  (click)="setReferenceModule('',item?.RequisitionID)">{{item?.RequisitionID }}</td>
+                    <td class="width-100">{{item?.ReqDate | date: 'dd MMM yyyy'}}</td>
+                    <td class="width-100">{{item?.Qty}}</td>
+                    <td class="width-100">{{item?.OrderQty}}</td>
+                    <td class="width-100">{{item?.POID}}</td>
+                    <td class="width-100">{{item?.GRNPO}}</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="footer-normal">
+
+                    <td colspan="4" class="text-right">Total =</td>
+                    <td class="width-100  ">{{RequisitionQuantity | number : '1.0-4' }} {{UOM}}</td>
+                    <td colspan="3"></td>
+                </tr>
+            </tfoot>
+        </table> -->
+
+
+
+
+        <!-- MATERIAL REQUISITIONS -->
+        <!-- <table *ngIf="requisitions?.length > 0" class="table table-left table-font-md table-bordered" id="tblOtherRequisitions" style="width:auto; margin-left:30px; margin-top: 20px;">    
+        <thead>
+            <tr class="v-middle">
+                <th colspan="18">Other Requisitions
+                    <i class='fa fa-file-excel-o ml-2 font-size-12' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblOtherRequisitions', 'Other Requisitions')"></i>
+                </th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-30'>SN</th>
+                <th class='width-100'>R. Date</th>
+                <th class='width-120'>R. Code</th>
+                <th class='width-200 group'>Supplier / Indentor</th>
+
+                <th class='width-100'>Req. Quantity</th>
+                <th class='width-100'>CS Quantity</th>
+                <th class='width-100'>PO Quantity</th>
+                <th class='width-100'>LC Quantity</th>
+                <th class='width-100 group'>GRN Quantity</th>
+
+                <th class='width-80'>LC ID</th>
+                <th class='width-80'>PO ID</th>
+                <th class='width-100'>CS Code</th>
+                <th class='width-150 group'>Quotation Code</th>
+
+                <th class='width-100'>LC Date</th>
+                <th class='width-100'>PO Date</th>
+                <th class='width-100'>CS Date</th>
+                <th class='width-100 group'>Quotation Date</th>
+
+                <th class='width-150'>Created by</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let item of requisitions;let i=index">
+            <tr [class.selected-Row]="item?.RequisitionID == purchaseEvents[0]?.Code"  [class.less-important]="item?.GRNQuantity >= item?.RequisitionQuantity">
+
+                <td class='width-40'>{{i+1}}</td>
+                <td class='width-100'>{{item?.RequisitionDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-120 link left' (click)="setReferenceModule('',item?.RequisitionID)">{{item?.RequisitionID}} <small *ngIf="item?.VersionNo" class="pull-right">V: | {{item?.VersionNo}}</small></td>
+                <td class='width-200 group left font-size-10' (click)="setReferenceModule('',item?.SupplierCode)">{{item?.SupplierName}}</td>
+                
+                <td class='width-100 text-right'>{{item?.RequisitionQuantity | number:'1.0-4' }}</td>
+                <td class='width-100 text-right'>{{item?.CSQuantity | number:'1.0-4' }}</td>
+                <td class='width-100 text-right'>{{item?.POQuantity | number:'1.0-4' }}</td>
+                <td class='width-100 text-right'>{{item?.LCQuantity | number:'1.0-4' }}</td>
+                <td class='width-100 text-right group'>{{item?.GRNQuantity | number:'1.0-4' }}</td>
+
+                <td class='width-80  left link' (click)="setReferenceModule('',item?.LCID)">{{item?.LCID}}</td>
+                <td class='width-80  left link' (click)="setReferenceModule('',item?.POID)">{{item?.POID}}</td>
+                <td class='width-100 left  link' (click)="setReferenceModule('',item?.CSCode)">{{item?.CSCode}}</td>
+                <td class='width-150 left  link group' (click)="setReferenceModule('',item?.QuotationCode)">{{item?.QuotationCode}}</td>
+
+                <td class='width-100'>{{item?.LCDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100'>{{item?.PODate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100'>{{item?.CSDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 group'>{{item?.QuotationDate | date: 'dd MMM yyyy'}}</td>
+                
+                <td class='width-150 left'> <small>  {{item?.CreatedBy | ShortName}}</small></td>
+            </tr>
+            </ng-container>
+        </tbody>    
+        </table> -->
+        
+        <!-- MATERIAL REQUISITIONS -->
+        <table *ngIf="requisitions?.length > 0" class="table table-left table-font-md table-bordered" id="tblOtherRequisitions" style="width:auto; margin-left:30px; margin-top: 20px;">    
+            <div class="rptDiv">
+                <thead>
+                    <tr class="v-middle header-normal">
+                        <th colspan="10">Other Requisitions
+                            <i class='fa fa-file-excel-o ml-2 font-size-12' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblOtherRequisitions', 'Other Requisitions')"></i>
+                        </th>
+                    </tr>
+                    <tr class="v-middle header-sm">
+                        <th class='width-30'>SN</th>
+
+                        <th class='width-80' (click)="sortData(requisitions, 'RequisitionID')">Requisition</th>
+                        <th class='width-100' (click)="sortData(requisitions, 'RequisitionQuantity')">Req. Qty.</th>
+
+                        <!-- <th class='width-80' (click)="sortData(requisitions, 'CSDate')">CS Date</th> -->
+                        <th class='width-100' (click)="sortData(requisitions, 'CSQuantity')">CS</th>
+                        
+                        <!-- <th class='width-80' (click)="sortData(requisitions, 'PODate')">PO Date</th> -->
+                        <th class='width-100' (click)="sortData(requisitions, 'POQuantity')">PO</th>
+
+                        <!-- <th class='width-80' (click)="sortData(requisitions, 'LCDate')">LC Date</th> -->
+                        <th class='width-100' (click)="sortData(requisitions, 'LCQuantity')">LC</th>
+                        
+                        <th class='width-80' (click)="sortData(requisitions, 'GRNQuantity')">GRN</th> 
+
+                        <th class='width-130 group' (click)="sortData(requisitions, 'QuotationCode')">Quotation</th>
+
+                        <th class='width-200' (click)="sortData(requisitions, 'SupplierCode')">Supplier / Indentor</th>
+
+                        <th class='width-90'>Created by</th>
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv vh-3">
+                <tbody>
+                    <ng-container *ngFor="let item of requisitions;let i=index">
+                        <tr [class.selected-Row]="item?.RequisitionID == purchaseEvents[0]?.Code"  [class.less-important]="item?.GRNQuantity >= item?.RequisitionQuantity">
+
+                            <td class='width-30'>{{i+1}}</td>
+
+                            <td class='width-80 hoverlink' (click)="setReferenceModule('',item?.RequisitionID)">{{item?.RequisitionID}}</td>
+                            <td class='width-100' (click)="setReferenceModule('',item?.RequisitionID)">                   
+                                <DF [Type]="'qty-uom-code-l'" [UOM]="UOM" [Value]="item?.RequisitionQuantity" [Code]="item?.RequisitionDate | date: 'dd MMM yy'"></DF>
+                            </td>
+                            
+                            <!-- <td class='width-80'>{{item?.CSDate | date: 'dd MMM yy'}}</td> -->
+                            <td class='width-100' (click)="setReferenceModule('',item?.CSCode)">                   
+                                <DF [Type]="'qty-uom-code-l'" [UOM]="UOM" [Value]="item?.CSQuantity" [Code]="item?.CSCode"></DF>
+                            </td>
+                            
+                            <!-- <td class='width-80'>{{item?.PODate | date: 'dd MMM yy'}}</td> -->
+                            <td class='width-100' (click)="setReferenceModule('',item?.POID)">                   
+                                <DF [Type]="'qty-uom-code-l'" [UOM]="UOM" [Value]="item?.POQuantity" [Code]="item?.POID"></DF>
+                            </td>
+                            
+                            <!-- <td class='width-80'>{{item?.LCDate | date: 'dd MMM yy'}}</td> -->
+                            <td class='width-100' (click)="setReferenceModule('',item?.LCID)">                   
+                                <DF [Type]="'qty-uom-code-l'" [UOM]="UOM" [Value]="item?.LCQuantity" [Code]="item?.LCID"></DF>
+                            </td>
+
+                            <td class='width-80 text-right'>{{item?.GRNQuantity | number:'1.0-4' }}</td>
+                            
+                            <td class='width-130 group' (click)="setReferenceModule('',item?.QuotationCode)">
+                                <DF [Type]="'global'" [TopContent]="item?.QuotationCode" [BottomContent]="item?.QuotationDate | date: 'dd MMM yy'"></DF>
+                            </td>
+
+                            
+                            <td class='width-200 left font-size-10' (click)="setReferenceModule('',item?.SupplierCode)">{{item?.SupplierName}}</td>
+                            <td class='width-90 left'> <small>  {{item?.CreatedBy | ShortName}}</small></td>
+                        </tr>
+                    </ng-container>
+                </tbody>    
+            </div>
+        </table>
+
+
+        <!-- // PURCHASE EVENTS -->
+        <!-- <div style="width: auto; margin:20px auto 50px;">
+            <div class="title">Purchase Events</div>
+            <div class="timeline">
+                <ul >
+                    <ng-container *ngFor="let item of purchaseEvents">
+                        <li>
+                            <span></span>
+                            <div class="title">{{item?.Step}}</div>
+                            <div class="info">Quantity: {{item?.Quantity}}</div>
+                            <div *ngIf="item?.Rate>0" class="info">Rate: {{item?.Rate}}</div>
+                            <div class="info">Code: {{item?.Code}}</div>
+                            <div *ngIf="item?.VersionNo" class="info">Version: {{item?.VersionNo}}</div>
+                            <div class="name">{{item?.Remarks}}</div>
+                            <div class="time">
+                                <span>
+                                    <small class="less-important" style="position:absolute;top:15px;left:40px;"> {{item?.DaysBetweenEvents}}</small>
+                                    {{item?.CreatedOn | date:'dd MMM yyyy'}}
+                                </span>                                
+                            </div>
+                        </li>
+                    </ng-container>
+                </ul>
+            </div>
+        </div> -->
+
+
+
+        <!-- // Product Details -->
+        <div *ngIf="productDetails?.length == 0" class="text-center mt-3">
+            <span class="info-text">'No Product Details Found'</span>
+        </div>
+        
+        <table *ngIf="productDetails?.length > 0" class="table table-centered table-font-md table-bordered" style="width:auto; margin-left:30px; margin-top: 20px;">
+            <thead>
+                <tr class="v-middle header-normal">
+                    <th colspan="10">Product Details</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th rowspan="2" class="width-30">SN</th>
+                    <th rowspan="2" class="width-300">Product Name [{{productDetails?.length}}] </th>
+                    <th rowspan="2" class="width-100">Std. Batch Qty</th>
+                    <th rowspan="2" class="width-100">{{currentMonth}} Schedule Qty</th>
+                    <th rowspan="2" class="width-100">Required Qty</th>
+                    <th rowspan="2" class="width-100 group">Booking Qty</th>
+                    <th colspan="2" class="group back1">In Progress</th>
+                    <th colspan="2" class="">In Release</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <td class="width-40 back1">Batch</td>
+                    <td class="width-60 group back1">Output</td>
+                    <td class="width-40">Batch</td>
+                    <td class="width-60">Output</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let product of productDetails;let i=index">
+                    <td class="width-30">{{i+1}}</td>
+                    <td class="width-300 left">
+                        <DF [Type]="'global'" [TopContent]="product?.ProductName" [BottomContent]="product?.ProductCode"></DF>
+                    </td>
+                    <td class="width-100 text-right">
+                        <DF [Type]="'qty-l'" [Value]="product?.StandardQuantity" [UOM]="UOM"></DF>
+                    </td>
+                    <td class="width-100 text-right">
+                        <DF [Type]="'qty-l'" [Value]="product?.ScheduleQuantity" [UOM]="UOM"></DF>
+                    </td>
+                    <td class="width-100 text-right">
+                        <DF [Type]="'qty-l'" [Value]="product?.RequiredQuantity" [UOM]="UOM"></DF>
+                    </td>
+                    <td class="width-100 text-right group">
+                        <DF [Type]="'qty-l'" [Value]="product?.BookingQuantity" [UOM]="UOM"></DF>
+                    </td>
+                    <td class="width-40 back1">{{product?.NoofBatchInProcess}}</td>
+                    <td class="width-60 group right back1">{{product?.BatchOutputInProcess | LeoxCurrency }}</td>
+                    <td class="width-40">{{product?.NoofBatchInRelease }}</td>
+                    <td class="width-60 right">{{product?.BatchOutputInRelease | LeoxCurrency }}</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="footer-normal">
+                    <td colspan="2" class="width-250 text-right">Total </td>
+                    <td class="width-100 text-right">
+                        <DF [Type]="'qty-l'" [Value]="totalStandardQuantity" [UOM]="UOM"></DF>
+                    </td>
+                    <td class="width-100 text-right">
+                        <DF [Type]="'qty-l'" [Value]="totalScheduleQuantity" [UOM]="UOM"></DF>
+                    </td>
+                    <td class="width-100 text-right">
+                        <DF [Type]="'qty-l'" [Value]="totalRequiredQuantity" [UOM]="UOM"></DF>
+                    </td>
+                    <td class="width-100 text-right group">
+                        <DF [Type]="'qty-l'" [Value]="totalBookingQuantity" [UOM]="UOM"></DF>
+                    </td>
+                    <td class="width-40 back1">{{totalNoofBatchInProcess | RemoveZero}}</td>
+                    <td class="width-60 group right back1"></td>
+                    <td class="width-40">{{totalNoofBatchInRelease | RemoveZero}}</td>
+                    <td class="width-60 right"></td>
+                </tr>
+            </tfoot>
+        </table>
+
+
+
+        <!-- Purchase History -->
+        <div *ngIf="purchaseHistory?.length == 0" class="text-center mt-3">
+            <span class="info-text">'No Purchase History Found'</span>
+        </div>
+        
+        <table *ngIf="purchaseHistory?.length > 0" class="table table-left table-font-md table-bordered table-centered" style="width: auto; margin-left:30px; margin-top: 20px;">
+            <div class="rptDiv">
+            <thead>
+                <tr class="header-normal v-middle">
+                    <th colspan="5" class="text-center">Purchase History</th>
+                </tr>
+                <tr class="header-normal">
+                    <th class='width-120'>GRN Date</th>
+                    <th class='width-100'>Quantity</th>
+                    <th class='width-80'>Rate</th>
+                    <th class='width-80'>FC Rate</th>
+                    <th class='width-350'>Supplier Name</th>
+                </tr>
+            </thead>
+            </div>
+            <div class="rptDiv vh-3">
+            <tbody>
+                <tr *ngFor="let item of purchaseHistory;let i=index">
+
+                    <td class='width-120'>{{item?.GRNDate | date: 'dd MMM yyyy'}}</td>
+                    <td class='width-100 text-right'>{{item?.ReceiveQty | number:'1.0-4' }}</td>
+
+                    <td class='width-80 text-right'>{{item?.Rate | number:'1.0-2'}}</td>
+                    <td class='width-80 text-right'>{{item?.FCRate | number:'1.0-2'}}</td>
+
+                    <td class='width-350 left link'  (click)="getSupplierProfile(item?.SupplierID)">{{item?.SupplierName}}</td>                   
+                </tr>
+            </tbody>
+            </div>
+        </table>
+
+
+        <!-- Canceled Requisitions -->
+        <div *ngIf="canceledRequisitions?.length == 0" class="text-center mt-3">
+            <span class="info-text">'No Canceled Requisitions Found'</span>
+        </div>
+
+        <table *ngIf="canceledRequisitions?.length > 0" class="table table-left table-font-md table-bordered table-centered" style="width: auto; margin-left:30px; margin-top: 20px;">
+            <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-normal">
+                    <th colspan="9" class="text-center">Canceled Requisitions</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th class='width-40'>SN</th>        
+                    <th class='width-100'>Req Date</th>
+                    <th class='width-150'>R. Code</th>
+                           
+                    <th class='width-100 back1'>Req. Quantity</th>                   
+                    <th class='width-150'>Created By</th>
+                    <th class='width-100'>Created on</th>
+                    <th class='width-200'>Reason to Cancel</th>
+                    <th class='width-150'>Canceled by</th>
+                    <th class='width-100'>Canceled on</th>               
+                </tr>
+            </thead>
+            </div>
+            <div class="rptDiv vh-3">
+            <tbody>
+                <tr *ngFor="let item of canceledRequisitions; let i=index">
+                    <td class='width-40'>{{i+1}}</td>
+                    <td class='width-100' [class.text-success]="item?.IsApproved">{{item?.ReqDate | date: 'dd MMM yyyy'}}</td>
+
+                    <td class='width-150 left hoverlink' (click)="setReferenceModule('',item?.RequisitionID)">
+                        {{item?.RequisitionID}}
+                        <small *ngIf="item?.VersionNo" class="ml-1">V: {{item?.VersionNo}}</small>
+                        <small *ngIf="item?.MaterialGrade" class="ml-1">G: {{item?.MaterialGrade}}</small>
+                    </td>
+                    
+                    <td class='width-100 back1'>{{item?.Quantity | number:'1.0-4'}}</td>                
+                    
+                    <td class='width-150 left'>{{item?.EmployeeName | ShortName}}</td>
+                    <td class='width-100'>{{item?.CreatedOn | date: 'dd MMM yyyy'}}</td>
+
+                    <td class='width-200 left'>{{item?.ReasonToCancel}}</td>
+                    <td class='width-150 left'>{{item?.CanceledBy | ShortName}}</td>
+                    <td class='width-100'>{{item?.CanceledOn | date: 'dd MMM yyyy'}}</td>                   
+                </tr>
+            </tbody>
+            </div>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+

@@ -1,0 +1,13 @@
+
+<form *ngIf="dailySales?.length>0" action="" class="form-inline">
+        
+    <div class="bd-callout bd-callout-sm bd-callout-success mr-2" title="Daily Sales Total">
+       (Today) {{salesReport[0].ReportDate | date: 'EEE dd'}} | {{salesReport[0].TotalSales | LeoxCurrency}} 
+    </div>
+
+<ng-container *ngFor="let item of salesReport;let i=index">    
+    <div *ngIf="i>0" class="bd-callout bd-callout-sm bd-callout-warning mr-2" title="Daily Sales Total">
+         {{item?.ReportDate | date: 'EEE dd'}} | {{item?.TotalSales | LeoxCurrency}} 
+    </div>
+</ng-container>
+</form>

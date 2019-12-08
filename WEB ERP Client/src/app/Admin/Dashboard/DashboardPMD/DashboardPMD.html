@@ -1,0 +1,73 @@
+<nav aria-label="breadcrumb" role="navigation">
+<ol class="breadcrumb" >
+<li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+<li class="breadcrumb-item">PMD Dashboard</li>
+<li class="ml-auto">
+    <div class="topSearch">
+        <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+        <i class="fa fa-search"></i>
+    </div>
+
+    <i class="fa fa-arrows-alt" aria-hidden="true" onclick='setFullWidth()' style='cursor:pointer;font-size:15px;'></i>
+    <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportByID('tblCSApproval','PMD Dashboard')"></i>                                                          
+    <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelById('tblCSApproval', 'PMD Dashboard')"></i>                                                          
+
+    <i class="fa fa-font large " aria-hidden="true"></i>
+    <i class='fa fa-thumb-tack'  aria-hidden='true' onclick="setFixedContent()"></i>
+</li>
+</ol>
+</nav>
+
+<!-- BREADCRUMB END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Error Message -->
+<div class="alert alert-danger" *ngIf="errors">
+{{errors}}
+<a style="margin-left:10px" class="close" (click)="errors=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="message">
+{{message}}
+<a style="margin-left:10px" class="close" (click)="message=''" aria-label="close">&times;</a>
+</div>

@@ -1,0 +1,489 @@
+<nav  aria-label="breadcrumb">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Sales & Distribution</li>
+    <li  class="breadcrumb-item active">Sales Custom Report</li>
+    <li class="collapsed ml-auto">                
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search Here" id="txtTopSearch">
+        </div>
+        
+        <i class="fa fa-font large " aria-hidden="true"></i>
+    
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        <i class='fa fa-print' *ngIf="ReportType=='monthly'" style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblReportMonthly', 'Monthly Sales Report')"></i>                                                          
+        <i class='fa fa-file-excel-o' *ngIf="ReportType=='monthly' && locationFilterType=='Sales'"  style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblReportMonthly', 'Monthly Sales Report')"></i>                      
+        <i class='fa fa-file-excel-o' *ngIf="ReportType=='monthly' && locationFilterType=='National'"  style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblNationalSales', 'Monthly Sales Report')"></i>                      
+    </li>
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+<!-- ==================================================================================================================================== -->
+
+
+
+
+
+<!-- Main Report -->
+<div class="mainContent">
+
+
+<div class="row" style="width:98%;">
+
+<!-- Left panel - Brand/Product List -->
+<div class="col-md-2 col-lg-2 col-xs-3">
+    
+    
+    <div class="btn-group btn-selection" role="group" aria-label="Basic example">
+        <button type="button" class="btn btn-sm" [class.active]="ReportFor=='product'" (click)="getBrandOrProducts('product')">Product</button>
+        <button type="button" class="btn btn-sm" [class.active]="ReportFor=='brand'" (click)="getBrandOrProducts('brand')">Brand</button>
+        <button type="button" class="btn btn-sm" [class.active]="ReportFor==''" (click)="getBrandOrProducts('')">None</button>
+    </div>
+
+
+    <div style="max-height: 70vh;overflow:auto">    
+
+        <ul *ngIf="ReportFor=='product'" class='list-group list-sm' style='max-width:300px;margin:5px auto'>
+            <li [class.active]="selectedProductId==0" value='0' class='list-group-item' (click)="selectProduct(0)">All Products</li>
+            <li *ngFor='let product of Products'  [class.active]="product?.ProductID==selectedProductId" value='{{product?.ProductID}}' class='list-group-item' (click)="selectProduct(product?.ProductID)">{{product?.ProductName}}</li>
+        </ul>
+
+        <ul *ngIf="ReportFor=='brand'" class='list-group list-sm' style='max-width:300px;margin:5px auto'>
+            <li [class.active]="selectedBrandId==0" value='0' class='list-group-item' (click)="selectBrand(0)">All Brands</li>
+            <li *ngFor='let brand of Brands' [class.active]="brand?.BrandId==selectedBrandId" value='{{brand?.BrandId}}' class='list-group-item' (click)="selectBrand(brand?.BrandId)">{{brand?.BrandName}}</li>
+        </ul>
+
+    </div>
+
+   
+    
+
+</div>
+<!--End of Left panel -->
+    
+    
+
+<!-- Right panel - Sale Details List -->
+<div class="col-md-10 col-lg-10 col-xs-9">
+
+
+
+
+
+<!-- DATE SELECTION -->
+<div class="row mt-2" style="width:96%;">
+<form action="" class="form-inline">
+<div class="form-group contentTop" style="position:relative;top:0px;left:0px;">
+    
+<!-- REPORT TYPE -->
+
+    <div class="input-group input-group-sm">
+        <div class="btn-group  btn-selection" role="group" aria-label="Basic example">
+            <button class="btn btn-sm" [class.active]="ReportDataType=='quantity'" (click)="setReportDataType('quantity')">Quantity</button>
+            <button class="btn btn-sm" [class.active]="ReportDataType=='value'" (click)="setReportDataType('value')">Value</button>
+            <button class="btn btn-sm" [class.active]="ReportDataType=='valuequantity'" (click)="setReportDataType('valuequantity')"> Quantity & Value</button>
+        </div>
+    </div>
+
+    <div class="input-group input-group-sm ml-3" >
+        <div class="btn-group btn-selection" role="group" aria-label="Basic example">
+            <button class="btn btn-sm" [class.active]="ReportType=='monthly'" (click)="setReportType('monthly')">Monthly</button>
+            <button class="btn btn-sm" [class.active]="ReportType=='weekly'" (click)="setReportType('weekly')">Weekly</button>
+            <button class="btn btn-sm" [class.active]="ReportType=='daily'" (click)="setReportType('daily')">Daily</button>
+            <button class="btn btn-sm" [class.active]="ReportType=='rank'" (click)="setReportType('rank')">Rank</button>
+        </div>
+    </div>
+
+     <!-- Sales / Depot -->
+
+     <div class="input-group input-group-sm ml-3">
+        <div class="btn-group  btn-selection" role="group" aria-label="Basic example">
+            <button class="btn btn-sm" [class.active]="locationFilterType=='Sales'" (click)="setLocationFilterType('Sales')">Sales</button>
+            <button class="btn btn-sm" [class.active]="locationFilterType=='Depot'" (click)="setLocationFilterType('Depot')">Depot</button>
+            <button class="btn btn-sm" [class.active]="locationFilterType=='National'" (click)="setLocationFilterType('National')">National</button>
+        </div>
+    </div>
+    
+    <div class="input-group input-group-sm ml-3">
+        <div class="btn-group  btn-selection" role="group" aria-label="Basic example">
+            <button class="btn btn-sm" [class.active]="ReportViewType=='ProductIndividual'" (click)="setReportViewType('ProductIndividual')">Product Individual</button>
+            <button class="btn btn-sm" [class.active]="ReportViewType=='AllProduct'" (click)="setReportViewType('AllProduct')">All Product</button>
+        </div>
+    </div>
+    
+</div>
+</form>
+</div>
+
+<div class="row mt-2" style="width:96%;">
+    <div class="input-group input-group-sm"> 
+        <DateRangeControl [DateRangeType]="'long'" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl>
+    </div>
+</div>
+
+
+
+<!-- LOCATION -->
+<div class="row mt-2" *ngIf="locationFilterType=='Sales'" style="width:96%;">
+<form action="" class="form-inline" >
+
+    
+
+    <!-- Operational Area -->
+        <div *ngIf="locationFilterType=='Sales'" class="input-group input-group-sm">
+            <select style="min-width: 270px; max-width: 270px;" class='form-control form-control-sm' [(ngModel)]="selectedOA"  [ngModelOptions]="{standalone: true}" (change)="getZones()">
+                <option value="">Operational Area</option>
+                <option value="0">National Sales</option>
+                <ng-container *ngFor="let location of OAList">
+                    <option value="{{location.LocationCode}}">{{location.LocationCode}} - {{location.LocationName}}</option>
+                </ng-container>
+            </select>
+        </div>
+        
+    
+        <!-- zone -->
+        <div *ngIf="locationFilterType=='Sales'" class="input-group input-group-sm">
+            <select style="margin: auto 10px; min-width: 200px; max-width: 200px;" class='form-control form-control-sm' [(ngModel)]="selectedZone"  [ngModelOptions]="{standalone: true}" (change)="getRegions()">
+                <option value="">Zone</option>
+                <option value="0">All Zone</option>
+                <ng-container *ngFor="let location of zoneNames">
+                    <option value="{{location.LocationCode}}">{{location.LocationCode}} - {{location.LocationName}}</option>
+                </ng-container>
+            </select>
+        </div>
+
+
+        
+
+        <!-- region -->
+        <div *ngIf="locationFilterType=='Sales'" class="input-group input-group-sm">
+        <select style="margin: auto 5px; min-width: 200px; max-width: 200px;" class='form-control form-control-sm' [(ngModel)]="selectedRegion" [ngModelOptions]="{standalone: true}" (change)="getAreas()">
+            <option value="">Region</option>
+            <option value="0">All Region</option>
+            <ng-container *ngFor="let location of regionNames">
+                <option value="{{location.LocationCode}}">{{location.LocationCode}} - {{location.LocationName}}</option>
+            </ng-container>
+        </select>
+        </div>
+        
+
+
+        <!-- area -->
+        <div *ngIf="locationFilterType=='Sales'" class="input-group input-group-sm">
+            <select style="margin: auto 10px;" class='form-control width-200 form-control-sm' [(ngModel)]="selectedArea"  [ngModelOptions]="{standalone: true}">
+                <option value="">Area</option>
+                <option value="0">All Area</option>
+                <option value="-1">All Area & Territory</option>
+                <ng-container *ngFor="let location of areaNames">
+                    <option value="{{location.LocationCode}}">{{location.LocationCode}} - {{location.LocationName}}</option>
+                </ng-container>
+            </select>
+        </div>
+        
+
+</form>
+</div>
+
+<div class="row" style="width:96%;">
+<form action="" class="form-inline mt-2">
+    <!-- load button -->
+    <button style="margin: auto 0px;" class="btn btn-sm btn-secondary" (click)="loadReport()">
+        <i class="fa fa-bar-chart" style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true"></i>
+        Load
+    </button>
+
+
+        <!-- Reset button -->
+    <button style="margin: auto 5px; min-width: 60px; max-width: 60px;" class="btn btn-sm btn-outline-secondary" >Reset</button>
+
+</form>
+</div>
+
+
+
+<!-- REPORT CONTENT -->
+
+
+<div class="vh-7 pt-3">
+
+
+<!-- NATIONAL -->
+
+<div *ngIf="locationFilterType=='National'">
+
+    
+    
+    <table *ngIf="ReportViewType=='AllProduct'" id="tblNationalSales" class="table table-left table-font-md table-bordered table-centered">
+        <thead>
+            <tr>
+                <th class='width-40'>#</th>
+                <th class='width-60'>Year</th>
+                <th class='width-150 back1 group'>Total</th>
+                <th class='width-100'>Jan</th>
+                <th class='width-100'>Feb</th>
+                <th class='width-100'>Mar</th>
+                <th class='width-100 group'>Apr</th>
+                <th class='width-100'>May</th>
+                <th class='width-100'>Jun</th>
+                <th class='width-100'>Jul</th>
+                <th class='width-100 group'>Aug</th>
+                <th class='width-100'>Sep</th>
+                <th class='width-100'>Oct</th>
+                <th class='width-100'>Nov</th>
+                <th class='width-100'>Dec</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of SalesNational;let i=index">
+                <td class='width-40'>{{i+1}}</td>
+                <td class='width-60'>{{item?.YearNo}}</td>
+                <td class='width-150 text-right back1 group'>{{item?.YearTotal | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month1 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month2 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month3 | LeoxCurrency}}</td>
+                <td class='width-100 group'>{{item?.Month4 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month5 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month6 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month7 | LeoxCurrency}}</td>
+                <td class='width-100 group'>{{item?.Month8 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month9 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month10 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month11 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month12 | LeoxCurrency}}</td>
+            </tr>
+        </tbody>
+    
+    </table>
+
+
+    <table *ngIf="ReportViewType=='ProductIndividual'"  id="tblNationalSales" class="table table-left table-font-md table-bordered table-centered">
+        <div class="rptDiv">
+        <thead>
+            <tr>
+                <th class='width-40'>#</th>
+                <th class='width-200'>Product Name</th>
+                <th class='width-100 back1 group'>Total</th>
+
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle1}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle2}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle3}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle4}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle5}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle6}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle7}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle8}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle9}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle10}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle11}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle12}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle13}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle14}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle15}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle16}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle17}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle18}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle19}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle20}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle21}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle22}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle23}}</th>
+                <th class='width-100'>{{SalesNationalByProduct.MonthTitle?.MonthTitle24}}</th>
+                
+            </tr>
+        </thead>
+        </div>
+        <div class="rptDiv vh-5">
+        <tbody>            
+            <tr *ngFor="let item of SalesNationalByProduct.report;let i=index">
+                <td class='width-40'>{{i+1}}</td>
+                <td class='width-200 left'>{{item?.ProductName}}</td>
+                <td class='width-100 text-right back1 group'>{{item?.YearTotal | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month1 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month2 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month3 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month4 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month5 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month6 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month7 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month8 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month9 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month10 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month11 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month12 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month13 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month14 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month15 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month16 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month17 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month18 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month19 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month20 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month21 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month22 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month23 | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.Month24 | LeoxCurrency}}</td>
+            </tr>
+        </tbody>
+        </div>
+    </table>
+
+
+</div>
+
+
+
+
+
+
+<!-- MONTHLY -->
+
+<div id="tblReportMonthly" *ngIf="ReportType=='monthly' && locationFilterType=='Sales'" class="content table-responsive table-full-width" style="width: 100%; margin-top: 15px;">
+    <div class="showInPrint">Monthly Sales Details</div>
+    <table *ngIf="reportMonthly.length > 0" class="table table-left table-font-md-2 table-bordered table-centered searchable">
+        <div class='rptDiv'>
+            <thead>
+                <tr class="header-sm v-middle">                    
+                    <th *ngIf="LocationLevel == 'TM' || LocationLevel == 'AM'" rowspan="2" colspan="1" class="width-180 group"> Region </th>
+                    <th rowspan="2" colspan="1" class="width-180 group"> Parent Location </th>
+                    <th rowspan="2" colspan="1" class="link sortable width-60" (click)="sortMonthlyReport('LocationCode')">Location Code</th>
+                    <th rowspan="2" colspan="1" class="sortable width-200" (click)="sortMonthlyReport('LocationName')"> <span class="link">Location Name </span> <small class="ml-2 less-important">[{{reportMonthly.length}}]</small> </th>
+                    <th rowspan="2" colspan="1" class="sortable width-70"> Employee Code</th>
+                    <th rowspan="2" colspan="1" class="sortable width-200"> Employee Name</th>
+
+                    <th rowspan="2" colspan="1" class="sortable width-70">Quantity</th>
+                    <th rowspan="2" colspan="1" class="sortable width-90">Value</th>
+
+                    <th rowspan="2" class="width-40 group"> ST (%)</th>
+
+                    <ng-container *ngFor="let item of locationDetails; let i = index">
+                        <th rowspan="1" [attr.colspan]="COL_SPAN" class="group">{{monthNames[item.MonthNo - 1]}}, {{item.YearNo}}</th>
+                    </ng-container>
+                </tr>
+                <tr class="header-sm v-middle">
+                    <ng-container *ngFor="let item of locationDetails; let i = index">
+                        <th class="width-60"            *ngIf="ReportDataType=='quantity' || ReportDataType=='valuequantity'" title="Target Quantity">Target Qty.</th>
+                        <th class="width-60"  *ngIf="ReportDataType=='quantity' || ReportDataType=='valuequantity'" title="Sold Quantity">Sold Qty.</th>
+                        <th class="width-60 sub-group"  *ngIf="ReportDataType=='quantity' || ReportDataType=='valuequantity'" title="Sold Quantity">Qty. AVG.</th>
+                        
+                        <th class="width-100"           *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'" title="Sales Target">Sales Target</th>
+                        <th class="width-100"           *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'"  title="Total Sales">Total Sales</th>
+                        
+                        <th class="width-100"           *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'">Average</th>
+                        <th class="width-60"            *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'" title="Achievement (%)">Ach.(%)</th>
+                        <th class="width-60 group"      *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'" title="Growth (%)">Gth.(%)</th>
+                    </ng-container>
+                </tr>
+            </thead>
+        </div>
+        <div class='rptDiv vh-60' style="overflow: auto">
+            <tbody>
+                <ng-container *ngFor="let sale of reportMonthly;">
+                <tr [class.groupRow]="sale?.ParentLocationCode?.length>0">
+                    <td *ngIf="LocationLevel == 'TM' || LocationLevel == 'AM'" class="width-180 text-left group">{{sale?.RegionName}} <small class="pull-right less-important">{{sale?.RegionCode}}</small> </td>
+                    <td class="width-180 text-left group">{{sale?.ParentLocationName}} <small class="pull-right less-important">{{sale?.ParentLocationCode}}</small> </td>
+                    <td class="width-60">{{sale?.LocationCode}}</td>
+                    <td class="width-200 text-left">{{sale?.LocationName}}</td>
+                    <td class="width-70 text-left">{{sale?.EmployeeCode}}</td>
+                    <td class="width-200 text-left">{{sale?.EmployeeName}}</td>
+
+                    <td class="sortable width-70 text-right">{{sale?.totalMonthlyQuantity | LeoxCurrency}}</td>
+                    <td class="sortable width-90 text-right">{{sale?.totalMonthlyValue | LeoxCurrency}}</td>
+
+                    <td class="width-40 group">{{sale?.STPercent | number:'1.0-1'}}</td>
+
+                    <ng-container *ngFor="let item of sale?.LocationDetails; let i = index">
+
+                            <td class="calculatable width-60 text-right"            *ngIf="ReportDataType=='quantity' || ReportDataType=='valuequantity'">{{item?.TargetQuantity | LeoxCurrency}}</td>
+                            <td class="calculatable width-60 text-right"  *ngIf="ReportDataType=='quantity' || ReportDataType=='valuequantity'">{{item?.SoldQuantity | LeoxCurrency}}</td>
+                            <td class="calculatable width-60 text-right sub-group"  *ngIf="ReportDataType=='quantity' || ReportDataType=='valuequantity'">{{getAverage(item?.SoldQuantity, sale?.STPercent) | LeoxCurrency}}</td>
+                            
+                            <td class="calculatable width-100 text-right"           *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'">{{item?.SalesTarget | number:'1.0-0' }}</td>
+                            <td class="calculatable width-100 text-right"     *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'">{{item?.TotalSales | number:'1.0-0' }}</td>
+                            
+                            <td class="width-100 text-right"    *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'">{{getAverage(item?.TotalSales, sale?.STPercent) | LeoxCurrency}}</td>
+                            <td class="width-60"               *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'">{{getAchievement(item?.TotalSales, item?.SalesTarget) | number:'1.0-2'}}</td>
+                            <td class="width-60  group"         *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'">{{item?.Growth | number:'1.0-2'}}</td>
+
+                    </ng-container>
+                </tr>
+                </ng-container>
+            </tbody>
+        </div>
+        <div class="rptDiv">
+            <tfoot>
+                <tr>
+                    <td [style.min-width]="LocationLevel == 'TM' || LocationLevel == 'AM' ? '890px' : '710px' " [style.max-width]="LocationLevel == 'TM' || LocationLevel == 'AM' ? '620px' : '440px' " class="text-right">Total = </td>
+                    <td style="font-size: 10px" class="width-70 text-right">{{reportMonthly?.GrandTotalQuantity | LeoxCurrency}}</td>
+                    <td style="font-size: 10px" class="width-90 text-right">{{reportMonthly?.GrandTotalValue | LeoxCurrency}}</td>
+                    <td class="width-40 group"></td>
+                    <ng-container *ngFor="let item of locationDetails; let i = index">
+                        <td style="font-size: 10px" class="calculatable width-60 text-right" *ngIf="ReportDataType=='quantity' || ReportDataType=='valuequantity'"></td>
+                        <td style="font-size: 10px" class="calculatable width-60 text-right" *ngIf="ReportDataType=='quantity' || ReportDataType=='valuequantity'"></td>
+                        <td style="font-size: 10px" class="calculatable width-60 text-right sub-group" *ngIf="ReportDataType=='quantity' || ReportDataType=='valuequantity'"></td>
+
+                        <td style="font-size: 10px" class="calculatable width-100 text-right" *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'"></td>
+                        <td style="font-size: 10px" class="calculatable width-100 text-right" *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'"></td>
+                        <td class="width-100 text-right"   *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'"></td>
+                        <td class="width-60"               *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'"></td>
+                        <td class="width-60  group"        *ngIf="ReportDataType=='value' || ReportDataType=='valuequantity'"></td>
+                    </ng-container>
+                </tr>
+            </tfoot>
+        </div>
+    </table>
+</div>
+
+
+
+
+
+
+
+
+<!-- WEEKLY -->
+
+<div *ngIf="ReportType=='weekly'">
+
+
+
+</div>
+
+<!-- DAILY -->
+
+<div *ngIf="ReportType=='daily'">
+
+
+
+</div>
+
+
+<!-- RANK -->
+
+<div *ngIf="ReportType=='rank'">
+
+
+
+</div>
+
+
+</div>
+
+
+    
+</div>
+<!--End of Right panel -->
+
+
+
+
+
+</div>
+
+
+
+</div>
+<!-- End of Main Report -->
+
+
+

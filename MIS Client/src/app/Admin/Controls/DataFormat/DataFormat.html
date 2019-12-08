@@ -1,0 +1,95 @@
+
+<ng-container *ngIf="Value > 0">
+
+
+    <!-- Rate & Currency -->
+    <ng-container *ngIf="Type=='rate'">
+        <span>{{Value | number : '1.2-2' | RemoveZero}}</span>
+        <small class="ml-1 less-important">{{Currency}}</small>
+    </ng-container>
+
+    <!-- Quantity & UOM -->
+    <ng-container *ngIf="Type=='qty'">
+        <span>{{Value | number : '1.2-2' | RemoveZero}}</span>
+        <small class="ml-1 less-important">{{UOM}}</small>
+    </ng-container>
+    <ng-container *ngIf="Type=='qty-l'">
+        <span>{{Value | number : '1.2-4' | RemoveZero}}</span>
+        <small class="ml-1 less-important">{{UOM}}</small>
+    </ng-container>
+    <ng-container *ngIf="Type=='qty-s'">
+        <span>{{Value | number : '1.0-0' | RemoveZero}}</span>
+        <small class="ml-1 less-important">{{UOM}}</small>
+    </ng-container>
+
+
+    <!-- Quantity & Code -->
+    <ng-container *ngIf="Type=='qty-code'">
+        <span class="pull-right">{{Value | number : '1.2-2' | RemoveZero}}</span> 
+        <br>
+        <span class="pull-right hoverlink less-important">{{Code}}</span>
+    </ng-container>
+    <ng-container *ngIf="Type=='qty-code-l'">
+        <span class="pull-right">{{Value | number : '1.2-4' | RemoveZero}}</span> 
+        <br>
+        <span class="pull-right hoverlink less-important font-size-10">{{Code}}</span>
+    </ng-container>
+    <ng-container *ngIf="Type=='qty-code-s'">
+        <span class="pull-right">{{Value | number : '1.0-0' | RemoveZero}}</span> 
+        <br>
+        <span class="pull-right hoverlink less-important">{{Code}}</span>
+    </ng-container>
+    
+
+    <!-- Quantity, UOM & Code -->
+    <ng-container *ngIf="Type=='qty-uom-code'">
+        <ng-container class="text-right">
+            <span>{{Value | number : '1.2-2' | RemoveZero}}</span> 
+            <small class="ml-1 less-important">{{UOM}}</small>
+            <br>
+            <span class="hoverlink less-important font-size-10">{{Code}}</span>
+        </ng-container>
+    </ng-container>
+    <ng-container *ngIf="Type=='qty-uom-code-l'">
+        <ng-container class="text-right">
+            <span>{{Value | number : '1.2-4' | RemoveZero}}</span> 
+            <small class="ml-1 less-important">{{UOM}}</small>
+            <br>
+            <span class="hoverlink less-important font-size-10">{{Code}}</span>
+        </ng-container>
+    </ng-container>
+    <ng-container *ngIf="Type=='qty-uom-code-s'">
+        <ng-container class="text-right">
+            <span>{{Value | number : '1.0-0' | RemoveZero}}</span> 
+            <small class="ml-1 less-important">{{UOM}}</small>
+            <br>
+            <span class="hoverlink less-important font-size-10">{{Code}}</span>
+        </ng-container>
+    </ng-container>
+
+</ng-container>
+
+<ng-container *ngIf="Name">
+    <!-- Material & Code -->    
+    <ng-container *ngIf="Type=='mat'">
+        <span>{{Name}}</span>
+        <br>
+        <span class="hoverlink less-important font-size-10">{{Code}}</span>
+        <small class="ml-1 less-important">({{getSource(Source)}})</small>
+    </ng-container>    
+    
+</ng-container>
+
+<ng-container *ngIf="TopContent">
+       
+    <ng-container *ngIf="Type=='global'">
+        <span class="hoverlink">{{TopContent}}</span>
+        <br>
+        <span class="less-important font-size-11">{{BottomContent}}</span>
+        
+        <span *ngIf="AdditionalInformation" class="less-important font-size-11"> <br> {{AdditionalInformation}}</span>
+    </ng-container>    
+    
+</ng-container>
+
+

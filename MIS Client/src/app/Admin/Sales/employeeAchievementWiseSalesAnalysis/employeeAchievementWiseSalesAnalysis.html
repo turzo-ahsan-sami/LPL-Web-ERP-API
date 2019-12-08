@@ -1,0 +1,142 @@
+<nav  aria-label="breadcrumb">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li  class="breadcrumb-item">Sales & Distribution</li>
+        <li  class="breadcrumb-item">Report</li>
+        <li  class="breadcrumb-item active">Employee Achievement Wise Sales Analysis</li>
+
+    <li class="collapsed ml-auto">                
+        <i class="fa fa-font large " aria-hidden="true"></i>
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>                         
+        <i class='fa fa-desktop' aria-hidden='true' onclick="setProjection()"></i>                         
+    </li>
+</ol>        
+</nav>
+<!-- BREADCRUMB END -->
+    
+  
+
+    
+<div id="divPrvMonth" style="display:none">{{prevMonth}}</div> 
+<div id="divEmployeeID" style="display:none">{{user.employeeid}}</div> 
+
+
+    
+<!-- MAIN CONTENT -->
+
+<div class="mainContent" style="padding:10px;" >
+
+
+<!-- DEPOPIN FORM -->
+<form class="form-inline" >
+    
+    <div class="input-group input-group-sm" >
+        <div class="input-group-prepend">
+            <div class="input-group-text">From</div>
+        </div>
+        <input id="datepicker" style="width:140px;" type="text" class="form-control form-control-sm" placeholder="">
+    </div>
+    
+    <div class="input-group input-group-sm ml-1">
+        <div class="input-group-prepend">
+            <div class="input-group-text">To</div>
+        </div>
+        <input id="datepicker2" style="width:140px;" type="text" class="form-control form-control-sm" placeholder="">
+    </div>
+
+    
+    <div class="form-group ml-1">
+    
+        <button type="submit" class="btn btn-sm btn-outline-secondary" (click)="loadReport()">
+            <i class="fa fa-refresh" aria-hidden="true"></i> Load
+        </button>
+    
+    </div>
+    
+</form>
+
+
+
+
+
+
+
+
+    <div *ngIf="hasFullPrivilege" class="fullScreenTable mt-2">
+
+        <table  class="table table-left table-font-md table-bordered table-centered no-space" style="max-width:100%; width:auto;">    
+        <div class="rptDiv">
+            
+            <thead>
+            <tr>
+                <th class="width-200 left">Location <i class="fa fa-arrows-alt pull-right text-success mr-3" title="Fullscreen view" style="font-size:16px;cursor:pointer;" onclick='setFullScreen()' aria-hidden="true"></i></th>
+                <th class="width-200 left">Employee</th>
+
+                <th class="width-70 back1 text-success"> &gt;120</th>
+                <th class="width-70 back2">100-120</th>
+                <th class="width-70 back1 ">80-99</th>
+                <th class="width-70 back2">50-79</th>
+                <th class="width-70 back1 text-danger"> &lt;50</th>
+
+                <th class="width-60">ST %</th>
+                <th class="width-100">Target</th>
+                <th class="width-100">Total Sales</th>
+                <th class="width-60">Ach</th>
+                <th class="width-100">Avg</th>
+                
+                <th class="width-100">{{prevMonth}} Upto</th>
+                <th class="width-100">{{prevMonth}} Sales</th>
+                <th class="width-60">Growth</th>
+                
+                <th class="width-120">Mobile</th>
+                <th class="width-120">Joining Date</th>
+
+            </tr>
+        </thead>
+        </div>
+        <div class="rptDiv">
+    
+            <tbody>
+                <tr *ngFor="let sale of sales;let i=index" class="v-Middle">
+                    <td class="width-200 left" id="{{sale?.ID}}" >{{sale?.LocationName}}</td>
+                    <td class="width-200 left">{{sale?.EmployeeName}} <br/> <small>{{sale?.PositionName}}</small> </td>
+
+                    
+                    <td class="width-70 back1" onclick="getZoneAchievementDetails(this,120)"> <a class="link" href="#" onclick='return false;'>{{sale?.Achievement120 | LeoxCurrency}}</a></td>
+                    <td class="width-70 back2" onclick="getZoneAchievementDetails(this,100)"><a class="link" href="#" onclick='return false;'>{{sale?.Achievement100 | LeoxCurrency}}</a></td>
+                    <td class="width-70 back1" onclick="getZoneAchievementDetails(this,80)"><a class="link" href="#" onclick='return false;'>{{sale?.Achievement80 | LeoxCurrency}}</a></td>
+                    <td class="width-70 back2" onclick="getZoneAchievementDetails(this,50)"><a class="link" href="#" onclick='return false;'>{{sale?.Achievement50 | LeoxCurrency}}</a></td>
+                    <td class="width-70 back1" onclick="getZoneAchievementDetails(this,49)"><a class="link" href="#" onclick='return false;'>{{sale?.AchievementOthers | LeoxCurrency}}</a></td>
+                    
+                    <td class="width-60">{{sale?.STPercent }}</td>
+                    <td class="width-100">{{sale?.TargetValue | LeoxCurrency}}</td>
+                    <td class="width-100">{{sale?.CurrentMonthUptoSales | LeoxCurrency}}</td>
+                    <td class="width-60">{{sale?.Achievement | LeoxCurrency}}</td>
+                    
+                    <td class="width-100">{{sale?.Average | LeoxCurrency}}</td>
+                    <td class="width-100">{{sale?.PreviousMonthUptoSales | LeoxCurrency}}</td>
+                    <td class="width-100">{{sale?.PreviousMonthTotalSales | LeoxCurrency}}</td>
+                    <td class="width-60">{{sale?.Growth | LeoxCurrency}}</td>
+                    
+
+                    <td class="width-120">{{sale?.Mobile}}</td>
+                    <td class="width-120">{{sale?.DateOfJoining  | date:'dd MMM yyyy'}}</td>
+
+                </tr>
+            </tbody>
+        </div>
+    </table>
+            
+    </div>    
+    
+
+<div id="divZoneSummary" ></div>
+
+<div id="divTerritorySummary" ></div>
+    
+</div>
+
+
+
+        
+                

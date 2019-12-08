@@ -1,0 +1,142 @@
+<nav  aria-label="breadcrumb">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li  class="breadcrumb-item">Sales & Distribution</li>
+        <li  class="breadcrumb-item">Operation</li>
+        <li  class="breadcrumb-item active">Depot Transit Status</li>
+
+        <li class="collapsed ml-auto">                
+                <div class="topSearch">
+                    <input class="form-control form-control-sm" placeholder="Search Here" id="txtTopSearch">
+                </div>
+    
+                
+                    <i class="fa fa-font large " aria-hidden="true"></i>
+             
+                <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+                <i class='fa fa-print' aria-hidden='true' onclick="printReportById('divDepotTransitStatus', 'Depot Transit Status')"></i>                                                          
+                <i class='fa fa-file-excel-o' aria-hidden='true' onclick="tableToExcelByID('divDepotTransitStatus', 'Depot Transit Status')"></i> 
+                                                            
+        </li>
+</ol>        
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<!-- DEPOPIN FORM -->
+<div style="width:99%;position:relative">
+
+    <div class="form-group mb-2 mr-2" style="width:260px;">
+        <select class='form-control'  [(ngModel)]="selectedLocationId" (change)="showFilterReport()">
+            <option *ngFor='let location of locations' [selected]='location.LocationID==selectedLocationId' [ngValue]="location.LocationID">{{location?.LocationName}}</option>
+        </select>    
+    </div>
+    
+</div>
+
+
+
+
+<div id="divDepotTransitStatus" class="content table-responsive table-full-width table-font-md">
+
+    <table class="table table-hover table-striped table-centered table-bordered searchable">
+
+        <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th class="width-80">Depot <span class="badge badge-secondary pull-right">{{filteredDepotTransits?.length}}</span></th>
+                    <th class="width-70" title="Delivery Assistant">Del. Asst.</th>
+                    <th class="width-300">Employee</th>                
+
+                    <th class="width-60">No. Allocation</th>
+                    <th class="width-60">No. Invoice</th>
+                    <th class="width-90 text-right">Transit Amount</th>
+
+                    <th class="width-60">No. Cash Invoice</th>
+                    <th class="width-90 text-right">Cash Invoice Value</th>
+                    <th class="width-100">Max Cash Invoice Date</th>
+
+                    <th class="width-60">No. Credit Invoice</th>
+                    <th class="width-90 text-right">Credit Invoice Value</th>
+                    <th class="width-100">Max Credit Invoice Date</th>
+
+                    <th class="width-100">Max Allowed Date</th>
+                    <th class="width-100">Max Return Date</th>
+                    
+                </tr>
+            </thead>
+        </div>
+        <div class="rptDiv vh-Max-2" style="max-height:68vh;overflow:auto">
+            <tbody>
+                <ng-container *ngFor="let depotTransit of filteredDepotTransits;let i=index">
+                    <tr>
+                        <td class="width-80" >{{depotTransit?.DepotID}}</td>
+                        <td class="width-70">{{depotTransit?.DeliveryAssistantID}}</td>
+                        <td class="width-300 link text-left" [class.subOpen]="depotTransit.IsOpen" (click)="showTerritoryReport(i)">
+                            {{depotTransit?.EmployeeName}}
+                            <small class="pill-right less-important">{{depotTransit?.Mobile}}</small>
+                        </td>
+                        
+                        <td class="width-60"> {{depotTransit?.NoOfAllocation}}</td>
+                        <td class="width-60"> {{depotTransit?.NoOfInvoice}}</td>
+                        <td class="width-90 text-right"> {{depotTransit?.TransitAmount | LeoxCurrency}}</td>
+
+                        <td class="width-60">{{depotTransit?.NoOfCashInvoice}}</td>
+                        <td class="width-90 text-right">{{depotTransit?.CashInvoiceValue | LeoxCurrency}}</td>
+                        <td class="width-100">{{depotTransit?.MaxCashInvoiceDate | date:'dd MMM yyyy'}}</td>
+
+                        <td class="width-60">{{depotTransit?.NoOfCreditInvoice}}</td>
+                        <td class="width-90 text-right">{{depotTransit?.CreditInvoiceValue | LeoxCurrency}}</td>
+                        <td class="width-100">{{depotTransit?.MaxCreditInvoiceDate | date:'dd MMM yyyy'}}</td>
+
+                        <td class="width-100">{{depotTransit?.MaxAlloDate | date:'dd MMM yyyy'}}</td>
+                        <td class="width-100">{{depotTransit?.MaxReturnDate | date:'dd MMM yyyy'}}</td>
+                        
+                    </tr>
+                    <tr *ngIf="depotTransit.IsOpen">
+                        <td colspan="14" class="subReportBG">
+                            
+                            <DepotTransitTerritoryStatus [DepotID]="depotTransit?.DepotID" [EmployeeName]="depotTransit?.EmployeeName" [DeliveryAssistantID]="depotTransit?.DeliveryAssistantID"></DepotTransitTerritoryStatus>
+                        </td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </div>
+        <div class="rptDiv">
+            <tfoot>
+                <tr>
+                    <td style="border: 0; padding: 0px!important" class="width-80"> </td>
+                    <td style="border: 0; padding: 0px!important" class="width-70"> </td>
+                    <td style="border: 0; padding: 0px!important" class="width-300"></td>                
+                    <td style="border: 0; padding: 0px!important" class="width-60"> </td>
+                    <td style="border: 0; padding: 0px!important" class="width-60"> </td>
+                    <td style="border: 0; padding: 0px!important" class="width-90"> </td>
+                    <td style="border: 0; padding: 0px!important" class="width-60"> </td>
+                    <td style="border: 0; padding: 0px!important" class="width-90"> </td>
+                    <td style="border: 0; padding: 0px!important" class="width-100" ></td>
+                    <td style="border: 0; padding: 0px!important" class="width-60">  </td>
+                    <td style="border: 0; padding: 0px!important" class="width-90">  </td>
+                    <td style="border: 0; padding: 0px!important" class="width-100"></td>
+                    <td style="border: 0; padding: 0px!important" class="width-100"></td>
+                    <td style="border: 0; padding: 0px!important" class="width-100"></td>
+                </tr>
+                <tr>
+                    <td colspan='3' style="text-align:right">Total = </td>
+                    <td>{{totalAllocation | LeoxCurrency}}</td>
+                    <td>{{totalInvoice | LeoxCurrency}}</td>
+                    <td class="text-right">{{totalAmount | LeoxCurrency}}</td>
+                    <td>{{totalCashInvoice | LeoxCurrency}}</td>
+                    <td class="text-right">{{totalCashInvoiceValue | LeoxCurrency}}</td>
+                    <td></td>
+                    <td>{{totalCreditInvoice | LeoxCurrency}}</td>
+                    <td class="text-right">{{totalCreditInvoiceValue | LeoxCurrency}}</td>
+                    <td colspan="3"></td>
+                    
+                </tr>
+            </tfoot>
+        </div>
+    
+    </table>
+    
+</div>
+    

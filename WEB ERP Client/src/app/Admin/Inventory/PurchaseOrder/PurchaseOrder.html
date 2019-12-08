@@ -1,0 +1,1151 @@
+<nav aria-label="breadcrumb" class="hidden-sm-down">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">Home</li>
+        <li class="breadcrumb-item">Inventory Management</li>
+        <li class="breadcrumb-item">Operation</li>
+        <li class="breadcrumb-item active">Purchase Order</li>
+        <li class="ml-auto">
+
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search"></i>
+            </div>
+
+            <i class="fa fa-arrows-alt" aria-hidden="true" onclick='setFullWidth()'></i>
+            
+            <i *ngIf="selectedTab == 1;" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divSuppliersForPO', 'Suppliers For New Purchase Order')"></i>
+            <i *ngIf="selectedTab == 1;" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divSuppliersForPO', 'Suppliers For New Purchase Order')"></i>
+           
+            <i *ngIf="selectedTab == 2" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divPurchasedOrders', 'Purchased Orders')"></i>
+            <i *ngIf="selectedTab == 2" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divPurchasedOrders', 'Purchased Orders')"></i>
+            
+            <i *ngIf="selectedTab == 3" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divClosePurchasedOrders', 'Close Purchased Orders')"></i>
+            <i *ngIf="selectedTab == 3" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divClosePurchasedOrders', 'Close Purchased Orders')"></i>
+            
+            <i *ngIf="selectedTab == 4" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divClosedPurchasedOrders', 'Closed Purchased Orders')"></i>
+            <i *ngIf="selectedTab == 4" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divClosedPurchasedOrders', 'Closed Purchased Orders')"></i>
+
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+<!-- Date Controls -->
+<div *ngIf="selectedTab == 2 || selectedTab == 4">
+    <DateRangeControl [ReportDateRangeType]="'sixMonths'" [DateRangeType]="'long'" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl>
+</div>
+
+        
+
+
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs mt-2" role="tablist">
+            
+    <li class="nav-item" (click)="getSuppliersForPO()">
+        <a class="nav-link active" href="#divSuppliersForPO" aria-controls="home" role="tab" data-toggle="tab" onclick="return false;">New Purchase Order 
+        <span *ngIf="SuppliersForPO?.length > 0" class="badge badge-secondary">{{SuppliersForPO?.length}}</span></a>
+    </li>
+
+    <li class="nav-item" (click)="getPurchaseOrderForVerification()">
+        <a class="nav-link" href="#divVerifyPurchasedOrders" aria-controls="profile" role="tab" data-toggle="tab" onclick="return false;">Waiting for verification
+        <span *ngIf="POForVerification?.length > 0"  class="badge badge-secondary">{{POForVerification?.length}}</span></a>
+    </li>
+    
+    <li class="nav-item" (click)="getPurchasedOrders()">
+        <a class="nav-link" href="#divPurchasedOrders" aria-controls="profile" role="tab" data-toggle="tab" onclick="return false;">PO Done
+        <span *ngIf="PurchasedOrderList?.length > 0"  class="badge badge-secondary">{{PurchasedOrderList?.length}}</span></a>
+    </li>
+    
+    <li class="nav-item" (click)="getPurchasedOrdersForClosing()">
+        <a class="nav-link" href="#divClosePurchasedOrders" aria-controls="profile" role="tab" data-toggle="tab" onclick="return false;">Waiting to close
+        <span *ngIf="PurchasedOrdersForClosing?.length > 0"  class="badge badge-secondary">{{PurchasedOrdersForClosing?.length}}</span></a>
+    </li>
+    
+    
+    <li class="nav-item" (click)="getClosedPurchasedOrders()">
+        <a class="nav-link" href="#divClosedPurchasedOrders" aria-controls="profile" role="tab" data-toggle="tab" onclick="return false;">Closed PO
+        <span *ngIf="ClosedPurchasedOrders?.length > 0"  class="badge badge-secondary">{{ClosedPurchasedOrders?.length}}</span></a>
+    </li>
+    
+
+</ul>
+<!--End of Nav tabs -->
+
+
+
+
+
+
+
+<!-- TAB PANES -->
+<div class="tab-content mt-2">
+
+
+
+
+<!-- NEW Purchase Order -->
+<div id="divSuppliersForPO" role="tabpanel" class="tab-pane active">
+
+<NoDataFound *ngIf="SuppliersForPO?.length == 0" [Message]="'No suppliers found for purchase order'"></NoDataFound>
+
+<div *ngIf="SuppliersForPO?.length > 0" class=" report">
+
+    <table class="table table-left table-font-md table-bordered table-centered" style="width:auto;">
+        <div class='rptDiv'>
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th class="width-550">Supplier</th>
+                    <th class="width-700"></th>
+                </tr>
+            </thead>
+        </div>
+        <div class='rptDiv vh-7' >
+            <tbody>
+                <ng-container *ngFor="let supplier of SuppliersForPO | sort: 'SupplierName'; let i=index">
+                    <tr class="v-middle">
+                        <td class="width-550 left"> <span style="font-size: 16px">{{supplier?.SupplierName}}</span>
+                            <span class="pull-right">{{supplier?.SupplierCode}}</span> </td>
+                        <td class='width-700'></td>
+                    </tr>
+
+                    <tr *ngIf="supplier?.IsOpen" class="back1">
+                        <td colspan="12" class="back2 subReportBG">
+                            <table class="table table-bordered table-center subReportBG" style="margin:30px 10px;">
+                                <thead>
+                                    <tr class="v-middle header-sm">
+                                        <th class="width-30">SN</th>
+                                        <th class="width-30"></th>
+
+                                        <th class="width-350">Material Name</th>
+                                        <th class="width-60">Price</th>
+
+                                        <th class="width-120 back1">Remaining Quantity</th>
+                                        <th class="width-90">CS Quantity</th>
+                                        <th class="width-90">PO Done</th>
+                                        <th class="width-90">Requisition Quantity</th>
+
+                                        <!-- <th class="width-90">Amount</th> -->
+                                        <th class="width-100">Delivery Date</th>
+                                        <th class="width-40">Left</th>
+                                        <th class="width-30">UOM</th>
+                                        <th class="width-70" title="Requisition Code">R. Code</th>
+                                        <th class="width-80" title="Material Code">M. Code</th>
+                                        <!-- <th class="width-100" title="Internal Approval Code">IA Code</th>
+                                        <th class="width-100" title="Internal Approval Date">IA Date</th> -->
+
+                                        
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <ng-container *ngFor="let material of supplier.SupplierMaterials; let j = index">
+                                        <tr class="v-middle">
+                                            <td class="width-30">{{j+1}}</td>
+                                            <td class='width-30'><i *ngIf="material?.IsSelected" class="fa fa-check text-success"
+                                                    aria-hidden="true"></i></td>
+
+                                            <td class="width-350 left" [class.text-success]="material?.IsSelected"
+                                                (click)="loadNewPurchaseOrder(supplier, material)"> <span class="link">{{material?.MaterialName}}</span>
+                                                <small class="pull-right text-success">{{getVersionNo(material?.VersionNo)}}</small></td>
+                                            <td class="width-60 text-right">{{material?.Price}}</td>
+                                            
+                                            <td class="width-120 text-right back1"><strong> {{material?.RemainingQuantity | number:'1.0-4'}}</strong></td>
+                                            <td class="width-90">{{material?.CSQuantity | number:'1.0-4'}}</td>
+                                            <td class="width-90">{{material?.POQuantity | number:'1.0-4'}}</td>
+                                            <td class="width-90">{{material?.RequisitionQuantity | number:'1.0-4'}}</td>
+
+                                            <!-- <td class="width-90 text-right">{{material?.TotalAmount | number: '2.2-2'}}</td> -->
+                                            <td class="width-100">{{material?.DeliveryDate | date:'dd MMM yyyy'}}</td>
+                                            <td class="width-40" [class.text-danger]="material?.DaysLeft < 30">{{material?.DaysLeft}}</td>
+                                            <td class="width-30">{{material?.UOM}}</td>
+                                            <td class="width-70 link" (click)="setReferenceModule('',material?.RequisitionCode)">{{material?.RequisitionCode}}</td>
+                                            <td class="width-80 link" (click)="setReferenceModule('MP',material?.MaterialCode)">{{material?.MaterialCode}}</td>
+                                            <!-- <td class="width-100">{{material?.InternalApprovalCode}}</td>
+                                            <td class="width-100">{{material?.InternalApprovalDate | date: 'dd MMM yyyy'}}</td> -->
+
+                                        </tr>
+                                    </ng-container>                                      
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </div>
+
+    </table>
+
+
+</div>
+
+</div>
+<!-- END of NEW Purchase Order -->
+
+
+
+
+<!-- Waiting for verification-->
+<div id="divVerifyPurchasedOrders" role="tabpanel" class="tab-pane">
+
+<NoDataFound *ngIf="POForVerification?.length == 0" [Message]="'No purchase orders waiting for verification'"></NoDataFound>
+
+<div *ngIf="POForVerification?.length > 0" class="content table-responsive table-full-width mt-2">
+
+    <table class="table table-sm table-left table-font-md table-bordered table-centered">
+        <div class="rptDiv">
+        <thead>
+            <tr class="v-middle header-sm">
+                <th class="width-30">SN</th>
+                <th class="width-100" (click)="sortData(POForVerification, 'POID')">PO Code</th>
+                <th class="width-250" (click)="sortData(POForVerification, 'SupplierName')">Supplier</th>                                                                                                                     
+                <th class="width-350" (click)="sortData(POForVerification, 'MaterialName')">Material</th>                                                                                                                     
+                <th class="width-120" (click)="sortData(POForVerification, 'POAmount')">Amount</th>  
+                <th class="width-100" (click)="sortData(POForVerification, 'RequisitionCode')">Requisition</th>
+                <th class="width-150" (click)="sortData(POForVerification, 'CreatedOn')">Created by</th>
+            </tr>           
+        </thead>
+        </div>
+        <div class='rptDiv vh-7'>
+        <tbody>
+            <ng-container *ngFor="let item of POForVerification; let j = index">
+                <tr class="v-middle" [class.text-success]="item?.IsReadyToClose">
+                    <td class="width-30">{{j+1}}</td>
+                    <td class="width-100 left hoverlink" (click)="setReferenceModule('',item?.POID)">
+                        <!-- {{item?.POID}} -->
+                        <DF [Type]="'global'" [TopContent]="item?.POID" [BottomContent]="item?.PODate | date:'dd MMM yy'"></DF>
+
+                        <img class="pull-right newItem" *ngIf="IsNewData(item?.PODate)" src="assets/img/new.png" />
+                    </td>
+                    <td class='width-250 left hoverlink' (click)="setReferenceModule('',item?.SupplierCode)">{{item?.SupplierName}}</td>                                              
+                    <td class='width-350 left hoverlink' (click)="setReferenceModule('',item?.MaterialCode)">                        
+                        <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                    </td>                                              
+                    <!-- <td class="width-80 hoverlink"  (click)="setReferenceModule('',item?.POID)">{{item?.PODate | date:'dd MMM yy'}}</td>                                                                                         -->
+                    <td class="width-120 text-right">
+                        <DF [Type]="'qty-l'" [Value]="item?.POAmount" [UOM]="item?.Currency"></DF>
+                    </td> 
+                    <td class="width-100 left hoverlink"  (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+                    <td class="width-150 left">
+                        <DF [Type]="'global'" [TopContent]="item?.CreatedBy | ShortName" [BottomContent]="item?.CreatedOn | date:'dd MMM yy'"></DF>
+                    </td> 
+                </tr>
+            </ng-container>
+        </tbody>
+        </div>
+    </table>
+
+</div>
+
+</div>
+<!-- END of Waiting for verification -->
+
+
+<!-- PO Done -->
+<div id="divPurchasedOrders" role="tabpanel" class="tab-pane">
+    
+    <NoDataFound *ngIf="PurchasedOrderList?.length == 0" [Message]="'No Purchased Orders Found'"></NoDataFound>        
+
+    
+    <div class="row mt-2">        
+        <div class="col-md-12 form-inline">    
+            <div class="form-group">   
+
+                <div *ngIf="PurchasedOrderList?.length > 0">                    
+                    <span>Supplier</span>
+                    <select style="width: 600px" id="sel1" class="form-control form-control-sm ml-2 mr-2" #selectElem (change)="getSupplierPOMaterials(selectElem.value)">
+                        <option value=""></option>
+                        <option *ngFor="let supplier of PurchasedOrderList; let i=index" [value]="supplier.SupplierCode">
+                            {{supplier?.SupplierName}}
+                        </option>
+                    </select>
+                </div>   
+
+                <div *ngIf="selectedSupplierPOMaterialList" class="bd-callout bd-callout-sm bd-callout-info ml-1">                    
+                    <span>PO Amount <strong>: {{selectedSupplierPOMaterialList[0].TotalPOAmount | LeoxCurrency}} </strong></span>
+                </div>     
+
+                <div *ngIf="selectedSupplierPOMaterialList" class="bd-callout bd-callout-sm bd-callout-info ml-1">                    
+                    <span>Total PO <strong>: {{selectedSupplierPOMaterialList[0].TotalPO}} </strong></span>
+                </div>                   
+                                    
+                                                
+            </div>            
+        </div>            
+    </div>
+
+
+    <div *ngIf="selectedSupplierPOMaterialList" class="content table-responsive table-full-width mt-2">
+    
+        <table class="table table-sm table-left table-font-md table-bordered table-centered" style="width:auto;">
+
+            <div class='rptDiv'>
+                <thead>
+                    <tr class="v-middle header-sm">
+                        <th class="width-30">SN</th>
+                        <th (click)="sortData(selectedSupplierPOMaterialList[0].SupplierPurchaseOrders,'POID')" class="width-120 link sortable">PO Code</th>
+                        <th class="width-600">Materials</th>
+
+                        <th (click)="sortData(selectedSupplierPOMaterialList[0].SupplierPurchaseOrders,'DeliveryDate')" class="width-100 link sortable">Delivery Date</th>
+                        <th (click)="sortData(selectedSupplierPOMaterialList[0].SupplierPurchaseOrders,'ModeofPayment')" class="width-60 link sortable">Payment</th>
+
+                        <th class="width-100">R.Code</th>
+                        <th class="width-60">Currency</th>
+                        <th (click)="sortData(selectedSupplierPOMaterialList[0].SupplierPurchaseOrders,'PODate')" class="width-100 link sortable">PO Date</th>
+                        <th (click)="sortData(selectedSupplierPOMaterialList[0].SupplierPurchaseOrders,'CreatedBy')" class="width-300 link sortable">Created By</th>
+                    </tr>
+                </thead>
+            </div>
+
+            <div class='rptDiv vh-6' style='overflow: auto;'>
+                <tbody>
+                    <ng-container *ngFor="let item of selectedSupplierPOMaterialList[0].SupplierPurchaseOrders; let j = index">
+                        <tr class="v-middle">
+                            <td  class="width-30">{{j+1}}</td>
+                            <td class="width-120 link left" (click)="setReferenceModule('',item?.POID)">{{item?.POID}}
+                                <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png" />
+                            </td>
+                            <td class='width-600 font-size-10 left'>
+                                <ng-container *ngFor="let material of item?.Materials">
+                                    <div class="item" (click)="setReferenceModule('MP',material?.MaterialCode)">
+                                        {{material?.MaterialName}}
+                                        <span class="text-success">{{getVersionNo(material?.VersionNo)}}</span>
+                                    </div>
+                                    <div class="item less-important">
+                                        <span>Q: {{material?.Qty}} </span>
+                                        <span>R: {{material?.Rate}}</span>
+                                        <span>, T = {{material?.Qty * material?.Rate | LeoxCurrency}}
+                                        </span>
+                                    </div>
+                                </ng-container>
+                            </td>
+
+                            <td class="width-100">{{item?.DeliveryDate | date: 'dd MMM yyyy'}}</td>
+                            <td class="width-60">{{item?.ModeofPayment}}</td>
+
+                            <td class="width-100 link" (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+
+                            <td class="width-60">{{item?.Currency}}</td>
+                            <td class="width-100">{{item?.PODate | date: 'dd MMM yyyy'}}</td>
+                            <td class="width-300 left">{{item?.CreatedBy | ShortName}} <small
+                                    class="pull-right">{{item?.CreatedOn | date: 'dd MMM yyyy'}}</small>
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+        </table>
+    
+    </div>
+
+    
+    
+</div>
+<!-- END of  PO Done -->
+    
+
+
+
+<!-- Waiting to close-->
+<div id="divClosePurchasedOrders" role="tabpanel" class="tab-pane">
+
+<NoDataFound *ngIf="PurchasedOrdersForClosing?.length == 0" [Message]="'No Purchased Orders to Close Found'"></NoDataFound>
+
+<div class="row mt-2">        
+    <div class="col-md-12 form-inline">    
+        <div class="form-group">   
+
+            <div *ngIf="PurchasedOrdersForClosing?.length > 0">                    
+                <span>Supplier</span>
+                <select style="width: 600px" id="sel1" class="form-control form-control-sm ml-2 mr-2" #selectElem (change)="loadSupplierPOList(selectElem.value)">
+                    <option value=""></option>
+                    <option *ngFor="let supplier of PurchasedOrdersForClosing; let i=index" [value]="supplier.SupplierCode">
+                        {{supplier?.SupplierCode}} &nbsp; {{supplier?.SupplierName}}
+                    </option>
+                </select>
+            </div>   
+
+            <div *ngIf="selectedSupplierPOMaterialList" class="bd-callout bd-callout-sm bd-callout-info ml-1">                    
+                <span>PO Amount <strong>: {{selectedSupplierPOMaterialList[0].TotalPOAmount | LeoxCurrency}} </strong></span>
+            </div>     
+
+            <div *ngIf="selectedSupplierPOMaterialList" class="bd-callout bd-callout-sm bd-callout-info ml-1">                    
+                <span>Total PO <strong>: {{selectedSupplierPOMaterialList[0].TotalPO}} </strong></span>
+            </div>                   
+                                
+                                            
+        </div>            
+    </div>            
+</div>
+
+
+<div *ngIf="SupplierPOList?.length > 0" class="content table-responsive table-full-width mt-2">
+
+    <table class="table table-sm table-left table-font-md table-bordered table-centered">
+        <div class="rptDiv">
+        <thead>
+            <tr class="v-middle header-sm">
+                <th rowspan="2" colspan="1" class="width-30">SN</th>
+                <th rowspan="2" colspan="1" class="width-100 sortable">PO Code</th>
+                <th rowspan="2" colspan="1" class="width-500">Materials</th>                                                                                                                     
+                <th rowspan="1" colspan="3" class="group">PO</th>  
+                <th rowspan="2" colspan="1" class="width-90 sortable">Req. ID</th>
+            </tr>
+            <tr class="v-middle header-sm">   
+                <th class="width-100">Quantity</th>
+                <th class="width-80">Date</th>                                     
+                <th class="width-100 group">Amount</th>
+            </tr>
+        </thead>
+        </div>
+        <div class='rptDiv vh-4' style='overflow: auto;'>
+        <tbody>
+            <ng-container *ngFor="let item of SupplierPOList; let j = index">
+                <tr class="v-middle" [class.text-success]="item?.IsReadyToClose">
+                    <td class="width-30">{{j+1}}</td>
+                    <!-- <td class="width-100 left link" (click)="setReferenceModule('GRN',item.POID)">{{item?.POID}} -->
+                    <td class="width-100 left link" (click)="loadPurchasedOrdersForClosingDetails(item)">{{item?.POID}}
+                        <img class="pull-right newItem" *ngIf="IsNewData(item?.PODate)" src="assets/img/new.png" />
+                    </td>
+                    <td class='width-500 left link' >
+                        <div class="item" (click)="setReferenceModule('MP',item?.MaterialCode)">
+                            {{item?.MaterialName}}
+                            <span class="text-success">{{getVersionNo(item?.VersionNo)}}</span>
+                        </div>
+                    </td>                                              
+                    <td class="width-100 font-weight-bold text-right">{{item?.POQuantity | number:'1.0-2'}}</td> 
+                    <td class="width-80 link"  (click)="setReferenceModule('',item?.POID)">{{item?.PODate | date:'dd MMM yy'}}</td>                                                                                        
+                    <td class="width-100 text-right group">{{item?.POAmount | number:'1.0-2'}}</td> 
+                    <td class="width-90 link"  (click)="setReferenceModule('',item?.RequisitionID)">{{item?.RequisitionID}}</td>
+                </tr>
+            </ng-container>
+        </tbody>
+        </div>
+    </table>
+
+</div>
+
+</div>
+<!-- END of Waiting to close -->
+    
+
+
+<!-- Closed PO -->
+<div id="divClosedPurchasedOrders" role="tabpanel" class="tab-pane">
+
+<NoDataFound *ngIf="ClosedPurchasedOrders?.length == 0" [Message]="'No Closed Purchased Orders Found'"></NoDataFound>
+
+<div *ngIf="ClosedPurchasedOrders?.length > 0" class="content table-responsive table-full-width mt-2">
+
+<table class="table table-sm table-left table-font-md table-bordered table-centered">
+    <div class="rptDiv">
+    <thead>
+        <tr class="v-middle header-sm">
+            <th class='width-40'>SN</th>
+            <th class='width-100'>PO</th>
+            <th class='width-100 back1'>Amount</th>
+            <th class='width-500'>Material</th>
+            
+            <th class='width-100'>Requisition</th>  
+            <th class='width-100'>Bill</th>
+        </tr>
+    </thead>
+    </div>
+    <div class='rptDiv vh-5'>
+    <tbody>
+        <ng-container *ngFor="let item of ClosedPurchasedOrders; let i = index">
+            <tr class="v-middle">
+                <td class='width-40'>{{i+1}}</td>
+
+                <td class='width-100 left' (click)="setReferenceModule('', item?.POID)">
+                    <DF [Type]="'global'" [TopContent]="item?.POID" [BottomContent]="item?.PODate | date: 'dd MMM yy'"></DF>
+                </td>
+
+                <td class='width-100 text-right back1'>{{item?.POAmount | LeoxCurrency | RemoveZero}}</td>
+
+                <td class='width-500 left' (click)="setReferenceModule('', item?.MaterialCode)">
+                    <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                </td>               
+                
+                <td class='width-100 left hoverlink' (click)="setReferenceModule('', item?.RequisitionID)">{{item?.RequisitionID}}</td>
+                <td class='width-100 left hoverlink' (click)="setReferenceModule('', item?.BillID)">{{item?.BillID}}</td>
+            </tr>
+        </ng-container>
+    </tbody>
+    </div>
+</table>
+
+</div>
+
+</div>
+<!-- END of Closed PO -->
+
+
+</div>
+<!-- END of TAB PANES -->
+
+
+
+<!-- New Purchase order - Right Panel -->
+
+<div *ngIf="PO_Supplier!=null" class="rightPanel fullScreenTable" style="width: 85%; max-width: 1100px; overflow: auto;">
+
+    <div class="rightPanel-head" style="text-align: center">
+
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="clearNewPO()" title="Close this panel"></i>
+        Create Purchase Order for <strong class="upperText-md">{{PO_Supplier.SupplierName}}</strong>
+        <i class='fa fa-print pull-right' style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true" onclick="printReportById('rptNewPO', 'New Purchase Order')"></i>        
+        
+    </div>
+
+    <div class="rightPanel-content" style="max-height: 85vh; overflow: auto; padding: 20px;">
+
+        <div class="showInPrint text-center" style="font-size: 18px">Purchase Order for <strong class="upperText-md">{{PO_Supplier.SupplierName}}</strong></div>
+
+
+        <!-- Material Quantity Edit -->
+        <table class="table table-sm table-left" style="width:900px; margin:10px 0px 0px 10px">
+            <tbody>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Code</td>
+                    <td class="left pl-4">{{selectedMaterialforPO?.MaterialCode}}</td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Name</td>
+                    <td class="left pl-4 font-weight-bold">{{selectedMaterialforPO?.MaterialName}}</td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Version</td>
+                    <td class="left pl-4">{{selectedMaterialforPO?.VersionNo}}</td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Rate</td>
+                    <td class="left pl-4">{{selectedMaterialforPO?.Price}}</td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Quantity</td>
+                    <td class="left pl-4">
+                        <input type="text" class="form-control form-control-sm pull-left mr-2" style="width:150px;font-weight: bold;font-size:17px;"
+                            placeholder="" [(ngModel)]="selectedMaterialforPO.RemainingQuantity" (keyup)="stringToDouble('RemainingQuantity')">                        
+                        <span class="pull-left">{{selectedMaterialforPO?.UOM}}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Delivery Date</td>
+                    <td class="left pl-4">
+                        {{selectedMaterialforPO?.DeliveryDate | date: 'dd MMM yyyy'}}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">Amount</td>
+                    <td class="left pl-4">{{selectedMaterialforPO?.Price * selectedMaterialforPO.Quantity | LeoxCurrency}}</td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;"></td>
+                    <td class="left pl-4">
+
+                        <button type="submit" class="btn btn-sm btn-secondary mt-2" (click)="addToPO()"> Add To Purchase Order</button>
+
+                    </td>
+                </tr>
+
+            </tbody>
+
+
+        </table>
+
+
+
+        <!-- Purchase Order Report -->
+
+        <table *ngIf="NewPurchaseOrder?.length > 0" class="table table-left table-font-md table-bordered table-centered" style="width:900px; margin: 30px 0px 0px 10px">
+            <thead>
+                <tr class="v-middle header-md">
+                    <th colspan="8" class="upperText-md">New PO Items</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th class='width-30'></th>
+                    <th class='width-300'>Material</th>
+                    <th class='width-100'>Requisition</th>
+                    <th class='width-100'>CS</th>
+                    <th class='width-80'>Rate</th>
+                    <th class='width-120'>Quantity</th>
+                    <th class='width-120'>Amount</th>
+                    <th class='width-100'>Delivery Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let item of NewPurchaseOrder; let i=index">
+                    <tr class="v-middle">
+                        <td class="width-30"><i class="fa fa-ban text-danger" style="font-size: 14px" (click)="deletePO(i)"></i></td>
+                        <td class="width-300 left hoverlink" (click)="setReferenceModule('', item?.MaterialCode)">                            
+                            <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                        </td>
+                        <td class="width-100 left hoverlink" (click)="setReferenceModule('', item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+                        <td class="width-100 left hoverlink" (click)="setReferenceModule('', item?.CSCode)">{{item?.CSCode}}</td>
+                        <td class="width-80 text-right">{{item?.Price}}</td>
+                        <td class="width-120 text-right">
+                            <DF [Type]="'qty-l'" [Value]="item?.RemainingQuantity" [UOM]="item?.UOM"></DF>
+                        </td>
+                        <td class="width-120 text-right">{{item?.Amount | LeoxCurrency}}</td>
+                        <td class="width-100">{{item?.DeliveryDate | date: 'dd MMM yyyy'}}</td>
+                    </tr>
+                </ng-container>
+                <tr class="v-middle">
+                    <td colspan="5"></td>
+                    <td class="width-120 text-right">Total <small>(without VAT)</small> </td>
+                    <td class="width-120 text-right">{{NewPurchaseOrder?.TotalAmount | LeoxCurrency}}</td>
+                    <td class="width-100"></td>
+                </tr>
+                <tr class="v-middle">
+                    <td colspan="4" class="text-right" style="font-size: 12px">VAT % </td>
+                    <td class="width-80 text-center"><input type="text" class="form-control form-control-sm" style="width: 70px"
+                            [(ngModel)]="PO_VAT" (keyup)="calculatePO_TotalAmount()" /> </td>
+                    <td class="width-120 text-right">(+) VAT Amount</td>
+                    <td class="width-120 text-right">
+                        <span *ngIf="PO_Supplier.SupplierCode != 'S-0406'">{{NewPurchaseOrder?.VatAmount | LeoxCurrency}}</span>
+                        <input *ngIf="PO_Supplier.SupplierCode == 'S-0406'" type="text" class="form-control form-control-sm text-right" style="width: 70px; float: right" [(ngModel)]="NewPurchaseOrder.VatAmount" (keyup)="calculateNewPurchaseOrderGrandTotal()" /> 
+                    </td>
+                    <td class="width-100"></td>
+                </tr>
+                <tr class="v-middle">
+                    <td colspan="4" class="text-right" style="font-size: 12px">Discount</td>
+                    <td class="width-80 text-center"><input type="text" class="form-control form-control-sm" style="width: 70px"
+                            [(ngModel)]="PO_Discount" (keyup)="calculatePO_TotalAmount()" /> </td>
+                    <td class="width-120 text-right">(-) Discount</td>
+                    <td class="width-120 text-right">{{NewPurchaseOrder?.DiscountAmount | LeoxCurrency}}</td>
+                    <td class="width-100"></td>
+                </tr>
+                <tr class="v-middle">
+                    <td colspan="5"></td>
+                    <td class="width-120 text-right">Grand Total</td>
+                    <td class="width-120 text-right">{{NewPurchaseOrder?.GrandTotal | LeoxCurrency}}</td>
+                    <td class="width-100"></td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        <!-- Terms and Conditions -->
+        <table *ngIf="NewPurchaseOrder?.length>0" class="table table-sm" style="width:950px; margin:50px 0px 0px 10px;">
+            <tr>
+                <td style="width:15%; max-width:200px;">Subject</td>
+                <td class="pl-4">
+                    <input class="form-control form-control-sm" [(ngModel)]="PO_Subject" />
+                </td>
+            </tr>
+            <tr>
+                <td>Delivery Date</td>
+                <td class="pl-4">
+                    <input id="datepicker" type="text" class="form-control form-control-sm" style="width:150px;"
+                        placeholder="" [(ngModel)]="PO_DeliveryDate">
+                </td>
+            </tr>
+            <tr>
+                <td>Mode Of Payment</td>
+                <td class="pl-4 left">
+                    <div class="btn-group btn-selection">
+                        <button class="btn btn-sm" [class.active]="PO_ModeOfPayment == 'Cash'" (click)="PO_ModeOfPayment = 'Cash'">Cash</button>
+                        <button class="btn btn-sm" [class.active]="PO_ModeOfPayment == 'Credit'" (click)="PO_ModeOfPayment = 'Credit'">Credit</button>
+                        <button class="btn btn-sm" [class.active]="PO_ModeOfPayment == 'Cheque'" (click)="PO_ModeOfPayment = 'Cheque'">Cheque</button>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td style="width:15%;max-width:200px;">Country Of Origin</td>
+                <td class="pl-4">
+                    <input class="form-control form-control-sm" [(ngModel)]="PO_CountryOfOrigin" />
+                </td>
+            </tr>
+            <tr>
+                <td>Terms & Conditions</td>
+                <td class="pl-4">
+                    <textarea class="form-control form-control-sm" rows="10" [(ngModel)]="PO_TermsConditions"></textarea>
+                </td>
+            </tr>
+            <tr>
+                <td>Remarks</td>
+                <td class="pl-4">
+                    <textarea class="form-control form-control-sm" rows="3" [(ngModel)]="PO_Remarks"></textarea>
+                </td>
+            </tr>
+        </table>
+
+
+
+
+        <!-- PRINT -->
+
+        <div class="showInPrint" id="rptNewPO">
+
+            <div style="margin:30px auto; width: 99%;">
+
+                <table *ngIf="NewPurchaseOrder?.length > 0" class="searchable table table-left table-font-md table-bordered table-centered"
+                    style="width:auto">
+                    <thead>
+                        <tr class="v-middle header-md">
+                            <th colspan="6" class="upperText-md">New PO Items</th>
+                        </tr>
+                        <tr class="v-middle header-sm">
+                            <th class='width-30'>SN</th>
+                            <th class='width-400'>Material</th>
+                            <th class='width-80'>Rate</th>
+                            <th class='width-80'>Quantity</th>
+                            <th class='width-100'>Total Amount</th>
+                            <th class='width-100'>Delivery Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let item of NewPurchaseOrder; let i=index">
+                            <tr class="v-middle">
+                                <td class="width-30">{{i+1}}</td>
+                                <td class="width-400 left">{{item?.MaterialName}} <span *ngIf="item?.VersionNo"
+                                        class="text-success pull-right">Version : {{item?.VersionNo}}</span></td>
+                                <td class="width-80 text-right">{{item?.Price}}</td>
+                                <td class="width-80 text-right">{{item?.Quantity}}</td>
+                                <td class="width-80 text-right">{{item?.Price * item?.Quantity | LeoxCurrency}}</td>
+                                <td class="width-100">{{item?.DeliveryDate | date: 'dd MMM yyyy'}}</td>
+                            </tr>
+                        </ng-container>
+                        <tr class="v-middle">
+                            <td colspan="3"></td>
+                            <td class="width-120 text-right">Total <small>(without VAT)</small> </td>
+                            <td class="width-120 text-right">{{NewPurchaseOrder?.TotalAmount | LeoxCurrency}}</td>
+                            <td class="width-100"></td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td colspan="3"></td>
+                            <td class="width-120 text-right">(+) VAT: {{PO_VAT}}% </td>
+                            <td class="width-120 text-right">{{NewPurchaseOrder?.VatAmount | LeoxCurrency}}</td>
+                            <td class="width-100"></td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td colspan="3"></td>
+                            <td class="width-120 text-right">(-) Discount: {{PO_Discount}} </td>
+                            <td class="width-120 text-right">{{NewPurchaseOrder?.DiscountAmount | LeoxCurrency}}</td>
+                            <td class="width-100"></td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td colspan="3"></td>
+                            <td class="width-120 text-right">Grand Total</td>
+                            <td class="width-120 text-right">{{NewPurchaseOrder?.GrandTotal | LeoxCurrency}}</td>
+                            <td class="width-100"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div style="margin:30px auto; width: 99%;">
+                <table class="table table-sm">
+                    <tr>
+                        <td class="width-150">Subject</td>
+                        <td class="width-600 pl-4">{{PO_Subject}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150">Delivery Date</td>
+                        <td class="width-600 pl-4">{{PO_DeliveryDate}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150">Mode Of Payment</td>
+                        <td class="width-600 pl-4"> {{PO_ModeOfPayment}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150">Country Of Origin</td>
+                        <td class="width-600 pl-4"> {{PO_CountryOfOrigin}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150">Terms & Conditions</td>
+                        <td class="width-600 pl-4">{{PO_TermsConditions}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150">Terms & Conditions</td>
+                        <td class="width-600 pl-4">{{PO_Remarks}}</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+
+
+        <!-- END of PRINT -->
+
+    </div>
+
+
+    <div class="rightPanel-footer">
+        <div *ngIf="userPermission?.HasInsert"class="pull-left">
+            <button *ngIf="!isCreatingNewPO" class="btn btn-sm btn-success ml-4" (click)="createNewPurchaseOrder()">Create Purchase Order</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- END of New Purchase order - Right Panel -->
+
+
+
+
+
+<!-- Purchased Orders - Right Panel -->
+
+
+<div *ngIf="selectedPurchasedOrderItem != null" class="rightPanel fullScreenTable" style="width: 85%; max-width: 1300px; overflow: auto;">
+
+    <div class="rightPanel-head" style="text-align: center">
+
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="selectedPurchasedOrderItem = null" title="Close this panel"></i>
+        
+        <span class="upperText-md">Purchase Order : {{selectedPurchasedOrderItem?.POID}}</span>
+
+        <button class="btn btn-sm btn-secondary pull-right" onclick="printReportById('divPrintPO', 'Purchase Order')">
+            Print <i class='fa fa-print pull-right' style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true"></i>
+        </button>
+
+    </div>
+
+    <div id="divPrintPO"  class="rightPanel-content" style="max-height: 85vh; overflow: auto; padding: 20px;">
+
+            <div class="text-center">
+                <div class="subOpen mt-3">
+                    <h1 style="font-size: 11pt; font-weight: bold;">Labaid Pharmaceuticals Limited</h1>
+                    <h1 style="font-size: 10pt">{{companyConstants.Company_Address}}</h1>
+                    <h1 style="font-size: 10pt">Purchase Order ID: {{selectedPurchasedOrderItem?.POID}}</h1>
+                </div>
+            </div>
+
+    <div style="width:1100px; max-width:900px;">
+
+
+ 
+        <table class="table table-sm printTable" style="width:1100px; margin:150px 0px 50px;">
+            <tr>
+                <td class="width-500">
+                    <table class="printTable no-border" style="margin-top:0px;">
+                            <tr>
+                                <td colspan="3">To</td>
+                            </tr>
+                            <tr>
+                                <td class="width-150">Company Name</td>
+                                <td class="col-space-sm">:</td>
+                                <td class="width-200"> <strong> {{POSupplierDetails?.SupplierName}}</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="width-150">Address</td>
+                                <td class="col-space-sm">:</td>
+                                <td>{{POSupplierDetails?.Address}}</td>
+                            </tr>
+                            <tr>
+                                <td class="width-150">Contact Person</td>
+                                <td class="col-space-sm">:</td>
+                                <td>{{POSupplierDetails?.ContactPerson}}</td>
+                            </tr>
+                            <tr>
+                                <td class="width-150">Phone</td>
+                                <td class="col-space-sm">:</td>
+                                <td>{{POSupplierDetails?.Phone}}</td>
+                            </tr>
+                            <tr>
+                                <td class="width-150">Email</td>
+                                <td class="col-space-sm">:</td>
+                                <td>{{POSupplierDetails?.Email}}</td>
+                            </tr>
+                            <tr>
+                                <td class="width-150">Manufacturer</td>
+                                <td class="col-space-sm">:</td>
+                                <td></td>
+                            </tr> 
+                        </table> 
+                </td>
+                <td  class="width-500">
+                    <table  class="printTable no-border"  style="margin-top:0px;">
+                        <tr>
+                            <td>Purchase Order No</td>
+                            <td class="col-space-sm">:</td>
+                            <td><strong> {{selectedPurchasedOrderItem?.POID}}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Purchase Order Date</td>
+                            <td class="col-space-sm">:</td>
+                            <td>{{selectedPurchasedOrderItem?.PODate | date:'dd-MMM-yyyy'}}</td>
+                        </tr>
+                        <tr>
+                            <td>Required For</td>
+                            <td class="col-space-sm">:</td>
+                            <td>{{selectedPurchasedOrderItem?.RequiredFor}}</td>
+                        </tr>
+                        <tr>
+                            <td>Currency</td>
+                            <td class="col-space-sm">:</td>
+                            <td>{{selectedPurchasedOrderItem?.Currency}}</td>
+                        </tr>
+                        <tr>
+                            <td>Approved Comment</td>
+                            <td class="col-space-sm">:</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>BIN No.</td>
+                            <td class="col-space-sm">:</td>
+                            <td> <strong>{{companyConstants.BIN_NO}}</strong></td>
+                        </tr> 
+                    </table> 
+                </td>
+            </tr>
+        </table>
+
+
+        <div style="width:1100px;" class="back1" >
+            Subject: {{selectedPurchasedOrderItem?.Subject}}
+        </div>
+        
+        <table class="table table-sm printTable" style="width:1100px">
+            <thead>
+                <tr style="vertical-align: middle; text-align: center">
+                    <td >SL</td>
+                    <td style='width:100px;'>CS Code </td>
+                    <td >Name of The Items</td>
+                    <td >Version</td>
+                    <td >Origin</td>
+                    <td >UOM</td>
+                    <td >Quantity</td>
+                    <td >Rate</td>
+                    <td >VAT</td>
+                    <td >Disc</td>
+                    <td class="width-100">Amount</td>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let item of PurchasedOrderDetails; let i = index">
+                    <tr>
+                        <td >{{i+1}}</td>
+                        <td  style='width:100px;'>{{item?.CSCode}}</td>
+                        <td > <strong> {{item?.MaterialName}}</strong> <br> <span  style="font-size: 11px">{{item?.ShortSpec}}</span></td>
+                        <td >{{item?.VersionNo}}</td>
+                        <td >{{item?.CountryofOrigin}}</td>
+                        <td >{{item?.UOM}}</td>
+                        <td class="text-right">{{item?.Qty | number:'1.0-4'}}</td>
+                        <td class="text-right">{{item?.Rate}}</td>
+                        <td class="text-right">{{item?.Vat}}</td>
+                        <td class="text-right">{{item?.Discount}}</td>
+                        <td class="width-100 text-right">{{item?.TotalValue | LeoxCurrency}}</td>
+                    </tr>
+                </ng-container>
+                    <tr>
+                        <td colspan="10" class="right">Total</td>
+                        <td class="text-right">{{PurchasedOrderDetails?.TotalAmount | LeoxCurrency}}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="10"  class="right">(+) VAT</td>
+                        <td class="text-right">{{PurchasedOrderDetails?.TotalVAT | LeoxCurrency}}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="10"  class="right">(-) Discount</td>
+                        <td class="text-right">{{PurchasedOrderDetails?.TotalDiscount | LeoxCurrency}}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="10" class="right" >Grand Total </td>
+                        <td class="text-right">{{selectedPurchasedOrderItem?.POAmount | LeoxCurrency}}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="11" style="text-transform: capitalize"><strong>In Words : </strong> {{PurchasedOrderDetails?.InWords}}</td>
+                    </tr>
+            </tbody>
+        </table>
+
+
+        <table class="table table-sm printTable" style="width:1100px;">
+            <tr>
+                <td class="width-150"> <strong> Delivery Date</strong></td>
+                <td class="width-800"><strong> {{selectedPurchasedOrderItem?.DeliveryDate | date: 'EEE dd-MMM-yyyy'}}</strong></td>
+            </tr>
+            <tr>
+                <td>Mode of Payment</td>
+                <td class="width-800">{{selectedPurchasedOrderItem?.ModeofPayment}}</td>
+            </tr>
+            <tr>
+                <td>Terms & Conditions</td>
+                <td class="width-800">{{selectedPurchasedOrderItem?.TermsConditions}}</td>
+            </tr>
+        </table>
+ 
+        <table class="printTable no-border" style="width:1100px; margin-top:80px;" >
+            <tr>
+            <td>
+                <u><strong>Prepared by</strong></u>
+                <br>{{selectedPurchasedOrderItem?.CreatedBy}}
+                <br>{{selectedPurchasedOrderItem?.CreatedOn | date:'dd-MMM-yyyy'}}
+            </td>
+            <td >
+                <div style="margin-left:500px;">
+                --------------------------------
+                <br><strong>Approved by</strong>
+                </div>
+            </td>
+        </tr>
+        </table>
+    
+        <div class="watermark">{{PrintDate | date:'dd-MMM-yyyy'}}</div>
+
+    </div>
+    
+    </div>
+
+
+</div>
+
+
+
+
+
+
+<!-- Waiting to Close Purchase Orders - Right Panel -->
+
+<div *ngIf="selectedPurchasedOrdersForClosing != null" class="rightPanel fullScreenTable" style="width: 85%; max-width: 1300px; overflow: auto;">
+
+<div class="rightPanel-head" style="text-align: center">
+
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="selectedPurchasedOrdersForClosing = null" title="Close this panel"></i>
+    
+    <span class="upperText-md">Waiting to Close PO : {{selectedPurchasedOrdersForClosing?.POID}}</span>
+    
+    <button class="btn btn-sm btn-secondary pull-right" onclick="printReportById('divPrintPOClose', 'Close Purchase Order')">
+        Print <i class='fa fa-print pull-right' style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true"></i>
+    </button>
+
+</div>
+
+
+<div id="divPrintPOClose" class="rightPanel-content" style="max-height: 85vh; overflow: auto; padding: 20px;">
+
+    <!-- <div class="text-center">
+        <div class="subOpen mt-3">
+            <h1 style="font-size: 11pt; font-weight: bold;">Labaid Pharmaceuticals Limited</h1>
+            <h1 style="font-size: 10pt">House#13/A, Road#35, Gulshan-2, Dhaka-1212</h1>
+            <h1 style="font-size: 10pt">Purchase Order ID: {{selectedPurchasedOrdersForClosing?.POID}}</h1>
+        </div>
+    </div>   -->
+
+    <div style="width: 900px; text-align: center">
+        <!-- <PrintHeader [Token]="'PrintHeader'" [AdditionalMessage]="'Purchase Order ID : ' + selectedPurchasedOrdersForClosing?.POID" [Title]="'Close Purchase Order'"></PrintHeader> -->
+        <strong>PO Material Status</strong>
+    </div>
+
+
+    <!-- // Forcefully Close PO  -->
+    <div class="nonPrintContent" *ngIf="isForcefullyClosePO" style="width: 900px; margin: 20px auto; border: 2px dashed rgba(0, 0, 0, .2);">    
+
+        <div style="margin: 20px">
+
+            <form class="form-horizontal">
+                <div class="form-group">
+                    <label class="control-label">Reason to close</label>
+                    <textarea class="form-control" rows="3" [(ngModel)]="forcefullyCloseEntry.Remarks" [ngModelOptions]="{standalone: true}"></textarea>
+                </div>
+            </form>
+
+            <div>
+                <button class="btn btn-sm btn-success" (click)="forceClosePurchaseOrder()" style="color: #eee">Send</button>
+                <button class="btn btn-sm btn-danger ml-2" (click)="isForcefullyClosePO = false; forcefullyCloseEntry.Code = ''; forcefullyCloseEntry.Remarks = ''">Cancel</button>
+            </div>
+
+        </div>
+
+    </div>
+    <!-- //  -->
+
+    <div style="width:auto">
+
+        <NoDataFound class="text-center" *ngIf="selectedPurchasedOrdersForClosing?.GRNDetails?.length == 0" [Message]="'No GRN Details Found'"></NoDataFound>
+
+
+
+        <table *ngIf="selectedPurchasedOrdersForClosing?.GRNDetails?.length > 0" class="table table-sm table-bordered table-centered table-font-md" style="width:900px; margin:20px 0px 50px;">
+            <thead>
+               
+                <tr class="v-middle header-md">
+                    <th rowspan="2" colspan="1" class="group">Material</th>
+                    <th rowspan="1" colspan="3" class="group">GRN</th>
+                    <th rowspan="1" colspan="3" class="group">QC</th>
+                    <th rowspan="2" colspan="1" class="">Rejected Qty.</th>
+                </tr>
+                <tr class="v-middle header-sm">                    
+                    <th class="width-100">ID</th>
+                    <!-- <th class="width-80">Date</th> -->
+                    <!-- <th class="width-80">Challan Date</th> -->
+                    <th class="width-100">Challan</th>
+                    <th class="width-80 group">Quantity</th>
+                    
+                    <th class="width-80">Handover</th>
+                    <th class="width-80">Test</th>
+                    <!-- <th class="width-80">Passed</th> -->
+                    <th class="width-100 group">Passed Qty.</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let item of selectedPurchasedOrdersForClosing?.GRNDetails">
+                    <tr [class.text-danger]="(item?.GRNQuantity - item?.QCPassedQty) > 0">
+                        <td class="width-300 group left">{{item?.MaterialName}}</td>
+                        <td class="width-100 left">
+                            <!-- {{item?.GRNID}} -->
+                            <DF [Type]="'global'" [TopContent]="item?.GRNID" [BottomContent]="item?.GRNDate | date: 'dd, MMM yy'"></DF>
+                        </td>
+                        <!-- <td class="width-80">{{item?.GRNDate | date: 'dd, MMM yy'}}</td>
+                        <td class="width-80">{{item?.ChallanDate | date: 'dd, MMM yy'}}</td> -->
+                        <td class="width-100 left">
+                            <!-- {{item?.ChallanNo}} -->
+                            <DF [Type]="'global'" [TopContent]="item?.ChallanNo" [BottomContent]="item?.ChallanDate | date: 'dd, MMM yy'"></DF>
+                        </td>
+                        <td class="width-80 group text-right">{{item?.GRNQuantity | number:'1.0-4' | RemoveZero}}</td>
+
+                        <td class="width-80">{{item?.QCHandOverDate | date: 'dd, MMM yy'}}</td>
+                        <td class="width-80">{{item?.QCTestDate | date: 'dd, MMM yy'}}</td>
+                        <!-- <td class="width-80">{{item?.QCPassedDate | date: 'dd, MMM yy'}}</td> -->
+                        <td class="width-100 group">
+                            <!-- {{item?.QCPassedQty | number:'1.0-2' | RemoveZero}} -->
+                            <DF [Type]="'global'" [TopContent]="item?.QCPassedQty | number:'1.0-2' | RemoveZero" [BottomContent]="item?.QCPassedDate | date: 'dd, MMM yy'"></DF>
+                        </td>
+
+                        <td class="width-80">
+                            <!-- {{item?.GRNQuantity - item?.QCPassedQty | number:'1.0-2'}} -->
+                        </td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+
+        <table class="table table-sm" style="width:350px; margin-top:30px;">
+            <tbody>
+                <tr>
+                    <td style="max-width:120px;" class="back1">PO Quantity</td>
+                    <td class="pr-4 text-right" style="width:50%; font-weight: bold; font-size:15px;">{{selectedPurchasedOrdersForClosing?.POQuantity | number:'1.0-2'}}</td>
+                </tr>                
+                <tr>
+                    <td style="max-width:120px;" class="back1">GRN Quantity</td>
+                    <td class="pr-4 text-right" style="width:50%; font-weight: bold; font-size:15px;">{{selectedPurchasedOrdersForClosing?.TotalGRNQuantity | number:'1.0-2'}}</td>
+                </tr>
+                <tr>
+                    <td style="max-width:120px;" class="back1">QC Quantity</td>
+                    <td class="pr-4 text-right" style="width:50%; font-weight: bold; font-size:15px;">{{selectedPurchasedOrdersForClosing?.TotalQCQuantity | number:'1.0-2'}}</td>
+                </tr>                               
+            </tbody>
+        </table>
+
+    </div>
+    
+</div>
+
+<div class="rightPanel-footer">
+    
+    <div *ngIf="userPermission?.HasInsert" class="ml-4 pull-left">
+        <button class="btn btn-sm btn-success" (click)="closePurchaseOrder()">Close PO</button>
+        <button class="btn btn-sm btn-secondary ml-2" (click)="forcefullyClosePOPanel()">Force Close</button>
+    </div>
+    
+</div>
+
+</div>
+
+
+
+

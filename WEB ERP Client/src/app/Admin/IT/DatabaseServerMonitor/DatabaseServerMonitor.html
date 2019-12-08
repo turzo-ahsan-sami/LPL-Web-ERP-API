@@ -1,0 +1,442 @@
+<nav *ngIf="!isSyncing"  aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Home</li>
+    <li  class="breadcrumb-item">IT</li>
+    <li  class="breadcrumb-item active">Database Server Monitor</li>
+    <li class="ml-auto">
+
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search"></i>
+            </div>
+
+        <i class="fa fa-font large" aria-hidden="true"></i>
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+    </li>
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+<div *ngIf="isSyncing" style="margin:-100px;height: 120vh;width:115%;background-color: #0C0C0C;text-align: center;position:relative">
+     <span style="position:absolute;left: 140px; color:white;top:120px;">   Operation running for [ {{procedureName}} ] Please wait ...</span>
+    <img  src="https://www.lplmis.com/lplmis/staticcontent/images/loaderBlack2.gif" alt="" style="margin-top:200px;">
+</div>
+
+
+
+<div *ngIf="!isSyncing" class="row">
+<div class="col-md-5 col-lg-3 col-sm-4">
+
+
+        
+    <div *ngIf = "isSyncing==false" style="width:300px;margin:5px 0px 10px;">
+        <ul class="list-group list-sm">
+            <li class="list-group-item">
+                1. Sync Base Tables
+                <button class="btn btn-info btn-sm pull-right" (click)="syncData('syncBaseTables')">Sync</button>
+            </li>
+            <li class="list-group-item">
+                2. Sync Invoice Product
+                <button class="btn btn-info btn-sm pull-right" (click)="syncData('syncInvoiceProduct')">Sync</button>
+            </li>
+            <li class="list-group-item">
+                3. Sync Invoice Value
+                <button class="btn btn-info btn-sm pull-right" (click)="syncData('syncInvoiceValue')">Sync</button>
+            </li>
+            <li class="list-group-item">
+                4. Sync Depo Sales
+                <button class="btn btn-info btn-sm pull-right" (click)="syncData('syncDepoSales')">Sync</button>
+            </li>
+            <li class="list-group-item">
+                Sync Employee
+                <button class="btn btn-info btn-sm pull-right" (click)="syncData('syncBaseTableEmployee')">Sync</button>
+            </li>
+            <li class="list-group-item">
+                Sync Sales Target
+                <button class="btn btn-info btn-sm pull-right" (click)="syncData('syncSalesTarget')">Sync</button>
+            </li>
+            <li class="list-group-item">
+                Shrink MIS Log File
+                <button class="btn btn-danger btn-sm pull-right" (click)="syncData('clear_mis_log')">Shrink</button>
+            </li>
+            <li class="list-group-item text-center">
+                    <button class="btn btn-outline-dark btn-sm mt-2" type="button" (click)="reload()">Reload Running Queries</button>
+            </li>
+        </ul>
+    </div>
+
+    
+    
+
+</div>
+<div class="col-md-7 col-lg-9 col-sm-8">
+
+    <div class="" style="width:96%;margin:10px auto;overflow: auto">
+
+        <table class="table table-left table-font-md table-bordered table-centered" style="width:auto">
+            <div  class='rptDiv'>
+            <thead>
+                <tr>
+                    <th class='width-40'>SN</th>
+                    <th class='width-100'>Server</th>
+                    <th class='width-200'>Database</th>
+
+                    <th class='width-100'>DB Size </th>
+                    <th class='width-120'>Log Size (MB)</th>
+                    <th class='width-60'>Shrink</th>
+ 
+                </tr>
+            </thead>
+            </div>
+            <div  class='rptDiv vh-Max' style='overflow: auto;'>
+            <tbody>
+                <ng-container *ngFor="let item of MISDatabaseInfo;let i=index">
+
+                <tr  [class.text-danger]="item?.LogFileSizeMB>50000">
+
+                    <td class='width-40'>{{i+1}}</td>
+                    <td class='width-100 left'>{{item?.ServerName}}</td>
+                    <td class='width-200 left'>{{item?.DatabaseName}}</td>
+
+                    <td class='width-100 text-right'>{{item?.DataFileSizeMB | LeoxCurrency}}</td>
+                    <td class='width-120 text-right'>{{item?.LogFileSizeMB | LeoxCurrency}}</td>
+                    <td class='width-60 text-center' style="cursor:pointer" (click)="AlertMessage.Message='Not available now'"><i  *ngIf="item?.LogFileSizeMB>5000"class="fa fa-compress font-size-16" aria-hidden="true"></i></td>
+                </tr>
+            </ng-container> 
+            </tbody>
+            </div>
+        
+        </table>
+        
+    </div>
+                
+
+
+
+</div>
+</div>
+
+
+
+
+<div class="row" >
+<div class="col-md-12">
+
+
+<!-- // Unidentified Territory Sales -->
+
+<div *ngIf="unidentifiedterritorySales?.length > 0" id="divsalesdifferencedetails" class="mt-2 report">
+<table class="table table-sm table-left table-font-md table-bordered table-centered">
+<div  class='rptDiv'>
+<thead>
+<tr class="v-middle upperText-md">
+    <th colspan="37" class="left">
+        <span class="font-size-16">Unidentified Territory Sales</span> 
+        <button class="btn btn-sm btn-success ml-5">Fix Now</button>
+    </th>
+</tr>
+<tr class="v-middle header-sm">
+    <th class='width-40'>SN</th>
+    <th class='width-100'>Invoice Date</th>
+
+    <th class='width-100'>Chemist ID</th>
+    <th class='width-200'>Chemist Name</th>
+    <th class='width-100'>Territory ID</th>
+    <th class='width-100'>Territory Name</th>
+    <th class='width-100'>Employee ID</th>
+    <th class='width-100'>Area ID</th>
+    <th class='width-100'>Area Name</th>
+    <th class='width-100'>Region ID</th>
+    <th class='width-100'>Region Name</th>
+
+    <th class='width-100'>Product ID</th>
+    <th class='width-100'>STotal TP</th>
+
+    <th class='width-100'>DA ID</th>
+    <th class='width-100'>Depot ID</th>
+    <th class='width-100'>Invoice Type</th>
+    <th class='width-100'>Receivable</th>
+    <th class='width-150'>Invoice ID</th>
+    <th class='width-200'>Brand Name</th>
+    <th class='width-100'>Pack Size</th>
+    <th class='width-100'>Trade Price</th>
+    <th class='width-100'>Vat</th>
+    <th class='width-100'>Order Quantity</th>
+    <th class='width-100'>Transit Qty</th>
+    <th class='width-100'>Transit Bonus</th>
+    <th class='width-100'>Sold Qty</th>
+    <th class='width-100'>S Bonus Qty</th>
+    <th class='width-100'>Return Quantity</th>
+    <th class='width-100'>Bonus Return Qty</th>
+    <th class='width-100'>S ID  D Amount</th>
+    <th class='width-100'>S Total Vat</th>
+    <th class='width-100'>PD</th>
+    <th class='width-100'>Cc Return Qty</th>
+    <th class='width-100'>Cc Return T P</th>
+    <th class='width-100'>Cc Return Vat</th>
+    <th class='width-100'>Cc Return Discount</th>
+    <th class='width-100'>Transfered</th>
+</tr>
+</thead>
+</div>
+<div  class='rptDiv vh-1'>
+<tbody>
+<tr *ngFor="let item of unidentifiedterritorySales; let i=index">
+    <td class='width-40'>{{i+1}}</td>
+    <td class='width-100'>{{item?.InvoiceDate | date: 'dd MMM yyyy'}}</td>
+
+    <td class='width-100 left'>{{item?.ChemistID}}</td>
+    <td class='width-200 left'>{{item?.ChemistName}}</td>
+
+    <td class='width-100 left'>{{item?.TerritoryID}}</td>
+    <td class='width-100 left'>{{item?.TerritoryName}}</td>
+    <td class='width-100 left'>{{item?.EmployeeID}}</td>
+    <td class='width-100 left'>{{item?.AreaID}}</td>
+    <td class='width-100 left'>{{item?.AreaName}}</td>
+    <td class='width-100 left'>{{item?.RegionID}}</td>
+    <td class='width-100 left'>{{item?.RegionName}}</td>
+
+    <td class='width-100 left'>{{item?.ProductID}}</td>
+    <td class='width-100 text-right'>{{item?.STotalTP | LeoxCurrency}}</td>
+
+    <td class='width-100 left'>{{item?.DAID}}</td>
+    <td class='width-100 left'>{{item?.DepotID}}</td>
+    <td class='width-100 left'>{{item?.InvoiceType}}</td>
+    <td class='width-100 text-right'>{{item?.Receivable | LeoxCurrency}}</td>
+    <td class='width-150 left'>{{item?.InvoiceID}}</td>
+
+    <td class='width-200 left'>{{item?.BrandName}}</td>
+    <td class='width-100 left'>{{item?.PackSize}}</td>
+    <td class='width-100 text-right'>{{item?.Tradeprice | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.Vat | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.OrderQuantity | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.TransitQty | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.TransitBonus | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.SoldQty | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.SBonusQty | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.ReturnQuantity | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.BonusReturnQty | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.SIDDAmount | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.STotalVat | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.PD | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.CcReturnQty | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.CcReturnTP | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.CcReturnVat | LeoxCurrency}}</td>
+    <td class='width-100 text-right'>{{item?.CcReturnDiscount | LeoxCurrency}}</td>
+    <td class='width-100'>{{item?.Transfered}}</td>
+</tr>
+</tbody>
+</div>
+<div class="rptDiv">
+<tfoot>
+<td class='width-40'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-200'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100 text-right'>Total:</td>
+<td class='width-100 text-right'>{{unidentifiedterritorySales['totalSTotalTP'] | LeoxCurrency}}</td>
+
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-150'></td>
+<td class='width-200'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+<td class='width-100'></td>
+</div>
+
+</table>
+
+</div>
+
+        
+
+
+<div *ngIf="MISServerRunningQueries?.length>0">
+
+<h4>MIS</h4>
+<hr>
+
+<div class="content table-responsive table-full-width PrintContent">
+
+    <table class="table table-left table-font-md table-bordered table-centered">
+        <div  class='rptDiv'>
+        <thead>
+            <tr>
+                <th class='width-40'>SN</th>
+                <th class='width-600' >SQL Query [{{MISServerRunningQueries.length}}]</th>
+                <th class='width-100'>Host Name</th>
+                <th class='width-200'>Login Name</th>
+                <th class='width-200'>Program Name</th>
+                <th class='width-40'>S.ID</th>
+                <th class='width-100'>Start Time</th>
+                <th class='width-100'>Status</th>
+                <th class='width-100'>Command</th>
+                <th class='width-50'>DB ID</th>
+                <th class='width-100'>Elapsed Time</th>
+                <th class='width-100'>CPU Time</th>
+                <th class='width-100'>Batch Duration</th>
+            </tr>
+        </thead>
+        </div>
+        <div  class='rptDiv vh-Max' style='overflow: auto;'>
+        <tbody>
+            <tr *ngFor="let item of MISServerRunningQueries;let i=index">
+                <td class='width-40'>{{i+1}}</td>
+                <td  class='width-600'  style="cursor: pointer;"  (click)="QueryText=item?.SQLQuery">{{getShortText(item?.SQLQuery)}}</td>
+                <td class='width-100 left font-size-10'>
+                    {{item?.HostName}}
+                </td>
+                <td class='width-200 left font-size-10'>{{item?.LoginName}}</td>
+                <td class='width-200 left font-size-10'>{{item?.ProgramName}}</td>
+                <td class='width-40 left'>{{item?.SessionID}}</td>
+                <td class='width-100'>{{item?.StartTime | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 left'>{{item?.Status}}</td>
+                <td class='width-100 left'>{{item?.CommandType}}</td>
+                <td class='width-50 left'>{{item?.DatabaseID}}</td>
+                <td class='width-100'>{{item?.TotalElapsedTime}}</td>
+                <td class='width-100'>{{item?.CPUTime}}</td>
+                <td class='width-100 left'>{{item?.BatchDuration}}</td>
+            </tr>
+        </tbody>
+        </div>
+    
+    </table>
+    
+</div>
+    
+        
+</div>
+
+
+
+
+<div *ngIf="ERPServerRunningQueries?.length>0" class="mt-2 report">
+
+<h4>DB Server</h4>
+<hr>
+
+<div class="content table-responsive table-full-width PrintContent">
+
+    <table class="table table-left table-font-md table-bordered table-centered">
+        <div  class='rptDiv'>
+        <thead>
+            <tr>
+                <th class='width-40'>SN</th>
+                <th class='width-600' >SQL Query [{{ERPServerRunningQueries.length}}]</th>
+                <th class='width-100'>Host Name</th>
+                <th class='width-200'>Login Name</th>
+                <th class='width-200'>Program Name</th>
+                <th class='width-40'>S.ID</th>
+                <th class='width-100'>Start Time</th>
+                <th class='width-100'>Status</th>
+                <th class='width-100'>Command</th>
+                <th class='width-50'>DB ID</th>
+                <th class='width-100'>Elapsed Time</th>
+                <th class='width-100'>CPU Time</th>
+                <th class='width-100'>Batch Duration</th>
+            </tr>
+        </thead>
+        </div>
+        <div  class='rptDiv vh-Max' style='overflow: auto;'>
+        <tbody>
+            <tr *ngFor="let item of ERPServerRunningQueries;let i=index">
+                <td class='width-40'>{{i+1}}</td>
+                <td class='width-600' style="cursor: pointer;" (click)="QueryText=item?.SQLQuery">{{getShortText(item?.SQLQuery)}}</td>
+                <td class='width-100 left font-size-10'>
+                    {{item?.HostName}}
+                </td>
+                <td class='width-200 left font-size-10'>{{item?.LoginName}}</td>
+                <td class='width-200 left font-size-10'>{{item?.ProgramName}}</td>
+                <td class='width-40 left'>{{item?.SessionID}}</td>
+                <td class='width-100'>{{item?.StartTime | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 left'>{{item?.Status}}</td>
+                <td class='width-100 left'>{{item?.CommandType}}</td>
+                <td class='width-50 left'>{{item?.DatabaseID}}</td>
+                <td class='width-100'>{{item?.TotalElapsedTime}}</td>
+                <td class='width-100'>{{item?.CPUTime}}</td>
+                <td class='width-100 left'>{{item?.BatchDuration}}</td>
+            </tr>
+        </tbody>
+        </div>
+    
+    </table>
+    
+</div>
+</div>
+    
+        
+
+
+
+</div>
+</div>
+
+
+
+<!-- 
+<div class="progress">
+    <div class="progress-bar progress-bar-striped progress-bar-animated active" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 75%"></div>
+</div> -->
+
+
+
+
+<!-- RightPanel -->
+<div *ngIf="QueryText.length>0" class="rightPanel" style="min-width:900px; width:90%; overflow: auto !important;" >
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="QueryText=''" title="Close this panel"></i>                      
+</div>
+
+
+<div class="rightPanel-content ml-2" style="text-align: center">
+
+
+<textarea name="" id="" cols="30" rows="10" style="margin:10px;width:98%;height:90vh;">{{QueryText}}</textarea>
+
+</div>
+</div>
+
+
+<!-- Error Message -->
+<div class="alert alert-danger" *ngIf="errors">
+    {{errors}}
+    <a style="margin-left:10px" class="close" (click)="errors=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="message">
+    {{message}}
+    <a style="margin-left:10px" class="close" (click)="message=''" aria-label="close">&times;</a>
+</div>
+        
+                
+
+
+

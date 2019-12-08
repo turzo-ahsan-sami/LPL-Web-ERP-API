@@ -1,0 +1,464 @@
+<!-- Table - Sales Manager -->
+<div id="tblzoneMonthlySales" class="content table-responsive table-full-width PrintContent">
+
+    <table class="table table-left table-font-md table-bordered table-centered" style="width:auto">
+        
+        <div class='rptDiv'>
+            <thead>
+                <tr class="v-middle header-md">
+                    <th rowspan="2" class=" width-50" title="Operational Area Code">Code</th>
+                    <th rowspan="2" class="width-150" title="Operational Area Name">Location</th>
+                    
+                    <th rowspan="2" class="width-40 group">Year</th>
+                    <th rowspan="2" class="width-100">Year Total</th>
+                    <th rowspan="2" class="width-40">Ach</th>
+                    <th rowspan="2" class="width-40 group">YG</th>
+                        
+                    <th *ngIf="SalesData[0].CurrentYearSales12" colspan="4" class='group'> {{monthNames[11]}} </th>
+                    <th *ngIf="SalesData[0].CurrentYearSales11" colspan="4" class='group'> {{monthNames[10]}} </th>
+                    <th *ngIf="SalesData[0].CurrentYearSales10" colspan="4" class='group'> {{monthNames[9]}} </th>
+                    <th *ngIf="SalesData[0].CurrentYearSales9" colspan="4" class='group'> {{monthNames[8]}} </th>
+                    
+                    <th *ngIf="SalesData[0].CurrentYearSales8" colspan="4" class='group'> {{monthNames[7]}} </th>
+                    <th *ngIf="SalesData[0].CurrentYearSales7" colspan="4" class='group'> {{monthNames[6]}} </th>
+                    <th *ngIf="SalesData[0].CurrentYearSales6" colspan="4" class='group'> {{monthNames[5]}} </th>
+                    <th *ngIf="SalesData[0].CurrentYearSales5" colspan="4" class='group'> {{monthNames[4]}} </th>
+                    
+                    <th *ngIf="SalesData[0].CurrentYearSales4" colspan="4" class='group'> {{monthNames[3]}} </th>
+                    <th *ngIf="SalesData[0].CurrentYearSales3" colspan="4" class='group'> {{monthNames[2]}} </th>
+                    <th *ngIf="SalesData[0].CurrentYearSales2" colspan="4" class='group'> {{monthNames[1]}} </th>
+                    <th *ngIf="SalesData[0].CurrentYearSales1" colspan="4" class='group'> {{monthNames[0]}} </th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    
+                    <!-- Month 12  -->
+                    <th *ngIf="SalesData[0].CurrentYearSales12" class='width-90'> Value </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales12" class='width-40 back1'> Ach </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales12" class='width-40 back1'> MG </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales12" class='width-40 group back1'> YG </th>                                                    
+                                                                    
+                    <!-- Month 11  -->
+                    <th *ngIf="SalesData[0].CurrentYearSales11" class='width-90'> Value </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales11" class='width-40 back1'> Ach </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales11" class='width-40 back1'> MG </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales11" class='width-40 group back1'> YG </th>                                                    
+                                                                    
+                    <!-- Month 10  -->
+                    <th *ngIf="SalesData[0].CurrentYearSales10" class='width-90'> Value </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales10" class='width-40 back1'> Ach </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales10" class='width-40 back1'> MG </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales10" class='width-40 group back1'> YG </th>                                                    
+                                                                    
+                    <!-- Month 9  -->
+                    <th *ngIf="SalesData[0].CurrentYearSales9" class='width-90'> Value </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales9" class='width-40 back1'> Ach </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales9" class='width-40 back1'> MG </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales9" class='width-40 group back1'> YG </th>                                                    
+                                                                    
+                    <!-- Month 8  -->
+                    <th *ngIf="SalesData[0].CurrentYearSales8" class='width-90'> Value </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales8" class='width-40 back1'> Ach </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales8" class='width-40 back1'> MG </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales8" class='width-40 group back1'> YG </th>                                                    
+                                                                    
+                    <!-- Month 7  -->
+                    <th *ngIf="SalesData[0].CurrentYearSales7" class='width-90'> Value </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales7" class='width-40 back1'> Ach </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales7" class='width-40 back1'> MG </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales7" class='width-40 group back1'> YG </th>                                                    
+                                                                    
+                    <!-- Month 6  -->
+                    <th *ngIf="SalesData[0].CurrentYearSales6" class='width-90'> Value </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales6" class='width-40 back1'> Ach </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales6" class='width-40 back1'> MG </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales6" class='width-40 group back1'> YG </th>                                                    
+                                                                    
+                    <!-- Month 5  -->
+                    <th *ngIf="SalesData[0].CurrentYearSales5" class='width-90'> Value </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales5" class='width-40 back1'> Ach </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales5" class='width-40 back1'> MG </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales5" class='width-40 group back1'> YG </th>                                                    
+                                                                    
+                    <!-- Month 4  -->
+                    <th *ngIf="SalesData[0].CurrentYearSales4" class='width-90'> Value </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales4" class='width-40 back1'> Ach </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales4" class='width-40 back1'> MG </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales4" class='width-40 group back1'> YG </th>                                                    
+                                                                    
+                    <!-- Month 3  -->
+                    <th *ngIf="SalesData[0].CurrentYearSales3" class='width-90'> Value </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales3" class='width-40 back1'> Ach </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales3" class='width-40 back1'> MG </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales3" class='width-40 group back1'> YG </th>                                                    
+                                                                    
+                    <!-- Month 2  -->
+                    <th *ngIf="SalesData[0].CurrentYearSales2" class='width-90'> Value </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales2" class='width-40 back1'> Ach </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales2" class='width-40 back1'> MG </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales2" class='width-40 group back1'> YG </th>                                                    
+                                                                    
+                    <!-- Month 1  -->
+                    <th *ngIf="SalesData[0].CurrentYearSales1" class='width-90'> Value </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales1" class='width-40 back1'> Ach </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales1" class='width-40 back1'> MG </th>                                                    
+                    <th *ngIf="SalesData[0].CurrentYearSales1" class='width-40 group back1'> YG </th>                                                    
+                                                                    
+                </tr>
+            </thead>
+        </div>
+        
+        <div class='rptDiv' style='max-height:78vh; overflow: auto;'>
+            <tbody>
+                <ng-container *ngFor="let sale of SalesData; let i = index">
+                    
+                    <tr>
+                        <td rowspan="2" class="v-middle width-50 less-important">{{sale?.LocationCode}}</td>
+                        <td rowspan="2" class="v-middle width-150 text-left">{{sale?.LocationName}}</td>
+    
+                        <td class="width-40 group">{{currYear}}</td>
+                        <td class="width-100" title="Target = {{sale?.CurrentYearTarget | LeoxCurrency}}">{{sale?.CurrentYearTotal | LeoxCurrency}}</td>
+                        <td rowspan="2" class="v-middle width-40" [class.text-success]="sale.CurrentYearTotalAch >= 100" [class.text-danger]="sale.CurrentYearTotalAch < minimumACHPercent">{{sale?.CurrentYearTotalAch | LeoxCurrency}}</td>
+                        <td rowspan="2" class="v-middle width-40 group" [class.text-success]="sale.CurrentYearTotalYG >= 0" [class.text-danger]="sale.CurrentYearTotalYG < 0">{{sale?.CurrentYearTotalYG | LeoxCurrency}}</td>
+                        
+
+                        <!-- Month 12 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales12" class='width-90' title="Target = {{sale?.CurrentYearSalesTarget12 | LeoxCurrency}}">{{sale?.CurrentYearSales12 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales12" class='width-40 back1' [class.text-success]="sale.CurrentYearAch12 >= 100" [class.text-danger]="sale.CurrentYearAch12 < minimumACHPercent" >{{sale?.CurrentYearAch12 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales12" class='width-40 back1' [class.text-success]="sale.CurrentYearMG12 >= 0" [class.text-danger]="sale.CurrentYearMG12 < 0" >{{sale?.CurrentYearMG12 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales12" rowspan="2" class='v-middle width-40 back1 group' [class.text-success]="sale.CurrentYearYG12 >= 0" [class.text-danger]="sale.CurrentYearYG12 < 0">{{sale?.CurrentYearYG12 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 11 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales11" class='width-90' title="Target = {{sale?.CurrentYearSalesTarget11 | LeoxCurrency}}">{{sale?.CurrentYearSales11 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales11" class='width-40 back1' [class.text-success]="sale.CurrentYearAch11 >= 100" [class.text-danger]="sale.CurrentYearAch11 < minimumACHPercent" >{{sale?.CurrentYearAch11 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales11" class='width-40 back1' [class.text-success]="sale.CurrentYearMG11 >= 0" [class.text-danger]="sale.CurrentYearMG11 < 0" >{{sale?.CurrentYearMG11 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales11" rowspan="2" class='v-middle width-40 back1 group' [class.text-success]="sale.CurrentYearYG11 >= 0" [class.text-danger]="sale.CurrentYearYG11 < 0">{{sale?.CurrentYearYG11 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 10 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales10" class='width-90' title="Target = {{sale?.CurrentYearSalesTarget10 | LeoxCurrency}}">{{sale?.CurrentYearSales10 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales10" class='width-40 back1' [class.text-success]="sale.CurrentYearAch10 >= 100" [class.text-danger]="sale.CurrentYearAch10 < minimumACHPercent" >{{sale?.CurrentYearAch10 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales10" class='width-40 back1' [class.text-success]="sale.CurrentYearMG10 >= 0" [class.text-danger]="sale.CurrentYearMG10 < 0" >{{sale?.CurrentYearMG10 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales10" rowspan="2" class='v-middle width-40 back1 group' [class.text-success]="sale.CurrentYearYG10 >= 0" [class.text-danger]="sale.CurrentYearYG10 < 0">{{sale?.CurrentYearYG10 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 9 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales9" class='width-90' title="Target = {{sale?.CurrentYearSalesTarget9 | LeoxCurrency}}">{{sale?.CurrentYearSales9 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales9" class='width-40 back1' [class.text-success]="sale.CurrentYearAch9 >= 100" [class.text-danger]="sale.CurrentYearAch9 < minimumACHPercent" >{{sale?.CurrentYearAch9 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales9" class='width-40 back1' [class.text-success]="sale.CurrentYearMG9 >= 0" [class.text-danger]="sale.CurrentYearMG9 < 0" >{{sale?.CurrentYearMG9 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales9" rowspan="2" class='v-middle width-40 back1 group' [class.text-success]="sale.CurrentYearYG9 >= 0" [class.text-danger]="sale.CurrentYearYG9 < 0">{{sale?.CurrentYearYG9 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 8 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales8" class='width-90' title="Target = {{sale?.CurrentYearSalesTarget8 | LeoxCurrency}}">{{sale?.CurrentYearSales8 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales8" class='width-40 back1' [class.text-success]="sale.CurrentYearAch8 >= 100" [class.text-danger]="sale.CurrentYearAch8 < minimumACHPercent" >{{sale?.CurrentYearAch8 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales8" class='width-40 back1' [class.text-success]="sale.CurrentYearMG8 >= 0" [class.text-danger]="sale.CurrentYearMG8 < 0" >{{sale?.CurrentYearMG8 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales8" rowspan="2" class='v-middle width-40 back1 group' [class.text-success]="sale.CurrentYearYG8 >= 0" [class.text-danger]="sale.CurrentYearYG8 < 0">{{sale?.CurrentYearYG8 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 7 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales7" class='width-90' title="Target = {{sale?.CurrentYearSalesTarget7 | LeoxCurrency}}">{{sale?.CurrentYearSales7 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales7" class='width-40 back1' [class.text-success]="sale.CurrentYearAch7 >= 100" [class.text-danger]="sale.CurrentYearAch7 < minimumACHPercent" >{{sale?.CurrentYearAch7 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales7" class='width-40 back1' [class.text-success]="sale.CurrentYearMG7 >= 0" [class.text-danger]="sale.CurrentYearMG7 < 0" >{{sale?.CurrentYearMG7 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales7" rowspan="2" class='v-middle width-40 back1 group' [class.text-success]="sale.CurrentYearYG7 >= 0" [class.text-danger]="sale.CurrentYearYG7 < 0">{{sale?.CurrentYearYG7 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 6 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales6" class='width-90' title="Target = {{sale?.CurrentYearSalesTarget6 | LeoxCurrency}}">{{sale?.CurrentYearSales6 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales6" class='width-40 back1' [class.text-success]="sale.CurrentYearAch6 >= 100" [class.text-danger]="sale.CurrentYearAch6 < minimumACHPercent" >{{sale?.CurrentYearAch6 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales6" class='width-40 back1' [class.text-success]="sale.CurrentYearMG6 >= 0" [class.text-danger]="sale.CurrentYearMG6 < 0" >{{sale?.CurrentYearMG6 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales6" rowspan="2" class='v-middle width-40 back1 group' [class.text-success]="sale.CurrentYearYG6 >= 0" [class.text-danger]="sale.CurrentYearYG6 < 0">{{sale?.CurrentYearYG6 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 5 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales5" class='width-90' title="Target = {{sale?.CurrentYearSalesTarget5 | LeoxCurrency}}">{{sale?.CurrentYearSales5 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales5" class='width-40 back1' [class.text-success]="sale.CurrentYearAch5 >= 100" [class.text-danger]="sale.CurrentYearAch5 < minimumACHPercent" >{{sale?.CurrentYearAch5 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales5" class='width-40 back1' [class.text-success]="sale.CurrentYearMG5 >= 0" [class.text-danger]="sale.CurrentYearMG5 < 0" >{{sale?.CurrentYearMG5 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales5" rowspan="2" class='v-middle width-40 back1 group' [class.text-success]="sale.CurrentYearYG5 >= 0" [class.text-danger]="sale.CurrentYearYG5 < 0">{{sale?.CurrentYearYG5 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 4 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales4" class='width-90' title="Target = {{sale?.CurrentYearSalesTarget4 | LeoxCurrency}}">{{sale?.CurrentYearSales4 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales4" class='width-40 back1' [class.text-success]="sale.CurrentYearAch4 >= 100" [class.text-danger]="sale.CurrentYearAch4 < minimumACHPercent" >{{sale?.CurrentYearAch4 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales4" class='width-40 back1' [class.text-success]="sale.CurrentYearMG4 >= 0" [class.text-danger]="sale.CurrentYearMG4 < 0" >{{sale?.CurrentYearMG4 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales4" rowspan="2" class='v-middle width-40 back1 group' [class.text-success]="sale.CurrentYearYG4 >= 0" [class.text-danger]="sale.CurrentYearYG4 < 0">{{sale?.CurrentYearYG4 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 3 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales3" class='width-90' title="Target = {{sale?.CurrentYearSalesTarget3 | LeoxCurrency}}">{{sale?.CurrentYearSales3 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales3" class='width-40 back1' [class.text-success]="sale.CurrentYearAch3 >= 100" [class.text-danger]="sale.CurrentYearAch3 < minimumACHPercent" >{{sale?.CurrentYearAch3 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales3" class='width-40 back1' [class.text-success]="sale.CurrentYearMG3 >= 0" [class.text-danger]="sale.CurrentYearMG3 < 0" >{{sale?.CurrentYearMG3 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales3" rowspan="2" class='v-middle width-40 back1 group' [class.text-success]="sale.CurrentYearYG3 >= 0" [class.text-danger]="sale.CurrentYearYG3 < 0">{{sale?.CurrentYearYG3 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 2 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales2" class='width-90' title="Target = {{sale?.CurrentYearSalesTarget2 | LeoxCurrency}}">{{sale?.CurrentYearSales2 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales2" class='width-40 back1' [class.text-success]="sale.CurrentYearAch2 >= 100" [class.text-danger]="sale.CurrentYearAch2 < minimumACHPercent" >{{sale?.CurrentYearAch2 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales2" class='width-40 back1' [class.text-success]="sale.CurrentYearMG2 >= 0" [class.text-danger]="sale.CurrentYearMG2 < 0" >{{sale?.CurrentYearMG2 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales2" rowspan="2" class='v-middle width-40 back1 group' [class.text-success]="sale.CurrentYearYG2 >= 0" [class.text-danger]="sale.CurrentYearYG2 < 0">{{sale?.CurrentYearYG2 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 1 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales1" class='width-90' title="Target = {{sale?.CurrentYearSalesTarget1 | LeoxCurrency}}">{{sale?.CurrentYearSales1 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales1" class='width-40 back1' [class.text-success]="sale.CurrentYearAch1 >= 100" [class.text-danger]="sale.CurrentYearAch1 < minimumACHPercent" >{{sale?.CurrentYearAch1 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales1" class='width-40 back1'></td>
+                        <td *ngIf="SalesData[0].CurrentYearSales1" rowspan="2" class='v-middle width-40 back1 group' [class.text-success]="sale.CurrentYearYG2 >= 0" [class.text-danger]="sale.CurrentYearYG2 < 0">{{sale?.CurrentYearYG1 | LeoxCurrency}}</td>
+                        
+                    </tr>
+                    <tr>
+                        <td class="width-40 group">{{lastYear}}</td>
+                        <td class="width-100 group">{{sale?.LastYearTotal | LeoxCurrency}}</td>
+                        
+                        <!-- Month 12 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales12" class='width-90'>{{sale?.LastYearSales12 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales12" class="width-40 back1"></td>
+                        <td *ngIf="SalesData[0].CurrentYearSales12" class='width-40 back1 group' [class.text-success]="sale.LastYearMG12 >= 0" [class.text-danger]="sale.LastYearMG12 < 0" >{{sale?.LastYearMG12 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 11 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales11" class='width-90'>{{sale?.LastYearSales11 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales11" class="width-40 back1"></td>
+                        <td *ngIf="SalesData[0].CurrentYearSales11" class='width-40 back1 group' [class.text-success]="sale.LastYearMG11 >= 0" [class.text-danger]="sale.LastYearMG11 < 0" >{{sale?.LastYearMG11 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 10 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales10" class='width-90'>{{sale?.LastYearSales10 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales10" class="width-40 back1"></td>
+                        <td *ngIf="SalesData[0].CurrentYearSales10" class='width-40 back1 group' [class.text-success]="sale.LastYearMG10 >= 0" [class.text-danger]="sale.LastYearMG10 < 0" >{{sale?.LastYearMG10 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 9 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales9" class='width-90'>{{sale?.LastYearSales9 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales9" class="width-40 back1"></td>
+                        <td *ngIf="SalesData[0].CurrentYearSales9" class='width-40 back1 group' [class.text-success]="sale.LastYearMG9 >= 0" [class.text-danger]="sale.LastYearMG9 < 0" >{{sale?.LastYearMG9 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 8 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales8" class='width-90'>{{sale?.LastYearSales8 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales8" class="width-40 back1"></td>
+                        <td *ngIf="SalesData[0].CurrentYearSales8" class='width-40 back1 group' [class.text-success]="sale.LastYearMG8 >= 0" [class.text-danger]="sale.LastYearMG8 < 0" >{{sale?.LastYearMG8 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 7 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales7" class='width-90'>{{sale?.LastYearSales7 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales7" class="width-40 back1"></td>
+                        <td *ngIf="SalesData[0].CurrentYearSales7" class='width-40 back1 group' [class.text-success]="sale.LastYearMG7 >= 0" [class.text-danger]="sale.LastYearMG7 < 0" >{{sale?.LastYearMG7 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 6 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales6" class='width-90'>{{sale?.LastYearSales6 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales6" class="width-40 back1"></td>
+                        <td *ngIf="SalesData[0].CurrentYearSales6" class='width-40 back1 group' [class.text-success]="sale.LastYearMG6 >= 0" [class.text-danger]="sale.LastYearMG6 < 0" >{{sale?.LastYearMG6 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 5 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales5" class='width-90'>{{sale?.LastYearSales5 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales5" class="width-40 back1"></td>
+                        <td *ngIf="SalesData[0].CurrentYearSales5" class='width-40 back1 group' [class.text-success]="sale.LastYearMG5 >= 0" [class.text-danger]="sale.LastYearMG5 < 0" >{{sale?.LastYearMG5 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 4 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales4" class='width-90'>{{sale?.LastYearSales4 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales4" class="width-40 back1"></td>
+                        <td *ngIf="SalesData[0].CurrentYearSales4" class='width-40 back1 group' [class.text-success]="sale.LastYearMG4 >= 0" [class.text-danger]="sale.LastYearMG4 < 0" >{{sale?.LastYearMG4 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 3 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales3" class='width-90'>{{sale?.LastYearSales3 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales3" class="width-40 back1"></td>
+                        <td *ngIf="SalesData[0].CurrentYearSales3" class='width-40 back1 ' [class.text-success]="sale.LastYearMG3 >= 0" [class.text-danger]="sale.LastYearMG3 < 0" >{{sale?.LastYearMG3 | LeoxCurrency}}</td>
+                        
+                        <!-- Month 2 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales2" class='width-90'>{{sale?.LastYearSales2 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales2" class="width-40 back1"></td>
+                        <td *ngIf="SalesData[0].CurrentYearSales2" class='width-40 back1 ' [class.text-success]="sale.LastYearMG2 >= 0" [class.text-danger]="sale.LastYearMG2 < 0" >{{sale?.LastYearMG2 | LeoxCurrency}}</td>
+
+                        <!-- Month 1 -->
+                        <td *ngIf="SalesData[0].CurrentYearSales1" class='width-90'>{{sale?.LastYearSales1 | LeoxCurrency}}</td>
+                        <td *ngIf="SalesData[0].CurrentYearSales1" class='width-40 back1'></td>
+                        <td *ngIf="SalesData[0].CurrentYearSales1" class="width-40 back1 group"></td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </div> 
+        
+        <div>
+            <tfoot>
+                <tr>
+                    <td style="border: 0; padding: 0px!important" class="width-50"></td>
+                    <td style="border: 0; padding: 0px!important" class="width-150"></td>
+                    <td style="border: 0; padding: 0px!important" class="width-40"></td>
+                    <td style="border: 0; padding: 0px!important" class="width-100"></td>
+                    <td style="border: 0; padding: 0px!important" class="width-40"></td>
+                    <td style="border: 0; padding: 0px!important" class="width-40"></td>
+                    
+
+                   <!-- Month 12 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales12" style="border: 0; padding: 0px!important" class='width-90'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales12" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales12" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales12" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    
+                   <!-- Month 11 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales11" style="border: 0; padding: 0px!important" class='width-90'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales11" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales11" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales11" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    
+                   <!-- Month 10 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales10" style="border: 0; padding: 0px!important" class='width-90'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales10" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales10" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales10" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    
+                   <!-- Month 9 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales9" style="border: 0; padding: 0px!important" class='width-90'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales9" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales9" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales9" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    
+                   <!-- Month 8 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales8" style="border: 0; padding: 0px!important" class='width-90'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales8" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales8" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales8" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    
+                   <!-- Month 7 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales7" style="border: 0; padding: 0px!important" class='width-90'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales7" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales7" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales7" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    
+                   <!-- Month 6 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales6" style="border: 0; padding: 0px!important" class='width-90'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales6" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales6" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales6" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    
+                   <!-- Month 5 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales5" style="border: 0; padding: 0px!important" class='width-90'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales5" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales5" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales5" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    
+                   <!-- Month 4 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales4" style="border: 0; padding: 0px!important" class='width-90'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales4" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales4" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales4" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    
+                   <!-- Month 3 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales3" style="border: 0; padding: 0px!important" class='width-90'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales3" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales3" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales3" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    
+                   <!-- Month 2 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales2" style="border: 0; padding: 0px!important" class='width-90'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales2" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales2" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales2" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    
+                   <!-- Month 1 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales1" style="border: 0; padding: 0px!important" class='width-90'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales1" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales1" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    <td *ngIf="SalesData[0].CurrentYearSales1" style="border: 0; padding: 0px!important" class='width-40'></td>
+                    
+                </tr>
+
+                <tr class="footer-normal"> 
+                    <td rowspan="2" class="v-middle width-50 less-important" style="padding: 2px !important;"></td>
+                    <td rowspan="2" class="v-middle width-150 text-right" style="padding: 2px !important;">Total = </td>
+                    
+                    <td class="width-40 group" style="padding: 2px !important;">{{currYear}}</td>
+
+                    <td colspan="3" class="width-100 text-left group" style="padding: 2px 6px !important;" title="Target: {{currYearTarget | LeoxCurrency}}">{{currYearTotal | LeoxCurrency}}</td>
+                                    
+                    <!-- Month 12 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales12" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{currYearMonthTotal[11] | LeoxCurrency}}</td>            
+                    <!-- Month 11 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales11" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{currYearMonthTotal[10] | LeoxCurrency}}</td>            
+                    <!-- Month 10 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales10" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{currYearMonthTotal[9] | LeoxCurrency}}</td>            
+                    <!-- Month 9 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales9" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{currYearMonthTotal[8] | LeoxCurrency}}</td>            
+                    
+                    <!-- Month 8 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales8" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{currYearMonthTotal[7] | LeoxCurrency}}</td>            
+                    <!-- Month 7 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales7" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{currYearMonthTotal[6] | LeoxCurrency}}</td>            
+                    <!-- Month 6 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales6" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{currYearMonthTotal[5] | LeoxCurrency}}</td>            
+                    <!-- Month 5 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales5" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{currYearMonthTotal[4] | LeoxCurrency}}</td>            
+                    
+                    <!-- Month 4 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales4" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{currYearMonthTotal[3] | LeoxCurrency}}</td>            
+                    <!-- Month 3 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales3" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{currYearMonthTotal[2] | LeoxCurrency}}</td>            
+                    <!-- Month 2 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales2" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{currYearMonthTotal[1] | LeoxCurrency}}</td>            
+                    <!-- Month 1 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales1" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{currYearMonthTotal[0] | LeoxCurrency}}</td>            
+                        
+                </tr>
+                <tr class="footer-normal">
+                    <td class="width-40 group" style="padding: 2px !important;">{{lastYear}}</td>
+
+                    <td colspan="3" class="width-100 text-left group" style="padding: 2px 6px !important;">{{lastYearTotal | LeoxCurrency}}</td>
+                                    
+                    <!-- Month 12 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales12" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{lastYearMonthTotal[11] | LeoxCurrency}}</td>
+                    <!-- Month 11 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales11" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{lastYearMonthTotal[10] | LeoxCurrency}}</td>
+                    <!-- Month 10 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales10" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{lastYearMonthTotal[9] | LeoxCurrency}}</td>
+                    <!-- Month 9 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales9" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{lastYearMonthTotal[8] | LeoxCurrency}}</td>
+
+                    <!-- Month 8 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales8" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{lastYearMonthTotal[7] | LeoxCurrency}}</td>
+                    <!-- Month 7 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales7" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{lastYearMonthTotal[6] | LeoxCurrency}}</td>
+                    <!-- Month 6 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales6" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{lastYearMonthTotal[5] | LeoxCurrency}}</td>
+                    <!-- Month 5 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales5" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{lastYearMonthTotal[4] | LeoxCurrency}}</td>
+
+                    <!-- Month 4 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales4" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{lastYearMonthTotal[3] | LeoxCurrency}}</td>
+                    <!-- Month 3 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales3" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{lastYearMonthTotal[2] | LeoxCurrency}}</td>
+                    <!-- Month 2 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales2" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{lastYearMonthTotal[1] | LeoxCurrency}}</td>
+                    <!-- Month 1 -->
+                    <td *ngIf="SalesData[0].CurrentYearSales1" colspan="4" class='width-90 text-left group' style="padding: 2px 6px !important;">{{lastYearMonthTotal[0] | LeoxCurrency}}</td>
+                </tr>
+            </tfoot>
+        </div>                
+    
+    </table>
+
+</div>
+<!--End of Table - Sales Manager -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

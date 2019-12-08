@@ -1,0 +1,596 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <i class="fa fa-home" aria-hidden="true"></i>
+        </li>
+        <li class="breadcrumb-item">Sales & Distribution</li>
+        <li class="breadcrumb-item">Report</li>
+        <li class="breadcrumb-item active">Sales Due Report</li>
+        <li class="collapsed ml-auto">
+            
+            <i *ngIf="isDepot == 1" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divDepotsDue', 'Depot Due Report')"></i>                                                          
+            <i *ngIf="isDepot == 1" class='fa fa-file-excel-o ml-1' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divDepotsDue', 'Depot Due Report')"></i>                                                          
+           
+            <i *ngIf="isDepot == 2" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divRegionDue', 'Region Due Report')"></i>                                                          
+            <i *ngIf="isDepot == 2" class='fa fa-file-excel-o ml-1' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divRegionDue', 'Region Due Report')"></i>                                                          
+           
+            <i *ngIf="isDepot == 3" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblDepotSummary', 'Depot Sales Due Summary')"></i>                                                          
+            <i *ngIf="isDepot == 3" class='fa fa-file-excel-o ml-1' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblDepotSummary', 'Depot Sales Due Summary')"></i>                                                          
+                    
+            <i *ngIf="isDepot == 4" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblRegionSummary', 'Region Sales Due Summary')"></i>                                                          
+            <i *ngIf="isDepot == 4" class='fa fa-file-excel-o ml-1' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblRegionSummary', 'Region Sales Due Summary')"></i>                                                          
+                    
+            <i *ngIf="isDepot == 5" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblLabaidSummary', 'Labaid Sales Due')"></i>                                                          
+            <i *ngIf="isDepot == 5" class='fa fa-file-excel-o ml-1' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblLabaidSummary', 'Labaid Sales Due')"></i>                                                          
+                    
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+<!-- DATE SELECTION -->
+<form action="" class="form-inline ml-2">
+        
+        
+    <div class="form-group contentTop" style="position:relative;top:0px;left:0px;">
+        <div class="input-group input-group-sm">
+            <div class="input-group-prepend">
+                <span class="input-group-text" id="inputGroup-sizing-sm">From</span>
+            </div>
+            <input id="datepicker" class="form-control form-control-sm" style="width:105px;">
+        </div>
+        <div class="input-group input-group-sm ml-2">
+            <div class="input-group-prepend">
+                <span class="input-group-text" id="inputGroup-sizing-sm">To</span>
+            </div>
+            <input id="datepicker2" class="form-control form-control-sm" style="width:105px;">
+        </div>
+    
+        <div class="form-group ml-1">
+            <button id="btnLoad" type="submit" class="btn btn-outline-secondary btn-sm" (click)="loadReportbyDate()">Load
+                <i class="fa fa-refresh" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+
+
+</form>
+<!-- End of Datepicker -->
+
+
+<!-- start of main content -->
+<div class="row mt-2" style="margin-left: -5px;">
+<div class="col-md-12">                        
+<div style="margin-top:0px;">
+        
+<!-- tabs navbar -->
+<ul class="nav nav-tabs" role="tablist"> 
+    
+    <li *ngIf="userPermission?.HasFullAccess || userPermission?.HasView" class="nav-item"><a onclick="return false;" class="nav-link" [class.active]="isDepot == 1" href="#divDepotsDue" role="tab" data-toggle="tab" (click)="isDepot = 1; displayTab(1)">Depot Due </a></li>
+    
+    <li *ngIf="userPermission?.HasFullAccess || userPermission?.HasView" class="nav-item"><a onclick="return false;" class="nav-link" [class.active]="isDepot == 2" href="#divRegionDue" role="tab" data-toggle="tab" (click)="isDepot = 2; displayTab(2)">Region Due </a></li>    
+
+    <li *ngIf="userPermission?.HasFullAccess" class="nav-item"><a onclick="return false;" class="nav-link" [class.active]="isDepot == 3" href="#divDepotSummary" role="tab" data-toggle="tab" (click)="isDepot = 3; displayTab(3)">Depot Summary </a></li>        
+    
+    <li *ngIf="userPermission?.HasFullAccess" class="nav-item"><a onclick="return false;" class="nav-link" [class.active]="isDepot == 4" href="#divRegionSummary" role="tab" data-toggle="tab" (click)="isDepot = 4; displayTab(4)">Region Summary </a></li>        
+    
+    <li *ngIf="userPermission?.HasFullAccess" class="nav-item"><a onclick="return false;" class="nav-link" [class.active]="isDepot == 5" href="#divLabaidSummary" role="tab" data-toggle="tab" (click)="isDepot = 5; displayTab(5)">Labaid Sales Due </a></li>        
+   
+    <!-- <li class="nav-item"><a onclick="return false;" class="nav-link" [class.active]="isDepot == 1" href="#divDepotsDue" role="tab" data-toggle="tab" (click)="isDepot = 1; displayTab(1)">Depot Due </a></li>
+    
+    <li class="nav-item"><a onclick="return false;" class="nav-link" [class.active]="isDepot == 2" href="#divRegionDue" role="tab" data-toggle="tab" (click)="isDepot = 2; displayTab(2)">Region Due </a></li>    
+
+    <li class="nav-item"><a onclick="return false;" class="nav-link" [class.active]="isDepot == 3" href="#divDepotSummary" role="tab" data-toggle="tab" (click)="isDepot = 3; displayTab(3)">Depot Summary </a></li>        
+    
+    <li class="nav-item"><a onclick="return false;" class="nav-link" [class.active]="isDepot == 4" href="#divRegionSummary" role="tab" data-toggle="tab" (click)="isDepot = 4; displayTab(4)">Region Summary </a></li>        
+    
+    <li class="nav-item"><a onclick="return false;" class="nav-link" [class.active]="isDepot == 5" href="#divLabaidSummary" role="tab" data-toggle="tab" (click)="isDepot = 5; displayTab(5)">Labaid Sales Due </a></li>         -->
+</ul>
+<!-- end of navbar -->
+
+<!-- TAB PANES -->
+<div class="tab-content mt-2" >
+    
+
+<!-- // Depot Due List -->
+<div role="tabpanel" class="tab-pane" [class.active]="isDepot == 1" id="divDepotsDue">
+<div class="content PrintContent report">
+    
+<table class="table table-centered table-sm table-hover table-striped table-font-md table-condensed table-bordered printTable">
+    <div class="rptDiv">
+        <thead>                            
+            <tr class="v-middle header-normal">
+                <th class="width-120">Depot</th>
+                <th class="width-120">Amount Due</th>
+                <th class="width-120">Cash Due</th>
+                <th class="width-120">Credit Due</th>
+                <th class="width-120">Credit Over Due</th>                            
+            </tr>
+        </thead>
+    </div>
+    <div class="rptDiv vh-6">
+        <tbody>
+            <tr *ngFor="let item of dueList; let i = index">
+                <td class="width-120 text-left link hover-link" (click)="loadIssueDetails(item?.DepotID, item?.DepotID, 1)">{{item?.DepotID}}</td>
+                <td class="width-120 text-right">{{item?.AmountDue | LeoxCurrency}}</td>
+                <td class="width-120 text-right">{{item?.CashDue | LeoxCurrency}}</td>
+                <td class="width-120 text-right">{{item?.CreditDueAmount | LeoxCurrency}}</td>
+                <td class="width-120 text-right">{{item?.CreditOverDueAmount | LeoxCurrency}}</td>  
+            </tr>
+        </tbody>
+    </div>
+    <div class="rptDiv">
+        <tfoot>
+            <tr class="footer-normal">
+                <td class="width-120 text-right">TOTAL = </td>
+                <td class="width-120 text-right">{{totalAmountDue | LeoxCurrency}}</td>
+                <td class="width-120 text-right">{{totalCashDue | LeoxCurrency}}</td> 
+                <td class="width-120 text-right">{{totalCreditDue | LeoxCurrency}}</td>
+                <td class="width-120 text-right">{{totalOverDueAmount | LeoxCurrency}}</td> 
+            </tr>
+        </tfoot>
+    </div>
+</table>
+
+</div>
+</div>
+<!-- // END of Depot Due List -->
+
+
+
+<!-- // Region Due List -->
+<div role="tabpanel" class="tab-pane" [class.active]="isDepot == 2" id="divRegionDue">
+<div class="content PrintContent report">
+    
+<table class="table table-centered table-sm table-hover table-striped table-font-md table-condensed table-bordered printTable">
+    <div class="rptDiv">
+        <thead>           
+            <tr class="v-middle header-normal">
+                <th class="width-120">Region</th>
+                <th class="width-120 ">Amount Due</th>
+                <th class="width-120 ">Cash Due</th>
+                <th class="width-120 ">Credit Due</th>
+                <th class="width-120 ">Credit Over Due</th>                            
+            </tr>
+        </thead>
+    </div>
+    <div class="rptDiv vh-6">
+        <tbody>
+            <tr *ngFor="let item of dueList; let i = index">
+                <td class="width-120 text-left link hover-link" (click)="loadIssueDetails(item?.RegionID, item?.RegionName, 2)">{{item?.RegionName}}</td>
+                <td class="width-120 text-right">{{item?.AmountDue | LeoxCurrency}}</td>
+                <td class="width-120 text-right">{{item?.CashDue | LeoxCurrency}}</td>
+                <td class="width-120 text-right">{{item?.CreditDueAmount | LeoxCurrency}}</td>
+                <td class="width-120 text-right">{{item?.CreditOverDueAmount | LeoxCurrency}}</td>  
+            </tr>
+        </tbody>
+    </div>
+    <div class="rptDiv">
+        <tfoot>
+            <tr class="footer-normal">
+                <td class="width-120 text-right">TOTAL = </td>
+                <td class="width-120 text-right">{{totalAmountDue | LeoxCurrency}}</td>
+                <td class="width-120 text-right">{{totalCashDue | LeoxCurrency}}</td> 
+                <td class="width-120 text-right">{{totalCreditDue | LeoxCurrency}}</td>
+                <td class="width-120 text-right">{{totalOverDueAmount | LeoxCurrency}}</td> 
+            </tr>
+        </tfoot>
+    </div>
+</table>
+
+</div>
+</div>
+<!-- // END of Region Due List -->   
+
+
+
+<!-- // Depot Summary-->
+<div role="tabpanel" class="tab-pane" [class.active]="isDepot == 3" id="divDepotSummary">
+
+<div *ngIf="DepotSummary?.Header?.length > 0" class="content PrintContent report" id="tblDepotSummary">
+<table class="table table-left table-font-md table-bordered table-centered printTable">
+<div class='rptDiv'>
+
+    <thead>
+        <tr class="v-middle upperText-md">
+            <th rowspan="2" colspan="1" class='width-30'>SN</th>
+            <th rowspan="2" colspan="1" class="width-150">Depot</th>
+
+            <ng-container *ngFor="let header of DepotSummary?.Header">
+                <th class="group" rowspan="1"  colspan="3">{{header}}</th>
+            </ng-container>
+        </tr>
+        
+        <tr class="v-middle header-sm">
+            <ng-container *ngFor="let header of DepotSummary?.Header">
+                <th class="width-100">Cash Due</th>
+                <th class="width-100">Credit Due</th>
+                <th class="width-100 group">Credit Over Due</th>
+            </ng-container>           
+        </tr>
+
+    </thead>
+    
+</div>
+<div class='rptDiv vh-5'>
+    <tbody>
+        <tr *ngFor="let item of DepotSummary?.Report; let i=index">
+
+            <td class='width-30'>{{i+1}}</td>
+            <td class='width-150 left'>{{item?.LocationName}}</td>    
+                
+            <ng-container *ngFor="let header of DepotSummary?.Header; let j = index">          
+
+                <td class="width-100 text-right calculatable" *ngIf="j < DepotSummary?.Header?.length - 1">{{item['Month'+(j+1)][0]?.CashDueAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-100 text-right calculatable" *ngIf="j < DepotSummary?.Header?.length - 1">{{item['Month'+(j+1)][0]?.CreditDueAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-100 text-right calculatable group" *ngIf="j < DepotSummary?.Header?.length - 1">{{item['Month'+(j+1)][0]?.CreditOverDueAmount | LeoxCurrency | RemoveZero}}</td>
+
+            </ng-container>
+                        
+            <td class="width-100 text-right calculatable">{{item['Total'][0]?.CashDueAmount | LeoxCurrency | RemoveZero}}</td>
+            <td class="width-100 text-right calculatable">{{item['Total'][0]?.CreditDueAmount | LeoxCurrency | RemoveZero}}</td>
+            <td class="width-100 text-right calculatable group">{{item['Total'][0]?.CreditOverDueAmount | LeoxCurrency | RemoveZero}}</td>
+
+        </tr>
+
+    </tbody>
+</div>
+
+<div class="rptDiv">
+    <tfoot>        
+            <td class='width-30'></td>
+            <td class="width-150 pull-right">Total</td>
+            
+            <ng-container *ngFor="let header of DepotSummary?.Header; let j = index"> 
+
+                <td class="width-100 text-right calculatable"></td>
+                <td class="width-100 text-right calculatable"></td>
+                <td class="width-100 text-right group calculatable"></td>             
+
+            </ng-container>        
+    </tfoot>
+</div>
+
+</table>
+</div>
+
+</div>
+<!-- // END of Depot Due Summary-->
+
+
+
+<!-- // Region Summary-->
+<div role="tabpanel" class="tab-pane" [class.active]="isDepot == 4" id="divRegionSummary">
+
+<div *ngIf="RegionSummary?.Header?.length > 0" class="content PrintContent report" id="tblRegionSummary">
+<table class="table table-left table-font-md table-bordered table-centered printTable">
+<div class='rptDiv'>
+
+    <thead>
+        <tr class="v-middle upperText-md">
+            <th rowspan="2" colspan="1" class='width-30'>SN</th>
+            <th rowspan="2" colspan="1" class="width-180">Region</th>
+
+            <ng-container *ngFor="let header of RegionSummary?.Header">
+                <th class="group" rowspan="1"  colspan="3">{{header}}</th>
+            </ng-container>
+        </tr>
+        
+        <tr class="v-middle header-sm">
+            <ng-container *ngFor="let header of RegionSummary?.Header">
+                <th class="width-100">Cash Due</th>
+                <th class="width-100">Credit Due</th>
+                <th class="width-100 group">Credit Over Due</th>
+            </ng-container>           
+        </tr>
+
+    </thead>
+
+</div>
+<div class='rptDiv vh-5'>
+    <tbody>
+        <tr *ngFor="let item of RegionSummary?.Report; let i=index">
+
+            <td class='width-30'>{{i+1}}</td>
+            <td class='width-180 left'>{{item?.LocationID}} - {{item?.LocationName}}</td>    
+             
+            <ng-container *ngFor="let header of RegionSummary?.Header; let j = index">
+
+                
+                <td class="width-100 text-right calculatable" *ngIf="j < RegionSummary?.Header?.length - 1">{{item['Month'+(j+1)][0]?.CashDueAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-100 text-right calculatable" *ngIf="j < RegionSummary?.Header?.length - 1">{{item['Month'+(j+1)][0]?.CreditDueAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-100 text-right calculatable group" *ngIf="j < RegionSummary?.Header?.length - 1">{{item['Month'+(j+1)][0]?.CreditOverDueAmount | LeoxCurrency | RemoveZero}}</td>
+                
+
+            </ng-container>
+            
+            <td class="width-100 text-right calculatable">{{item['Total'][0]?.CashDueAmount | LeoxCurrency | RemoveZero}}</td>
+            <td class="width-100 text-right calculatable">{{item['Total'][0]?.CreditDueAmount | LeoxCurrency | RemoveZero}}</td>
+            <td class="width-100 text-right calculatable group">{{item['Total'][0]?.CreditOverDueAmount | LeoxCurrency | RemoveZero}}</td>
+                
+            
+        </tr>
+
+    </tbody>
+</div>  
+
+<div class="rptDiv">
+    <tfoot>        
+            <td class='width-30'></td>
+            <td class="width-180 pull-right">Total</td>
+            
+            <ng-container *ngFor="let header of RegionSummary?.Header; let j = index"> 
+
+                <td class="width-100 text-right calculatable"></td>
+                <td class="width-100 text-right calculatable"></td>
+                <td class="width-100 text-right group calculatable"></td>             
+
+            </ng-container>        
+    </tfoot>
+</div>
+
+</table>
+</div>
+
+</div>
+<!-- // END of Region Due Summary-->
+
+
+
+
+<!-- // Labaid Sales Due-->
+<div role="tabpanel" class="tab-pane" [class.active]="isDepot == 5" id="divLabaidSummary">
+
+<div *ngIf="LabaidSalesDue?.Header?.length > 0" class="content PrintContent report" id="tblLabaidSummary">
+<table class="table table-left table-font-md table-bordered table-centered printTable">
+<div class='rptDiv'>
+
+    <thead>
+
+        <tr class="v-middle upperText-md">
+            <th class='width-30'>SN</th>            
+            <th class="width-180">Labaid Location</th>
+
+            <ng-container *ngFor="let header of LabaidSalesDue?.Header">
+                <th class="width-100">{{header}}</th>
+            </ng-container>
+        </tr>
+
+    </thead>
+
+</div>
+<div class='rptDiv vh-5'>
+    <tbody>
+        <tr *ngFor="let item of LabaidSalesDue?.Report; let i=index">
+
+            <td class='width-30'>{{i+1}}</td>
+            <td class='width-180 left'>{{item?.LocationName}}</td>    
+             
+            <ng-container *ngFor="let header of LabaidSalesDue?.Header; let j = index"> 
+
+                <td class="width-100 text-right calculatable" *ngIf="j < LabaidSalesDue?.Header?.length - 1">{{item['Month'+(j+1)][0]?.CashDueAmount | LeoxCurrency | RemoveZero}}</td>
+                
+            </ng-container>
+                        
+            <td class="width-100 text-right calculatable">{{item['Total'][0]?.CashDueAmount | LeoxCurrency | RemoveZero}}</td>
+        </tr>
+
+    </tbody>
+
+</div>
+<div class="rptDiv">
+    <tfoot>        
+            <td class='width-30'></td>
+            <td class="width-180 pull-right">Total</td>
+            
+            <ng-container *ngFor="let header of LabaidSalesDue?.Header; let j = index"> 
+
+                <td class="width-100 text-right calculatable"></td>
+               
+            </ng-container>        
+    </tfoot>
+</div>    
+</table>
+</div>
+
+</div>
+<!-- // END of Labaid Sales Due-->
+
+
+
+
+
+</div>    
+<!-- end of tab panes -->
+
+
+</div>
+</div>
+</div>
+<!-- END of main content  -->
+
+
+
+
+<!-- Right panel | Due Details of Depot & Region -->
+
+<div *ngIf="rightPanel" class="rightPanel fullScreenTable" style="min-width:90%; max-width:1300px;">
+
+
+    <div class="rightPanel-head" style="text-align: center">
+        
+        <span style="float: left;" > <i class="fa fa-times-circle" aria-hidden="true" (click)="rightPanel=false" title="Close this panel"></i> </span>
+        
+        <span>
+            <strong>Due Details :  {{locationname}} </strong>
+        </span>
+        
+       <span style="float: right;">
+           <div class="topSearch" style="display: inline;">
+               <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+               <i class="fa fa-search" ></i>
+            </div>
+            <div style="display: inline;">                
+                <i class='fa fa-print fa-2x' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divDueDetails','Due Details')"></i>                                                          
+                <i class='fa fa-file-excel-o fa-2x' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divDueDetails', 'Due Details')"></i>                                                          
+            </div>              
+        </span>
+
+                                                                  
+    </div>
+
+    <div class="rightPanel-content">
+
+    <!-- MODAL tabs -->
+    <ul class="nav nav-tabs" role="tablist">
+        
+        <li class="nav-item" >
+        <a class="nav-link {{active[0]}}" href="#divDueDetails" aria-controls="divDueDetails" role="tab" data-toggle="tab" (click)="dueDetailTab(1)">All Due Details &nbsp;
+            <span class="badge badge-primary">{{length[0]}}&nbsp;</span>
+        </a></li>
+        
+        <li class="nav-item" >
+        <a class="nav-link {{active[1]}}" href="#divDueDetails" aria-controls="divDueDetails" role="tab" data-toggle="tab" (click)="dueDetailTab(2)">Invoice Type:  Cash &nbsp;
+            <span class="badge badge-primary">{{length[1]}}&nbsp;</span>
+        </a></li>
+        
+        <li class="nav-item" >
+        <a class="nav-link {{active[2]}}" href="#divDueDetails" aria-controls="divDueDetails" role="tab" data-toggle="tab" (click)="dueDetailTab(3)">Invoice Type: Credit &nbsp;
+            <span class="badge badge-primary">{{length[2]}}&nbsp;</span>
+        </a></li>
+        
+        <li class="nav-item" >
+        <a class="nav-link {{active[3]}}" href="#divDueDetails" aria-controls="divDueDetails" role="tab" data-toggle="tab" (click)="dueDetailTab(4)">Overdue Details &nbsp;
+            <span class="badge badge-primary">{{length[3]}}&nbsp;</span>
+        </a></li>
+        
+    </ul>
+
+
+    <!-- table due details -->        
+    <div role="tabpanel" class="tab-pane active " id="divDueDetails">
+        
+        <div style="width: 1100px; margin-top: 10px; margin-bottom: 10px;">
+            
+            <div style="display: inline-flex;">
+
+                <div style="width: 500px; float: left">
+
+                    From: <strong> {{fromDate | date: 'dd MMM yyyy'}} </strong>  &nbsp;   
+                    To: <strong> {{toDate | date: 'dd MMM yyyy'}} </strong> 
+
+                    <br>
+
+                    Sold: <strong> {{totalSAmount | LeoxCurrency}} </strong>    &nbsp;                
+                    Paid: <strong> {{totalAmountPaid | LeoxCurrency}} </strong> &nbsp; 
+                    Due: <strong> {{totalAmountDueDetails | LeoxCurrency}} </strong> 
+
+                </div>
+
+                <div style="width: 600px; float: right; display: inline-flex">                
+                        
+                    <select style="width: 300px" class="form-control form-control-sm" #selectAM (change)="filterByAM(selectAM.value)">
+                        <option value="">Select Area Manager</option>
+                        <option value="0">All</option>
+                        <option *ngFor="let item of AMList | sort:'AMName'; let i=index" [value]="item.Amid" class="font-size-12">
+                            {{item?.AMName | ShortName}}, <small class="ml-2">ID: {{item.Amid}}</small>
+                        </option>
+                    </select>
+                    
+                    <select style="width: 300px" class="form-control form-control-sm ml-2" #selectTerritory (change)="filterByTerritory(selectTerritory.value)">
+                        <option value="">Select Territory</option>
+                        <option value="0">All</option>
+                        <option *ngFor="let item of TerritoryList | sort:'TerritoryName'; let i=index" [value]="item.TerritoryID" class="font-size-12">
+                            {{item?.TerritoryName | ShortName}}
+                        </option>
+                    </select>
+
+                </div>
+
+                <div style="clear: both;"></div>
+            </div>
+
+            <!-- <div style="display: inline-flex;"> 
+                  
+            </div>    -->
+
+
+
+        </div>
+
+        <div class="content report">
+        
+        
+            <table class="table table-sm table-font-md table-bordered table-centered searchable">
+                <div class='rptDiv'>
+                    <thead>
+                        <tr class="v-middle header-sm">
+                            <th class='width-40'>SN</th>
+                            
+                            
+                            <th class='width-150' (click)="sortData(dueDetailsList, 'TerritoryName')">Territory [{{dueDetailsList?.length}}]</th>
+                            <th class='width-250' (click)="sortData(dueDetailsList, 'ChemistName')">Chemist</th>
+                            
+                            <th class='width-90 back1' (click)="sortData(dueDetailsList, 'SAmount')">Sold Amount</th>
+                            <th class='width-90 back1' (click)="sortData(dueDetailsList, 'AmountPaid')">Amount Paid</th>
+                            <th class='width-90 back1' (click)="sortData(dueDetailsList, 'AmountDue')">Amount Due</th>
+                            
+                            <th class='width-90'  (click)="sortData(dueDetailsList, 'InvoiceType')">Invoice Type</th>
+                            <th class='width-150' (click)="sortData(dueDetailsList, 'InvoiceID')">Invoice ID</th>                    
+                            <th class='width-90'  (click)="sortData(dueDetailsList, 'InvoiceDate')">Invoice Date</th>
+                            <th class='width-80'  (click)="sortData(dueDetailsList, 'InvoiceAge')">Invoice Age</th>
+                            <th class='width-80'  (click)="sortData(dueDetailsList, 'OverdueAge')">Overdue Age</th>
+
+                            <th class='width-150' (click)="sortData(dueDetailsList, 'AMName')">Area Manager</th>
+                        </tr>
+                    </thead>
+                </div>
+                <div  class='rptDiv vh-6'>
+                    <tbody>
+                        <ng-container *ngFor="let item of dueDetailsList | sort:'TerritoryName'; let i=index">
+                            <tr class="v-middle">
+
+                                <td class='width-40 text-left'>{{i+1}}</td>
+                                
+                                <td class='width-150 text-left'>
+                                    {{item?.TerritoryName}}
+                                    <i *ngIf="item?.InvoiceStatus == 'Pending'" class="fa fa-exclamation text-danger pull-right" style="font-size: 14px;" title="{{item?.InvoiceStatus}}"></i>
+                                </td>
+
+                                <td class='width-250 text-left'>{{item?.ChemistName}}</td>
+
+                                <td class='width-90 text-right back1'>{{item?.SAmount | LeoxCurrency}}</td>
+                                <td class='width-90 text-right back1'>{{item?.AmountPaid | LeoxCurrency}}</td>
+                                <td class='width-90 text-right back1'>{{item?.AmountDue | LeoxCurrency}}</td>
+                                                        
+                                <td class='width-90'>{{item?.InvoiceType}}</td>
+                                <td class='width-150 text-left'>{{item?.InvoiceID}}</td>                               
+                                <td class='width-90'>{{item?.InvoiceDate | date: 'dd MMM, yy'}}</td>
+                                <td class='width-80 text-right'>{{item?.InvoiceAge}}</td>
+                                <td class='width-80 text-right'>{{item?.OverdueAge}}</td>
+
+                                <td class='width-150 text-left'>
+                                    {{item?.AMName | ShortName}} <small class="pull-right">{{item?.Amid}}</small>                                    
+                                </td>
+
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+                
+            </table> 
+
+                                   
+        </div>                            
+                                        
+    </div>
+    <!-- end of table  region details       -->
+
+
+    </div>
+    <!-- end of rightpanel-content -->
+
+</div>
+<!-- end of right panel -->
+
+

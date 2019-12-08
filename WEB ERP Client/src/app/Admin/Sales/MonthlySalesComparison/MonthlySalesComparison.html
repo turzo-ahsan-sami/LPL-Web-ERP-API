@@ -1,0 +1,136 @@
+<nav  aria-label="breadcrumb">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Sales & Distribution</li>
+    <li  class="breadcrumb-item">Report</li>
+    <li  class="breadcrumb-item active">Monthly Sales Comparison</li>
+    <li class="collapsed ml-auto">
+                
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search Here" id="txtTopSearch">
+        </div>
+
+        
+            <i class="fa fa-font large " aria-hidden="true"></i>
+      
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        <i class='fa fa-print' aria-hidden='true' onclick="printReportById('tblOAMonthlySales', 'Monthly Sales Comparison')"></i>                                                          
+        <i class='fa fa-file-excel-o' aria-hidden='true' onclick="tableToExcelByID('tblOAMonthlySales', 'Monthly Sales Comparison')"></i>                         
+                            
+    </li>
+
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+
+
+
+<!-- Date Selection -->
+
+<div class="mainContent">
+    <form action="" class="form-inline">
+
+        <div class="form-group contentTop" style="position:relative;top:0px;left:0px;">
+            
+            <div class="form-group input-group input-group-sm dateContainer">
+                <div class="input-group-prepend">
+                    <span class="input-group-text fa fa-calendar" id="inputGroup-sizing-sm"></span>
+                </div>
+                <input id="DateRange"  class="form-control form-control-sm date" aria-describedby="inputGroup-date-sm">
+            </div>
+                
+            <div class="form-group ml-1">
+                <button id="btnLoad" type="submit" class="btn btn-outline-secondary btn-sm" (click)="getMonthlySalesComparisonData()">Load
+                    <i  class="fa fa-refresh" aria-hidden="true"></i>
+                </button>
+            </div> 
+
+            <div class=" form-group input-group input-group-sm ml-1" style="width: 180px;">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">Warning Ach < </span>
+                </div>
+                <input class="form-control form-control-sm" [(ngModel)]="minimumACHPercent" [ngModelOptions]="{standalone: true}" placeholder="{{minimumACHPercent}}">
+            </div>
+
+        </div>
+        
+
+        <div class="form-group ml-3">
+                    
+            <div class="bd-callout bd-callout-sm bd-callout-warning ml-1">                    
+                <small>MG = Monthly Growth Percent</small>
+            </div>
+            
+            <div class="bd-callout bd-callout-sm bd-callout-warning ml-2">                  
+                <small>YG = Yearly Growth Percent</small>
+            </div>
+            
+            <div class="bd-callout bd-callout-sm bd-callout-warning ml-2">                  
+                <small>Ach = Achievement Percent</small>
+            </div>
+
+            <div class="bd-callout bd-callout-sm bd-callout-warning ml-1">                    
+                <small>Year End Sales = <span class="font-weight-bold">{{yearEndSaleValue | LeoxCurrency}}</span></small>
+            </div>
+            
+        </div>
+        
+        
+    </form>
+</div>
+
+
+
+
+
+<!-- End of Date Selection -->
+
+
+<!-- Main Content -->
+
+<div class="mainContent" *ngIf="monthlySalesComparison.length > 0">
+
+
+    <!-- OA -->
+    <div *ngIf="oaMonthlySalesComparison.length > 0">
+        <div class="subOpen" style="margin-top:30px;">Operational Area</div>
+        <MonthlySalesComparisonSubReport [SalesData]="oaMonthlySalesComparison" [minimumACHPercent]="minimumACHPercent"></MonthlySalesComparisonSubReport>
+    </div>
+
+
+    <!-- ZONE -->
+    <div *ngIf="zoneMonthlySalesComparison.length > 0">
+        <div class="subOpen" style="margin-top:30px;">Zone</div>
+        <MonthlySalesComparisonSubReport [SalesData]="zoneMonthlySalesComparison" [minimumACHPercent]="minimumACHPercent"></MonthlySalesComparisonSubReport>
+    </div>
+    
+    <!-- REGION -->
+    <div *ngIf="regionMonthlySalesComparison.length > 0">
+        <div class="subOpen" style="margin-top:30px;">Region</div>
+        <MonthlySalesComparisonSubReport [SalesData]="regionMonthlySalesComparison" [minimumACHPercent]="minimumACHPercent"></MonthlySalesComparisonSubReport>
+    </div>
+    
+
+    <!-- AREA -->
+    <div *ngIf="areaMonthlySalesComparison.length > 0">
+        <div class="subOpen" style="margin-top:30px;">Area</div>
+        <MonthlySalesComparisonSubReport [SalesData]="areaMonthlySalesComparison" [minimumACHPercent]="minimumACHPercent"></MonthlySalesComparisonSubReport>
+    </div>
+
+
+    <!-- MPO -->
+    <div *ngIf="territoryMonthlySalesComparison.length > 0">
+        <div class="subOpen" style="margin-top:30px;">Territory</div>
+        <MonthlySalesComparisonSubReport [SalesData]="territoryMonthlySalesComparison" [minimumACHPercent]="minimumACHPercent"></MonthlySalesComparisonSubReport>
+    </div>
+
+
+
+</div>
+
+<!--End of Main Content -->
+

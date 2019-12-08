@@ -1,0 +1,64 @@
+<main>
+<div class="row">
+<div style="width:380px;margin:100px auto;">
+
+<!-- LOGO -->
+
+<div style="text-align:center"><img src="assets/img/logoLPL.jpg" alt="Labaid Logo"/></div>
+
+<div id="divDeviceInfo" style="display: none;"></div>
+<div id="divGUID" style="display: none;"></div>
+<div id="divLocationInfo" style="display: none;margin-top:200px;border:3px solid black;padding:10px;"></div>
+
+<!-- LOG IN -->
+<div class="card bg-light" style="margin-top:10%;margin-bottom:200px;">
+<div class="card-header">
+    Login
+</div>
+<div class="card-body">
+
+<!-- LOGIN FORM -->
+<form [formGroup]="signInForm" (ngSubmit)='signIn(signInForm.value)'>
+
+    <div class="form-group">
+        <label class="control-label">User Code <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" maxlength="20" placeholder="" formControlName="usercode" aria-label="Usercode">
+    </div>
+    <div class="errors" *ngIf="signInForm.controls['usercode'].invalid && signInForm.controls['usercode'].touched">User code
+        is required</div>
+
+    <div class="form-group">
+        <label class="control-label">Password <span class="text-danger">*</span></label>
+        <input type="password" class="form-control"  maxlength="30" placeholder="" formControlName="password" aria-label="Password">
+    </div>
+    <div class="errors" *ngIf="signInForm.controls['password'].invalid && signInForm.controls['password'].touched">Password
+        is required</div>
+
+    <input class="btn btn-lg btn-success btn-block" type="submit" value="Login">
+
+</form>
+
+</div>
+</div>
+
+<!-- End of Login -->
+
+</div>
+</div>
+
+
+
+
+<!-- Error Message -->
+<div class="alert alert-danger" *ngIf="errors">
+	{{errors}}
+	<a style="margin-left:10px" class="close" (click)="errors=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="message">
+	{{message}}
+	<a style="margin-left:10px" class="close" (click)="message=''" aria-label="close">&times;</a>
+</div>
+
+</main>
+
+<footer></footer>

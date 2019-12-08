@@ -1,0 +1,631 @@
+<nav aria-label="breadcrumb">
+<ol class="breadcrumb">
+<li class="breadcrumb-item">
+    <i class="fa fa-home" aria-hidden="true"></i>
+</li>
+<li class="breadcrumb-item">Human Resources Management</li>
+<li class="breadcrumb-item">Operation</li>
+<li class="breadcrumb-item active">Manual Attendance</li>
+<li class="ml-auto">
+    <div class="topSearch" style="display: inline;">
+        <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+        <i class="fa fa-search"></i>
+    </div>
+    
+    <i class="fa fa-font large " aria-hidden="true"></i>
+    <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+</li>
+</ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+
+
+<div class="maincontent">
+
+
+<div class="row">
+    
+<div *ngIf="showOffice" class="col-md-2">
+    <div class="vh-8 content">
+        <ul class="list-group  list-sm">
+            <li *ngFor="let location of locations" style="text-align: left; font-size: 12px;" class="list-group-item" [class.active]="location.IsSelected == true"
+                (click)="loadOfficeAttendanceReport(location.LocationID)">
+                {{location?.LocationName}}
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div [class.col-md-10]="showOffice" [class.col-md-12]="!showOffice">
+
+<div class="row">
+
+<!-- DEPOPIN FORM -->
+<div style="width:70%;position:relative">
+
+    <form class="form-inline contentTop" style="position:absolute; left:20px; margin: 0px 5px;">
+
+        <div class="input-group input-group-sm mb-2">
+            <div class="input-group-prepend">
+                <div class="input-group-text">Date</div>
+            </div>
+            <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="dateInput form-control form-control-sm font-size-12" [(ngModel)]="attendanceDate" [ngModelOptions]="{standalone: true}">
+        </div>
+
+        <div class="form-group  mx-sm-2 mb-2">
+
+            <a class="entryActiveClass" href="#report" aria-controls="messages" role="tab" data-toggle="tab">
+                <button type="submit" class="btn btn-sm btn-secondary" (click)="loadReport()">
+                    <i class="fa fa-refresh" aria-hidden="true"></i> Load</button>
+            </a>
+        </div>
+
+        <div class="form-group  mx-sm-2 mb-2">
+            <button type="button" class="btn btn-sm btn-secondary" onclick="printContent('divPrintContent','Prescription Summary');">
+                <i class="fa fa-print" aria-hidden="true"></i> Print
+            </button>
+        </div>
+
+        <div class="form-group  mx-sm-2 mb-2">
+
+            <a class="reportActiveClass" href="#report" aria-controls="messages" role="tab" data-toggle="tab">
+                <button class="btn btn-sm btn-success" (click)="saveAttendance()">
+                    <i class="fa fa-floppy-o" aria-hidden="true"></i> Save All</button>
+            </a>
+        </div>
+
+    </form>
+
+</div>
+<!--End of DEPOPIN FORM -->
+
+
+
+
+<div class="row" style="margin:40px 10px;">
+<div class="col-md-12">
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" href="#entry" aria-controls="home" role="tab" data-toggle="tab" (click)="whichTab(1)">All Employee Attendance Entry</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" href="#report" aria-controls="messages" role="tab" data-toggle="tab" (click)="whichTab(1)">Report</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" href="#monthlyReport" aria-controls="messages" role="tab" data-toggle="tab" (click)="whichTab(3)">Monthly Report</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" href="#officeEmployeeAttendance" aria-controls="messages" role="tab" data-toggle="tab" (click)="whichTab(4)">Office Employee Attendance</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" href="#individualEmployeeAttendance" aria-controls="messages" role="tab" data-toggle="tab" (click)="whichTab(5)">Individual Employee Attendance Entry</a>
+    </li>
+</ul>
+
+<!-- Tab panes -->
+<div class="tab-content" style="margin-top: 10px">
+
+    <!-- TAB ENTRY -->
+    <div role="tabpanel" class="tab-pane active" id="entry">
+    <div class="content table-responsive table-full-width print ">
+    <table class="searchable table table-left table-bordered table-sm table-font-md">
+        <div class="rptDiv"> 
+        <thead>
+            <tr class="header-normal">
+                <th class="width-30">SL</th>
+                <th class="width-120">Department</th>
+                <th class="width-100">Emp. ID</th>
+                <th class="width-300">Employee Name</th>
+                <th class="width-60 center" style="text-align:center;">Absent?</th>
+                <th class="width-100 center">Login</th>
+                <th class="width-100 center">Logout</th>
+                <th class="width-100 center">Duration</th>
+                <th class="width-100 center">Reason</th>
+            </tr>
+            <tr>
+                <th colspan="5"> <h6 style="display:inline-block">Attendance List [{{attendanceDate | date:'EEEE, dd MMM yyyy'}}]</h6></th>
+                <th class="text-center" style="min-width:80px;max-width:80px;">
+                    <input class="form-control digitLarge text-center" value-Id="login" type="text" [(ngModel)]="login" placeholder="08:30" (keyup)="changeLogIn()">
+                </th>
+                <th class="text-center" style="min-width:80px;max-width:80px;">
+                    <input class="form-control digitLarge text-center" value-Id="logout" type="text" [(ngModel)]="logout" placeholder="17:30"
+                        (keyup)="changeLogOut()">
+                </th>
+                <th class="width-100  text-center" style="width:90px;"></th>
+                <th class="text-center" style="min-width:160px; max-width:160px;">
+                    <input style="font-weight:normal" class="form-control" type="text" [(ngModel)]="reason" placeholder="reason" (keyup)="changeReason()">
+                </th>
+            </tr>
+        </thead>
+        </div>
+        <div class="rptDiv" style="height: 50vh; overflow: auto;"> 
+        <tbody>
+            <tr *ngFor="let employee of AttendanceEntry;let i=index">
+                <td class="width-30">{{i+1}}</td>
+                <td class="width-120 left">{{employee?.department}}</td>
+                <td class="width-100 left">{{employee?.employeeid}}</td>
+                <td class="width-300 left" (click)="employeeMonthlyAttendance(employee)">
+                    <div class="profile">
+                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{employee?.profileimagename}}" alt="">
+                    </div>
+                    <div class="pl-4 profile-content">
+                        <span>{{employee?.employeename | ShortName}}</span>
+                        <br/>
+                        <small>{{employee?.designation}}</small>
+                    </div>
+                </td>
+                <td class="width-60 text-center" style="text-align:center;">
+                    <input type="checkbox" [(ngModel)]="employee.absent" (click)="changeAbsentReason(i)">
+                </td>
+                <td class="text-center" style="min-width:100px;max-width:100px;">
+                    <input *ngIf="!employee.absent" class="form-control digitLarge text-center" type="text" name="" id="" [(ngModel)]="employee.login"> </td>
+                <td class="text-center" style="min-width:100px;max-width:100px;">
+                    <input *ngIf="!employee.absent" class="form-control digitLarge text-center" type="text" name="" id="" [(ngModel)]="employee.logout"> </td>
+                <td class="width-100  text-center" style="width:90px;">{{employee?.duration}}</td>
+                <td class="text-center" style="min-width:160px; max-width:160px;">
+                    <input class="form-control" [class.warning]="employee.absent" type="text" name="" id="" [(ngModel)]="employee.reason"> </td>
+            </tr>
+        </tbody>
+        </div>
+    </table>
+    </div>
+    </div>
+    <!-- End of Tab ENTRY -->
+
+
+    <!-- TAB REPORT -->
+    <div role="tabpanel" class="tab-pane" id="report">
+    <div class="content table-responsive table-full-width print">
+    <div id="divPrintContent">
+
+        <div class="card-header clearfix">
+            <h6 style="display:inline-block">Attendance List [{{attendanceDate | date:'EEEE, dd MMM yyyy'}}]</h6>
+        </div>
+            
+        <div class="content table-responsive table-full-width print ">
+        <table class="searchable table table-left table-sm table-bordered table-font-md">
+            <div class="rptDiv">
+            <thead>
+                <tr class="header-normal">
+                    <th class="width-50">SL No</th>
+                    <th class="width-120">Department</th>
+                    <th class="width-120">Designation</th>
+                    <th class="width-120">Emp. ID</th>
+                    <th class="width-200">Employee Name</th>
+                    <th class="width-100">Absent?</th>
+                    <th class="width-100 center">Login</th>
+                    <th class="width-100 center">Logout</th>
+                    <th class="width-150 center">Reason</th>
+                </tr>
+            </thead>
+            </div>
+            <div class="rptDiv" style="height: 50vh; overflow: auto;">
+            <tbody>
+                <tr *ngFor="let employee of AttendanceEntry;let i=index">
+                    <td class="width-50">{{i+1}}</td>
+                    <td class="width-120 left">{{employee?.department}}</td>
+                    <td class="width-120 left">{{employee?.designation}}</td>
+                    <td class="width-120 left">{{employee?.employeeid}}</td>
+                    <td class="width-200 left" (click)="employeeMonthlyAttendance(employee)">{{employee?.employeename | ShortName}}</td>
+                    <td class="width-100 center">{{employee.absent==true? 'Absent': ''}}</td>
+                    <td class="width-100 center" > {{employee.login}} </td>
+                    <td class="width-100 center" > {{employee.logout}} </td>
+                    <td class="width-150 left" > {{employee.reason}} </td>
+                </tr>
+            </tbody>
+            </div>
+        </table>
+        </div>
+    </div>
+    </div>
+    </div>
+    <!-- End of Tab REPORT -->
+
+
+
+
+
+
+    <!-- TAB MONTHLY REPORT -->
+    <div role="tabpanel" class="tab-pane" id="monthlyReport" style="width: 900px;">
+    <div class="content table-responsive table-full-width print">
+    <div id="divPrintContent">
+        
+        <div class="card-header clearfix">
+            <!-- ///////// Date Picker //////////-->
+            <div style="width:99%;position:relative" class="">
+                <form class="form-inline">
+                    <div class="input-group input-group-sm">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">From</div>
+                        </div>
+                        <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="dateInput form-control form-control-sm font-size-12" [(ngModel)]="fromDate" [ngModelOptions]="{standalone: true}">
+                    </div>
+                    <div class="input-group input-group-sm ml-1">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">To</div>
+                        </div>
+                        <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="dateInput form-control form-control-sm font-size-12" [(ngModel)]="toDate" [ngModelOptions]="{standalone: true}">
+                    </div>
+                    <div class="form-group ml-1">
+                        <button type="submit" class="btn btn-outline-secondary btn-sm" (click)="officeMonthlyAttendanceReport()">
+                            <i class="fa fa-refresh" aria-hidden="true"></i> Load
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <!-- ///////// Date Picker END //////////-->
+        </div>
+
+        <div class="content table-full-width print" style="margin-top: -10px;">
+        <table class="table table-left table-hover table-font-md table-bordered mt-3 searchable">
+            <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th class="width-120 text-center">Department</th>
+                    <th class="text-center" style="min-width: 400px; max-width: 400px;">Employee</th>
+                    <th class="width-100 text-center">Total Absent</th>
+                    <th class="width-100 text-center">Total Present</th>
+                </tr>
+            </thead>
+            </div>
+            <div class="rptDiv" style="height: 50vh; overflow: auto;">
+            <tbody>
+                <tr class="v-middle" *ngFor="let user of officeMonthlyAttendanceDetails; let i=index" >
+                    <td class="width-120 text-left" > {{user?.Department}} </td>
+                    <td class="width-300 text-left" style="border-right: none" (click)="employeeMonthlyAttendance(user)" >
+                        <div class="profile ">
+                            <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{user?.ProfileImagename}}" alt="">
+                        </div>    
+                        <div class="profile-content">
+                            <span class="link">{{user?.EmployeeName}}</span><br>
+                            <small>{{user?.Designation}}</small>
+                        </div>
+                    </td>
+                    <td class="width-100 text-center" style="border-left: none"> <small> {{user?.EmployeeID}} </small> </td>                                            
+                    <td class="width-100 text-center" [class.text-danger]="user.TotalAbsent>0">{{user?.TotalAbsent}}</td>
+                    <td class="width-100 text-center" >{{user?.TotalPresent}}</td>
+                </tr>
+            </tbody>
+            </div>
+        </table>
+        </div>
+
+    </div>
+    </div>
+    </div>
+    <!-- End of Tab 3 -->
+
+
+    
+    <!-- TAB  Office Employee Attendance -->
+    <div role="tabpanel" class="tab-pane" id="officeEmployeeAttendance">
+    <div class="content table-responsive table-full-width print">
+
+        <div class="card-header clearfix">
+            <h6 style="display:inline-block">Select Office Employees</h6>
+            <button class="btn btn-sm btn-success pull-right" (click)="ManualAttendanceEmployeeSave()">Save</button>
+        </div>
+        
+        <div class="content table-responsive table-full-width print ">
+        <table class="searchable table table-left table-sm table-bordered table-font-md">
+            <div class="rptDiv">
+            <thead>
+                <tr class="header-normal">
+                    <th class="width-50">SL No</th>
+                    <th class="width-120">Department</th>
+                    <th class="width-120">Designation</th>
+                    <th class="width-120">Emp. ID</th>
+                    <th class="width-250">Employee Name
+                        <span class="pull-right mr-1" (click)="selectAllEmployee(0)"><i style="font-size: 15px" class="fa fa-times text-danger" aria-hidden="true"></i></span>
+                        <span class="pull-right mr-2" (click)="selectAllEmployee(1)"><i style="font-size: 15px" class="fa fa-check text-success" aria-hidden="true"></i></span>
+                    </th>                                                    
+                </tr>
+            </thead>
+            </div>
+            <div class="rptDiv" style="height: 50vh; overflow: auto;">
+            <tbody>
+                <ng-container *ngFor="let employee of AttendanceEntry;let i=index" >
+                <tr [class.groupRow]="employee.department.length > 0">
+                    <td class="width-50 left">{{i+1}}</td>
+                    <td class="width-120 left">{{employee?.department}}</td>
+                    <td class="width-120 left">{{employee?.designation}}</td>
+                    <td class="width-120 left" (click)="employeeMonthlyAttendance(employee)">{{employee?.employeeid}}</td>
+                    <td class="width-250 left" (click)="selectEmployee(i)">
+                        <span style="margin-right: 10px" [class.tick-success]="employee.isSelected" class="tick fa fa-check"></span>
+                        {{employee?.employeename | ShortName}}
+                    </td>                                                    
+                </tr>
+                </ng-container>
+            </tbody>
+            </div>
+        </table>
+        </div>
+    </div>
+    </div>
+    <!-- End of Tab Office Employee Attendance -->
+    
+
+    <!-- TAB  Individual Employee Attendance -->
+    <div role="tabpanel" class="tab-pane" id="individualEmployeeAttendance">
+        
+        <div style="display: flex; justify-content: center; flex-direction: row;">
+
+                                                                            
+            <div class="content table-responsive table-full-width print" style="align-self:flex-start; flex: 0 0 43%">
+            <table class="searchable table table-left table-sm table-bordered table-font-md">
+                <div class="rptDiv">
+                <thead>
+                    <tr class="header-normal">
+                        <th class="width-200">Department</th>
+                        <th class="width-200">Employee Name</th>                                                    
+                    </tr>
+                </thead>
+                </div>
+                <div class="rptDiv" style="max-height: 60vh; overflow: auto;">
+                <tbody>
+                    <ng-container *ngFor="let employee of IndividualAttendanceEmployees;let i=index" >
+                    <tr [class.groupRow]="employee?.department?.length > 0" [class.groupRow-border]="employee?.IsSelected" >
+                        <td class="width-200 left">{{employee?.department}}</td>
+                        <td class="width-200 left link" (click)="selectEmployeeForIndividualAttendance(employee, i)">{{employee?.employeename | ShortName}}</td>                                                  
+                    </tr>
+                    </ng-container>
+                </tbody>
+                </div>
+            </table>
+            </div>
+            
+
+            <div *ngIf="individualAttendanceEntryDetails?.length > 0" class="content table-responsive table-full-width" style="align-self:flex-start; flex-basis: auto">
+                <table class="table table-left table-hover table-font-md table-bordered">
+                    <div class="rptDiv"> 
+                    <thead>
+                        <tr class="v-middle header-md">                    
+                            <th colspan="3">Attendance History
+                                <span class="pull-right">{{individualAttendanceEntryDetails[0]?.EmployeeID}}</span>
+                            </th>
+                        </tr>
+                        <tr class="v-middle header-sm">                    
+                            <th class="width-100">Date</th>
+                            <th class="width-80">Log In</th>
+                            <th class="width-80">Log Out</th>
+                        </tr>
+                    </thead>
+                    </div>
+                    <div class="rptDiv" style="max-height: 60vh; overflow: auto">
+                    <tbody>
+                        <tr class="v-middle" *ngFor="let user of individualAttendanceEntryDetails; let i=index" >                    
+                            <td class="width-100">{{user.AttendanceDate | date:'dd MMM yyyy' }}</td>
+                            <td class="width-80"><span *ngIf="!user.IsAbsent">{{user.LoginTime | LeoxTime}} </span> </td>
+                            <td class="width-80"><span *ngIf="!user.IsAbsent">{{user.LogoutTime | LeoxTime}} </span> </td>                                            
+                        </tr>
+                    </tbody>
+                    </div>    
+                </table>
+            </div>
+            
+                
+            <div class="content table-responsive table-full-width" style="align-self:flex-start; flex-basis: auto">
+
+                <table class="searchable table table-left table-sm table-bordered table-font-md">
+                    <tr>
+                        <th class="text-center">Selected Employee : {{SelectedEmployee?.employeename}}</th>
+                    </tr>
+                    <tr>
+                        <th>
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <div style="width: 80px" class="input-group-text">From</div>
+                                </div>
+                                <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="dateInput form-control form-control-sm font-size-12" [(ngModel)]="individualEmployeeFromDate" [ngModelOptions]="{standalone: true}">
+                            </div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <div style="width: 80px" class="input-group-text">To</div>
+                                </div>
+                                <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="dateInput form-control form-control-sm font-size-12" [(ngModel)]="individualEmployeeToDate" [ngModelOptions]="{standalone: true}">
+                            </div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <div style="width: 80px" class="input-group-text">Log In</div>
+                                </div>
+                                <input type="text" class="form-control form-control-sm" placeholder="08:30" [(ngModel)]="individualEmployeeLogin" (keyup)="changeIndividualLogIn()">
+                            </div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <div style="width: 80px" class="input-group-text">Log Out</div>
+                                </div>
+                                <input type="text" class="form-control form-control-sm" placeholder="17:30" [(ngModel)]="individualEmployeeLogout" (keyup)="changeIndividualLogIn()">
+                            </div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <div style="width: 80px" class="input-group-text">Reason</div>
+                                </div>
+                                <input type="text" class="form-control form-control-sm pl-4" placeholder="" [(ngModel)]="individualEmployeeReason">
+                            </div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <div style="width: 80px" class="input-group-text">Absent</div>
+                                </div>
+                                <input style="padding: 10px; margin: 10px 10px" type="checkbox" [(ngModel)]="individualEmployeeAbsentStatus" (click)="IndividualEmployeeAbsentStatus()">
+                            </div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>
+                            <button class="btn btn-sm btn-success pull-left ml-1" (click)="SaveIndividualEmployeeAttendance()">Save</button>
+                        </th>
+                    </tr>
+                </table>
+            
+            </div>   
+            
+            
+                
+            
+        </div>
+        
+    </div>
+    <!-- End of Tab Individual Employee Attendance -->
+
+
+
+
+
+
+
+</div>
+<!-- End of Tab panes -->
+
+</div>
+</div>
+
+
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- RightPanel -->
+<div *ngIf="individualAttendanceEntryHistory?.length > 0" class="rightPanel fullScreenTable" style="width: 70%; max-width: 1000px; overflow: auto;" >
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="individualAttendanceEntryHistory=[]" title="Close this panel"></i>
+        <strong>Manual Attendance History</strong>                                    
+    </div>
+    
+    
+    <div class="rightPanel-content ml-2" style="text-align: center">
+    <div style="margin: 10px auto;">
+
+    <div class="rightPanel-content ml-2" style="text-align: center">
+    <table class="table table-left table-hover table-font-md table-bordered mt-3">
+        <div class="rptDiv"> 
+        <thead>
+            <tr class="v-middle header-sm">     
+                <th class="width-150">Attendance Date</th>
+                <th class="width-70">Login</th>
+                <th class="width-70">Logout</th>
+                <th class="width-200">Reason</th>
+                <th class="width-50" >Absent</th>
+                <th class="width-80">Added By</th>
+                <th class="width-90">Date Added</th>
+                <th class="width-90">Date Updated</th>
+                <th class="width-80">Employee ID</th>
+                <th class="width-80">Updated By</th>               
+            </tr>
+        </thead>
+        </div>
+        <div class="rptDiv vh-60" style="overflow: auto;">
+        <tbody>
+            <ng-container *ngFor="let item of individualAttendanceEntryHistory">
+                <tr class="v-middle">    
+                    <td class="width-150"  style="text-align: center">{{item?.AttendanceDate | date: 'EEE dd MMM yyyy'}}</td>
+                    <td class="width-70"  style="text-align: center">{{item?.LoginTime}}</td>
+                    <td class="width-70"  style="text-align: center">{{item?.LogoutTime}}</td>
+                    <td class="width-200" style="text-align: left">{{item?.Reason}}</td>
+                    <td class="width-50"  style="text-align: center"><i *ngIf="item?.IsAbsent" class="fa fa-check text-danger" style="font-size: 13px"></i></td>
+                    <td class="width-80"  style="text-align: left">{{item?.AddedBy | ShortName}}</td>
+                    <td class="width-90"  style="text-align: center">{{item?.DateAdded | date: 'dd MMM yyyy'}}</td>
+                    <td class="width-90"  style="text-align: center">{{item?.DateUpdated | date: 'dd MMM yyyy'}}</td>
+                    <td class="width-80"  style="text-align: center">{{item?.EmployeeID}}</td>
+                    <td class="width-80"  style="text-align: left">{{item?.UpdatedBy | ShortName}}</td>                  
+                </tr>
+            </ng-container>
+        </tbody>
+        </div>    
+    </table>
+    </div>
+            
+            
+    </div>
+    </div>
+    
+</div>
+<!-- End of Right Panel -->
+
+
+
+<!-- RightPanel -->
+<div *ngIf="employeeMonthlyAttendanceDetails?.length > 0 && tab != 5" class="rightPanel fullScreenTable" style="min-width:500px; max-width: 700px; overflow: auto !important;" >
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="employeeMonthlyAttendanceDetails=[]" title="Close this panel"></i>
+        <strong>Attendance History - </strong>
+        <div class="profile "><img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{this.officeEmployeePhoto}}" alt=""></div>    
+        <div class="profile-content">{{this.officeEmployeeName}}</div>                              
+    </div>
+    
+    
+    <div class="rightPanel-content ml-2" style="text-align: center">
+    <div style="margin: 10px 20px;">
+
+    <div class="rightPanel-content ml-2" style="text-align: center">
+    <table class="table table-left table-hover table-font-md table-bordered mt-3">
+        <div class="rptDiv"> 
+        <thead>
+            <tr class="v-middle header-sm">                    
+                <th class="width-150">Date</th>
+                <th class="width-100">Log In</th>
+                <th class="width-100">Log Out</th>
+                <th class="width-250">Absent</th>
+            </tr>
+        </thead>
+        </div>
+        <div class="rptDiv" style="overflow: auto;">
+        <tbody>
+            <tr class="v-middle" *ngFor="let user of employeeMonthlyAttendanceDetails;let i=index" >                    
+                <td class="width-150">{{user.AttendanceDate | date:'EEEE, dd MMM yyyy' }}</td>
+                <td class="width-100"><span *ngIf="!user.IsAbsent">{{user.LoginTime | LeoxTime}} </span> </td>
+                <td class="width-100"><span *ngIf="!user.IsAbsent">{{user.LogoutTime | LeoxTime}} </span> </td>
+                <td class="width-50"> <span *ngIf="user.IsAbsent"><i class="fa fa-check text-danger"></i></span></td>
+                <td class="width-200"> <span *ngIf="user.IsAbsent">{{user.Reason}}</span></td>
+            </tr>
+        </tbody>
+        </div>    
+    </table>
+    </div>
+            
+            
+    </div>
+    </div>
+    
+</div>
+<!-- End of Right Panel -->
+
+
+
+
+

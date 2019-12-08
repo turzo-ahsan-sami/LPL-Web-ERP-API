@@ -1,0 +1,74 @@
+<div *ngIf="MaterialCode" class="rightPanel fullScreenTable" style="width: 95%; max-width: 1300px; overflow: auto">
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="MaterialCode = ''" title="Close this panel" style="float:left"></i>
+        <span class='title'>Booking Quantity Details : {{MaterialCode}}
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblboQtyDetails', 'Material Free Stock')"></i>
+        </span>
+    </div>
+    <div id="tblboQtyDetails" class="rightPanel-content" style="padding: 2px;">
+
+
+        <div style="text-align: center">
+            <span> Material:
+                <strong>{{MaterialName}}</strong>
+            </span>
+        </div>
+
+
+        
+        <NoDataFound *ngIf="BookingQuantityDetails?.length == 0" [Message]="'No Product Found'"></NoDataFound>
+
+       
+        <table id="tblbookingQtyDetails" *ngIf="BookingQuantityDetails?.length > 0" class="table table-centered table-font-md table-bordered"style="width: auto;margin:10px auto;">
+            <div class='rptDiv'>
+                <thead>
+                    <tr class="v-middle header-sm">
+                        <th class='width-60'>Batch ID [{{BookingQuantityDetails?.length}}]</th>
+                        <th class='width-60'>Batch No.</th>
+                        <th class='width-70'>Product ID</th>
+                        <th class='width-200'>Product</th>
+                        <th class='width-80'>Material Code</th>
+                        <th class='width-300'>Material Name</th>
+
+                        <th class='width-80'>Std. Qty</th>
+                        <th class='width-70'>Issue ID</th>
+                        <th class='width-70'>GRN ID</th>
+                        <th class='width-70'>Lab Ref. ID</th>
+                        <th class='width-80'>Issue Qty</th>
+                        <th class='width-100'>Booking Qty</th>
+                    </tr>
+                </thead>
+            </div>
+            <div class='rptDiv' style='max-height: 500px!important; overflow: auto;'>
+                <tbody>
+                    <tr *ngFor="let item of BookingQuantityDetails">
+                        <td class="width-60">{{item?.BatchID}}</td>
+                        <td class="width-60">{{item?.BatchNo}}</td>
+                        <td class="width-70">{{item?.ProductID}}</td>
+                        <td class="width-200 text-left">{{item?.ProductName}} <br> <span>{{item?.CommercialCode}} </span> </td>
+                        <td class="width-80">{{item?.MaterialCode}}</td>
+                        <td class="width-300 text-left">{{item?.MaterialName}}</td>
+
+                        <td class="width-80 ">{{item?.StdQty | number : '1.2-4'}}</td>
+                        <td class="width-70 ">{{item?.IssueID}}</td>
+                        <td class="width-70 ">{{item?.GRNID}}</td>
+                        <td class="width-70 ">{{item?.LabRefID}}</td>
+                        <td class="width-80 ">{{item?.IssueQty | number : '1.2-4'}}</td>
+                        <td class="width-100 ">{{item?.BookingQty | number : '1.2-4'}}</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="6" class="text-right">Total = </td>
+                        <td class="width-80 ">{{totalStdQty | number : '1.2-4'}}</td>
+                        <td colspan="3"></td>
+                        <td class="width-80 ">{{totalIssueQty | number : '1.2-4'}}</td>
+                        <td class="width-100  digit-4">{{totalBookingQty | number : '1.2-4' }}</td>
+                    </tr>
+                </tfoot>
+            </div>
+        </table>
+    </div>
+</div>
+

@@ -1,0 +1,282 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <i class="fa fa-home" aria-hidden="true"></i>
+        </li>
+        <li class="breadcrumb-item">Human Resources Management</li>
+        <li class="breadcrumb-item">IT</li>
+        <li class="breadcrumb-item active">Menu Management</li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<div class="mainContent">
+<div class="col-md-12">
+
+
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <a class="nav-link active" href="#menuList" aria-controls="home" role="tab" data-toggle="tab">Menu List</a>
+        </li>
+        <li class="nav-item" role="presentation" (click)="loadAppMenuDefault();">
+            <a class="nav-link" href="#AppMenu" aria-controls="messages" role="tab" data-toggle="tab">Application Menu</a>
+        </li>
+    </ul>
+
+
+    <div class="tab-content">
+
+        <!-- TAB 1 -->
+        <div role="tabpanel" class="tab-pane active" id="menuList">
+        <div class="filterable" style="width:auto; margin:10px auto">
+
+            <div class="">
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-outline-secondary" data-toggle="modal" data-target="#divModal" (click)="removeEdit()">Add New</button>
+                    <button class="btn btn-sm btn-outline-secondary" routerLink='/it/user/privilege'>User Privilege</button>
+                </div>
+            </div>
+
+            <table class="table table-striped table-sm table-centered mt-2">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="header-sm v-middle">
+                            <th class="width-500">Menu Name</th>
+                            <th class="width-500">Route</th>
+                            <th class="width-100">Menu ID</th>
+                            <th class="width-150">Created by</th>
+                            <th class="width-120">Order</th>
+                        </tr>
+                    </thead>
+                </div>
+                <div class="rptDiv vh-6" style="overflow: auto">
+                    <tbody >
+                        <ng-container *ngFor="let menu of menus; let i=index">
+                            
+                            <tr class="v-middle">
+                                <td class="width-500 text-left" style="font-weight:bold;"><a href='#' data-toggle="modal" data-target="#divModal" (click)="setEdit(menu,0)"> {{menu?.MenuName}}</a></td>
+                                <td class="width-500"></td>
+                                <td class="text-left width-100" style="font-weight:bold;">{{menu?.MenuID}}</td>
+                                <td class="width-100"></td>
+                                <td class="width-100"></td>
+                            </tr>
+
+                            <tr class="back1">
+                                <td colspan="5" class="back2">
+                                    <table class="table table-bordered table-center" style="margin: 10px auto; font-size: 12px;">
+                                        <tbody>
+                                            <ng-container *ngFor="let sub of menu.SubMenu; let i=index">
+                                                <tr>
+                                                    <td class="text-left width-500">
+                                                        <a class="pl-4" href='#' data-toggle="modal" data-target="#divModal" (click)="setEdit(sub,1)">{{sub?.MenuName}}</a>
+                                                    </td>
+                                                    <td class="width-500 text-left"><a href="#" (click)="navThis(sub)">{{sub?.Route}}</a></td>
+                                                    <td class="width-100">{{sub?.MenuID}}</td>
+                                                    <td class="width-150 text-left">{{sub?.CreatedBy | ShortName}}</td>
+                                                    <td class="width-100">{{sub?.OrderId}}</td>                                                
+                                                </tr>
+                                            </ng-container>                                        
+                                        </tbody>
+                                    </table>
+                                </td>                                
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+            </table>
+
+        </div>
+        </div>
+
+
+
+        <!-- TAB 2 -->
+        <div role="tabpanel" class="tab-pane" id="AppMenu">
+        <div class="card-primary filterable" style="width:auto;margin:10px auto">
+
+            <div class="" style="height:48px;">
+                <div class="form-inline pull-left">
+                    <select class='form-control form-control-sm' style='width:300px;' (change)="loadAppMenu()" [(ngModel)]="selectedAppId">
+                        <option *ngFor='let app of appList' [ngValue]='app?.ID'>{{app?.ApplicationName}}</option>
+                    </select>
+                </div>
+                <div class="btn-group" style="margin: 0px 10px">
+                    <button class="btn btn-outline-secondary btn-sm" data-toggle="modal" data-target="#divModal" (click)="removeEdit()">Add New</button>
+                    <button class="btn btn-outline-secondary btn-sm" routerLink='/it/user/privilege'>User Privilege</button>                    
+                </div>
+            </div>
+
+            <table *ngIf="appMenus" class="table table-bordered table-striped table-sm tb-no">
+                <thead class="filters">
+                    <tr>
+                        <th class="width-500 left">
+                            <input type="text" class="form-control form-control-sm" placeholder="Name" disabled>
+                        </th>
+                        <th class="width-60">Parent Id</th>
+                        <th>Order</th>
+                        <th>Route</th>
+                        <th>ID</th>
+                    </tr>
+                </thead>
+                <tbody *ngFor="let menu of appMenus;let i=index" class="bt-no">
+                    <tr>
+                        <td class="width-500" style="font-weight:bold;">
+                            <a href="#" data-toggle="modal" data-target="#divAppMenuList" (click)="loadSubMenus(menu)"> {{menu?.MenuName}}</a>
+                        </td>
+                        <td class="width-60">{{menu?.ParentMenuId}}</td>
+                        <td class="width-60">{{menu?.OrderId}}</td>
+                        <td class="width-500">{{menu?.Route}}</td>
+                        <td class="width-60">{{menu?.MenuID}}</td>
+                    </tr>
+                    <tr class="submenu" *ngFor="let sub of menu.SubMenu;let i=index">
+                        <td class="width-500 menuname">
+                            <a class="pl-4" href='#' data-toggle="modal" data-target="#divModal" (click)="setEdit(sub,1)">
+                            {{sub?.MenuName}}</a>
+                        </td>
+                        <td>{{sub?.ParentMenuId}}</td>
+                        <td>{{sub?.OrderId}}</td>
+                        <td class="width-500 left">
+                            <a href="#" (click)="navThis(sub)">{{sub?.Route}}</a>
+                        </td>
+                        <td>{{sub?.MenuID}}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+        </div>
+
+    </div>
+    <!-- END OF TAB CONTENT -->
+
+        
+
+
+
+
+
+
+
+
+
+<!-- NEW MENU POPUP -->
+
+<div id='divModal' class='modal fade' role='dialog'>
+    <div class='modal-dialog' style="max-width:440px;">
+        <div class='modal-content'>
+
+
+
+            <div class='modal-header'>
+                <h4 class='title'>{{title}}</h4>
+            </div>
+
+            <div class='modal-body'>
+                <!-- MENUS FORM -->
+                <form style="margin:10px auto;" class="form-horizontal" [formGroup]="newMenuForm" (ngSubmit)='saveMenu(newMenuForm.value)'>
+
+                    <div class="form-group">
+                        <label class="control-label">Group name
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <select class='form-control' formControlName='groupid'>
+                            <option *ngFor='let group of groups' value='{{group?.MenuID}}'>{{group?.MenuName}}</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">Menu name
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control" placeholder="" formControlName="menuname">
+                        <div class="errors" *ngIf="newMenuForm.controls['menuname'].invalid && newMenuForm.controls['menuname'].touched">Menu name is required</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">Route
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control" placeholder="" formControlName="route">
+                        <div class="errors" *ngIf="newMenuForm.controls['route'].invalid && newMenuForm.controls['route'].touched">Route is required</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="" class="control-label">Order</label>
+                        <select name="" class="form-control" formControlName="orderno">
+                            <option value=""></option>
+                            <option value="1">01</option>
+                            <option value="2">02</option>
+                            <option value="3">03</option>
+                            <option value="4">04</option>
+                            <option value="5">05</option>
+                            <option value="6">06</option>
+                            <option value="7">07</option>
+                            <option value="8">08</option>
+                            <option value="9">09</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                            <option value="13">13</option>
+                            <option value="14">14</option>
+                            <option value="15">15</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-success" [disabled]="newMenuForm.invalid"> Save</button>
+                        <button type="button" style="float:right;" class="btn btn-danger" *ngIf="editMenuID" (click)="deleteMenu()"> Delete</button>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- footer -->
+            <div class='modal-footer'>
+                <button id='btnCloseModal' type='button' class='btn btn-dark btn-sm' data-dismiss='modal'>Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<!-- NEW MENU POPUP -->
+
+<div id='divAppMenuList' class='modal fade' role='dialog'>
+    <div class='modal-dialog' style="max-width:440px;">
+        <div class='modal-content'>
+
+            <div class='modal-header'>
+                <h4 class='title'>Menu List</h4>
+            </div>
+
+            <div class='modal-body'>
+                <div style="max-height:500px;overflow:auto;">
+                    <ul class="list-group">
+                        <li class="list-group-item" *ngFor="let menu of subMenuList" [class.active]="menu?.ApplicationId>0" (click)="setAppMenu(menu)">
+                        {{menu?.MenuName}} </li>
+                    </ul>
+                </div>
+                <div style="margin-top:25px;">
+                    <input class="btn btn-success" type="button" value="Save" (click)="saveAppMenu()" />
+                    <button id='btnCloseModal' type='button' class='btn btn-dark' data-dismiss='modal'>Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+</div>
+</div>

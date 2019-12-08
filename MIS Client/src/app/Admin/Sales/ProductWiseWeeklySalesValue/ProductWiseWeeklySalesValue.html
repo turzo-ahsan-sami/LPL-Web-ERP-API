@@ -1,0 +1,353 @@
+<nav  aria-label="breadcrumb">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Sales & Distribution</li>
+    <li  class="breadcrumb-item">Report</li>
+    <li  class="breadcrumb-item active">Brand Wise Weekly Sales Value</li>
+    <li class="collapsed ml-auto">
+                
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search Here" id="txtTopSearch">
+        </div>
+        
+        <i class="fa fa-font large " aria-hidden="true"></i>
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        <i class='fa fa-print' aria-hidden='true' onclick="printReportById('divWeeklySales', 'Product Wise Weekly Sales Value')"></i>                                                          
+        <i class='fa fa-file-excel-o' aria-hidden='true' onclick="tableToExcelByID('divWeeklySales', 'Product Wise Weekly Sales Value')"></i>                         
+                            
+    </li>
+
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+<!-- //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+
+
+
+<!-- Report Controls -->
+
+<form action="" class="form-inline mb-2">
+
+    <!-- Year -->
+    <select style="margin: auto 10px; width:auto" class='form-control form-control-sm' [(ngModel)]="selectedYear"  [ngModelOptions]="{standalone: true}" (change)="setMonth()">
+        <option value="">{{selectedYear}}</option>
+        <ng-container *ngFor="let year of yearNumber">
+            <option value="{{years[year]}}">{{years[year]}}</option>
+        </ng-container>
+    </select>
+
+    <!-- Month -->
+    <select style="margin: auto 5px; width: auto" class='form-control form-control-sm' [(ngModel)]="selectedMonth" [ngModelOptions]="{standalone: true}" (change)="setMonth()">
+        <option value="">{{selectedMonth}}</option>
+        <ng-container *ngFor="let month of monthNumber;let i=index">
+            <option value="{{months[month]}}">{{months[month]}}</option>
+        </ng-container>
+    </select>
+
+    
+    
+
+
+    <!-- Operational Area -->
+    <div *ngIf="userLocationLevel == 'OA' || userLocationLevel == 'HOEmployee'">
+        <select style="margin: auto 10px; min-width: 200px; max-width: 200px;" class='form-control form-control-sm' [(ngModel)]="selectedOA"  [ngModelOptions]="{standalone: true}" (change)="getZones()">
+            <option value="">Operational Area</option>
+            <option value="0">National Sales</option>
+            <ng-container *ngFor="let location of OAList">
+                <option value="{{location.LocationCode}}">{{location.LocationCode}} - {{location.LocationName}}</option>
+            </ng-container>
+        </select>
+    </div>
+    
+
+    <!-- zone -->
+    <div *ngIf="userLocationLevel == 'OA' || userLocationLevel == 'ZM' || userLocationLevel == 'HOEmployee'">
+        <select style="margin: auto 10px; min-width: 200px; max-width: 200px;" class='form-control form-control-sm' [(ngModel)]="selectedZone"  [ngModelOptions]="{standalone: true}" (change)="getRegions()">
+            <option value="">Zone</option>
+            <ng-container *ngFor="let location of zoneNames">
+                <option value="{{location.LocationCode}}">{{location.LocationCode}} - {{location.LocationName}}</option>
+            </ng-container>
+        </select>
+    </div>
+    
+    <!-- region -->
+    <div *ngIf="userLocationLevel == 'OA' || userLocationLevel == 'ZM' || userLocationLevel == 'RM' || userLocationLevel == 'HOEmployee'">
+    <select style="margin: auto 5px; min-width: 200px; max-width: 200px;" class='form-control form-control-sm' [(ngModel)]="selectedRegion" [ngModelOptions]="{standalone: true}" (change)="getAreas()">
+        <option value="">Region</option>
+        <ng-container *ngFor="let location of regionNames">
+            <option value="{{location.LocationCode}}">{{location.LocationCode}} - {{location.LocationName}}</option>
+        </ng-container>
+    </select>
+    </div>
+    
+    <!-- area -->
+    <div *ngIf="userLocationLevel == 'OA' || userLocationLevel == 'ZM' || userLocationLevel == 'RM' || userLocationLevel == 'AM' || userLocationLevel == 'HOEmployee'">
+        <select style="margin: auto 10px;" class='form-control width-200 form-control-sm' [(ngModel)]="selectedArea"  [ngModelOptions]="{standalone: true}"  (change)="getTerritorySalesReport()">
+            <option value="">Area</option>
+            <ng-container *ngFor="let location of areaNames">
+                <option value="{{location.LocationCode}}">{{location.LocationCode}} - {{location.LocationName}}</option>
+            </ng-container>
+        </select>
+    </div>
+    
+    <!-- load button -->
+    <button *ngIf="showBack" style="margin: auto 5px; min-width: 60px; max-width: 60px;" class="btn btn-sm btn-outline-secondary" (click)="backAndLoad()">Back</button>
+    <button style="margin: auto 5px; min-width: 60px; max-width: 60px;" class="btn btn-sm btn-outline-secondary" (click)="loadData()">Load</button>
+    
+    <!-- Reset button -->
+    <button style="margin: auto 5px; min-width: 60px; max-width: 60px;" class="btn btn-sm btn-outline-secondary" (click)="Reset()">Reset</button>
+    
+</form>
+
+<!-- End of Report Controls -->
+
+
+
+<!-- ========================================================================= -->
+<!-- REPORT CONTENT -->
+
+
+<div class="mainContent">
+    
+
+    <div *ngIf="weeklySales.length == 0">
+        <div class="card" style="margin-top:100px;max-width:800px;">
+            <div class="card-body">
+                <h6>Please select a Zone, Region and Area to get Product Wise Weekly Sales Value of Territory</h6>
+            </div>
+        </div>
+    </div>
+    
+    
+    <!-- Table - Requisition Summary -->
+    <div *ngIf="weeklySales.length > 0" class="content table-responsive table-full-width report" id="divWeeklySales" style="width: 100%; margin-top: 15px;">
+        <div class="showInPrint">Brand Wise Weekly Sales</div>
+        <table class="table table-sm table-font-md-2 table-bordered table-centered searchable">
+            <div class='rptDiv'>
+                <thead>
+                    <tr class="header-sm v-middle">
+                        <th rowspan="3" class="width-100">Brand</th>
+                        <th rowspan="3" class="width-80">6 Months Growth AVG</th>
+                        <th rowspan="2" colspan="3" class="width-80 back1 group"><strong> {{LocationTitle}}</strong></th>
+                        <ng-container *ngFor="let location of locations">
+                            <th colspan="15" class="group back2" style="min-width: 240px; max-width: 240px;"> 
+                                <span class="pull-left" style="margin-left:20px;">{{location?.LocationCode}} : <span style="font-size:16px;font-weight: bold;">{{location?.LocationName}}</span></span>
+                                <!-- <i class="fa fa-comment" aria-hidden="true"></i> -->
+                                <i class="fa fa-comments-o ml-3 mt-1 pull-left" style="font-size:18px;" aria-hidden="true" [attr.EmployeeID]="location?.EmployeeID" onclick="sendSMS(this)"></i>
+                            </th>
+                        </ng-container>
+                    </tr>
+                    <tr class="header-sm v-middle">
+                        <ng-container *ngFor="let location of locations">
+                            <!-- week 1 -->
+                            <th colspan="3" class="width-30 sub-group" title="{{currentMonthWeeks[0]}}-{{currentMonthWeeks[1]}}">Week 1</th>
+                            
+                            <!-- week 2 -->
+                            <th colspan="3" class="width-30 sub-group" title="{{currentMonthWeeks[2]}}-{{currentMonthWeeks[3]}}">Week 2</th>
+                            
+                            <!-- week 3 -->
+                            <th colspan="3" class="width-30 sub-group" title="{{currentMonthWeeks[4]}}-{{currentMonthWeeks[5]}}">Week 3</th>
+                            
+                            <!-- week 4 -->
+                            <th colspan="3" class="width-30 sub-group" title="{{currentMonthWeeks[6]}}-{{currentMonthWeeks[7]}}">Week 4</th>
+                            
+                            <!-- Location total -->
+                            <th colspan="3" class="width-30 back1 group"> <strong> {{location.LocationCode}} : Total</strong></th>
+                        </ng-container>
+                    </tr>
+                    <tr class="header-sm v-middle">
+                        <!-- TOTAL -->
+                        <th class="width-100 back1">{{currentMonth}}</th>
+                        <th class="width-100 back2">{{previousMonth1}}</th>
+                        <th class="width-100 back2 group">{{previousMonth2}}</th>
+
+                        <ng-container *ngFor="let location of locations">
+                            
+                            <!-- week 1 -->
+                            <th [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class="">{{currentMonth}}</th>
+                            <th [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class="">{{previousMonth1}}</th>
+                            <th [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class=" sub-group" >{{previousMonth2}}</th>
+                            
+                            <!-- week 2 -->
+                            <th [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class="">{{currentMonth}}</th>
+                            <th [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class="">{{previousMonth1}}</th>
+                            <th [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class=" sub-group" >{{previousMonth2}}</th>
+                            
+                            <!-- week 3 -->
+                            <th [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class="">{{currentMonth}}</th>
+                            <th [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class="">{{previousMonth1}}</th>
+                            <th [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class=" sub-group" >{{previousMonth2}}</th>
+                            
+                            <!-- week 4 -->
+                            <th [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class="">{{currentMonth}}</th>
+                            <th [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class="">{{previousMonth1}}</th>
+                            <th [class.width-80] = "!IsNational" [class.width-90] = "IsNational" class="sub-group" >{{previousMonth2}}</th>
+                            
+                            <!-- Location total -->
+                            <th [class.width-100] = "!IsNational" [class.width-110] = "IsNational" class="back1">{{currentMonth}}</th>
+                            <th [class.width-100] = "!IsNational" [class.width-110] = "IsNational" class="back2">{{previousMonth1}}</th>
+                            <th [class.width-100] = "!IsNational" [class.width-110] = "IsNational" class="back2 group">{{previousMonth2}}</th>
+                        </ng-container>
+                    </tr>
+                </thead>
+            </div>
+            <div class='rptDiv vh-6'>
+                <tbody>
+                    <ng-container *ngFor="let item of weeklySales; let i = index">
+
+                    <tr (click)="selectProduct(item)" [class.selectedTd]="selectedBrand==item.BrandID" [class.marked]="selectedBrand==item.BrandID" >
+
+                        <td class="width-100 left " [class.subOpen]="item.IsOpen" (click)="showProductWiseWeeklySalesMonthlyDetails(i)">{{item.BrandName}}</td>
+
+                        <td class="width-80" [class.text-danger]="item.GrowthAVG<0">{{item.GrowthAVG  | number : '1.2-2'}}</td>
+                        <td class="text-right width-100 back1 text-info" [class.link]="IsNational" [class.text-danger]="item?.currentMonthTotal < item?.PreviousMonth1Total" (click)="getDailyDetails(item.BrandID, 0)" [class.highlightValueParent]="selectedBrand==item.BrandID && showCurrentMonthStyle">{{item.currentMonthTotal | LeoxCurrency}}</td>
+                        <td class="text-right width-100 back2 text-info" [class.link]="IsNational"  [class.text-danger]="item?.PreviousMonth1Total < item?.PreviousMonth2Total"  (click)="getDailyDetails(item.BrandID, -1)" [class.highlightValueParent]="selectedBrand==item.BrandID && showPreviousMonth1Style">{{item.PreviousMonth1Total | LeoxCurrency}}</td>
+                        <td class="text-right width-100 back2 text-info group" [class.link]="IsNational"  (click)="getDailyDetails(item.BrandID, -2)" [class.highlightValueParent]="selectedBrand==item.BrandID && showPreviousMonth2Style">{{item.PreviousMonth2Total | LeoxCurrency}}</td>
+
+                        <ng-container *ngFor="let value of item.LocationDetails">
+                            <!-- Week 1 -->
+                            <td [class.width-80] = "!IsNational" [class.width-90] = "IsNational"  class="text-right" [class.text-danger]="value?.CurrentMonthWeek1Value < value?.PreviousMonth1Week1Value" [class.highlightValueChild]="selectedBrand==item.BrandID && showCurrentMonthStyle">{{value?.CurrentMonthWeek1Value | LeoxCurrency}}</td>
+                            <td [class.width-80] = "!IsNational" [class.width-90] = "IsNational"  class="text-right" [class.text-danger]="value?.PreviousMonth1Week1Value < value?.PreviousMonth2Week1Value" [class.highlightValueChild]="selectedBrand==item.BrandID && showPreviousMonth1Style">{{value?.PreviousMonth1Week1Value | LeoxCurrency}}</td>
+                            <td [class.width-80] = "!IsNational" [class.width-90] = "IsNational"  class="text-right sub-group" [class.highlightValueChild]="selectedBrand==item.BrandID && showPreviousMonth2Style">{{value?.PreviousMonth2Week1Value | LeoxCurrency}}</td>
+
+                            <!-- Week 2 -->
+                            <td [class.width-80] = "!IsNational" [class.width-90] = "IsNational"  class="text-right" [class.text-danger]="value?.CurrentMonthWeek2Value < value?.PreviousMonth1Week2Value" [class.highlightValueChild]="selectedBrand==item.BrandID && showCurrentMonthStyle">{{value?.CurrentMonthWeek2Value | LeoxCurrency}}</td>
+                            <td [class.width-80] = "!IsNational" [class.width-90] = "IsNational"  class="text-right" [class.text-danger]="value?.PreviousMonth1Week2Value < value?.PreviousMonth2Week2Value" [class.highlightValueChild]="selectedBrand==item.BrandID && showPreviousMonth1Style">{{value?.PreviousMonth1Week2Value | LeoxCurrency}}</td>
+                            <td [class.width-80] = "!IsNational" [class.width-90] = "IsNational"  class="text-right sub-group" [class.highlightValueChild]="selectedBrand==item.BrandID && showPreviousMonth2Style">{{value?.PreviousMonth2Week2Value | LeoxCurrency}}</td>
+
+                            <!-- Week 3 -->
+                            <td [class.width-80] = "!IsNational" [class.width-90] = "IsNational"  class="text-right" [class.text-danger]="value?.CurrentMonthWeek3Value < value?.PreviousMonth1Week3Value" [class.highlightValueChild]="selectedBrand==item.BrandID && showCurrentMonthStyle">{{value?.CurrentMonthWeek3Value | LeoxCurrency}}</td>
+                            <td [class.width-80] = "!IsNational" [class.width-90] = "IsNational"  class="text-right" [class.text-danger]="value?.PreviousMonth1Week3Value < value?.PreviousMonth2Week3Value" [class.highlightValueChild]="selectedBrand==item.BrandID && showPreviousMonth1Style">{{value?.PreviousMonth1Week3Value | LeoxCurrency}}</td>
+                            <td [class.width-80] = "!IsNational" [class.width-90] = "IsNational"  class="text-right sub-group" [class.highlightValueChild]="selectedBrand==item.BrandID && showPreviousMonth2Style">{{value?.PreviousMonth2Week3Value | LeoxCurrency}}</td>
+
+                            <!-- Week 4 -->
+                            <td [class.width-80] = "!IsNational" [class.width-90] = "IsNational"  class="text-right" [class.text-danger]="value?.CurrentMonthWeek4Value < value?.PreviousMonth1Week4Value" [class.highlightValueChild]="selectedBrand==item.BrandID && showCurrentMonthStyle">{{value?.CurrentMonthWeek4Value | LeoxCurrency}}</td>
+                            <td [class.width-80] = "!IsNational" [class.width-90] = "IsNational"  class="text-right" [class.text-danger]="value?.PreviousMonth1Week4Value < value?.PreviousMonth2Week4Value" [class.highlightValueChild]="selectedBrand==item.BrandID && showPreviousMonth1Style">{{value?.PreviousMonth1Week4Value | LeoxCurrency}}</td>
+                            <td [class.width-80] = "!IsNational" [class.width-90] = "IsNational"  class="text-right sub-group" [class.highlightValueChild]="selectedBrand==item.BrandID && showPreviousMonth2Style">{{value?.PreviousMonth2Week4Value | LeoxCurrency}}</td>
+                            
+                            <!-- Location Total -->
+                            <td [class.width-100] = "!IsNational" [class.width-110] = "IsNational" class="text-right back1" [class.text-danger]="value?.currentMonthTotal < value?.PreviousMonth1Total" [class.highlightValueParent]="selectedBrand==item.BrandID && showCurrentMonthStyle">{{value?.currentMonthTotal | LeoxCurrency}}</td>
+                            <td [class.width-100] = "!IsNational" [class.width-110] = "IsNational" class="text-right back2" [class.text-danger]="value?.PreviousMonth1Total < value?.PreviousMonth2Total" [class.highlightValueParent]="selectedBrand==item.BrandID && showPreviousMonth1Style">{{value?.PreviousMonth1Total | LeoxCurrency}}</td>
+                            <td [class.width-100] = "!IsNational" [class.width-110] = "IsNational" class="text-right back2 group" [class.highlightValueParent]="selectedBrand==item.BrandID && showPreviousMonth2Style">{{value?.PreviousMonth2Total | LeoxCurrency}}</td>
+
+                        </ng-container>
+
+                    </tr>
+
+
+                    </ng-container>
+
+                </tbody>                
+            </div>
+            <div >
+                <tfoot>
+                    <tr class="footer-normal v-middle">
+                        <td style="min-width: 180px; max-width: 180px;" class="text-right">Sales Value Total = </td>
+                        
+                        <td class="width-100 back1" style="font-size: 14px;padding:10px 0px!important">{{weeklySalesTotal.CurrentMonthSales | ValueInShort}}</td>
+                        <td class="width-100 back2" style="font-size: 14px;padding:10px 0px!important">{{weeklySalesTotal.PreviousMonth1Sales | ValueInShort}}</td>
+                        <td class="width-100 back2 group" style="font-size: 14px;padding:10px 0px!important">{{weeklySalesTotal.PreviousMonth2Sales | ValueInShort}}</td>
+
+                        <ng-container *ngFor="let sale of salesValueReport">
+                            
+                             <!-- Week 1 -->
+                             <td  [class.width-80] = "!IsNational" [class.width-90] = "IsNational" style="font-size: 13px;padding:10px 0px!important" [class.text-danger]="sale?.CurrentMonthWeek1Sales < sale?.PreviousMonth1Week1Sales" >{{sale?.CurrentMonthWeek1Sales | ValueInShort}}</td>
+                             <td  [class.width-80] = "!IsNational" [class.width-90] = "IsNational" style="font-size: 13px;padding:10px 0px!important" [class.text-danger]="sale?.PreviousMonth1Week1Sales < sale?.PreviousMonth2Week1Sales" >{{sale?.PreviousMonth1Week1Sales | ValueInShort}}</td>
+                             <td  [class.width-80] = "!IsNational" [class.width-90] = "IsNational" style="font-size: 13px;padding:10px 0px!important" class="sub-group">{{sale?.PreviousMonth2Week1Sales | ValueInShort}}</td>
+                         
+                             <!-- Week 2 -->
+                             <td  [class.width-80] = "!IsNational" [class.width-90] = "IsNational" style="font-size: 13px;padding:10px 0px!important" [class.text-danger]="sale?.CurrentMonthWeek2Sales < sale?.PreviousMonth1Week2Sales" >{{sale?.CurrentMonthWeek2Sales | ValueInShort}}</td>
+                             <td  [class.width-80] = "!IsNational" [class.width-90] = "IsNational" style="font-size: 13px;padding:10px 0px!important" [class.text-danger]="sale?.PreviousMonth1Week2Sales < sale?.PreviousMonth2Week2Sales" >{{sale?.PreviousMonth1Week2Sales | ValueInShort}}</td>
+                             <td  [class.width-80] = "!IsNational" [class.width-90] = "IsNational" style="font-size: 13px;padding:10px 0px!important" class="sub-group">{{sale?.PreviousMonth2Week2Sales | ValueInShort}}</td>
+                         
+                             <!-- Week 3 -->
+                             <td  [class.width-80] = "!IsNational" [class.width-90] = "IsNational" style="font-size: 13px;padding:10px 0px!important" [class.text-danger]="sale?.CurrentMonthWeek3Sales < sale?.PreviousMonth1Week3Sales" >{{sale?.CurrentMonthWeek3Sales | ValueInShort}}</td>
+                             <td  [class.width-80] = "!IsNational" [class.width-90] = "IsNational" style="font-size: 13px;padding:10px 0px!important" [class.text-danger]="sale?.PreviousMonth1Week3Sales < sale?.PreviousMonth2Week3Sales" >{{sale?.PreviousMonth1Week3Sales | ValueInShort}}</td>
+                             <td  [class.width-80] = "!IsNational" [class.width-90] = "IsNational" style="font-size: 13px;padding:10px 0px!important" class="sub-group">{{sale?.PreviousMonth2Week3Sales | ValueInShort}}</td>
+                         
+                             <!-- Week 4 -->
+                             <td  [class.width-80] = "!IsNational" [class.width-90] = "IsNational" style="font-size: 13px;padding:10px 0px!important" [class.text-danger]="sale?.CurrentMonthWeek4Sales < sale?.PreviousMonth1Week4Sales" >{{sale?.CurrentMonthWeek4Sales | ValueInShort}}</td>
+                             <td  [class.width-80] = "!IsNational" [class.width-90] = "IsNational" style="font-size: 13px;padding:10px 0px!important" [class.text-danger]="sale?.PreviousMonth1Week4Sales < sale?.PreviousMonth2Week4Sales" >{{sale?.PreviousMonth1Week4Sales | ValueInShort}}</td>
+                             <td  [class.width-80] = "!IsNational" [class.width-90] = "IsNational" style="font-size: 13px;padding:10px 0px!important" class="sub-group">{{sale?.PreviousMonth2Week4Sales | ValueInShort}}</td>
+                         
+                             <!-- Location Total -->
+                             <td  [class.width-100] = "!IsNational" [class.width-110] = "IsNational"  style="font-size: 13px;padding:10px 0px!important" [class.text-danger]="getMonthlySalesTotal(sale?.CurrentMonthWeek1Sales, sale?.CurrentMonthWeek2Sales, sale?.CurrentMonthWeek3Sales, sale?.CurrentMonthWeek4Sales) < getMonthlySalesTotal(sale?.PreviousMonth1Week1Sales, sale?.PreviousMonth1Week2Sales, sale?.PreviousMonth1Week3Sales, sale?.PreviousMonth1Week4Sales)" class="back1">{{getMonthlySalesTotal(sale?.CurrentMonthWeek1Sales, sale?.CurrentMonthWeek2Sales, sale?.CurrentMonthWeek3Sales, sale?.CurrentMonthWeek4Sales) | ValueInShort}}</td>
+                             <td  [class.width-100] = "!IsNational" [class.width-110] = "IsNational"  style="font-size: 13px;padding:10px 0px!important" [class.text-danger]="getMonthlySalesTotal(sale?.PreviousMonth1Week1Sales, sale?.PreviousMonth1Week2Sales, sale?.PreviousMonth1Week3Sales, sale?.PreviousMonth1Week4Sales) < getMonthlySalesTotal(sale?.PreviousMonth2Week1Sales, sale?.PreviousMonth2Week2Sales, sale?.PreviousMonth2Week3Sales, sale?.PreviousMonth2Week4Sales)" class="back2">{{getMonthlySalesTotal(sale?.PreviousMonth1Week1Sales, sale?.PreviousMonth1Week2Sales, sale?.PreviousMonth1Week3Sales, sale?.PreviousMonth1Week4Sales) | ValueInShort}}</td>
+                             <td  [class.width-100] = "!IsNational" [class.width-110] = "IsNational"  style="font-size: 13px;padding:10px 0px!important" class="back2 group">{{getMonthlySalesTotal(sale?.PreviousMonth2Week1Sales, sale?.PreviousMonth2Week2Sales, sale?.PreviousMonth2Week3Sales, sale?.PreviousMonth2Week4Sales) | ValueInShort}}</td>
+                         
+                        </ng-container>
+                    </tr>
+                </tfoot>
+            </div>
+        </table>
+    </div>
+    <!-- Table - Requisition Summary -->
+</div>
+<!-- END of REPORT CONTENT -->
+    
+
+                        
+                        
+
+
+
+
+
+
+
+
+
+
+<!-- RIGHT PANEL -->
+<!-- DAILY NATIONAL SALES -->
+
+
+<div *ngIf="isDailyDetailsRightPanel" class="rightPanel fullScreenTable" style="min-width:500px; max-width:500px;width:40%">
+        <div class="rightPanel-head" style="text-align: center">
+            <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="isDailyDetailsRightPanel=false" title="Close this panel"></i>
+            <h6 class='title'>Daily National Sales
+                <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('dailyNationalSales', 'Daily National Sales')"></i>
+            </h6>
+        </div>
+    
+        <div class="rightPanel-content" style="padding: 5px 10px; overflow: auto;">
+            <table id="tblDailyReport" class="table table-left table-font-md table-bordered table-centered" style="width: auto;margin:0px auto;">
+                <div class='rptDiv'>
+                    <thead>
+                        <tr class="v-middle header-sm">
+                            <th class="width-150">Invoice Date</th>
+                            <th class="width-80">Total Quantity</th>
+                            <th class="width-80">Total Sales</th>
+                        </tr>
+                    </thead>
+                </div>
+                <div class='rptDiv' style='max-height: 75vh; overflow: auto;'>
+                    <tbody>
+                        <tr *ngFor="let item of dailyNationalSales">
+                            <td class="width-150">{{item?.InvoiceDate | date: 'EEE dd MMM yyyy'}}</td>
+                            <td class="width-80 calculatable">{{item?.TotalQuantity | LeoxCurrency}}</td>
+                            <td class="width-80 calculatable">{{item?.TotalSales | LeoxCurrency}}</td>
+                        </tr>
+                    </tbody>                
+                </div>
+                <div class="rptDiv">
+                <tfoot>
+                    <tr>
+                        <td class="width-150 text-right">Total = </td>
+                        <td class="width-80 calculatable"></td>
+                        <td class="width-80 calculatable"></td>
+                    </tr>
+                </tfoot>
+                </div>
+            </table>
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    <!-- END OF -->
+    <!-- RIGHT PANEL -->
+    <!-- DAILY NATIONAL SALES -->

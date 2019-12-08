@@ -1,0 +1,396 @@
+<div *ngIf="!DisplayContentOnly" class="rightPanel fullScreenTable sharedComponent" style="height: 95%; min-width: 85%; max-width: 1300px; overflow: auto;">
+    
+    <div class="rightPanel-head text-center">
+        <i class="fa fa-times-circle fa-close pointerCursor" (click)="closePanel()" title="Close this panel"></i>
+
+        <strong class='upperText-md'>LC Report : {{LCCode}}
+            <i class='fa fa-print pointerCursor' onclick="printReportById('divPrintLC', 'LC Report')"></i>
+        </strong>
+    </div>
+    
+
+    
+<div id="divPrintLC"  class="rightPanel-content" style="max-height: 85vh; padding: 20px; overflow: auto; ">
+
+
+<div style="width: 800px"> <PrintHeader [Token]="'PrintHeader'" [Title]="'LC Report : ' + LCCode"></PrintHeader> </div>
+
+    <!-- // Close LC  -->
+    <div class="nonPrintContent" *ngIf="IsCloseLC" id="divCloseLC" style="width: 1000px; margin: 20px auto; border: 2px dashed rgba(0, 0, 0, .2);">
+            
+            <div style="margin: 20px">
+        
+                <form class="form-horizontal">
+                    <div class="form-group">
+                        <label class="control-label">LC Closing Remarks</label>
+                        <textarea class="form-control" rows="3" [(ngModel)]="closeEntry.Remarks" [ngModelOptions]="{standalone: true}"></textarea>
+                    </div>
+                </form>
+        
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-success" (click)="closeLC()">Submit</button>
+                    <button class="btn btn-sm btn-secondary" (click)="IsCloseLC = false; closeEntry.Remarks = ''">Close</button>
+                </div>
+        
+            </div>
+        
+        </div>
+    <!-- //  -->
+
+    <!-- // Cancel LC  -->
+    <div class="nonPrintContent" *ngIf="IsCancelLC" id="divCancelLC" style="width: 1000px; margin: 20px auto; border: 2px dashed rgba(255, 0, 0, .3);">
+            
+            <div style="margin: 20px">
+        
+                <form class="form-horizontal">
+                    <div class="form-group">
+                        <label class="control-label">Reason to cancel</label>
+                        <textarea class="form-control" rows="9" [(ngModel)]="cancelEntry.Remarks" [ngModelOptions]="{standalone: true}"></textarea>
+                    </div>
+                </form>
+        
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-success" (click)="cancelLC()">Submit</button>
+                    <button class="btn btn-sm btn-secondary" (click)="IsCancelLC = false; cancelEntry.Remarks = ''">Close</button>
+                </div>
+        
+            </div>
+        
+        </div>
+    <!-- //  -->
+
+    <!-- <div *ngIf="selectedPurchasedOrderItem?.IsPOCanceled" >
+        <Canceled [CanceledBy]="selectedPurchasedOrderItem?.CanceledBy" [Date]="selectedPurchasedOrderItem?.POCanceledOn" [Reason]="selectedPurchasedOrderItem?.POCanceledReason"></Canceled>
+    </div> -->
+
+<div style="width:1100px; ">
+
+
+
+    <table class="table table-sm printTable" style="width:1100px; margin:150px 0px 50px;">
+        <tr>
+            <td class="width-500">
+                <table class="printTable no-border" style="margin-top:0px;">                       
+                    <tr>
+                        <td class="width-150 left">LC</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="width-200 left"> <strong> {{LC?.LCNo}}</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">LC Date</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="width-200 left"> {{LC?.LCDate | date:'dd MMM yyyy'}}</td>
+                    </tr>                    
+                    <tr>
+                        <td class="width-150 left">Supplier</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="width-200 left"> {{LC?.SupplierName}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">Shipment Date</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="width-200 left"> {{LC?.LastShipDate | date:'dd MMM yyyy'}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">Expire Date</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="width-200 left"> {{LC?.ExpireDate | date:'dd MMM yyyy'}}</td>
+                    </tr>                                             
+                </table> 
+            </td>
+            <td class="width-500">
+                <table class="printTable no-border"  style="margin-top:0px;">
+                    <tr>
+                        <td class="width-150 left">Bank</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="left">{{LC?.BankName}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">Currency</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="left">{{LC?.Currency}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">Conversion Rate</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="left">{{LC?.ConvRate}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">Insurance</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="left">{{LC?.InsuranceNo}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">Insurance Date</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="left">{{LC?.InsuranceDate | date:'dd MMM yyyy'}}</td>
+                    </tr> 
+                    <tr>
+                        <td class="width-150 left">Indenter</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="width-200 left"> {{LC?.IndenterID}}</td>
+                    </tr>
+                </table> 
+            </td>
+        </tr>
+    </table>
+
+
+        
+    <table class="table table-sm table-font-md table-bordered table-centered printTable" style="width:1100px">
+        <thead>
+            <tr class="v-middle header-sm">
+                <td >SN</td>
+                <td >Requisition</td>
+                <td >Material</td>
+                <td >Manufacturer</td>
+
+                <td >Quantity</td>
+                <td >Rate</td>
+                <td class="back1">Amount</td>
+                <td >RTConvRate</td>
+
+                <td >Origin</td>
+                <td >Arrival Date</td>
+                <td >Shipment Date</td>
+                <td >Shipment Mode</td>
+                <td >Project CD</td>
+                <td >Blocklist Ref No</td>                
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let item of LCDetails; let i = index">
+                <tr>
+                    <td >{{i+1}}</td>
+                    <td class="text-left width-100 hoverlink" (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+                    <td class="text-left width-250">{{item?.MaterialName}}</td>
+                    <td class="text-left width-150">{{item?.ManufacturerName}}</td>
+
+                    <td class="text-right">{{item?.Quantity | number:'1.0-4'}}</td>
+                    <td class="text-right">{{item?.Rate}}</td>
+                    <td class="text-right back1">{{item?.Amount | number:'1.0-2'}}</td>
+                    <td class="text-right">{{item?.RTConvRate}}</td>
+
+                    <td >{{item?.CountryofOrigin}}</td>
+                    <td class="width-90">{{item?.ArrivalDate | date:'dd MMM yyyy'}}</td>
+                    <td class="width-90">{{item?.ShipmentDate | date:'dd MMM yyyy'}}</td>
+                    <td >{{item?.ShipMode}}</td>
+                    <td >{{item?.ProjectCD}}</td>
+                    <td >{{item?.BlockListRefNo}}</td>                   
+                </tr>
+            </ng-container> 
+            <tr>
+                <td colspan="6" class="text-right">Total</td>
+                <td class="text-right back1">{{totalAmount | number:'1.0-2'}}</td>
+                <td colspan="7"></td>
+            </tr>              
+        </tbody>
+    </table>
+
+
+    <div *ngIf="GRNDetails?.length == 0" class="mt-5 width-500">
+        <InlineMessage [Message]="'No GRN details found'"></InlineMessage>
+    </div>
+            
+    
+    <div *ngIf="GRNDetails?.length > 0" class="mt-5">
+        <table class="table table-sm table-font-md table-bordered table-centered printTable" style="width:1100px">
+            <thead>
+                <tr class="v-middle header-md">
+                    <th colspan="15">GRN Details</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <td >SN</td>
+                    <td >Requisition</td>
+                    <td >Project CD</td>
+                    <td >GRN</td>
+                    <td >Material</td>
+
+                    <td >Qty.</td>
+                    <td >Received</td>
+                    <td >MFG Date</td>
+                    <td >Expiry Date</td>
+
+                    <td >Manufacturer</td>
+
+                    <td >Packing Info</td>
+                    <td >Remarks</td>                       
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let item of GRNDetails; let i = index">
+                    <tr class="v-middle">
+                        <td >{{i+1}}</td>
+                        <td class="text-left width-80 hoverlink" (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+                        <td >{{item?.ProjectCD}}</td>
+                        <td class="text-left width-90 hoverlink" (click)="setReferenceModule('',item?.GRNID)">                            
+                            <DF [Type]="'global'" [TopContent]="item?.GRNID" [BottomContent]="item?.GRNDate | date:'dd MMM yyyy'"></DF>
+                        </td>
+                        <td class="text-left width-180" (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialName}}</td>
+
+                        <td class="text-right">{{item?.Quantity | number:'1.2-4'}}</td>
+                        <td class="text-right">{{item?.ReceiveQuantity | number:'1.2-4'}}</td>
+                        <td class="width-90">{{item?.MFGDate | date:'dd MMM yyyy'}}</td>
+                        <td class="width-90">{{item?.ExpiryDate | date:'dd MMM yyyy'}}</td>
+
+                        <td class="text-left width-180">
+                            M: {{item?.ManufacturerName}}
+                            <br>
+                            <span *ngIf="item?.SupplierName">S: {{item?.SupplierName}}</span>
+                        </td>
+
+                        <td >{{item?.PackingInfo}}</td>
+                        <td class="text-left">{{item?.Remarks}}</td>
+                                     
+                    </tr>
+                </ng-container>                               
+            </tbody>
+        </table>
+    </div>
+    
+
+</div>
+
+
+
+
+</div>
+    
+
+<div *ngIf="hasCancelAuth"  class="rightPanel-footer">
+    <div class="pull-left ">
+        <button class="btn btn-sm btn-secondary ml-4" (click)="UnlockLC()">Unlock LC</button>
+        <button class="btn btn-sm btn-danger ml-2" (click)="openCancelLCPanel()">Cancel</button>
+        <button class="btn btn-sm btn-success ml-2" (click)="openCloseLCPanel()">Close</button>
+    </div>
+</div>
+
+</div>
+    
+
+
+
+
+
+
+<div *ngIf="DisplayContentOnly" style="width:1100px; max-width:900px;">
+
+    <table class="table table-sm printTable" style="width:1100px; margin:150px 0px 50px;">
+        <tr>
+            <td class="width-500">
+                <table class="printTable no-border" style="margin-top:0px;">                       
+                    <tr>
+                        <td class="width-150 left">LC</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="width-200 left"> <strong> {{LC?.LCNo}}</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">LC Date</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="width-200 left"> {{LC?.LCDate | date:'dd MMM yyyy'}}</td>
+                    </tr>                    
+                    <tr>
+                        <td class="width-150 left">Supplier</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="width-200 left"> {{LC?.SupplierName}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">Shipment Date</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="width-200 left"> {{LC?.LastShipDate | date:'dd MMM yyyy'}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">Expire Date</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="width-200 left"> {{LC?.ExpireDate | date:'dd MMM yyyy'}}</td>
+                    </tr>                                             
+                </table> 
+            </td>
+            <td class="width-500">
+                <table class="printTable no-border"  style="margin-top:0px;">
+                    <tr>
+                        <td class="width-150 left">Bank</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="left">{{LC?.BankName}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">Currency</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="left">{{LC?.Currency}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">Conversion Rate</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="left">{{LC?.ConvRate}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">Insurance</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="left">{{LC?.InsuranceNo}}</td>
+                    </tr>
+                    <tr>
+                        <td class="width-150 left">Insurance Date</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="left">{{LC?.InsuranceDate | date:'dd MMM yyyy'}}</td>
+                    </tr> 
+                    <tr>
+                        <td class="width-150 left">Indenter</td>
+                        <td class="col-space-sm">:</td>
+                        <td class="width-200 left"> {{LC?.IndenterID}}</td>
+                    </tr>
+                </table> 
+            </td>
+        </tr>
+    </table>
+
+
+        
+    <table class="table table-sm table-font-md table-bordered table-centered printTable" style="width:1100px">
+        <thead>
+            <tr class="v-middle header-sm">
+                <td >SN</td>
+                <td >Material</td>
+                <td >Manufacturer</td>
+
+                <td >Quantity</td>
+                <td >Rate</td>
+                <td class="back1">Amount</td>
+                <td >RTConvRate</td>
+
+                <td >Origin</td>
+                <td >Arrival Date</td>
+                <td >Shipment Date</td>
+                <td >Shipment Mode</td>
+                <td >Project CD</td>
+                <td >Blocklist Ref No</td>                
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let item of LCDetails; let i = index">
+                <tr>
+                    <td >{{i+1}}</td>
+                    <td class="text-left width-250">{{item?.MaterialName}}</td>
+                    <td class="text-left width-150">{{item?.ManufacturerName}}</td>
+
+                    <td class="text-right">{{item?.Quantity | number:'1.0-4'}}</td>
+                    <td class="text-right">{{item?.Rate}}</td>
+                    <td class="text-right back1">{{item?.Amount | number:'1.0-2'}}</td>
+                    <td class="text-right">{{item?.RTConvRate}}</td>
+
+                    <td >{{item?.CountryofOrigin}}</td>
+                    <td class="width-90">{{item?.ArrivalDate | date:'dd MMM yyyy'}}</td>
+                    <td class="width-90">{{item?.ShipmentDate | date:'dd MMM yyyy'}}</td>
+                    <td >{{item?.ShipMode}}</td>
+                    <td >{{item?.ProjectCD}}</td>
+                    <td >{{item?.BlockListRefNo}}</td>                   
+                </tr>
+            </ng-container> 
+            <tr>
+                <td colspan="5" class="text-right">Total</td>
+                <td class="text-right back1">{{totalAmount | number:'1.0-2'}}</td>
+                <td colspan="7"></td>
+            </tr>              
+        </tbody>
+    </table>
+
+</div>

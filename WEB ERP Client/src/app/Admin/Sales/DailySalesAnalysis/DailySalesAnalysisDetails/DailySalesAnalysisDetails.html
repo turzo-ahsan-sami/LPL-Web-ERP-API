@@ -1,0 +1,554 @@
+<div  style="width: 98%; margin:20px auto 30px;position: relative;">
+
+
+<!-- ZONE SALES -->
+<div class="content PrintContent" style="margin-top:50px;">
+
+    <table class="table table-left table-font-md table-bordered table-centered  table-nav" style="width:auto">
+        <thead>
+            <tr>
+                <th class='width-120 v-middle upperText-md' rowspan="2">ZONE</th>
+                <th class='width-250 v-middle' rowspan="2">Employee</th>
+                <th class='width-60 v-middle group' rowspan="2">ST(%)</th>
+
+                <th class="width-210 group" colspan="3">Sales Value (Daily)</th>
+                <th class="width-310 group" colspan="4">Weekly Sales</th>
+                <th class="width-600 group" colspan="7">Last 4 Month Sales</th>
+                <th class="width-320 group" colspan="4">Sales Prediction</th>
+            </tr>
+            <tr class="v-middle header-normal">
+                
+                <th class='width-70'>{{salesDate | date:'dd MMM yy'}}</th>
+                <th class='width-70'>{{lastMonthDate | date:'dd MMM yy'}}</th>
+                <th class='width-70 group'>{{lastYearDate | date:'dd MMM yy'}}</th>
+                
+                <!-- Weekly -->
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;padding:0px;">Growth</th>
+                <th class='width-90'>{{WeeklyRangeA}}</th>
+                <th class='width-90'>{{WeeklyRangeB}}</th>
+                <th class='width-90 group'>{{WeeklyRangeC}}</th>
+                
+                <!-- Month -->
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;">Growth</th>
+                <th class='width-90'>{{MonthA}}</th>
+
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;">Growth</th>
+                <th class='width-90'>{{MonthB}}</th>
+
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;">Growth</th>
+                <th class='width-90'>{{MonthC}}</th>
+                <th class='width-90 group'>{{MonthD}}</th>
+
+                <th class='width-60 '>Gth. Avg.</th>
+                <th class='width-100'>{{currentMonthName}}</th>
+                <th class='width-100'>{{currentMonthName}} Upto</th>
+                <th class='width-60 group'>Ach.(%)</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+
+            <ng-container *ngFor="let item of zoneSales;let i=index">
+            <tr id="tr{{item?.LocationID}}" class="row-middle">
+
+                <td class='width-120 left v-middle link' [class.subOpen]="item.IsOpen" (click)="getRegionSales(item)">{{item?.LocationName}}</td>
+                <td class='width-250 left'>
+
+                    <div class="profile ">
+                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.ProfileImagename}}" alt="">
+                    </div>
+    
+                    <div class="profile-content">
+                        {{item?.EmployeeName}}
+                    </div>
+                </td>
+                <td class='width-60 v-middle group'>{{item?.STPercent | number:'1.0-2'}}</td>                
+                
+                <td class='width-70 {{getDataClass(item?.TotalSoldQuantity,item?.LastMonthSoldQuantity)}}'>{{item?.TotalSoldValue | LeoxCurrency}}</td>
+                <td class='width-70'>{{item?.LastMonthSoldValue | LeoxCurrency}}</td>
+                <td class='width-70 group'>{{item?.LastYearSoldValue | LeoxCurrency}}</td>    
+                
+                <!-- Weekly -->
+                <td class='width-40'>{{ getGrowth(item?.WeeklySoldValue, item?.LastMonthWeeklySoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.WeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90'>{{item?.LastMonthWeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90 group'>{{item?.LastYearWeeklySoldValue | LeoxCurrency}}</td>
+
+                <!-- Monthly -->
+                <td class='width-40'>{{ getGrowth(item?.MonthASoldValue, item?.MonthBSoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.MonthASoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'>{{ getGrowth(item?.MonthBSoldValue, item?.MonthCSoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.MonthBSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'>{{ getGrowth(item?.MonthCSoldValue, item?.MonthDSoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.MonthCSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-90 group'>{{item?.MonthDSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-60'>{{getGrowthAvg(item?.MonthASoldValue, item?.MonthBSoldValue,item?.MonthCSoldValue, item?.MonthDSoldValue)  | LeoxCurrency}}</td>
+                <td class='width-100'>{{getCurrentMonthForecast(item?.MonthASoldValue, item?.MonthBSoldValue,item?.MonthCSoldValue, item?.MonthDSoldValue, 'ZM')  | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.SoldValueUpto  | LeoxCurrency}}</td>
+                <td class='width-60 group'>{{getAchievement(item?.SoldValueUpto)  | LeoxCurrency}}</td>
+            </tr>
+            </ng-container>            
+        </tbody>
+        <tfoot>
+            <tr class="footer-normal">                
+                
+                <td colspan="3" class='width-60 v-middle group text-right'>Total = </td>                
+                
+                <td class='width-70'>{{zoneTotal?.TotalSoldValue | LeoxCurrency}}</td>
+                <td class='width-70'>{{zoneTotal?.LastMonthSoldValue | LeoxCurrency}}</td>
+                <td class='width-70 group'>{{zoneTotal?.LastYearSoldValue | LeoxCurrency}}</td>    
+                
+                <!-- Weekly -->
+                <td class='width-40'></td>
+                <td class='width-90'>{{zoneTotal?.WeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90'>{{zoneTotal?.LastMonthWeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90 group'>{{zoneTotal?.LastYearWeeklySoldValue | LeoxCurrency}}</td>
+
+                <!-- Monthly -->
+                <td class='width-40'></td>
+                <td class='width-90'>{{zoneTotal?.MonthASoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'></td>
+                <td class='width-90'>{{zoneTotal?.MonthBSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'></td>
+                <td class='width-90'>{{zoneTotal?.MonthCSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-90 group'>{{zoneTotal?.MonthDSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-60'></td>
+                <td class='width-100'>{{zoneTotal?.salesPrediction | LeoxCurrency}}</td>
+                <td class='width-100'>{{zoneTotal?.SoldValueUpto  | LeoxCurrency}}</td>
+                <td class='width-60 group'></td>                
+            </tr>
+        </tfoot>
+    </table>
+                    
+</div>
+<!--END OF ZONE SALES -->
+
+
+
+
+<!-- Region SALES -->
+<div *ngIf="openedZoneId>0" id="divRegionSales{{openedZoneId}}" class="content PrintContent" style="margin-top:50px;">
+
+    <table class="table table-left table-font-md table-bordered table-centered  table-nav" style="width:auto">
+        <thead>
+            <tr>
+                <th class='width-120 v-middle upperText-md' rowspan="2">Region</th>
+                <th class='width-250 v-middle' rowspan="2">Employee</th>
+                <th class='width-60 v-middle group' rowspan="2">ST(%)</th>
+
+                <th class="width-210 group" colspan="3">Sales Value (Daily)</th>
+                <th class="width-310 group" colspan="4">Weekly Sales</th>
+                <th class="width-600 group" colspan="7">Last 4 Month Sales</th>
+                <th class="width-320 group" colspan="4">Sales Prediction</th>
+            </tr>
+            <tr class="v-middle header-normal">
+                
+                <th class='width-70'>{{salesDate | date:'dd MMM yy'}}</th>
+                <th class='width-70'>{{lastMonthDate | date:'dd MMM yy'}}</th>
+                <th class='width-70 group'>{{lastYearDate | date:'dd MMM yy'}}</th>
+                
+                <!-- Weekly -->
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;padding:0px;">Growth</th>
+                <th class='width-90'>{{WeeklyRangeA}}</th>
+                <th class='width-90'>{{WeeklyRangeB}}</th>
+                <th class='width-90 group'>{{WeeklyRangeC}}</th>
+                
+                <!-- Month -->
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;">Growth</th>
+                <th class='width-90'>{{MonthA}}</th>
+
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;">Growth</th>
+                <th class='width-90'>{{MonthB}}</th>
+
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;">Growth</th>
+                <th class='width-90'>{{MonthC}}</th>
+                <th class='width-90 group'>{{MonthD}}</th>
+
+                <th class='width-60 '>Gth. Avg.</th>
+                <th class='width-100'>{{currentMonthName}}</th>
+                <th class='width-100'>{{currentMonthName}} Upto</th>
+                <th class='width-60 group'>Ach.(%)</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+
+            <ng-container *ngFor="let item of regionSales;let i=index">
+            <tr id="tr{{item?.LocationID}}" class="row-middle">
+
+                <td class='width-120 left v-middle link' [class.subOpen]="item.IsOpen" (click)="getAreaSales(item)">{{item?.LocationName}}</td>
+                <td class='width-250 left'>
+
+                    <div class="profile ">
+                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.ProfileImagename}}" alt="">
+                    </div>
+    
+                    <div class="profile-content">
+                        {{item?.EmployeeName}}
+                    </div>
+                </td>
+                <td class='width-60 v-middle group'>{{item?.STPercent | number:'1.0-2'}}</td>                
+                
+                <td class='width-70 {{getDataClass(item?.TotalSoldQuantity,item?.LastMonthSoldQuantity)}}'>{{item?.TotalSoldValue | LeoxCurrency}}</td>
+                <td class='width-70'>{{item?.LastMonthSoldValue | LeoxCurrency}}</td>
+                <td class='width-70 group'>{{item?.LastYearSoldValue | LeoxCurrency}}</td>    
+                
+                <!-- Weekly -->
+                <td class='width-40'>{{ getGrowth(item?.WeeklySoldValue, item?.LastMonthWeeklySoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.WeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90'>{{item?.LastMonthWeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90 group'>{{item?.LastYearWeeklySoldValue | LeoxCurrency}}</td>
+
+                <!-- Monthly -->
+                <td class='width-40'>{{ getGrowth(item?.MonthASoldValue, item?.MonthBSoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.MonthASoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'>{{ getGrowth(item?.MonthBSoldValue, item?.MonthCSoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.MonthBSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'>{{ getGrowth(item?.MonthCSoldValue, item?.MonthDSoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.MonthCSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-90 group'>{{item?.MonthDSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-60'>{{getGrowthAvg(item?.MonthASoldValue, item?.MonthBSoldValue,item?.MonthCSoldValue, item?.MonthDSoldValue)  | LeoxCurrency}}</td>
+                <td class='width-100'>{{getCurrentMonthForecast(item?.MonthASoldValue, item?.MonthBSoldValue,item?.MonthCSoldValue, item?.MonthDSoldValue, 'RM')  | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.SoldValueUpto  | LeoxCurrency}}</td>
+                <td class='width-60 group'>{{getAchievement(item?.SoldValueUpto)  | LeoxCurrency}}</td>
+            </tr>
+            </ng-container>            
+        </tbody>
+        <tfoot>
+            <tr class="footer-normal">                
+                
+                <td colspan="3" class='width-60 v-middle group text-right'>Total = </td>                
+                
+                <td class='width-70'>{{regionTotal?.TotalSoldValue | LeoxCurrency}}</td>
+                <td class='width-70'>{{regionTotal?.LastMonthSoldValue | LeoxCurrency}}</td>
+                <td class='width-70 group'>{{regionTotal?.LastYearSoldValue | LeoxCurrency}}</td>    
+                
+                <!-- Weekly -->
+                <td class='width-40'></td>
+                <td class='width-90'>{{regionTotal?.WeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90'>{{regionTotal?.LastMonthWeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90 group'>{{regionTotal?.LastYearWeeklySoldValue | LeoxCurrency}}</td>
+
+                <!-- Monthly -->
+                <td class='width-40'></td>
+                <td class='width-90'>{{regionTotal?.MonthASoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'></td>
+                <td class='width-90'>{{regionTotal?.MonthBSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'></td>
+                <td class='width-90'>{{regionTotal?.MonthCSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-90 group'>{{regionTotal?.MonthDSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-60'></td>
+                <td class='width-100'>{{regionTotal?.salesPrediction | LeoxCurrency}}</td>
+                <td class='width-100'>{{regionTotal?.SoldValueUpto  | LeoxCurrency}}</td>
+                <td class='width-60 group'></td>                
+            </tr>
+        </tfoot>
+    </table>
+                    
+</div>
+<!--END OF Region SALES -->
+
+
+
+
+
+
+
+<!-- AREA SALES -->
+<div *ngIf="openedRegionId>0" id="divAreaSales{{openedRegionId}}" class="content PrintContent" style="margin-top:50px;">
+
+    <table class="table table-left table-font-md table-bordered table-centered table-nav" style="width:auto">
+        <thead>
+            <tr>
+                <th class='width-120 v-middle upperText-md' rowspan="2">Area</th>
+                <th class='width-250 v-middle' rowspan="2">Employee</th>
+                <th class='width-60 v-middle group' rowspan="2">ST(%)</th>
+
+                <th class="width-210 group" colspan="3">Sales Value (Daily)</th>
+                <th class="width-310 group" colspan="4">Weekly Sales</th>
+                <th class="width-600 group" colspan="7">Last 4 Month Sales</th>
+                <th class="width-320 group" colspan="4">Sales Prediction</th>
+            </tr>
+            <tr class="v-middle header-normal">
+                
+                <th class='width-70'>{{salesDate | date:'dd MMM yy'}}</th>
+                <th class='width-70'>{{lastMonthDate | date:'dd MMM yy'}}</th>
+                <th class='width-70 group'>{{lastYearDate | date:'dd MMM yy'}}</th>
+                
+                <!-- Weekly -->
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;padding:0px;">Growth</th>
+                <th class='width-90'>{{WeeklyRangeA}}</th>
+                <th class='width-90'>{{WeeklyRangeB}}</th>
+                <th class='width-90 group'>{{WeeklyRangeC}}</th>
+                
+                <!-- Month -->
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;">Growth</th>
+                <th class='width-90'>{{MonthA}}</th>
+
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;">Growth</th>
+                <th class='width-90'>{{MonthB}}</th>
+
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;">Growth</th>
+                <th class='width-90'>{{MonthC}}</th>
+                <th class='width-90 group'>{{MonthD}}</th>
+
+                <th class='width-60 '>Gth. Avg.</th>
+                <th class='width-100'>{{currentMonthName}}</th>
+                <th class='width-100'>{{currentMonthName}} Upto</th>
+                <th class='width-60 group'>Ach.(%)</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+
+        <ng-container *ngFor="let item of areaSales;let i=index">
+
+            <tr id="tr{{item?.LocationID}}" class="row-middle">
+
+                <td class='width-120 left v-middle link' [class.subOpen]="item.IsOpen" (click)="getTerritorySales(item)">{{item?.LocationName}}</td>
+                <td class='width-250 left'>
+
+                    <div class="profile ">
+                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.ProfileImagename}}" alt="">
+                    </div>
+    
+                    <div class="profile-content">
+                        {{item?.EmployeeName}}
+                    </div>
+                </td>
+                <td class='width-60 v-middle group'>{{item?.STPercent | number:'1.0-2'}}</td>                
+                
+                <td class='width-70 {{getDataClass(item?.TotalSoldQuantity,item?.LastMonthSoldQuantity)}}'>{{item?.TotalSoldValue | LeoxCurrency}}</td>
+                <td class='width-70'>{{item?.LastMonthSoldValue | LeoxCurrency}}</td>
+                <td class='width-70 group'>{{item?.LastYearSoldValue | LeoxCurrency}}</td>    
+                
+                <!-- Weekly -->
+                <td class='width-40'>{{ getGrowth(item?.WeeklySoldValue, item?.LastMonthWeeklySoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.WeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90'>{{item?.LastMonthWeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90 group'>{{item?.LastYearWeeklySoldValue | LeoxCurrency}}</td>
+
+                <!-- Monthly -->
+                <td class='width-40'>{{ getGrowth(item?.MonthASoldValue, item?.MonthBSoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.MonthASoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'>{{ getGrowth(item?.MonthBSoldValue, item?.MonthCSoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.MonthBSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'>{{ getGrowth(item?.MonthCSoldValue, item?.MonthDSoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.MonthCSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-90 group'>{{item?.MonthDSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-60'>{{getGrowthAvg(item?.MonthASoldValue, item?.MonthBSoldValue,item?.MonthCSoldValue, item?.MonthDSoldValue)  | LeoxCurrency}}</td>
+                <td class='width-100'>{{getCurrentMonthForecast(item?.MonthASoldValue, item?.MonthBSoldValue,item?.MonthCSoldValue, item?.MonthDSoldValue, 'AM')  | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.SoldValueUpto  | LeoxCurrency}}</td>
+                <td class='width-60 group'>{{getAchievement(item?.SoldValueUpto)  | LeoxCurrency}}</td>
+            </tr>
+            </ng-container>            
+        </tbody>
+        <tfoot>
+            <tr class="footer-normal">                
+                
+                <td colspan="3" class='width-60 v-middle group text-right'>Total = </td>                
+                
+                <td class='width-70'>{{areaTotal?.TotalSoldValue | LeoxCurrency}}</td>
+                <td class='width-70'>{{areaTotal?.LastMonthSoldValue | LeoxCurrency}}</td>
+                <td class='width-70 group'>{{areaTotal?.LastYearSoldValue | LeoxCurrency}}</td>    
+                
+                <!-- Weekly -->
+                <td class='width-40'></td>
+                <td class='width-90'>{{areaTotal?.WeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90'>{{areaTotal?.LastMonthWeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90 group'>{{areaTotal?.LastYearWeeklySoldValue | LeoxCurrency}}</td>
+
+                <!-- Monthly -->
+                <td class='width-40'></td>
+                <td class='width-90'>{{areaTotal?.MonthASoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'></td>
+                <td class='width-90'>{{areaTotal?.MonthBSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'></td>
+                <td class='width-90'>{{areaTotal?.MonthCSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-90 group'>{{areaTotal?.MonthDSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-60'></td>
+                <td class='width-100'>{{areaTotal?.salesPrediction | LeoxCurrency}}</td>
+                <td class='width-100'>{{areaTotal?.SoldValueUpto  | LeoxCurrency}}</td>
+                <td class='width-60 group'></td>                
+            </tr>
+        </tfoot>
+    </table>
+                    
+</div>
+<!--END OF AREA SALES -->
+
+
+
+
+
+
+
+<!-- TERRITORY SALES -->
+<div *ngIf="openedAreaId>0" id="divTerritorySales{{openedAreaId}}" class="content PrintContent" style="margin-top:50px;">
+
+    <table class="table table-left table-font-md table-bordered table-centered table-nav" style="width:auto">
+        <thead>
+            <tr>
+                <th class='width-180 v-middle upperText-md' rowspan="2">Territory</th>
+                <th class='width-200 v-middle' rowspan="2">Employee</th>
+                <th class='width-60 v-middle group' rowspan="2">ST(%)</th>
+
+                <th class="width-210 group" colspan="3">Sales Value (Daily)</th>
+                <th class="width-310 group" colspan="4">Weekly Sales</th>
+                <th class="width-600 group" colspan="7">Last 4 Month Sales</th>
+                <th class="width-320 group" colspan="4">Sales Prediction</th>
+            </tr>
+            <tr class="v-middle header-normal">
+                
+                <th class='width-70'>{{salesDate | date:'dd MMM yy'}}</th>
+                <th class='width-70'>{{lastMonthDate | date:'dd MMM yy'}}</th>
+                <th class='width-70 group'>{{lastYearDate | date:'dd MMM yy'}}</th>
+                
+                <!-- Weekly -->
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;padding:0px;">Growth</th>
+                <th class='width-90'>{{WeeklyRangeA}}</th>
+                <th class='width-90'>{{WeeklyRangeB}}</th>
+                <th class='width-90 group'>{{WeeklyRangeC}}</th>
+                
+                <!-- Month -->
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;">Growth</th>
+                <th class='width-90'>{{MonthA}}</th>
+
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;">Growth</th>
+                <th class='width-90'>{{MonthB}}</th>
+
+                <th class='width-40 left' style="font-weight: normal;font-size:8px;">Growth</th>
+                <th class='width-90'>{{MonthC}}</th>
+                <th class='width-90 group'>{{MonthD}}</th>
+
+                <th class='width-60 '>Gth. Avg.</th>
+                <th class='width-100'>{{currentMonthName}}</th>
+                <th class='width-100'>{{currentMonthName}} Upto</th>
+                <th class='width-60 group'>Ach.(%)</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+
+            <ng-container *ngFor="let item of territorySales;let i=index">
+            <tr id="tr{{item?.LocationID}}" class="row-middle">
+
+                <td class='width-180 left v-middle' [class.subOpen]="item.IsOpen">{{item?.LocationName}}</td>
+                <td class='width-200 left'>
+
+                    <div class="profile ">
+                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.ProfileImagename}}" alt="">
+                    </div>
+    
+                    <div class="profile-content">
+                        {{item?.EmployeeName}}
+                    </div>
+                </td>
+                <td class='width-60 v-middle group'>{{item?.STPercent | number:'1.0-2'}}</td>                
+                
+                <td class='width-70 {{getDataClass(item?.TotalSoldQuantity,item?.LastMonthSoldQuantity)}}'>{{item?.TotalSoldValue | LeoxCurrency}}</td>
+                <td class='width-70'>{{item?.LastMonthSoldValue | LeoxCurrency}}</td>
+                <td class='width-70 group'>{{item?.LastYearSoldValue | LeoxCurrency}}</td>    
+                
+                <!-- Weekly -->
+                <td class='width-40'>{{ getGrowth(item?.WeeklySoldValue, item?.LastMonthWeeklySoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.WeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90'>{{item?.LastMonthWeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90 group'>{{item?.LastYearWeeklySoldValue | LeoxCurrency}}</td>
+
+                <!-- Monthly -->
+                <td class='width-40'>{{ getGrowth(item?.MonthASoldValue, item?.MonthBSoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.MonthASoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'>{{ getGrowth(item?.MonthBSoldValue, item?.MonthCSoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.MonthBSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'>{{ getGrowth(item?.MonthCSoldValue, item?.MonthDSoldValue) | number:'1.0-1' }}</td>
+                <td class='width-90'>{{item?.MonthCSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-90 group'>{{item?.MonthDSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-60'>{{getGrowthAvg(item?.MonthASoldValue, item?.MonthBSoldValue,item?.MonthCSoldValue, item?.MonthDSoldValue)  | LeoxCurrency}}</td>
+                <td class='width-100'>{{getCurrentMonthForecast(item?.MonthASoldValue, item?.MonthBSoldValue,item?.MonthCSoldValue, item?.MonthDSoldValue,'TM')  | LeoxCurrency}}</td>
+                <td class='width-100'>{{item?.SoldValueUpto  | LeoxCurrency}}</td>
+                <td class='width-60 group'>{{getAchievement(item?.SoldValueUpto)  | LeoxCurrency}}</td>
+            </tr>
+            </ng-container>            
+        </tbody>
+        <tfoot>
+            <tr class="footer-normal">                
+                
+                <td colspan="3" class='width-60 v-middle group text-right'>Total = </td>                
+                
+                <td class='width-70'>{{territoryTotal?.TotalSoldValue | LeoxCurrency}}</td>
+                <td class='width-70'>{{territoryTotal?.LastMonthSoldValue | LeoxCurrency}}</td>
+                <td class='width-70 group'>{{territoryTotal?.LastYearSoldValue | LeoxCurrency}}</td>    
+                
+                <!-- Weekly -->
+                <td class='width-40'></td>
+                <td class='width-90'>{{territoryTotal?.WeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90'>{{territoryTotal?.LastMonthWeeklySoldValue | LeoxCurrency}}</td>
+                <td class='width-90 group'>{{territoryTotal?.LastYearWeeklySoldValue | LeoxCurrency}}</td>
+
+                <!-- Monthly -->
+                <td class='width-40'></td>
+                <td class='width-90'>{{territoryTotal?.MonthASoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'></td>
+                <td class='width-90'>{{territoryTotal?.MonthBSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-40'></td>
+                <td class='width-90'>{{territoryTotal?.MonthCSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-90 group'>{{territoryTotal?.MonthDSoldValue | LeoxCurrency}}</td>
+
+                <td class='width-60'></td>
+                <td class='width-100'>{{territoryTotal?.salesPrediction | LeoxCurrency}}</td>
+                <td class='width-100'>{{territoryTotal?.SoldValueUpto  | LeoxCurrency}}</td>
+                <td class='width-60 group'></td>                
+            </tr>
+        </tfoot>
+    </table>
+                    
+</div>
+<!--END OF Territory SALES -->
+
+
+
+
+
+
+
+
+<br><br>
+
+<div class="d-inline " style="position: absolute;bottom: -25px;left: 10px;">    
+    <div class="btn btn-outline-dark btn-sm" (click)="closeThis()" style="font-size:12px;"> Close {{item?.LocationName}}</div>
+</div>
+
+
+</div>

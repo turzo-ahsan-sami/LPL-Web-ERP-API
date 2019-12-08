@@ -1,0 +1,747 @@
+<div style="margin:20px auto 30px;position: relative;">
+
+
+
+<!-- PRODUCT  -->
+
+<div class="content PrintContent" id="divProductSaleDetails">
+
+    <table id="tblProducts{{Brand.BrandId}}" class="table table-left table-font-md table-bordered table-centered table-nav"
+        style="width:auto">
+
+        <thead>
+            <tr class="v-middle header-sm">
+                <th class='width-250 left'>
+                    <span class="upperText-md">Product
+                        <i style='font-size:20px;' class='fa fa-file-excel-o pull-right' aria-hidden='true' onclick="tableToExcelByID('divProductSaleDetails','')"></i>
+                    </span>
+                </th>
+                <th class='width-60'>Pack size</th>
+                <th class='width-60 group' title="Trade Price">Trade Price</th>
+
+                <th class='width-60'>Target Qty</th>
+                <!-- <th class='width-60'>Total Qty</th> -->
+
+                <th class='width-100   v-middle'>Sales Target</th>
+                <th class='width-100   v-middle'>Sold Value</th>
+                <th class='width-40 v-middle group' title="Achievement">Ach (%) </th>
+
+                <th class='width-60 v-middle back1'>Yesterday<br> <small>{{yesterday | date: 'dd MMM, yy'}}</small></th>
+
+                <th class='width-90'>Qty Upto <br> <small>{{previousMonthName}}</small></th>
+                <th class='width-90'>Qty Upto <br> <small>{{currentMonthName}}</small></th>
+                <th class='width-90 group'>Total Qty <small>{{previousMonthName}}</small></th>
+
+                <th class='width-90'>Sales Upto <small>{{previousMonthName}}</small></th>
+                <th class='width-90'>Sales Upto <small>{{currentMonthName}}</small> </th>
+                <th class='width-90 group'>Total Sales <small>{{previousMonthName}}</small></th>
+
+                <!-- <th class='width-60 v-middle'>Growth</th> -->
+
+
+            </tr>
+        </thead>
+
+
+        <tbody>
+            <tr *ngFor="let item of products;let i=index">
+                <td class='width-250 left link' (click)="getZoneSales(item)">{{item?.ProductName}}</td>
+                <td class='width-60'>{{item?.PackSize}}</td>
+                <td class='width-60 group'>{{item?.TP | number:'1.0-2'}}</td>
+
+                <td class='width-60'>{{item?.TargetTotalQuantity | LeoxCurrency}}</td>
+                <!-- <td class='width-60'>{{item?.TotalQuantity | LeoxCurrency}}</td> -->
+
+                <td class='width-100 text-right calculatable '>{{item?.SalesTarget | LeoxCurrency}}</td>
+                <td class='width-100 text-right calculatable '>{{item?.TotalSales | LeoxCurrency}}</td>
+
+                <td class='width-40  text-right group'>{{getAchievement(item?.SalesTarget, item?.TotalSales) | FormatPercentage}}</td>
+
+                <td class='width-60 text-right back1'>{{item?.YesterdaySalesQuantity | LeoxCurrency}}</td>
+
+                <td class='width-90 text-right '>{{item?.LastMonthQuantityUpto | LeoxCurrency}}</td>
+                <td class='width-90 text-right '>{{item?.CurrentMonthQuantityUpto | LeoxCurrency}}</td>
+                <td class='width-90 text-right  group'>{{item?.LastMonthTotalQuantity | LeoxCurrency}}</td>
+
+                <td class='width-90 text-right'>{{item?.LastMonthSalesUpto | LeoxCurrency}}</td>
+                <td class='width-90 text-right'>{{item?.CurrentMonthSalesUpto | LeoxCurrency}}</td>
+                <td class='width-90 text-right group'>{{item?.LastMonthTotalSales | LeoxCurrency}}</td>
+
+                <!-- <td class="width-60 " class="badge" [class.badge-success]="item?.Growth >= 0" [class.badge-danger]="item?.Growth < 0">{{item?.Growth | LeoxCurrency}}%</td> -->
+
+            </tr>
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <td colspan="3" class="text-right"> Total = </td>
+                <td></td>
+                <!-- <td></td> -->
+                <td class="text-right calculatable "></td>
+                <td class="text-right calculatable "></td>
+
+                <td colspan="8"></td>
+            </tr>
+        </tfoot>
+
+
+
+    </table>
+
+</div>
+
+
+
+
+
+
+
+
+<!-- ZONE SALES -->
+
+<div *ngIf="openedProductId>0" id="divZoneSales{{openedProductId}}" class="content PrintContent" style="margin-top:50px;">
+
+<div id="divZoneSaleDetails">
+
+<table id="tblZones{{openedProductId}}" class="table table-left table-font-md table-bordered table-centered table-nav" style="width:auto;">
+    <thead>
+
+        <tr class="v-middle">
+            <th rowspan="2" class='width-150 left v-middle'>
+                <span class="upperText-md">Zone
+                    <i style='font-size:20px;' class='fa fa-file-excel-o pull-right' aria-hidden='true'
+                        onclick="tableToExcelByID('divZoneSaleDetails','')"></i>
+                </span>
+            </th>
+
+            <th rowspan="2" class='width-250 v-middle'>Employee Name</th>
+            <th colspan="3" class="group strong">Quantity Achievement</th>
+            <th colspan="3" class="group strong" title="Daily Sales Quantity">Day Sales Qty</th>
+            <th colspan="3" class="group strong">Quantity Upto</th>
+            <th colspan="4" class="group strong">Value Achievement</th>
+            <th colspan="3" class="group strong">Sales Value Upto</th>
+            <th rowspan="2" class='width-60 group'>Growth</th>
+            <th colspan="4" class="group strong">Brand Average</th>
+        </tr>
+
+        <tr class="v-middle header-normal">
+
+            <th class='width-70 v-middle'>Target</th>
+            <th class='width-60 v-middle'>Sold</th>
+            <th class='width-60 v-middle group'> <strong>Avg.</strong> </th>
+            
+            <th class='width-50 text-sm' title="Last Year: {{lastYearDate | date:'EEE dd MMM yy'}}">LYQ.</th>
+            <th class='width-50 text-sm' title="Last Month: {{lastMonthDate | date:'EEE dd MMM yy'}}">LMQ.</th>
+            <th class='width-50 text-sm group' title="Yesterday: {{yesterday | date:'EEE dd MMM yy'}}">YQ.</th>
+
+            <th class='width-60'>Upto <br> <small>{{previousMonthName}}</small></th>
+            <th class='width-60'>Upto <br> <small>{{currentMonthName}}</small></th>
+            <th class='width-60 group'> <strong>Total</strong> <br> <small>{{previousMonthName}}</small></th>
+
+            <th class='width-80 v-middle'>Target</th>
+            <th class='width-80 v-middle'>Sold</th>
+            <th class='width-100 v-middle'> <strong>Avg.</strong> </th>
+            <th class='width-40 v-middle group' title="Achievement">Ach (%) </th>
+
+            <th class='width-90'>Value <br> <small>{{previousMonthName}}</small></th>
+            <th class='width-90'>Value <br> <small>{{currentMonthName}}</small> </th>
+            <th class='width-90 group'> <strong>Total</strong> <br> <small>{{previousMonthName}}</small></th>
+
+            <th class='width-90'>Total <br><small>{{previousMonthName}}</small></th>
+            <th class='width-90'>Avg. <br><small>{{previousMonthName}}</small></th>
+            <th class='width-90'>Total <br><small>{{currentMonthName}}</small></th>
+            <th class='width-90 group'>Avg. <br><small>{{currentMonthName}}</small></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let item of zoneSales;let i=index">
+
+            <td class='width-150 link left' (click)="getRegionSales(item)">
+                <span class="link float-left">{{item?.LocationName}}</span>
+                <small class="pull-right">{{item?.LocationCode}} <br> {{item?.STPercent | number:'1.0-2'}}%</small>
+            </td>
+            <td class='width-250 left'>
+                <div class="clearfix">
+                    <div class="profile pull-left">
+                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.ProfileImageName}}"
+                            alt="">
+                    </div>
+                    <div class="profile-content pull-left">
+                        {{item?.EmployeeName | ShortName}} <br>
+                        <span class="less-important">{{item?.Mobile}}
+                            <a class="pull-left" href="tel:+{{item?.Mobile}}"><i *ngIf="item?.Mobile" class="fa fa-phone-square"
+                                    style="font-size:20px;margin-right: 10px;color:#7F7F7F;" aria-hidden="true"></i></a>
+                        </span>
+                    </div>
+                </div>
+            </td>
+
+            <td class='width-70  text-right calculatable '>{{item?.TargetQuantity}}</td>
+            <td class='width-60  text-right calculatable '>{{item?.TotalSoldQuantity}}</td>
+            <td class='width-60  text-right calculatable group'>{{getAverage(item?.TotalSoldQuantity, item?.STPercent) | LeoxCurrency}}</td>
+
+            <td class='width-50   text-right calculatable '>{{item?.LastYearThisDayQuantity | LeoxCurrency}}</td>
+            <td class='width-50   text-right calculatable '>{{item?.LastMonthDayQuantity | LeoxCurrency}}</td>
+            <td class='width-50 {{getValueChangeStatus(item?.YesterDayQuantity,item?.LastMonthDayQuantity)}}   text-right calculatable  group'>{{item?.YesterDayQuantity | LeoxCurrency}}</td>
+
+            <td class='width-60  text-right calculatable '>{{item?.LastMonthQuantityUpto}}</td>
+            <td class='width-60  text-right calculatable '>{{item?.CurrentMonthQuantityUpto}}</td>
+            <td class='width-60 group  text-right calculatable'>{{item?.LastMonthTotalQuantity}}</td>
+
+            <td class='width-80    text-right calculatable '>{{item?.SalesTarget | LeoxCurrency}}</td>
+            <td class='width-80    text-right calculatable '>{{item?.TotalSoldValue | LeoxCurrency}}</td>
+            <td class='width-100  text-right calculatable '>{{getAverage(item?.TotalSoldValue, item?.STPercent) | LeoxCurrency}}</td>
+            <td class='width-40 group'>{{getAchievement(item?.SalesTarget, item?.TotalSoldValue) | LeoxCurrency}}</td>
+
+
+            <td class='width-90  text-right calculatable '>{{item?.LastMonthSalesUpto | LeoxCurrency}}</td>
+            <td class='width-90  text-right calculatable '>{{item?.CurrentMonthSalesUpto | LeoxCurrency}}</td>
+            <td class='width-90 group  text-right calculatable '>{{item?.LastMonthTotalSales | LeoxCurrency}}</td>
+
+            <td class="width-60 group"><span class="badge" [class.badge-success]="item?.Growth >= 0" [class.badge-danger]="item?.Growth < 0">{{item?.Growth | LeoxCurrency}}%</span></td>
+
+            <td class='width-90  text-right calculatable '>{{item?.LastMonthBrandTotal | LeoxCurrency}}</td>
+            <td class='width-90 group  text-right calculatable '>{{getAverage(item?.LastMonthBrandTotal, item?.STPercent) | LeoxCurrency}}</td>
+
+            <td class='width-90  text-right calculatable '>{{item?.BrandTotal | LeoxCurrency}}</td>
+            <td class='width-90 group  text-right calculatable '>{{getAverage(item?.BrandTotal, item?.STPercent) | LeoxCurrency}}</td>
+
+            
+        </tr>
+    </tbody>
+
+    <tfoot>
+        <tr>
+            <td colspan="2"> <span class="pull-left">{{selectedProduct?.ProductName}}</span> <span class="pull-right">Total =</span> </td>
+
+            <td class=" text-right calculatable "></td>
+            <td class=" text-right calculatable "></td>
+            <td class=" text-right calculatable  group"></td>
+
+            <td class="width-50 text-right calculatable "></td>
+            <td class="width-50 text-right calculatable "></td>
+            <td class="width-50 text-right calculatable  group"></td>
+
+            <td class=" text-right calculatable "></td>
+            <td class=" text-right calculatable "></td>
+            <td class=" group  text-right calculatable "></td>
+
+            <td class=" text-right calculatable "></td>
+            <td class=" text-right calculatable "></td>
+            <td class=" text-right calculatable "></td>
+            <td class=" group"></td>
+
+            <td class=" text-right calculatable "></td>
+            <td class=" text-right calculatable "></td>
+            <td class="group  text-right calculatable "></td>
+
+            <td class="group"></td>
+
+            <td class=" text-right calculatable "></td>
+            <td class=" text-right calculatable "></td>
+            <td class=" text-right calculatable "></td>
+            <td class="group  text-right calculatable "></td>
+            
+        </tr>
+    </tfoot>
+
+
+</table>
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+<!-- REGION SALES -->
+
+<div *ngIf="openedZoneId>0" id="divRegionSales{{openedZoneId}}" class="content PrintContent" style="margin-top:50px;">
+
+<div id="divRegionSaleDetails">
+<table id="tblRegions{{openedZoneId}}" class="table table-left table-font-md table-bordered table-centered table-nav" style="width:auto;">
+
+
+<thead>
+
+    <tr class="v-middle">
+
+        <th rowspan="2" class='width-150 left v-middle'>
+            <span class="upperText-md">Region
+                <i style='font-size:20px;' class='fa fa-file-excel-o pull-right' aria-hidden='true'
+                onclick="tableToExcelByID('divRegionSaleDetails','')"></i>
+            </span>
+        </th>
+
+            <th rowspan="2" class='width-250 v-middle'>Employee Name</th>
+            <th colspan="3" class="group strong">Quantity Achievement</th>
+            <th colspan="3" class="group strong" title="Daily Sales Quantity">Day Sales Qty</th>
+            <th colspan="3" class="group strong">Quantity Upto</th>
+            <th colspan="4" class="group strong">Value Achievement</th>
+            <th colspan="3" class="group strong">Sales Value Upto</th>
+            <th rowspan="2" class='width-60 group'>Growth</th>
+            <th colspan="4" class="group strong">Brand Average</th>
+    </tr>
+
+    <tr class="v-middle header-normal">
+        
+            <th class='width-70 v-middle'>Target</th>
+            <th class='width-60 v-middle'>Sold</th>
+            <th class='width-60 v-middle group'> <strong>Avg.</strong> </th>
+            
+            <th class='width-50 text-sm' title="Last Year: {{lastYearDate | date:'EEE dd MMM yy'}}">LYQ.</th>
+            <th class='width-50 text-sm' title="Last Month: {{lastMonthDate | date:'EEE dd MMM yy'}}">LMQ.</th>
+            <th class='width-50 text-sm group' title="Yesterday: {{yesterday | date:'EEE dd MMM yy'}}">YQ.</th>
+
+            <th class='width-60'>Upto <br> <small>{{previousMonthName}}</small></th>
+            <th class='width-60'>Upto <br> <small>{{currentMonthName}}</small></th>
+            <th class='width-60 group'> <strong>Total</strong> <br> <small>{{previousMonthName}}</small></th>
+
+            <th class='width-80 v-middle'>Target</th>
+            <th class='width-80 v-middle'>Sold</th>
+            <th class='width-100 v-middle'> <strong>Avg.</strong> </th>
+            <th class='width-40 v-middle group' title="Achievement">Ach (%) </th>
+
+            <th class='width-90'>Value <br> <small>{{previousMonthName}}</small></th>
+            <th class='width-90'>Value <br> <small>{{currentMonthName}}</small> </th>
+            <th class='width-90 group'> <strong>Total</strong> <br> <small>{{previousMonthName}}</small></th>
+
+            <th class='width-90'>Total <br><small>{{previousMonthName}}</small></th>
+            <th class='width-90'>Avg. <br><small>{{previousMonthName}}</small></th>
+            <th class='width-90'>Total <br><small>{{currentMonthName}}</small></th>
+            <th class='width-90 group'>Avg. <br><small>{{currentMonthName}}</small></th>
+
+    </tr>
+</thead>
+
+<tbody>
+    <tr *ngFor="let item of regionSales;let i=index">
+
+        <td class='width-150 link left' (click)="getAreaSales(item)"><span class="link float-left">{{item?.LocationName}}</span>
+            <small class="pull-right">{{item?.LocationCode}} <br> {{item?.STPercent | number:'1.0-2'}}%</small>
+        </td>
+        <td class='width-250 left'>
+            <div class="clearfix">
+
+                <div class="profile pull-left">
+                    <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.ProfileImageName}}"
+                        alt="">
+                </div>
+                <div class="profile-content pull-left">
+                    {{item?.EmployeeName | ShortName}}
+                    <span class="less-important">{{item?.Mobile}}
+                        <a class="pull-left" href="tel:+{{item?.Mobile}}"><i *ngIf="item?.Mobile" class="fa fa-phone-square"
+                                style="font-size:20px;margin-right: 10px;color:#7F7F7F;" aria-hidden="true"></i></a>
+                    </span>
+                </div>
+            </div>
+        </td>
+        
+        <td class='width-70  text-right calculatable '>{{item?.TargetQuantity}}</td>
+        <td class='width-60  text-right calculatable '>{{item?.TotalSoldQuantity}}</td>
+        <td class='width-60  text-right calculatable group'>{{getAverage(item?.TotalSoldQuantity, item?.STPercent) | LeoxCurrency}}</td>
+
+        <td class='width-50   text-right calculatable '>{{item?.LastYearThisDayQuantity | LeoxCurrency}}</td>
+        <td class='width-50   text-right calculatable '>{{item?.LastMonthDayQuantity | LeoxCurrency}}</td>
+        <td class='width-50 {{getValueChangeStatus(item?.YesterDayQuantity,item?.LastMonthDayQuantity)}}   text-right calculatable  group'>{{item?.YesterDayQuantity | LeoxCurrency}}</td>
+
+        <td class='width-60  text-right calculatable '>{{item?.LastMonthQuantityUpto}}</td>
+        <td class='width-60  text-right calculatable '>{{item?.CurrentMonthQuantityUpto}}</td>
+        <td class='width-60 group  text-right calculatable'>{{item?.LastMonthTotalQuantity}}</td>
+
+        <td class='width-80    text-right calculatable '>{{item?.SalesTarget | LeoxCurrency}}</td>
+        <td class='width-80    text-right calculatable '>{{item?.TotalSoldValue | LeoxCurrency}}</td>
+        <td class='width-100  text-right calculatable '>{{getAverage(item?.TotalSoldValue, item?.STPercent) | LeoxCurrency}}</td>
+        <td class='width-40 group'>{{getAchievement(item?.SalesTarget, item?.TotalSoldValue) | LeoxCurrency}}</td>
+
+
+        <td class='width-90  text-right calculatable '>{{item?.LastMonthSalesUpto | LeoxCurrency}}</td>
+        <td class='width-90  text-right calculatable '>{{item?.CurrentMonthSalesUpto | LeoxCurrency}}</td>
+        <td class='width-90 group  text-right calculatable '>{{item?.LastMonthTotalSales | LeoxCurrency}}</td>
+
+        <td class="width-60 group"><span class="badge" [class.badge-success]="item?.Growth >= 0" [class.badge-danger]="item?.Growth < 0">{{item?.Growth | LeoxCurrency}}%</span></td>
+
+        <td class='width-90  text-right calculatable '>{{item?.LastMonthBrandTotal | LeoxCurrency}}</td>
+        <td class='width-90 group  text-right calculatable '>{{getAverage(item?.LastMonthBrandTotal, item?.STPercent) | LeoxCurrency}}</td>
+
+        <td class='width-90  text-right calculatable '>{{item?.BrandTotal | LeoxCurrency}}</td>
+        <td class='width-90 group  text-right calculatable '>{{getAverage(item?.BrandTotal, item?.STPercent) | LeoxCurrency}}</td>
+
+    </tr>
+</tbody>
+
+<tfoot>
+    <tr>
+        <td colspan="2"> <span class="pull-left">{{selectedZone?.LocationName}}</span> <span class="pull-right">Total =</span> </td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable  group"></td>
+
+        <td class="width-50 text-right calculatable "></td>
+        <td class="width-50 text-right calculatable "></td>
+        <td class="width-50 text-right calculatable  group"></td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" group  text-right calculatable "></td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" group"></td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class="group  text-right calculatable "></td>
+
+        <td class="group"></td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class="group  text-right calculatable "></td>
+    </tr>
+</tfoot>
+
+
+</table>
+</div>
+</div>
+
+
+
+
+
+<!-- AREA SALES -->
+
+<div *ngIf="openedRegionId>0" id="divAreaSales{{openedRegionId}}" class="content PrintContent" style="margin-top:50px;">
+
+<div id="divAreaSaleDetails">
+<table id="tblAreas{{openedRegionId}}" class="table table-left table-font-md table-bordered table-centered table-nav"
+style="width:auto;">
+<thead>
+
+    <tr class="v-middle">
+
+        <th rowspan="2" class='width-120 left v-middle'>
+            <span class="upperText-md">Area
+                <i style='font-size:20px;' class='fa fa-file-excel-o pull-right' aria-hidden='true'
+                    onclick="tableToExcelByID('divAreaSaleDetails','')"></i>
+
+            </span>
+        </th>
+
+        <th rowspan="2" class='width-250 v-middle'>Employee Name</th>
+        <th colspan="3" class="group strong">Quantity Achievement</th>
+        <th colspan="3" class="group strong" title="Daily Sales Quantity">Day Sales Qty</th>
+        <th colspan="3" class="group strong">Quantity Upto</th>
+        <th colspan="4" class="group strong">Value Achievement</th>
+        <th colspan="3" class="group strong">Sales Value Upto</th>
+        <th rowspan="2" class='width-60 group'>Growth</th>
+        <th colspan="4" class="group strong">Brand Average</th>
+
+    </tr>
+
+    <tr class="v-middle header-normal">
+
+            <th class='width-70 v-middle'>Target</th>
+            <th class='width-60 v-middle'>Sold</th>
+            <th class='width-60 v-middle group'> <strong>Avg.</strong> </th>
+            
+            <th class='width-50 text-sm' title="Last Year: {{lastYearDate | date:'EEE dd MMM yy'}}">LYQ.</th>
+            <th class='width-50 text-sm' title="Last Month: {{lastMonthDate | date:'EEE dd MMM yy'}}">LMQ.</th>
+            <th class='width-50 text-sm group' title="Yesterday: {{yesterday | date:'EEE dd MMM yy'}}">YQ.</th>
+
+            <th class='width-60'>Upto <br> <small>{{previousMonthName}}</small></th>
+            <th class='width-60'>Upto <br> <small>{{currentMonthName}}</small></th>
+            <th class='width-60 group'> <strong>Total</strong> <br> <small>{{previousMonthName}}</small></th>
+
+            <th class='width-80 v-middle'>Target</th>
+            <th class='width-80 v-middle'>Sold</th>
+            <th class='width-100 v-middle'> <strong>Avg.</strong> </th>
+            <th class='width-40 v-middle group' title="Achievement">Ach (%) </th>
+
+            <th class='width-90'>Value <br> <small>{{previousMonthName}}</small></th>
+            <th class='width-90'>Value <br> <small>{{currentMonthName}}</small> </th>
+            <th class='width-90 group'> <strong>Total</strong> <br> <small>{{previousMonthName}}</small></th>
+
+            <th class='width-90'>Total <br><small>{{previousMonthName}}</small></th>
+            <th class='width-90'>Avg. <br><small>{{previousMonthName}}</small></th>
+            <th class='width-90'>Total <br><small>{{currentMonthName}}</small></th>
+            <th class='width-90 group'>Avg. <br><small>{{currentMonthName}}</small></th>
+
+    </tr>
+</thead>
+<tbody>
+    <tr *ngFor="let item of areaSales;let i=index">
+
+        <td class='width-150 link left' (click)="getTerritorySales(item)"><span class="link float-left">{{item?.LocationName}}</span>
+            <small class="pull-right">{{item?.LocationCode}} <br> {{item?.STPercent | number:'1.0-2'}}%</small>
+        </td>
+        <td class='width-250 left'>
+            <div class="clearfix">
+
+                <div class="profile pull-left">
+                    <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.ProfileImageName}}"
+                        alt="">
+                </div>
+                <div class="profile-content pull-left">
+                    {{item?.EmployeeName | ShortName}}
+                    <span class="less-important">{{item?.Mobile}}
+                        <a class="pull-left" href="tel:+{{item?.Mobile}}"><i *ngIf="item?.Mobile" class="fa fa-phone-square"
+                                style="font-size:20px;margin-right: 10px;color:#7F7F7F;" aria-hidden="true"></i></a>
+                    </span>
+                </div>
+            </div>
+        </td>
+        
+        
+        <td class='width-70  text-right calculatable '>{{item?.TargetQuantity}}</td>
+        <td class='width-60  text-right calculatable '>{{item?.TotalSoldQuantity}}</td>
+        <td class='width-60  text-right calculatable group'>{{getAverage(item?.TotalSoldQuantity, item?.STPercent) | LeoxCurrency}}</td>
+
+        <td class='width-50   text-right calculatable '>{{item?.LastYearThisDayQuantity | LeoxCurrency}}</td>
+        <td class='width-50   text-right calculatable '>{{item?.LastMonthDayQuantity | LeoxCurrency}}</td>
+        <td class='width-50 {{getValueChangeStatus(item?.YesterDayQuantity,item?.LastMonthDayQuantity)}}   text-right calculatable  group'>{{item?.YesterDayQuantity | LeoxCurrency}}</td>
+
+        <td class='width-60  text-right calculatable '>{{item?.LastMonthQuantityUpto}}</td>
+        <td class='width-60  text-right calculatable '>{{item?.CurrentMonthQuantityUpto}}</td>
+        <td class='width-60 group  text-right calculatable'>{{item?.LastMonthTotalQuantity}}</td>
+
+        <td class='width-80    text-right calculatable '>{{item?.SalesTarget | LeoxCurrency}}</td>
+        <td class='width-80    text-right calculatable '>{{item?.TotalSoldValue | LeoxCurrency}}</td>
+        <td class='width-100  text-right calculatable '>{{getAverage(item?.TotalSoldValue, item?.STPercent) | LeoxCurrency}}</td>
+        <td class='width-40 group'>{{getAchievement(item?.SalesTarget, item?.TotalSoldValue) | LeoxCurrency}}</td>
+
+
+        <td class='width-90  text-right calculatable '>{{item?.LastMonthSalesUpto | LeoxCurrency}}</td>
+        <td class='width-90  text-right calculatable '>{{item?.CurrentMonthSalesUpto | LeoxCurrency}}</td>
+        <td class='width-90 group  text-right calculatable '>{{item?.LastMonthTotalSales | LeoxCurrency}}</td>
+
+        <td class="width-60 group"><span class="badge" [class.badge-success]="item?.Growth >= 0" [class.badge-danger]="item?.Growth < 0">{{item?.Growth | LeoxCurrency}}%</span></td>
+
+        <td class='width-90  text-right calculatable '>{{item?.LastMonthBrandTotal | LeoxCurrency}}</td>
+        <td class='width-90 group  text-right calculatable '>{{getAverage(item?.LastMonthBrandTotal, item?.STPercent) | LeoxCurrency}}</td>
+
+        <td class='width-90  text-right calculatable '>{{item?.BrandTotal | LeoxCurrency}}</td>
+        <td class='width-90 group  text-right calculatable '>{{getAverage(item?.BrandTotal, item?.STPercent) | LeoxCurrency}}</td>
+
+    </tr>
+</tbody>
+
+<tfoot>
+    <tr>
+        <td colspan="2"> <span class="pull-left">{{selectedRegion?.LocationName}}</span> <span class="pull-right">Total =</span> </td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable  group"></td>
+
+        <td class="width-50 text-right calculatable "></td>
+        <td class="width-50 text-right calculatable "></td>
+        <td class="width-50 text-right calculatable  group"></td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" group  text-right calculatable "></td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" group"></td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class="group  text-right calculatable "></td>
+
+        <td class="group"></td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class="group  text-right calculatable "></td>
+    </tr>
+</tfoot>
+
+
+</table>
+</div>
+</div>
+
+
+
+
+
+
+
+<!-- TERRITORY SALES -->
+
+<div *ngIf="openedAreaId>0" id="divTerritorySales{{openedAreaId}}" class="content PrintContent" style="margin-top:50px;">
+
+<div id="divTerritorySaleDetails">
+<table id="tblTerritories{{openedAreaId}}" class="table table-left table-font-md table-bordered table-centered"
+style="width:auto;">
+
+<thead>
+
+    <tr class="v-middle">
+
+        <th rowspan="2" class='width-200 left v-middle'><span class="upperText-md">Territory
+            <i style='font-size:20px;' class='fa fa-file-excel-o pull-right' aria-hidden='true'
+                onclick="tableToExcelByID('divTerritorySaleDetails','')"></i>
+
+        </span></th>
+
+        <th rowspan="2" class='width-250 v-middle'>Employee Name</th>
+        <th colspan="3" class="group strong">Quantity Achievement</th>
+        <th colspan="3" class="group strong" title="Daily Sales Quantity">Day Sales Qty</th>
+        <th colspan="3" class="group strong">Quantity Upto</th>
+        <th colspan="4" class="group strong">Value Achievement</th>
+        <th colspan="3" class="group strong">Sales Value Upto</th>
+        <th rowspan="2" class='width-60 group'>Growth</th>
+        <th colspan="4" class="group strong">Brand Average</th>
+    </tr>
+
+    <tr class="v-middle header-normal">
+
+            <th class='width-70 v-middle'>Target</th>
+            <th class='width-60 v-middle'>Sold</th>
+            <th class='width-60 v-middle group'> <strong>Avg.</strong> </th>
+            
+            <th class='width-50 text-sm' title="Last Year: {{lastYearDate | date:'EEE dd MMM yy'}}">LYQ.</th>
+            <th class='width-50 text-sm' title="Last Month: {{lastMonthDate | date:'EEE dd MMM yy'}}">LMQ.</th>
+            <th class='width-50 text-sm group' title="Yesterday: {{yesterday | date:'EEE dd MMM yy'}}">YQ.</th>
+
+            <th class='width-60'>Upto <br> <small>{{previousMonthName}}</small></th>
+            <th class='width-60'>Upto <br> <small>{{currentMonthName}}</small></th>
+            <th class='width-60 group'> <strong>Total</strong> <br> <small>{{previousMonthName}}</small></th>
+
+            <th class='width-80 v-middle'>Target</th>
+            <th class='width-80 v-middle'>Sold</th>
+            <th class='width-100 v-middle'> <strong>Avg.</strong> </th>
+            <th class='width-40 v-middle group' title="Achievement">Ach (%) </th>
+
+            <th class='width-90'>Value <br> <small>{{previousMonthName}}</small></th>
+            <th class='width-90'>Value <br> <small>{{currentMonthName}}</small> </th>
+            <th class='width-90 group'> <strong>Total</strong> <br> <small>{{previousMonthName}}</small></th>
+
+            <th class='width-90'>Total <br><small>{{previousMonthName}}</small></th>
+            <th class='width-90'>Avg. <br><small>{{previousMonthName}}</small></th>
+            <th class='width-90'>Total <br><small>{{currentMonthName}}</small></th>
+            <th class='width-90 group'>Avg. <br><small>{{currentMonthName}}</small></th>
+
+    </tr>
+</thead>
+
+<tbody>
+    <tr *ngFor="let item of territorySales;let i=index">
+
+        <td class='width-200 left'><span class="float-left">{{item?.LocationName}}</span>
+            <small class="pull-right">{{item?.LocationCode}} <br> {{item?.STPercent | number:'1.0-2'}}%</small>
+        </td>
+        <td class='width-250 left'>
+            <div class="clearfix">
+                <div class="profile pull-left">
+                    <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.ProfileImageName}}"
+                        alt="">
+                </div>
+                <div class="profile-content pull-left">
+                    {{item?.EmployeeName | ShortName}} <br>
+                    <span class="less-important">{{item?.Mobile}}
+                        <a class="pull-left" href="tel:+{{item?.Mobile}}"><i *ngIf="item?.Mobile" class="fa fa-phone-square"
+                                style="font-size:20px;margin-right: 10px;color:#7F7F7F;" aria-hidden="true"></i></a>
+                    </span>
+                </div>
+            </div>
+        </td>
+        
+        <td class='width-70  text-right calculatable '>{{item?.TargetQuantity}}</td>
+        <td class='width-60  text-right calculatable '>{{item?.TotalSoldQuantity}}</td>
+        <td class='width-60  text-right calculatable group'>{{getAverage(item?.TotalSoldQuantity, item?.STPercent) | LeoxCurrency}}</td>
+
+        <td class='width-50   text-right calculatable '>{{item?.LastYearThisDayQuantity | LeoxCurrency}}</td>
+        <td class='width-50   text-right calculatable '>{{item?.LastMonthDayQuantity | LeoxCurrency}}</td>
+        <td class='width-50 {{getValueChangeStatus(item?.YesterDayQuantity,item?.LastMonthDayQuantity)}}   text-right calculatable  group'>{{item?.YesterDayQuantity | LeoxCurrency}}</td>
+
+        <td class='width-60  text-right calculatable '>{{item?.LastMonthQuantityUpto}}</td>
+        <td class='width-60  text-right calculatable '>{{item?.CurrentMonthQuantityUpto}}</td>
+        <td class='width-60 group  text-right calculatable'>{{item?.LastMonthTotalQuantity}}</td>
+
+        <td class='width-80    text-right calculatable '>{{item?.SalesTarget | LeoxCurrency}}</td>
+        <td class='width-80    text-right calculatable '>{{item?.TotalSoldValue | LeoxCurrency}}</td>
+        <td class='width-100  text-right calculatable '>{{getAverage(item?.TotalSoldValue, item?.STPercent) | LeoxCurrency}}</td>
+        <td class='width-40 group'>{{getAchievement(item?.SalesTarget, item?.TotalSoldValue) | LeoxCurrency}}</td>
+
+
+        <td class='width-90  text-right calculatable '>{{item?.LastMonthSalesUpto | LeoxCurrency}}</td>
+        <td class='width-90  text-right calculatable '>{{item?.CurrentMonthSalesUpto | LeoxCurrency}}</td>
+        <td class='width-90 group  text-right calculatable '>{{item?.LastMonthTotalSales | LeoxCurrency}}</td>
+
+        <td class="width-60 group"><span class="badge" [class.badge-success]="item?.Growth >= 0" [class.badge-danger]="item?.Growth < 0">{{item?.Growth | LeoxCurrency}}%</span></td>
+
+        <td class='width-90  text-right calculatable '>{{item?.LastMonthBrandTotal | LeoxCurrency}}</td>
+        <td class='width-90 group  text-right calculatable '>{{getAverage(item?.LastMonthBrandTotal, item?.STPercent) | LeoxCurrency}}</td>
+
+        <td class='width-90  text-right calculatable '>{{item?.BrandTotal | LeoxCurrency}}</td>
+        <td class='width-90 group  text-right calculatable '>{{getAverage(item?.BrandTotal, item?.STPercent) | LeoxCurrency}}</td>
+
+    </tr>
+</tbody>
+
+<tfoot>
+    <tr>
+        <td colspan="2"> <span class="pull-left">{{selectedArea?.LocationName}}</span> <span class="pull-right">Total =</span> </td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable  group"></td>
+
+        <td class="width-50 text-right calculatable "></td>
+        <td class="width-50 text-right calculatable "></td>
+        <td class="width-50 text-right calculatable  group"></td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" group  text-right calculatable "></td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" group"></td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class="group  text-right calculatable "></td>
+
+        <td class="group"></td>
+
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class=" text-right calculatable "></td>
+        <td class="group  text-right calculatable "></td>
+    </tr>
+</tfoot>
+
+
+</table>
+</div>
+</div>
+
+
+
+
+
+<br><br>
+
+<div class="d-inline " style="position: absolute;bottom: -25px;left: 10px;">
+    <div class="btn btn-outline-dark btn-sm" (click)="closeThis()" style="font-size:12px;"> Close
+        {{Brand?.BrandName}}</div>
+</div>
+
+</div>

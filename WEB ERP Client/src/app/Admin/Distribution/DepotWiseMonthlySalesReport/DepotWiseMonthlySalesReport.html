@@ -1,0 +1,95 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">Sales & Distribution</li>
+        <li class="breadcrumb-item">Report</li>
+        <li class="breadcrumb-item active">Depot Wise Monthly Sales Report</li>
+
+        <li class="collapsed ml-auto">
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divDepotSales','Depot Wise Monthly Sales Report')"></i>
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divDepotSales', 'Depot Wise Monthly Sales Report')"></i>
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+
+<div class="mainContent">
+
+<!-- // Date Selection -->
+<DateRangeControl [DateRangeType]="''" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl>
+
+<!-- // Report -->
+<div class="mt-2 content" id="divDepotSales">
+
+<NoDataFound *ngIf="depotSalesReport?.length == 0" [Message]="'No Data Found'"></NoDataFound>
+
+<div *ngIf="depotSalesReport?.length > 0" class="content table table-sm table-font-md table-bordered table-centered PrintContent">
+
+<table class="report">
+    <div class='rptDiv'>
+        <thead>
+            <tr class="v-middle header-sm">
+                <th rowspan="2" colspan="1" class='width-40'>SN</th>
+                <th rowspan="2" colspan="1" class='width-200 back1' (click)="sortData(depotSalesReport, 'LocationName')">Location Name [{{depotSalesReport?.length}}]</th>
+
+                <th rowspan="1" colspan="3" class="group">Upto</th>
+                <th rowspan="1" colspan="3" class="group">Total</th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-100' (click)="sortData(depotSalesReport, 'LastYearCurrentMonthUpto')">{{LastYearCurrentMonth}}</th>
+                <th class='width-100' (click)="sortData(depotSalesReport, 'LastMonthUpto')">{{LastMonth}}</th>
+                <th class='width-100 back1 group' (click)="sortData(depotSalesReport, 'CurrentMonthUpto')">{{CurrentMonth}}</th>
+
+                <th class='width-120' (click)="sortData(depotSalesReport, 'LastYearLastMonthTotal')">{{LastYearLastMonth}}</th>
+                <th class='width-120' (click)="sortData(depotSalesReport, 'LastYearCurrentMonthTotal')">{{LastYearCurrentMonth}}</th>
+                <th class='width-120' (click)="sortData(depotSalesReport, 'LastMonthTotal')">{{LastMonth}}</th>
+            </tr>
+        </thead>
+    </div>
+    <div class='rptDiv vh-6'>
+        <tbody>
+            <tr *ngFor="let item of depotSalesReport; let i=index">
+                <td class='width-40'>{{i+1}}</td>
+                <td class='width-200 left back1'>{{item?.LocationName}}</td>
+
+                <td class='width-100 text-right'>{{item?.LastYearCurrentMonthUpto | LeoxCurrency}}</td>
+                <td class='width-100 text-right'>{{item?.LastMonthUpto | LeoxCurrency}}</td>
+                <td class='width-100 text-right back1 group'>{{item?.CurrentMonthUpto | LeoxCurrency}}</td>
+
+                <td class='width-120 text-right'>{{item?.LastYearLastMonthTotal | LeoxCurrency}}</td>
+                <td class='width-120 text-right'>{{item?.LastYearCurrentMonthTotal | LeoxCurrency}}</td>
+                <td class='width-120 text-right'>{{item?.LastMonthTotal | LeoxCurrency}}</td>
+            </tr>
+        </tbody>
+    </div>
+    <div class='rptDiv'>
+        <tfoot>
+            <td style="width:240px" class="text-right">Total = </td>
+
+            <td class='width-100 text-right'>{{totalLastYearCurrentMonthUpto | LeoxCurrency}}</td>
+            <td class='width-100 text-right'>{{totalLastMonthUpto | LeoxCurrency}}</td>
+            <td class='width-100 text-right back1 group'>{{totalCurrentMonthUpto | LeoxCurrency}}</td>
+
+            <td class='width-120 text-right'>{{totalLastYearLastMonthTotal | LeoxCurrency}}</td>
+            <td class='width-120 text-right'>{{totalLastYearCurrentMonthTotal | LeoxCurrency}}</td>
+            <td class='width-120 text-right'>{{totalLastMonthTotal | LeoxCurrency}}</td>
+        </tfoot>
+    </div>
+
+</table>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+

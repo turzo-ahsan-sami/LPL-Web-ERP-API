@@ -1,0 +1,267 @@
+<nav  aria-label="breadcrumb">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item active">Dashboard</li>
+    <li class="ml-auto hidden-sm" >
+        <i class="fa fa-font large " aria-hidden="true"></i>
+        <i class='fa fa-thumb-tack'  aria-hidden='true' onclick="setFixedContent()"></i>             
+    </li>    
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<div class="hidden-sm">
+
+
+<!-- AUTO REFRESH DATA -->
+<div class="row hidden-sm-down ">
+<div class="col-md-12">
+
+<div class="pull-right">
+
+<!-- TOTAL ORDER -->
+<div class="[ form-group ]" style="margin-bottom:0px;">
+
+    <div class="btn-group" role="group" aria-label="Basic example">
+        <button type="button" class="btn btn-primary">{{summary?.TotalSalesOrder}}</button>
+        <button type="button" class="btn btn-outline-secondary">Total Order</button>
+    </div>
+    
+    <!-- TOTAL ORDER VALUES -->
+    <div class="btn-group" role="group" aria-label="Basic example">
+        <button type="button" class="btn btn-primary">{{summary?.OrderValue | currency: ' '}}</button>
+        <button type="button" class="btn btn-outline-secondary">Order Value</button>
+    </div>
+
+</div>
+    
+<i style="font-size:10px;margin-top:-3px;">last updated on: {{autoUpdateTime}}</i>
+<div id="divAutoLoad" class="autoLoad" style="display:none" (click)="autoLoadData()"></div>
+
+</div>
+
+</div>
+</div>
+
+<!--  -->
+
+<div class="row">
+<div class="col-md-12">
+                
+<div style="margin-left:20px;margin-top:0px;">
+    <!-- Nav tabs -->
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item"><a  class="nav-link active" href="#home" aria-controls="home" role="tab" data-toggle="tab">Region Wise Sales Report</a></li>
+        <li class="nav-item"><a class="nav-link" href="#profile" aria-controls="profile" role="tab" data-toggle="tab" (click)="loadSalesOrder()">Region Wise Sales Order</a></li>
+        <li class="nav-item"><a class="nav-link" href="#messages" aria-controls="messages" role="tab" data-toggle="tab">Sales Details</a></li>
+        <li class="nav-item"><a class="nav-link" href="#settings" aria-controls="settings" role="tab" data-toggle="tab">Report</a></li>
+    </ul>
+
+    <!-- Tab panes -->
+<div class="tab-content">
+
+<!-- TAB 1 -->
+<div role="tabpanel" class="tab-pane active" id="home">
+
+<!-- YEAR MONTH SELECTION -->
+<div style="margin:15px auto;width:98%;height:30px;z-index:999; position:relative">
+        
+
+
+        <form style="position:absolute;top:5px;right:10px;" class="form-inline" [formGroup]="reportForm" (ngSubmit)='showReport(reportForm.value)'>
+        
+            <div class="form-group">
+                <label for="dlYear" class="sr-only">Report Selection:</label>
+                <select name="" id="dlYear" class="form-control"  formControlName="year">
+                    <option value="2018">2018</option>
+                    <option value="2017">2017</option>
+                    <option value="2010">2016</option>
+                    <option value="2015">2015</option>
+                    <option value="2014">2014</option>
+                    <option value="2013">2013</option>
+                </select>
+            </div>
+            <div class="errors" *ngIf="reportForm.controls['year'].invalid && reportForm.controls['year'].touched">year is required</div>
+        
+            <div class="form-group ml-1">
+                <select name="" id="" class="form-control" formControlName="month"  (change)="loadChartReport()">
+                    <option value="01">January</option>
+                    <option value="02">February</option>
+                    <option value="03">March</option>
+                    <option value="04">April</option>
+                    <option value="05">May</option>
+                    <option value="06">June</option>
+                    <option value="07">July</option>dfsdf
+                    <option value="08">August</option>
+                    <option value="09">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+            </div>
+            <div class="errors" *ngIf="reportForm.controls['month'].invalid && reportForm.controls['month'].touched">month is required</div>
+                
+        </form>
+        
+</div>
+
+
+
+        
+        <!--  -->
+        
+<div style="background-color:#FAFAFA;margin-top:-58px;">
+
+
+    <input id="BarChartValues" type="hidden" value="{{barChartValues}}"/>
+    <input id="PieChartValues" type="hidden" value="{{pieChartValues}}"/>
+    <div id="divPieChart" style="margin-top:10px;height:450px;"></div>
+    <div id="divBarChart" style="margin-top:10px;min-height:400px;"></div>
+
+    <div id="divShowPieChart" onclick="showChart('PieChartValues','divPieChart','pie','','Region wise sales')"></div>
+    <div id="divShowBarChart" onclick="showChart('BarChartValues','divBarChart','bar-compare','','Region wise sale comparison')"></div>
+            
+        
+</div>
+       
+
+    
+</div>
+
+<!-- TAB 2 -->
+<div role="tabpanel" class="tab-pane" id="profile">
+
+<!-- DEPOPIN FORM -->
+
+
+
+
+<div class="mx-auto mt-3" style="width:400px;">
+
+<form class="form-inline" >
+        
+    <div class="input-group">
+        <div class="input-group-prepend">
+                <div class="input-group-text"><i class="fa fa-calendar" aria-hidden="true"></i></div>
+        </div>
+        <input id="datePicker" style="width:130px;" type="text" class="form-control" placeholder="">
+    </div>
+
+    <button type="submit" class="btn btn-outline-secondary ml-1" (click)="loadSalesOrderReport()"><i class="fa fa-refresh" aria-hidden="true"></i> Load</button>
+    <button class="btn btn-outline-secondary ml-1" onclick="printContent('divSalesOrderReport','Region Wise Sales Order');">
+        <i class="fa fa-print"></i> Print 
+    </button>
+</form>
+</div>
+
+
+
+<div  class="content table-responsive mt-auto" style="width:98%;">
+
+<div id="divSalesOrderReport" class="panel filterable">
+
+
+    <div class="panel-heading clearfix">
+       <h6 style="display:inline-block">Order List [{{orderDate | date}}]</h6>
+        <div class="panel-control">
+            <button class="btn btn-outline-secondary btn-xs btn-filter"> Filter</button>
+        </div>
+    </div>
+
+<div id="divT">
+
+
+    <table class="table table-sm bt-no" >
+        <thead class="filters">
+            <tr>
+                <th>SN</th>
+
+                <th>
+                    <input type="text" class="form-control" placeholder="Region ID" disabled>
+                    <span>Region ID</span>
+                </th>
+                <th>
+                    <input type="text" class="form-control" placeholder="Region Name" disabled>
+                    <span>Region Name</span>
+                </th>
+
+                <th>
+                    <input type="text" class="form-control" placeholder="Depo ID" disabled>
+                    <span>Depo ID</span>
+                </th>
+                <th>
+                    <input type="text" class="form-control" placeholder="Depo Name" disabled>
+                    <span>Depo Name</span>
+                </th>
+
+                <th class="calculatable">
+                    <input type="text" class="form-control" placeholder="Total Emp." disabled>
+                    <span>Total Emp.</span>
+                </th>
+                <th class="calculatable">
+                    <input type="text" class="form-control" placeholder="Total Order" disabled>
+                    <span>Total Order</span>
+                </th>
+                <th class="calculatable">
+                    <input type="text" class="form-control" placeholder="Order Value" disabled>
+                    <span>Order Value</span>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let salesorder of salesOrders;let i=index">
+                <td>{{i+1}}</td>
+                <td>{{salesorder?.RegionID}}</td>
+                <td>{{salesorder?.RegionName}}</td>
+                <td>{{salesorder?.depoid}}</td>
+                <td>{{salesorder?.DepoName}}</td>
+                <td class="calculatable">{{salesorder?.noofemployee}}</td>
+                <td class="calculatable">{{salesorder?.noofOrder}}</td>
+                <td class="calculatable">{{salesorder?.OrderValue | number: '0.0-0'}}</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5" style="text-align:right">Total = </td>
+                <td class="calculatable"></td>
+                <td class="calculatable"></td>
+                <td class="calculatable"></td>
+            </tr>
+        </tfoot>
+    </table>
+
+
+</div>
+
+
+
+</div>
+</div>
+
+
+</div>
+    <div role="tabpanel" class="tab-pane" id="messages">...</div>
+    <div role="tabpanel" class="tab-pane" id="settings">...</div>
+</div>
+
+</div><!--/.rolandthemes-circle-tabs-->
+                
+
+
+</div><!--/.col-md-12-->
+</div><!--/.row-->
+
+
+</div>
+
+
+<!-- Error Message -->
+<div class="alert alert-danger" *ngIf="errors">
+	{{errors}}
+	<a style="margin-left:10px" class="close" (click)="errors=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="message">
+	{{message}}
+	<a style="margin-left:10px" class="close" (click)="message=''" aria-label="close">&times;</a>
+</div>

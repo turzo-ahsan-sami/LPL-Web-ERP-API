@@ -1,0 +1,1 @@
+{"version":3,"file":"admin.layout.js","sourceRoot":"","sources":["../../../../src/app/layouts/admin.layout.ts"],"names":[],"mappings":";;;;;;;;;AAAA,OAAO,EAAE,SAAS,EAAS,MAAM,eAAe,CAAC;AAKjD,IAAa,WAAW,GAAxB,MAAa,WAAW;IAEvB,gBAAgB,CAAC;IAEjB,QAAQ;IACR,CAAC;CAED,CAAA;AAPY,WAAW;IAHvB,SAAS,CAAC;QACV,WAAW,EAAE,mBAAmB;KAChC,CAAC;;GACW,WAAW,CAOvB;SAPY,WAAW"}

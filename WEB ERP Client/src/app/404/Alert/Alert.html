@@ -1,0 +1,31 @@
+
+<!-- Error Message -->
+
+
+
+<div *ngIf="Error && ErrorTitle?.length > 0" class="errorAlert">
+    <div class="errorAlert-header upperText-md">
+        Error!
+        <span style="float: right;cursor: pointer;"> <i style="font-size:18px;" class="fa fa-times-circle" aria-hidden="true" (click)="clearErrorData()" title="Close this panel"></i> </span>
+    </div>
+    <div class="errorAlert-body">
+        <p (click)="toggleDetails()">{{ErrorTitle}}</p>
+        <p *ngIf="showDetails" class="errorAlert-boday" style="max-height:500px;max-width:1000px; overflow: auto">{{ErrorDetails}}</p>
+        <button class="btn btn-sm btn-outline-success" style="font-size:11px;" (click)="sendErrorLog()">
+            <i class="fa fa-paper-plane" aria-hidden="true"></i>
+            Notify IT team
+        </button>
+    </div>
+</div>
+
+
+<div class="alert alert-warning" *ngIf="Warning!=''">
+    {{Warning}}
+    <a style="margin-left:10px" class="close" (click)="Warning=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="Message!=''">
+    {{Message}}
+    <a style="margin-left:10px" class="close" (click)="Message=''" aria-label="close">&times;</a>
+</div>
+        
+    

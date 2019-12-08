@@ -1,0 +1,274 @@
+<nav aria-label="breadcrumb">
+<ol class="breadcrumb">
+    <li class="breadcrumb-item">
+        <i class="fa fa-home" aria-hidden="true"></i>
+    </li>
+    <li class="breadcrumb-item">Home</li>
+    <li class="breadcrumb-item">Finance & Accounts</li>
+    <li class="breadcrumb-item">Operation</li>
+    <li class="breadcrumb-item active">Remittance Confirmation</li>
+    <li class="collapsed ml-auto">
+        
+        <div class="topSearch" style="display: inline;">
+            <input class="form-control form-control-sm" placeholder="Search here" [(ngModel)]="searchText" (keyup)="setSearch()">
+            <i class="fa fa-search" ></i>
+        </div>
+
+        <i *ngIf="selectedTab == 0" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divPending','Remittances Pending')"></i>                                                          
+        <i *ngIf="selectedTab == 0" class='fa fa-file-excel-o ml-1' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divPending', 'Remittances Pending')"></i>                                                          
+
+        <i *ngIf="selectedTab == 1" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divApproved','Remittances Approved')"></i>                                                          
+        <i *ngIf="selectedTab == 1" class='fa fa-file-excel-o ml-1' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divApproved', 'Remittances Approved')"></i>                                                          
+                    
+    </li>
+</ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+<div class="">
+<div class="col-md-12">
+<div style="margin-left:0px; margin-top:0px;">
+
+<form action="" class="form-inline">
+
+    <div class="form-group">
+
+        <select style="width:260px;" class="form-control form-control-sm" [(ngModel)]="selectedLocation" (change)="loadRemittancesByLocation()" [ngModelOptions]="{standalone: true}">
+            <option *ngFor="let location of locations" [ngValue]="location.LocationID">{{location?.LocationName}}</option>
+        </select>  
+
+        <DateRangeControl [DateRangeType]="'long'" class="ml-2" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl>
+
+    </div>
+
+</form>
+
+</div>
+</div>
+</div>
+
+
+
+<!-- <DateRangeControl (initialized)="initializeDatepicker($event)" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl> -->
+
+
+
+
+<!-- Main Content -->
+<div class="mainContent">
+<div class="">
+<div class="col-md-12 mt-3">
+    
+
+    
+<!-- Nav tabs -->
+<ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item"><a  class="nav-link active" href="#divPending" aria-controls="home" role="tab" data-toggle="tab" (click)="getPendingRemittances()">Pending List <span *ngIf="filteredPendingRemittances?.length > 0" class="badge badge-secondary ml-2">{{filteredPendingRemittances?.length}}</span></a></li>
+    <li class="nav-item"><a class="nav-link" href="#divApproved" aria-controls="profile" role="tab" data-toggle="tab" (click)="getApprovedRemittances()">Approved List <span *ngIf="filteredApprovedRemittances?.length > 0" class="badge badge-secondary ml-2">{{filteredApprovedRemittances?.length}}</span></a></li>        
+</ul>
+        
+
+
+
+<!-- Tab panes -->
+<div class="tab-content">
+        
+
+<!--TAB 1 - PENDING REMITTANCE-->
+<div role="tabpanel" class="tab-pane active" id="divPending">
+
+    <NoDataFound *ngIf="filteredPendingRemittances?.length == 0" [Message]=" 'No Remittances Found for Approval' "></NoDataFound>
+        
+    <div *ngIf="filteredPendingRemittances?.length > 0" class="report">
+
+    <table class="table table-hover table-bordered table-font-md table-centered searchable mt-1 searchable">
+    <div class="rptDiv">
+        <thead>
+            <tr class="header-sm v-middle">
+                <th class="width-30"></th>
+                <th class="width-200">Approval Remarks</th>
+                <th class="width-120">Voucher Date</th>
+
+                <th class="width-100 back1">Deposit Amount</th>
+                <th class="width-120" title="Deposit ID">Deposit ID </th>
+                <th class="width-80" title="Deposit Date">Deposit Date</th>
+                <th class="width-150" title="Deposit Bank Name">Bank</th>    
+                    
+                <th class="width-60" title="Depot Location by ID">Location</th>
+                <th class="width-100" title="Deposit By (Name)">Deposit By</th>
+                <th class="width-100">Deposit Type</th>
+                <th class="width-80">Serial No.</th>
+                <th class="width-80" title="Slip Number">Slip No.</th>
+                <th class="width-80" title="Instrument Number">Instrument No.</th>
+                <th class="width-80">Instrument Date</th>
+
+                <th class="width-150">Instrument Bank</th>
+                <th class="width-150">Branch Info</th>
+                <th class="width-120">Added by</th>
+                <!-- <th class="width-150">Date Added</th> -->
+                <!-- <th class="width-150">Date Updated</th> -->
+                <th class="width-120">Updated By</th>
+                <th class="width-150">Remarks</th>
+            </tr>
+        </thead>
+        </div>
+        <div class="rptDiv vh-6">
+            <tbody>
+                <ng-container *ngFor="let remittance of filteredPendingRemittances; let i=index">
+
+                    <tr class="v-middle" [class.text-danger]="!remittance?.IsValid">
+                        <td class="width-30">
+                            <div class="form-check">
+                                <input class="form-check-input position-static" [disabled]="!remittance?.IsValid" type="checkbox" [(ngModel)]="remittance.RemittanceConfirmed" (click)="isApproved(i)">
+                            </div>
+                        </td>
+                        <td class="width-200">
+                            <input type="text" class="form-control form-control-sm" [(ngModel)]="remittance.ConfirmationRemarks" style="font-size: 12px;">
+                        </td>
+                        
+                        <td class="width-120">
+                            <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="form-control form-control-sm dateInput" [(ngModel)]="remittance.VoucherDate" style="font-size: 12px">
+                        </td>
+    
+                        <td class="width-100 right back1">{{remittance?.InstrumentAmount | LeoxCurrency}}</td>
+                        <td class="width-120 left">{{remittance?.DepositID}}</td>
+                        <td class="width-80">{{remittance?.DepositDate | date:'dd MMM, yy'}}</td>
+                        <td class="width-150 left font-size-12">{{remittance?.BankName}}</td>
+                        
+                        <td class="width-60 left">{{remittance?.Location}}</td>
+                        <td class="width-100 text-left">{{remittance?.DepostByName | ShortName}}</td>
+                        <td class="width-100 left">{{remittance?.DepositType}}</td>
+                        <td class="width-80 right">{{remittance?.SLNo}}</td>
+                        <td class="width-80 right">{{remittance?.DepositSlipNumber}}</td>
+                        <td class="width-80 right">{{remittance?.InstrumentNumber}}</td>
+                        <td class="width-80">{{remittance?.InstrumentDate | date:'dd MMM, yy'}}</td>
+
+                        <td class="width-150 text-left">{{remittance?.InstrumentBank}}</td>
+                        <td class="width-150 text-left">{{remittance?.BranchInfo}}</td>
+
+                        <td class="width-120 text-left">{{remittance?.Addedby | ShortName}} <small *ngIf="remittance?.DateAdded"> <br> {{remittance?.DateAdded | date:'dd MMM, yyyy'}} </small> </td>
+                        <!-- <td class="width-150 text-center">{{remittance?.DateAdded | date:'dd MMM, yyyy'}}</td> -->
+
+                        <!-- <td class="width-150 text-center">{{remittance?.DateUpdated | date:'dd MMM, yyyy'}}</td> -->
+                        <td class="width-120 text-left textWrap">{{remittance?.UpdatedBy | ShortName}} <small *ngIf="remittance?.DateUpdated"> <br> {{remittance?.DateUpdated | date:'dd MMM, yyyy'}} </small> </td>
+
+                        <td class="width-150 text-left textWrap">{{remittance?.Remarks}}</td>
+                    </tr>
+                
+                </ng-container>
+            </tbody>
+        </div>        
+        <div class="rptDiv">
+            <tfoot>
+                <tr>
+                    <td style="width: 350px;" class="text-right"> 
+                        <button class="btn btn-sm btn-success pull-left"(click)="approveRemittance()"><i class="fa fa-floppy-o" aria-hidden="true"></i> Approve </button>
+                        <span style="padding: 5px" class="pull-right">Total = </span> 
+                    </td>
+                    <td class="width-100 text-right back1 text-dark" title="Total Amount"><span style="padding: 5px" class="pull-right">{{totalInstrumentAmountPending | LeoxCurrency}}</span></td>
+                </tr>
+            </tfoot>
+        </div>
+    </table>
+    
+    </div>
+
+
+</div>
+
+
+        
+
+
+<!-- TAB 2 APPROVED REMITTANCE -->
+<div role="tabpanel" class="tab-pane" id="divApproved">
+    
+    <NoDataFound *ngIf="filteredApprovedRemittances?.length == 0"  [Message]=" 'No Approved Remittances Found' "></NoDataFound>
+
+    <div *ngIf="filteredApprovedRemittances?.length > 0">
+
+    <table class="table table-hover table-bordered table-font-md table-centered searchable mt-1 searchable">
+        <div class="rptDiv">
+        <thead>
+            <tr class="header-sm v-middle">
+                <th class="width-50">SL</th>
+                <th class="width-150 text-center">Deposit ID</th>
+                <th class="width-150 text-center back1">Deposit Amount</th>
+                <th class="width-150 text-center">Deposit Date</th>
+                <th class="width-180 text-center" title="Deposit Bank Name">Bank Name</th>
+                <th class="width-150 text-center">Deposit Bank</th>
+                <th class="width-120 text-center">Location</th>
+                <th class="width-150 text-center">Deposited By (ID)</th>
+                <th class="width-150 text-center">Deposited By (Name)</th>
+                <th class="width-80 text-center">Serial No.</th>
+                <th class="width-60 text-center">Deposit Type</th>
+                <th class="width-100 text-center">Deposit Slip No.</th>
+                <th class="width-150 text-center">Instrument No.</th>
+                <th class="width-150 text-center">Instrument Date</th>
+                <th class="width-150 text-center">Instrument Bank</th>
+                <th class="width-150 text-center">Branch Info</th>
+                <th class="width-150 text-center">Added by</th>
+                <th class="width-150 text-center">Date Added</th>
+                <th class="width-150 text-center">Date Updated</th>
+                <th class="width-150 text-center">Updated By</th>
+                <th class="width-150 text-center">Remarks</th>
+                <th class="width-150 text-center">Confirmed By (ID)</th>
+                <th class="width-150 text-center">Confirmation Date</th>
+                <th class="width-150 text-center">Confirmation Remarks</th>
+            </tr>
+        </thead>
+        </div>
+        <div class="rptDiv vh-6" style="overflow: auto">
+        <tbody>
+            <tr *ngFor="let remittance of filteredApprovedRemittances; let i=index">
+                <td class="width-50">{{i+1}}</td>
+                <td class="width-150 text-center">{{remittance?.DepositID}}</td>
+                <td class="width-150 text-right back1">{{remittance?.InstrumentAmount | LeoxCurrency}}</td>
+                <td class="width-150 text-center">{{remittance?.DepositDate | date:'dd MMM, yy'}}</td>
+                <td class="width-180 text-center">{{remittance?.BankName}}</td>
+                <td class="width-150 text-center text-center">{{remittance?.DepositBank}}</td>
+                <td class="width-120 text-center">{{remittance?.Location}}</td>
+                <td class="width-150 text-center">{{remittance?.DepositBy}}</td>
+                <td class="width-150 text-left" title="{{remittance?.DepositBy}}">{{remittance?.DepostByName}}</td>
+                <td class="width-80 text-center">{{remittance?.SLNo}}</td>
+                <td class="width-60 text-center">{{remittance?.DepositType}}</td>
+                <td class="width-100 text-center">{{remittance?.DepositSlipNumber}}</td>
+                <td class="width-150 text-center">{{remittance?.InstrumentNumber}}</td>
+                <td class="width-150 text-center">{{remittance?.InstrumentDate | date:'dd MMM, yy'}}</td>
+                <td class="width-150 text-center">{{remittance?.InstrumentBank}}</td>
+                <td class="width-150 text-left">{{remittance?.BranchInfo}}</td>
+                <td class="width-150 text-left">{{remittance?.Addedby}}</td>
+                <td class="width-150 text-center">{{remittance?.DateAdded | date:'dd MMM, yy'}}</td>
+                <td class="width-150 text-center">{{remittance?.DateUpdated | date:'dd MMM, yy'}}</td>
+                <td class="width-150 text-left">{{remittance?.UpdatedBy}}</td>
+                <td class="width-150 text-left" style="word-wrap: break-word;">{{remittance?.Remarks}}</td>
+                <td class="width-150 text-left">{{remittance?.ConfirmedBy}}</td>
+                <td class="width-150 text-center">{{remittance?.ConfirmationDate | date:'dd MMM, yy'}}</td>
+                <td class="width-150 text-left" style="word-wrap: break-word;">{{remittance?.ConfirmationRemarks}}</td>
+            </tr>
+        </tbody>
+        </div>
+        <div class="rptDiv">
+        <tfoot>
+            <td style="min-width: 200px; max-width: 200px;" class="text-right">TOTAL = </td>
+            <td class="width-150 text-right back1 text-dark" title="Total Amount">{{totalInstrumentAmountApproved | LeoxCurrency}}</td>
+        </tfoot>
+        </div>
+    </table>
+    
+    </div>
+
+</div>
+
+
+</div>  
+        
+
+
+</div>
+</div>
+</div>
+        
+

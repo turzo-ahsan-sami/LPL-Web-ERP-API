@@ -1,0 +1,143 @@
+
+<!-- <div class="m-2 text-center">
+    <h6>Product Material Details [{{materials?.length}}]</h6>
+    Product Name: <strong> {{ProductName}}</strong>
+</div> -->
+    
+<div style="margin: 20px 20px">
+    <h6>Product Material Details : <strong> {{ProductName}}</strong> </h6>
+</div>
+
+<div class="content table-responsive box-shadow mt-1">
+
+<table class="table table-hover table-font-md" style="width:auto">
+    <div class="rptDiv">
+    <thead>
+        <tr class="v-middle header-sm">
+            <th class="width-80">Code [{{materials?.length}}] </th>
+            <th class="width-400 v-middle">Material</th>
+            <!-- <th class="width-50 v-middle">UOM</th> -->
+
+            <th class="width-80" title="Standard Quantity">STD Qty</th>
+            <th class="width-80" title="Total Batch Quantity">Total Batch</th>
+            <th class="width-80">Free Stock</th>
+            <th class="width-80" title="Production Floor Stock">P.F Stock</th>
+            <th class="width-80" title="ReTest Quantity">Re-Test</th>
+            <th class="width-80" title="Requisition Quantity">Required</th>
+            <th class="width-80" title="Booking Quantity">Bo.</th>
+            <th class="width-80" title="Quarantine Quantity">Qu.</th>            
+            <th class="width-80" title="Available Quantity">Available</th>
+
+            <th class="width-40 v-middle" title="Lead Time in days">L.T.</th>
+            <th class="width-800"></th>
+        </tr>
+    </thead>    
+    <tbody>
+        <ng-container *ngFor="let material of materials;let i=index">
+            <tr [class.text-danger]="material?.TotalRequiredQuantity < 0">
+
+                <td class="width-80 left" [class.link]="material?.IsIntermediateMaterial" [class.font-weight-bold]="material?.IsIntermediateMaterial" title="{{ material?.IsIntermediateMaterial ? 'Intermediate Material' : ''}}" 
+                    (click)="material?.IsIntermediateMaterial && getIntermediateMaterialDetails(material)">{{material?.MaterialCode}}</td>
+                
+                <td class="width-400 left"  [class.subOpen]="material.IsOpen" (click)="showMaterialProduct(i)" id="{{material?.MaterialCode}}" >
+                    <!-- {{material?.MaterialName}}
+                    <small *ngIf="material?.MaterialGrade" class="pull-right less-important">Grade : {{material?.MaterialGrade}}</small> -->
+                    <DF [Type]="'global'" [TopContent]="material?.MaterialName" [BottomContent]="getMaterialSpecs(material)"></DF>
+                </td>
+                <!-- <td class="width-50">{{material?.UOM}}</td> -->
+
+                <td class="width-80 text-right ">{{material?.Quantity | number : '1.2-4' | RemoveZero}}</td>                     
+                <td class="width-80 text-right ">{{material?.Quantity * NoRequiredBatch | number : '1.2-4' | RemoveZero}}</td>
+                <td class="width-80 text-right hoverlink" (click)="setReferenceModule('MP',material?.MaterialCode)" >{{material?.FreeStockQuantity | number : '1.2-4' | RemoveZero}}</td>
+                <td class="width-80 text-right hoverlink" (click)="setReferenceModule('MP',material?.MaterialCode)" >{{material?.ProductionFloorStockQuantity | number : '1.2-4' | RemoveZero}}</td>
+                <td class="width-80 text-right " (click)="setReferenceModule('RetQty',material?.MaterialCode)">{{material?.ReTestQuantity | number : '1.2-4' | RemoveZero}}</td>
+                <td class="width-80 text-right " (click)="setReferenceModule('MP',material?.MaterialCode)" >{{material?.RequisitionQuantity | number : '1.2-4' | RemoveZero}}</td>
+                <td class="width-80 text-right " (click)="setReferenceModule('BD',material?.MaterialCode)" >{{material?.BookingQuantity | number : '1.2-4' | RemoveZero}}</td>
+                <td class="width-80 text-right " (click)="setReferenceModule('QD',material?.MaterialCode)" >{{material?.QuarantineQuantity | number : '1.2-4' | RemoveZero}}</td>                
+                <td class="width-80 text-right" 
+                    title="{{getTotalRequiredQuantityInfo(material?.FreeStockQuantity, material?.QuarantineQuantity, material?.BookingQuantity, material?.Quantity * NoRequiredBatch )}}">
+                    {{material?.TotalRequiredQuantity | number : '1.2-4' | RemoveZero}}                
+                </td>
+                <td class="width-40 text-right" title="{{material?.LeadTimeDetails}}"  data-title="{{material?.MaterialName}}" [attr.data-content]="material?.LeadTimeDetails" data-toggle="popover" >{{material?.LeadTime}}</td>
+
+                <td class="width-800"></td>
+
+            </tr>
+            <tr *ngIf="material.IsOpen">
+                <td colspan="13" class="subReportBG-2" style="padding:0px!important;overflow:none;">                    
+                    <MaterialProduct [NoRequiredBatch]="NoRequiredBatch" [MaterialCode]="material?.MaterialCode" [MaterialName]="material?.MaterialName" [MaterialFreeStock]="material?.FreeStockQuantity" [RequisitionQuantity]="material?.RequisitionQuantity" [QuarantineQuantity]="material?.QuarantineQuantity" [RootProducts]="products"></MaterialProduct>
+                </td>
+            </tr>
+        </ng-container>
+
+    </tbody>
+    </div>
+</table>
+
+</div>
+      
+
+
+<div *ngIf="IntermediateMaterialDetails?.length > 0" class="rightPanel fullScreenTable" style="max-width: 1100px; height: 100%; overflow: auto">
+    
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="IntermediateMaterialDetails=[]" title="Close this panel"></i>
+        <strong class='title'>Intermediate Material Details : {{SelectedMaterial.MaterialCode}}
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblIntermediateMaterials', 'Intermediate Materials')"></i>
+        </strong>
+    </div>
+
+    <div id="tblIntermediateMaterials" class="rightPanel-content" style="padding: 10px; overflow: auto;">
+
+        <table class="table table-centered table-font-md table-bordered" style="width: auto; margin:20px auto;">
+            <div class='rptDiv'>
+                <thead>
+                    <tr class="v-middle header-sm">
+                        <!-- <th class='width-80'>Code</th> -->
+                        <th class='width-300'>Material</th>
+                        <th class='width-100'>Available</th>
+
+                        <!-- <th class='width-40'>UOM</th> -->
+                        <th class='width-150'>GRN</th>
+                        <!-- <th class='width-90'>GRN Date</th> -->
+                        <th class='width-150'>Lab Ref ID</th>
+                        <th class='width-110'>Expiry Date</th>
+                        <th class='width-110'>Max Retest Date</th>
+                        <!-- <th class='width-80' title="Version">Ver. No.</th> -->
+                    </tr>
+                </thead>
+            </div>
+            <div class='rptDiv vh-Max' style='overflow: auto;'>
+                <tbody>
+                    <tr *ngFor="let item of IntermediateMaterialDetails;let i=index">
+                        <!-- <td class='width-80 left' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td> -->
+                        <td class='width-300 text-left' (click)="setReferenceModule('',item?.MaterialCode)">
+                            <!-- {{item?.MaterialName}} -->
+                            <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                        </td>
+
+                        <td class='width-100 text-right'>
+                            <!-- {{item?.AvailableQty}} -->
+                            <DF [Type]="'qty-l'" [Value]="item?.AvailableQty" [UOM]="item?.UOM"></DF>
+                        </td>
+                        <!-- <td class='width-40'>{{item?.UOM}}</td> -->
+                        <td class='width-150 text-left'>
+                            <!-- {{item?.GRNID}} -->
+                            <DF [Type]="'global'" [TopContent]="item?.GRNID" [BottomContent]="item?.GRNDate | date: 'dd MMM yyyy'"></DF>
+                        </td>
+                        <!-- <td class='width-90'>{{item?.GRNDate | date: 'dd MMM yyyy'}}</td> -->
+                        <td class='width-150 text-left'>{{item?.LabRefID}}</td>
+                        <td class='width-110'>{{item?.ExpiryDate | date: 'dd MMM yyyy'}}</td>
+                        <td class='width-110'>{{item?.MaxRetestDate | date: 'dd MMM yyyy'}}</td>
+                        <!-- <td class='width-80'>{{item?.VersionNo}}</td> -->
+                    </tr>
+                </tbody>
+            </div>
+        </table>
+
+    </div>
+
+</div>
+
+
+

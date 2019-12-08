@@ -1,0 +1,91 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i></li>
+        <li class="breadcrumb-item">Report</li>
+        <li class="breadcrumb-item active">{{TOKEN}}</li>
+        <li class="collapsed ml-auto">
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" [(ngModel)]="searchText">
+                <i class="fa fa-search"></i>
+            </div>
+
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divGeneralReport','')"></i>                                                          
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblGeneralReport', '')"></i>                                                          
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+<!-- <h1>{{ModuleName}}</h1>
+<h3>{{RefCode}}</h3> -->
+
+
+
+<!-- DATE SELECTION -->
+<div class="col-md-12" *ngIf="TOKEN">
+<div style="margin-left:0px; margin-top:0px;">    
+    <form action="" class="form-inline">
+        <div class="form-group contentTop" style="position:relative;top:0px;left:0px;">
+            <div class="input-group input-group-sm">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">From</span>
+                </div>
+                <input id="datepicker" class="form-control form-control-sm" style="width:105px;">
+            </div>
+
+            <div class="input-group input-group-sm ml-2">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">To</span>
+                </div>
+                <input id="datepicker2" class="form-control form-control-sm" style="width:105px;">
+            </div>
+
+            <div class="form-group ml-1">
+                <button id="btnLoad" type="submit" class="btn btn-outline-secondary btn-sm" (click)="loadReportByDate()">Load</button>
+            </div>
+
+        </div>
+    </form>
+</div>
+</div>
+
+
+
+<!-- // MAIN REPORT -->
+
+<div class="col-md-12">  
+ 
+
+    <div *ngIf="DataArray?.length > 0" style="margin-left:0px; margin-top:10px;">
+        <div class="content table-full-width" id="divGeneralReport">
+            <table id="tblGeneralReport" class="table table-centered table table-sm table-hover table-striped table-font-md table-condensed table-bordered">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle header-md">
+                            <ng-container *ngFor="let item of DataKeys">
+                                <th class="sortable" (click)="sortData(item)">{{getTableHeader(item)}}</th>
+                            </ng-container>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let item of DataArray | searchFilter : searchText; let i = index">
+                            <tr>
+                                <ng-container *ngFor="let key of DataKeys">
+                                    <td [style]="getCellStyle(item[key])"> 
+                                    <!-- <td [style]="getCellStyle(item[key])" [class.text-right]="objectType(item[key]) == 'number'" [class.text-left]="objectType(item[key]) == 'string'">  -->
+                                        {{objectType(item[key]) == 'number' ? (item[key] |  number:'1.0-2' | RemoveZero) : (item[key])}} 
+                                    </td>
+                                </ng-container>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+            </table>
+        </div>
+    </div>
+
+
+    
+</div>

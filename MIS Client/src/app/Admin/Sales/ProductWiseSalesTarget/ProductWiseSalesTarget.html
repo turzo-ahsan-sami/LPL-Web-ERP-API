@@ -1,0 +1,186 @@
+<nav  aria-label="breadcrumb">
+<ol class="breadcrumb" >
+<li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+<li  class="breadcrumb-item">Sales & Distribution</li>
+<li  class="breadcrumb-item">Report</li>
+<li  class="breadcrumb-item active">Product Wise Sales Target</li>
+<li class="collapsed ml-auto">                
+    <div class="topSearch">
+        <input class="form-control form-control-sm" placeholder="Search Here" id="txtTopSearch">
+    </div>
+    
+        <i class="fa fa-font large " aria-hidden="true"></i>
+ 
+    <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+    <i class='fa fa-print' aria-hidden='true' onclick="printReportById('tblSalesTarget', 'Product Wise Sales Target')"></i>                                                          
+    <i class='fa fa-file-excel-o' aria-hidden='true' onclick="tableToExcelByID('tblSalesTarget', 'Product Wise Sales Target')"></i>                      
+</li>
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+<!-- ==================================================================================================================================== -->
+
+
+
+
+
+
+
+
+<!-- Main Report -->
+<div class="mainContent">
+
+
+<!-- selection controls -->
+<form action="" class="form-inline mt-2" >
+
+    <!-- Operational Area -->
+    <div *ngIf="isHeadOffice"  class="input-group input-group-sm">
+        <select style="margin: auto 10px auto 0px;" class='width-250 form-control form-control-sm' [(ngModel)]="selectedOA"  [ngModelOptions]="{standalone: true}" (change)="getZones()">
+            <option value="">Operational Area</option>
+            <ng-container *ngFor="let location of OAList">
+                <option value="{{location.LocationCode}}" style="font-size: 12px">{{location.LocationCode}} - {{location.LocationName}}</option>
+            </ng-container>
+        </select>
+    </div>            
+        
+    <!-- zone -->
+    <div *ngIf="isHeadOffice || isZM"  class="input-group input-group-sm">
+        <select style="margin: auto 10px; min-width: 200px; max-width: 200px;" class='form-control form-control-sm' [(ngModel)]="selectedZone"  [ngModelOptions]="{standalone: true}" (change)="getRegions()">
+            <option value="">Zone</option>
+            <ng-container *ngFor="let location of zoneNames">
+                <option *ngIf="isHeadOffice" value="{{location.LocationCode}}" style="font-size: 12px">{{location.LocationCode}} - {{location.LocationName}}</option>
+                <option *ngIf="isZM && location.LocationCode == user.locationcode" value="{{location.LocationCode}}" style="font-size: 12px">{{location.LocationCode}} - {{location.LocationName}}</option>
+            </ng-container>
+        </select>
+    </div>                
+    
+    <!-- region -->
+    <div *ngIf="isHeadOffice || isZM || isRM"  class="input-group input-group-sm">
+    <select style="margin: auto 10px; min-width: 200px; max-width: 200px;" class='form-control form-control-sm' [(ngModel)]="selectedRegion" [ngModelOptions]="{standalone: true}" (change)="getAreas()">
+        <option value="">Region</option>
+        <ng-container *ngFor="let location of regionNames">
+            <option *ngIf="isHeadOffice || isZM" value="{{location.LocationCode}}" style="font-size: 12px">{{location.LocationCode}} - {{location.LocationName}}</option>
+            <option *ngIf="isRM && location.LocationCode == user.locationcode" value="{{location.LocationCode}}" style="font-size: 12px">{{location.LocationCode}} - {{location.LocationName}}</option>
+        </ng-container>
+    </select>
+    </div>
+                
+    <!-- area -->
+    <div *ngIf="isHeadOffice || isZM || isRM || isAM" class="input-group input-group-sm">
+        <select style="margin: auto 10px; min-width: 200px; max-width: 200px;" class='form-control width-200 form-control-sm' [(ngModel)]="selectedArea"  [ngModelOptions]="{standalone: true}" (change)="getTerritories()">
+            <option value="">Area</option>            
+            <ng-container *ngFor="let location of areaNames">
+                <option *ngIf="isHeadOffice || isZM || isRM" value="{{location.LocationCode}}" style="font-size: 12px">{{location.LocationCode}} - {{location.LocationName}}</option>
+                <option *ngIf="isAM && location.LocationCode == user.locationcode" value="{{location.LocationCode}}" style="font-size: 12px">{{location.LocationCode}} - {{location.LocationName}}</option>
+            </ng-container>
+        </select>
+    </div>
+    
+    <!-- territory -->
+    <div *ngIf="isHeadOffice || isZM || isRM || isAM || isTM" class="input-group input-group-sm">
+        <select style="margin: auto 10px; min-width: 200px; max-width: 200px;" class='form-control width-200 form-control-sm' [(ngModel)]="selectedTerritory"  [ngModelOptions]="{standalone: true}" (change)="getTerritoryDetails()">
+            <option value="">Territory</option>            
+            <ng-container *ngFor="let location of territoryNames">
+                <option *ngIf="isHeadOffice || isZM || isRM || isAM" value="{{location.LocationCode}}" style="font-size: 12px">{{location.LocationCode}} - {{location.LocationName}}</option>
+                <option *ngIf="isTM && location.LocationCode == user.locationcode" value="{{location.LocationCode}}" style="font-size: 12px">{{location.LocationCode}} - {{location.LocationName}}</option>
+            </ng-container>
+        </select>
+    </div>
+            
+    <button style="margin: auto 5px; min-width: 60px; max-width: 60px;" class="btn btn-sm btn-outline-secondary" (click)="getProductWiseSalesTarget()">Load</button>        
+
+</form>
+
+
+<div *ngIf="salesTarget.length == 0">
+    <div class="card" style="margin-top:100px;max-width:800px;">
+        <div class="card-body">
+            <h6>Please select a Zone, Region and Area to get Product Wise Sales Target</h6>
+        </div>
+    </div>
+</div>
+
+
+<!-- Product Wise Sales Target Table-->
+
+<div *ngIf="salesTarget?.length > 0" id="tblSalesTarget" class="mt-2">
+    <div class="showInPrint">Product Wise Sales Target</div>
+    <table class="table table-left table-font-md-2 table-bordered table-centered searchable">
+        <div class='rptDiv'>
+            <thead>
+                <tr class="header-md v-middle">
+                    <th rowspan="2" colspan="1" class='width-40'>SN</th>
+                    <th rowspan="1" colspan="2">Product [{{salesTarget.length}}]</th>
+                    <th rowspan="2" colspan="1" class='width-60'>TP</th>
+                    <th rowspan="1" colspan="2" >{{CurrentMonth}} Target</th>
+                    <th rowspan="1" colspan="2" class=" group" >{{LastMonth}} Target</th>
+                    <th rowspan="1" colspan="2" >1st Week Sales</th>
+                    <th rowspan="1" colspan="2" >2nd Week Sales</th>
+                    <th rowspan="1" colspan="2" >3rd Week Sales</th>
+                    <th rowspan="1" colspan="2" class="group">4th Week Sales</th>
+                    
+                    <th rowspan="2" class='width-100'>{{CurrentMonth}} Sales</th>
+                    <th rowspan="2" class='width-100'>{{LastMonth}} Sales</th>
+                </tr>
+                <tr class="header-sm v-middle">       
+                    <th class='width-250'>Name</th>
+                    <th class='width-80'>Pack Size</th>
+                    
+                    <th class='width-60 back1'>Quantity</th>
+                    <th class='width-80 back1'>Value</th>
+                    <th class='width-60'>Quantity</th>
+                    <th class='width-80 group'>Value</th>
+
+                    <th class='width-60'>{{CurrentMonth}}</th>
+                    <th class='width-60'>{{LastMonth}}</th>
+                    <th class='width-60'>{{CurrentMonth}}</th>
+                    <th class='width-60'>{{LastMonth}}</th>
+                    <th class='width-60'>{{CurrentMonth}}</th>
+                    <th class='width-60'>{{LastMonth}}</th>
+                    <th class='width-60'>{{CurrentMonth}}</th>
+                    <th class='width-60 group'>{{LastMonth}}</th>
+
+                </tr>
+            </thead>
+        </div>
+        <div class='rptDiv vh-6' style="overflow: auto">
+            <tbody>
+                <ng-container *ngFor="let item of salesTarget; let i= index">
+                <tr>
+                    <td class='width-40'>{{i+1}}</td>
+                    <td class='width-250 left'>{{item?.ProductName}}</td>
+                    <td class='width-80'>{{item?.PackSize}}</td>
+                    <td class='width-60 text-right'>{{item?.TP}}</td>
+                    <td class='width-60 text-right back1' [class.text-danger]="item?.CurrentMonthTargetQuantity < item?.LastMonthTargetQuantity">{{item?.CurrentMonthTargetQuantity | LeoxCurrency}}</td>
+                    <td class='width-80 text-right back1'>{{item?.CurrentMonthTargetValue | LeoxCurrency}}</td>
+                    <td class='width-60 text-right'>{{item?.LastMonthTargetQuantity | LeoxCurrency}}</td>
+                    <td class='width-80 text-right group'>{{item?.LastMonthTargetValue | LeoxCurrency}}</td>
+                    <td class='width-60' [class.text-danger]="item?.CW1 < item?.LW1">{{item?.CW1 | LeoxCurrency}}</td>
+                    <td class='width-60'>{{item?.LW1 | LeoxCurrency}}</td>
+                    <td class='width-60' [class.text-danger]="item?.CW2 < item?.LW2">{{item?.CW2 | LeoxCurrency}}</td>
+                    <td class='width-60'>{{item?.LW2 | LeoxCurrency}}</td>
+                    <td class='width-60' [class.text-danger]="item?.CW3 < item?.LW3">{{item?.CW3 | LeoxCurrency}}</td>
+                    <td class='width-60'>{{item?.LW3 | LeoxCurrency}}</td>
+                    <td class='width-60' [class.text-danger]="item?.CW4 < item?.LW4">{{item?.CW4 | LeoxCurrency}}</td>
+                    <td class='width-60 group'>{{item?.LW4 | LeoxCurrency}}</td>
+
+                    <td class='width-100' [class.text-danger]="item?.CurrentMonthSalesQty < item?.CurrentMonthTargetQuantity">{{item?.CurrentMonthSalesQty | LeoxCurrency}}</td>
+                    <td class='width-100'>{{item?.LastMonthSalesQty | LeoxCurrency}}</td>
+                </tr>
+            </ng-container>
+            </tbody>
+        </div>
+    </table>
+</div>
+
+
+
+<!-- End of Product Wise Sales Target Table-->
+
+
+</div>
+
+<!-- End of Main content -->
+
+

@@ -1,0 +1,135 @@
+<nav aria-label="breadcrumb" role="navigation">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li class="breadcrumb-item">IT</li>
+    <li class="breadcrumb-item active">Notification</li>    
+    <li class="collapsed ml-auto">
+        <div class="topSearch" style="display: inline-block;">
+            <input *ngIf="!isNewNotification" class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+            <input *ngIf="isNewNotification" class="form-control" type="text" placeholder="Type and click search" (keydown)="searchEmployeeOnEnter($event)"  [(ngModel)]="searchText"  id="txtTopSearch">
+            <i class="fa fa-search"></i>
+        </div>
+        <div style="display: inline-block;">
+            <button class="btn btn-sm btn-secondary" (click)="sendNewNotification()">New Notification</button>
+        </div>
+    </li>
+</ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<div class="maincontent">
+
+<div id="tblNotifications" class="content table-responsive table-full-width">
+<table class="table table-sm table-font-md-2 table-bordered table-centered searchable">
+    <div class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm">
+            <th class="width-30">SN</th>
+            <th class="width-30">ID</th>
+            <th class="width-150">Recipient</th>
+            <th class="width-150">Message</th>
+            <th class="width-150">Sender</th>
+        </tr>
+    </thead>
+    </div>
+    <div class='rptDiv vh-60' style="overflow: auto">
+    <tbody>
+        <ng-container *ngFor="let item of Notifications; let i= index">
+            <tr>
+                <td class="width-30">{{item?.SN}}</td>
+                <td class="width-30">{{item?.ID}}</td>
+                <td class="width-150">{{item?.Recipient}}</td>
+                <td class="width-150">{{item?.Message}}</td>
+                <td class="width-150">{{item?.Sender}}</td>
+            </tr>
+        </ng-container>
+    </tbody>
+    </div>
+</table>
+</div>
+
+</div>
+
+
+
+<!-- right panel -->
+<div *ngIf="isNewNotification" class="rightPanel fullScreenTable" style="min-width:80%; max-width: 1100px; overflow: auto !important;" >
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="isNewNotification = false" title="Close this panel"></i>
+    <strong></strong>                              
+</div>
+
+
+<div class="rightPanel-content">
+
+<div class="accordian">
+
+<div class="accordian-title" data-target='#divAccordian1' data-toggle="collapse">
+    Message
+</div>
+<div id="divAccordian1" class="accordian-body">
+    <div class="">    
+        <div class="form-group">
+            <label for="Title">Title:</label>
+            <textarea class="form-control form-control-sm" rows="1" id="Title" [(ngModel)]="MessageTitle"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="MessageContent">Message Content:</label>
+            <textarea class="form-control form-control-sm" rows="3" id="MessageContent" [(ngModel)]="MessageContent"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="URL">URL:</label>
+            <textarea class="form-control form-control-sm" rows="1" id="URL" [(ngModel)]="MessageURL"></textarea>
+        </div>
+    </div>
+</div>
+
+<div class="accordian-title" data-target='#divAccordian2' data-toggle="collapse">
+    Recipients 
+</div>
+<div id="divAccordian2" class="accordian-body collapse">
+    <div class="">
+            <div class="input-group input-group-sm" style="text-align: center">
+                <div class="btn-group btn-selection" style="text-align: center">
+                    <button class="btn btn-sm" [class.active]="searchText == 'ZSM'" (click)="searchText = 'ZSM'; searchEmployee()">ZSM</button>
+                    <button class="btn btn-sm" [class.active]="searchText == 'RSM'" (click)="searchText = 'RSM'; searchEmployee()">RSM</button>
+                    <button class="btn btn-sm" [class.active]="searchText == 'ASM'" (click)="searchText = 'ASM'; searchEmployee()">ASM</button>
+                    <button class="btn btn-sm" [class.active]="searchText == 'sales'" (click)="searchText = 'sales'; searchEmployee()">Sales</button>
+                    <button class="btn btn-sm" [class.active]="searchText == 'Information Technology'" (click)="searchText = 'Information Technology'; searchEmployee()">IT</button>
+                    <button class="btn btn-sm" [class.active]="searchText == 'DIC'" (click)="searchText = 'DIC'; searchEmployee()">DIC</button>
+                    <button class="btn btn-sm" [class.active]="searchText == 'Head Office'" (click)="searchText = 'Head Office'; searchEmployee()">HO</button>
+                    <button class="btn btn-sm" [class.active]="searchText == 'pmd'" (click)="searchText = 'pmd'; searchEmployee()">PMD</button>
+                </div>
+            </div>
+            <div style="margin: 10px 0px; text-align: center">
+                Select Recipient
+            </div>
+            <div style="max-height: 70vh; overflow: auto; text-align: center">
+                <table class="table table-hover table-font-md table-striped searchable">
+                    <tbody>
+                        <ng-container *ngFor="let user of employees;let i=index">
+                        <tr [class.groupRow]="user.IsSelected">
+                            <td class="width-250" (click)="selectEmployee(user)">                                                                                
+                                {{user?.EmployeeName}} <small class="pull-right less-important">{{user?.EmployeeID}}</small>
+                            </td>
+                        </tr>
+                        </ng-container>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+</div>
+
+</div>
+   
+
+</div>
+
+<div class="rightPanel-footer">
+    <button class="btn btn-sm btn-success pull-left">Send</button>
+</div>
+
+</div> 
+<!-- end of right panel  -->

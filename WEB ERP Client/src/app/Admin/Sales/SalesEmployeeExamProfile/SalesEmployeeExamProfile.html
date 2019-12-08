@@ -1,0 +1,202 @@
+<nav aria-label="breadcrumb" role="navigation">
+<ol class="breadcrumb" >
+    
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li class="breadcrumb-item">Human Resources Management</li>
+    <li class="breadcrumb-item">Report</li>
+    <li class="breadcrumb-item active">Employee Exam Profile</li>
+
+    <li class="collapsed ml-auto">
+            
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+            <i class="fa fa-search"></i>
+        </div>
+
+        <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divEmployeeExamDetails','Employee Exam Details')"></i>
+        <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divEmployeeExamDetails', 'Employee Exam Details')"></i>
+                                                               
+    </li>
+
+</ol>
+</nav>
+
+<!-- BREADCRUMB END -->
+
+
+<div class="mainContent col-md-12 ">
+
+    
+    
+
+
+<form action="" class="form-inline">
+    
+    <div class="input-group input-group-sm">   
+        <select style="width: 200px; font-size: 12px" class="form-control form-control-sm" #examname (change)="getEmployeeExamMarks(examname.value)">
+            <option [value]="-1">Create New Exam</option>
+            <ng-container *ngFor="let item of ExamList; let i=index">
+                <option [value]="item.ExamID">{{item.ExamName}}</option>
+            </ng-container>
+        </select> 
+    </div>
+    
+    <div class="input-group input-group-sm ml-2">
+        <div class="input-group-prepend">
+            <span class="input-group-text font-size-12">Exam Name</span>
+        </div>
+        <input *ngIf="IsNewExam" type="text" class="form-control form-control-sm width-200 text-left font-size-12" [(ngModel)]="NewExam.ExamName" [ngModelOptions]="{standalone: true}"/>
+        <strong *ngIf="!IsNewExam" class="width-200 text-left font-size-12" style="padding: 5px; border: 1px solid #eee;">{{selectedExam.ExamName}}</strong>
+    </div>
+    
+    <div class="input-group input-group-sm ml-2">
+        <div class="input-group-prepend">
+            <span class="input-group-text font-size-12">Exam Date</span>
+        </div>
+        <input *ngIf="IsNewExam" type="date" data-date="" data-date-format="DD-MM-YYYY" class="form-control form-control-sm dateInput" [(ngModel)]="NewExam.ExamDate" [ngModelOptions]="{standalone: true}"/>
+        <strong *ngIf="!IsNewExam" class="width-120 text-left font-size-12" style="padding: 5px; border: 1px solid #eee;">{{selectedExam.ExamDate | date:'dd MMM yy'}}</strong>
+    </div>
+
+
+    <div class="input-group input-group-sm ml-2">
+        <button *ngIf="IsNewExam" class="btn btn-sm btn-success" (click)="saveNewExam()">Save New Exam</button>
+        <button *ngIf="!IsNewExam" class="btn btn-sm btn-secondary ml-2 " (click)="loadRegionEmployees()">Add More MPO</button>             
+    </div>
+                
+</form>
+
+<!-- // End of Exam Data -->
+
+
+<div class="mt-2 info-text width-250" *ngIf="!IsNewExam && EmployeeExamMarks?.length == 0">
+    No employee found for this exam.  
+</div>    
+
+<div id="divEmployeeExamDetails" class="report mt-2" *ngIf="EmployeeExamMarks?.length > 0">
+
+    <table class="printTable searchable table table-left table-font-md table-bordered table-centered">
+        <div class="rptDiv">
+        <thead>
+            <tr class="v-middle header-md">
+                <th class="showInPrint" colspan="7" style="text-align: left">
+                    Exam Name: {{selectedExam.ExamName}}
+                    <br>
+                    Exam Date: {{selectedExam.ExamDate | date:'dd MMM yy'}}
+                </th>
+            </tr>
+            <tr class="v-middle header-md">
+                <th class="width-50">{{EmployeeExamMarks?.length}}</th>
+                <th class="width-90 sortable" (click)="sortData(EmployeeExamMarks, 'EmployeeID')">Employee ID</th>
+                <th class="width-200 sortable" (click)="sortData(EmployeeExamMarks, 'EmployeeName')">Name</th>
+                <th class="width-300 sortable" (click)="sortData(EmployeeExamMarks, 'LocationName')">Territory</th>                
+                <th class="width-80 sortable" (click)="sortData(EmployeeExamMarks, 'LocationCode')">Code</th>                
+                <th class="width-100 sortable" (click)="sortData(EmployeeExamMarks, 'PKET')">PKET</th>
+                <th class="width-100 sortable" (click)="sortData(EmployeeExamMarks, 'DetailingScore')" title="Detailing Score">D.S.</th>
+            </tr>
+        </thead>
+        </div>  
+        <div class="rptDiv vh-6">
+        <tbody>
+            <ng-container *ngFor="let item of EmployeeExamMarks; let i = index">
+
+                <tr class="v-middle" *ngIf="item?.RegionName.length > 0">
+                    <td colspan="7" class="text-center upperText-md font-size-14">Region: {{item?.RegionName}}</td>
+                </tr>
+
+                <tr class="v-middle">
+                    <td class="width-50 text-center">
+                        <span class="nonPrintContent" (click)="deleteEmployeeFromExam(item, i)"> <i class="fa fa-ban text-danger"></i> </span>
+                        <span class="showInPrint">{{i+1}}</span>
+                    </td>
+
+                    <td class="width-90">{{item?.EmployeeID}}</td>
+                    <td class="width-200" style="text-align: left">{{item?.EmployeeName | ShortName}}</td>
+                    <td class="width-300 font-size-12" style="text-align: left">{{item?.LocationName}}</td>
+                    <td class="width-80 font-size-12" style="text-align: left">{{item?.LocationCode}}</td>
+
+                    <td class="width-100">
+                        <span class="nonPrintContent"> <input type="number" class="form-control form-control-sm text-center width-80" [(ngModel)]="item.PKETMarks" /> </span>
+                        <span class="showInPrint">{{item.PKETMarks}}</span>
+                    </td>
+                    
+                    <td class="width-100">
+                        <span class="nonPrintContent"> <input type="number" class="form-control form-control-sm text-center width-80" [(ngModel)]="item.DetailingScore" /> </span>
+                        <span class="showInPrint">{{item.DetailingScore}}</span>
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+        </div>
+    </table>
+
+</div>
+<!-- // End of Employee Exam Marks -->
+
+
+<div class="mt-2">
+    <button *ngIf="!IsNewExam && isPMDManager" class="btn btn-sm btn-danger" (click)="deleteEmployeeExam()">Delete Exam</button>
+    <button *ngIf="!IsNewExam" class="btn btn-sm btn-success ml-2" (click)="saveEmployeeExamMarks()">Save Exam Marks</button>   
+</div>
+
+
+</div>
+<!-- // END of Main Content -->
+
+
+
+
+
+
+<!-- // Employee List | Right Panel -->
+<div *ngIf="IsAddModeEmployee" class="rightPanel fullScreenTable" style="min-width:50%; max-width:600px;">
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="IsAddModeEmployee = false" title="Close this panel"></i>
+    <strong class='title'>Add More Exam Employees</strong>
+</div>
+
+
+<div class="rightPanel-content">
+
+    <!-- Region -->
+    <div class="content table-full-width mt-4">
+    <table class="table table-centered table table-sm table-hover table-font-md table-condensed table-bordered">
+        <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-normal">
+                    <th colspan="7" class="text-left upperText-md">Region</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th class="width-50 text-center"></th>
+                    <th class="width-50 text-center">SL.</th>
+                    <th (click)="sortData(AllRegionEmployees, 'LocationName')" class="width-200 text-center">Region</th>
+                    <th (click)="sortData(AllRegionEmployees, 'EmployeeName')" class="width-250 text-center">Employee</th>
+
+                </tr>
+            </thead>
+        </div>
+        <div class="rptDiv" style="max-height: 70vh; overflow: auto">
+            <tbody>
+                <ng-container *ngFor="let user of AllRegionEmployees | sort:'LocationCode'; let i=index">
+                    <tr>
+                        <td class="width-50 text-center" (click)="AddMPO(user)">
+                            <i class="fa fa-check" [class.text-success]="user.IsSelected" [class.text-secondary]="!user.IsSelected" [style.opacity]="user.IsSelected ? '1' : '0.2'"></i>
+                        </td>
+                        <td class="width-50 text-center">{{i+1}}</td>
+                        <td class="width-200 text-left" style="word-wrap: break-word;">{{user?.LocationCode}} - {{user?.LocationName}}</td>
+                        <td class="width-250 text-left" style="word-wrap: break-word;">{{user?.EmployeeName | ShortName}}</td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </div>
+    </table>
+    </div>
+
+</div>
+
+<div class="rightPanel-footer">
+    <button class="btn btn-sm btn-success" (click)="addMPOstoExamList()">Add MPO</button>
+</div>
+
+
+</div>        

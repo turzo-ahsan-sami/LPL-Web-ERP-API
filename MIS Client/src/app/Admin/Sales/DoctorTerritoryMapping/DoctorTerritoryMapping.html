@@ -1,0 +1,145 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i></li>
+        <li class="breadcrumb-item">Sales</li>
+        <li class="breadcrumb-item">Operation</li>
+        <li class="breadcrumb-item active">Doctor and Territory Mapping</li>
+
+        <li class="collapsed ml-auto">
+
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search"></i>
+            </div>
+
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divDoctorTerritoryMap', 'Doctor and Sales Location Mapping')"></i>                                                          
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divDoctorTerritoryMap', 'Doctor and Sales Location Mapping')"></i>                                                          
+            
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+<div class="content table-responsive table-full-width PrintContent" id="divDoctorTerritoryMap">
+<table class="printTable searchable table table-left table-font-md table-bordered table-centered mt-3"> 
+<div class="rptDiv">
+<thead>
+    <tr class="v-middle header-sm">
+        <th class="width-60">SN</th>
+        <th class="width-60" (click)="sortData(doctorTerritoryMap, 'TerritoryID')">Code</th>                        
+        <th class="width-150" (click)="sortData(doctorTerritoryMap, 'TerritoryName')">Territory</th>                        
+        <th class="width-270" (click)="sortData(doctorTerritoryMap, 'DoctorName')">Doctor</th>                        
+        <th class="width-220" (click)="sortData(doctorTerritoryMap, 'Degree')">Degree</th>                        
+        <th class="width-220" (click)="sortData(doctorTerritoryMap, 'Speciality')">Speciality</th>                        
+        <th class="width-300" (click)="sortData(doctorTerritoryMap, 'ChamberAddress')">Chamber</th>                        
+    </tr>
+</thead>
+</div>            
+<div class="rptDiv vh-7">
+<tbody>
+    <ng-container *ngFor="let item of doctorTerritoryMap; let i=index">
+        <tr [class.groupRow]="item?.IsSelected" class="v-middle">     
+            <td class="width-60 right" (click)="loadDoctorsPanel(item)">
+                <i class="fa fa-plus font-size-13 text-success pull-left" style="padding-top: 3px;"></i> 
+                {{i+1}}
+            </td>
+            <td class="width-60"> <span > {{item?.TerritoryID}} </span> </td>
+            <td class='width-150 left'> {{item?.TerritoryName}}</td>
+            <td class='width-270 left' (click)="deleteDoctorFromTerritory(item)">
+                <i *ngIf="item?.DoctorName" class="fa fa-ban font-size-12 text-danger"></i>
+                <span [class.ml-2]="item?.DoctorName">{{item?.DoctorName}} </span> 
+            </td>               
+            <td class='width-220 left'>{{item?.Degree}}</td>
+            <td class='width-220 left'>{{item?.Speciality}}</td>
+            <td class='width-300 left'>{{item?.ChamberAddress}}</td>
+        </tr>
+    </ng-container>
+</tbody>
+</div>                
+</table>                
+</div>
+
+
+
+
+
+<!-- Right Panel -->
+
+<div *ngIf="selectedTerritory" class="rightPanel fullScreenTable" style="width: 80%; max-width: 1100px;">
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="selectedTerritory = null" title="Close this panel"></i>
+    <span class="upperText-md">Doctor List</span>
+</div>
+
+
+<div class="rightPanel-content">
+    
+    <div class="form-group">            
+        <div class="form-inline">            
+            <input autoFocus type="text" [(ngModel)]="searchDoctor" (keyup.enter)="getDoctorsBySearch()" class="form-control form-control-sm width-500" placeholder="Search here">                    
+            <button class="btn btn-sm btn-secondary ml-2" (click)="getDoctorsBySearch()">Search</button>                    
+            <button class="btn btn-sm btn-secondary ml-2" (click)="getAllUnassignedDoctorList()">Show All</button>                    
+        </div>
+    </div>
+
+    <div *ngIf="unassignedDoctorList?.length == 0">
+        <InlineMessage [Message]="'No doctor found for this territory.'"></InlineMessage>
+    </div>
+
+    <div *ngIf="!showAll && unassignedDoctorList?.length > 0" class="content table-responsive table-full-width PrintContent">
+    <table class="printTable searchable table table-left table-font-md table-bordered table-striped"> 
+        <div class="rptDiv">
+            <thead>
+                <tr *ngIf="!showAll" class="v-middle header-sm">
+                    <td class="width-100"> <input [(ngModel)]="filterParameters.byCode" (keyup)="filterUnassignedDoctors()"  type="text" class="form-control form-control-sm" placeholder="Search code"> </td>
+                    <td class="width-200"> <input [(ngModel)]="filterParameters.byDoctor" (keyup)="filterUnassignedDoctors()"  type="text" class="form-control form-control-sm" placeholder="Search doctor"> </td>
+                    <td class="width-150"> <input [(ngModel)]="filterParameters.byDegree" (keyup)="filterUnassignedDoctors()"  type="text" class="form-control form-control-sm" placeholder="Search degree"> </td>
+                    <td class="width-150"> <input [(ngModel)]="filterParameters.bySpeciality" (keyup)="filterUnassignedDoctors()"  type="text" class="form-control form-control-sm" placeholder="Search speciality"> </td>
+                    <td class="width-100"> <input [(ngModel)]="filterParameters.byDesignation" (keyup)="filterUnassignedDoctors()"  type="text" class="form-control form-control-sm" placeholder="Search designation"> </td>
+                    <td class="width-300"> <input [(ngModel)]="filterParameters.byChamber" (keyup)="filterUnassignedDoctors()"  type="text" class="form-control form-control-sm" placeholder="Search chamber"> </td>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <td class="width-100" (click)="sortData(unassignedDoctorList, 'DoctorCode')">Code</td>
+                    <td class="width-200" (click)="sortData(unassignedDoctorList, 'DoctorName')">Doctor</td>
+                    <td class="width-150" (click)="sortData(unassignedDoctorList, 'Degree')">Degree</td>
+                    <td class="width-150" (click)="sortData(unassignedDoctorList, 'Speciality')">Speciality</td>
+                    <td class="width-100" (click)="sortData(unassignedDoctorList, 'Designation')">Designation</td>
+                    <td class="width-300" (click)="sortData(unassignedDoctorList, 'ChamberAddress')">Chamber</td>
+                </tr>
+            </thead>
+        </div>
+        <div class="rptDiv vh-7">
+            <tbody>                
+                <tr *ngFor="let item of unassignedDoctorList; let i=index" (click)="item.IsSelected = !item.IsSelected" class="v-middle" [class.font-weight-bold]="item?.IsSelected" > 
+                    <td class="width-100 left">{{item?.DoctorCode}}</td>
+                    <td class="width-200 left textWrap">{{item?.DoctorName}}</td>
+                    <td class="width-150 left textWrap">{{item?.Degree}}</td>
+                    <td class="width-150 left textWrap">{{item?.Speciality}}</td>
+                    <td class="width-100 left textWrap">{{item?.Designation}}</td>
+                    <td class="width-300 left textWrap">{{item?.ChamberAddress}}</td>
+                </tr>
+            </tbody>        
+        </div>
+    </table>  
+    </div>
+    
+    
+</div>
+
+<div class="rightPanel-footer">
+
+    <div class="ml-2 pull-left">
+        <button class="btn btn-sm btn-success" (click)="updateDoctorinTerritory()">Update</button>
+    </div>
+
+</div>
+
+</div>
+        
+        
+        
+        

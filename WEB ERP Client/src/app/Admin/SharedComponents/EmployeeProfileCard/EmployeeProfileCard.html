@@ -1,0 +1,25 @@
+<div style="display: flex; justify-content: center; margin: 10px auto; width: 99%">
+
+    <div style="min-width: 400px; max-width: 450px; height: 150px; box-shadow: 0px 0px 1px 1px #eee; cursor: pointer; box-sizing: border-box;">
+
+        <div style="flex: 0 0 30%; float: left; padding: 10px">
+            <img class="card-img-top" style="height: 130px; width: 130px; border-radius: 10px" src="https://www.lplmis.com/lplmis/attachment/profileimage/{{EmployeeList[0]?.ProfileImagename}}"
+                alt="">
+        </div>
+
+        <div style="flex: 1; float: right; text-align: right; padding: 10px">
+            <h6 style="margin-bottom:2px"> {{EmployeeList[0]?.EmployeeName | ShortName}}</h6>
+            <div style="margin-bottom: -3px"> <small>{{EmployeeList[0]?.Designation}}</small> </div>
+            <div style="margin-bottom: -3px"> <small>Department: {{EmployeeList[0]?.Department}}</small> </div>
+            <div style="margin-bottom: -3px"> <small>ID: {{EmployeeList[0]?.EmployeeID}}</small> </div>
+            <div style="margin-bottom: -3px" *ngIf="EmployeeList[0]?.Email"> <small>Email: {{EmployeeList[0]?.Email}}</small>
+            </div>
+            <div style="margin-bottom: -3px" *ngIf="EmployeeList[0]?.Mobile"> <small>Phone: {{EmployeeList[0]?.Mobile}}</small>
+            </div>
+            <div style="margin-bottom: -3px" *ngIf="EmployeeList[0]?.JoinningDate"> <small>DOJ:
+                    {{EmployeeList[0]?.JoinningDate | date: 'dd MMM yyyy'}}</small> </div>
+        </div>
+
+    </div>
+
+</div>

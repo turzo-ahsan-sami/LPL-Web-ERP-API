@@ -1,0 +1,224 @@
+<nav aria-label="breadcrumb" class="hidden-sm-down">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">Home</li>
+        <li class="breadcrumb-item">Sales</li>
+        <li class="breadcrumb-item">Operation</li>
+        <li class="breadcrumb-item active">MPO Performance Evaluation</li>
+        <li class="ml-auto">
+
+            <i class="fa fa-arrows-alt" aria-hidden="true" onclick="setFullWidth()"></i>
+            <i class="fa fa-thumb-tack" aria-hidden="true" onclick="setFixedContent()"></i>
+            <i class="fa fa-print" aria-hidden="true" onclick="printReportById('divMPOPerformanceEvaluation', 'MPO Performance Evaluation')"></i>
+            <i class="fa fa-file-excel-o" aria-hidden="true" onclick="tableToExcelByID('divMPOPerformanceEvaluation', 'MPO Performance Evaluation')"></i>
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+<div class="mainContent">
+
+
+    <div class="form-inline mb-2">
+        
+        <div class="input-group input-group-sm">
+            <div class="input-group-prepend">
+                <span class="input-group-text">National Growth Average (%)</span>
+            </div>
+            <input style="width: 70px; text-align: center; padding: 2px" type="text" class="form-control form-control-sm" placeholder="125" aria-label="nationalGrowthAvgPercent" aria-describedby="basic-addon1" [(ngModel)]="nationalGrowthAvgPercent" (keyup)="calculateWeight()">
+        </div>
+
+        <div class="input-group input-group-sm ml-2">
+            <div class="input-group-prepend">
+                <span class="input-group-text">Achievement (%)</span>
+            </div>
+            <input style="width: 70px; text-align: center; padding: 2px" type="text" class="form-control form-control-sm" placeholder="70" aria-label="achievementPercent" aria-describedby="basic-addon1" [(ngModel)]="achievementPercent" (keyup)="calculateWeight()">
+        </div>
+        
+        <div class="input-group input-group-sm ml-2">
+            <div class="input-group-prepend">
+                <span class="input-group-text">Growth (%)</span>
+            </div>
+            <input style="width: 70px; text-align: center; padding: 2px;" type="text" class="form-control form-control-sm" placeholder="30" aria-label="growthPercent" aria-describedby="basic-addon1" [(ngModel)]="growthPercent" (keyup)="calculateWeight()">
+        </div>
+        
+        <div class="input-group input-group-sm ml-2">
+            <div class="input-group-prepend">
+            </div>
+            <input style="width: 150px; text-align: left; padding: 2px; border-radius: 0.2rem" type="text" class="form-control form-control-sm" placeholder="Search here" aria-label="searchText" aria-describedby="basic-addon1" [(ngModel)]="searchText">
+            <i class="fa fa-search" style="margin-left: -30px; z-index: 999; padding: 8px; "></i>
+        </div>
+               
+    
+    </div>
+
+
+    <!-- // all employees data -->
+
+    <div class="content table-responsive table-full-width">    
+        
+        <table class="searchable table table-left table-font-md table-bordered table-centered">
+            <div class="rptDiv">
+                <thead>                    
+                    <tr class="header-md v-middle">
+                        <th rowspan="2" colspan="1" class="width-40">SL</th>
+
+                        <th rowspan="1" colspan="3">Location</th>
+                        <th rowspan="1" colspan="3" class="group">Employee</th>
+
+                        <th (click)="sortMPOSalesPerformanceReport('Weight')" rowspan="2" colspan="1" class="width-50 link">Weight</th>
+                        <th (click)="sortMPOSalesPerformanceReport('AchievementAverage')" rowspan="2" colspan="1" class="width-50">Ach. Avg</th>
+                        <th (click)="sortMPOSalesPerformanceReport('GrowthAverage')" rowspan="2" colspan="1" class="width-50 group">Gth. Avg.</th>
+
+                        <ng-container *ngFor="let month of Months">
+                            <th rowspan="1" colspan="4" class="group">{{month?.MonthName}}</th>
+                        </ng-container>
+                    </tr>
+                    <tr class="header-sm v-middle">
+                        <th class="width-30 link text-success" (click)="selectAllEmployees(1)">Add All</th>
+                        <th (click)="sortMPOSalesPerformanceReport('LocationCode')" class="link sortable width-60">Code</th>
+                        <th (click)="sortMPOSalesPerformanceReport('LocationName')" class="link sortable width-250">Location</th>
+                        <th (click)="sortMPOSalesPerformanceReport('EmployeeCode')" class="link sortable width-80">Code</th>
+                        <th (click)="sortMPOSalesPerformanceReport('EmployeeName')" class="link sortable width-200 ">Employee</th> 
+                        <th (click)="sortMPOSalesPerformanceReport('JoiningDate')" class="link sortable width-100 group">Joining Date</th>
+                        
+                        <ng-container *ngFor="let month of Months">
+                            <th class="width-90">Target</th>
+                            <th class="width-90 back1">Sales</th>
+                            <th class="width-60">Ach (%)</th>
+                            <th class="width-60 group">Gth (%)</th>
+                        </ng-container>
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv" style="max-height:350px; overflow: auto;">
+                <tbody>
+                    <ng-container *ngFor="let item of MPOSalesPerformanceReport | searchFilter : searchText; let i = index">
+                        <tr>
+                            <td class="width-40">{{i+1}}</td>
+                            <td class="width-30" (click)="getSelectedEmployee(item)"><i class="fa fa-plus text-success"></i></td>
+                            <td class="width-60">{{item?.LocationCode}}</td>
+                            <td class="width-250 text-left">{{item?.LocationName}}</td>
+                            <td class="width-80">{{item?.EmployeeCode}}</td>
+                            <td class="width-200 text-left">{{item?.EmployeeName | ShortName}}</td> 
+                            <td class="width-100 group">{{item?.JoiningDate | date: 'dd MMM yyyy' }}</td>
+
+                            <td class="width-50 text-right">{{item?.Weight | LeoxCurrency }}</td>
+                            <td class="width-50 text-right">{{item?.AchievementAverage | LeoxCurrency }}</td>
+                            <td class="width-50 text-right group">{{item?.GrowthAverage | LeoxCurrency }}</td>
+
+                            <ng-container *ngFor="let month of Months; let i = index">
+                                <td class="width-90 text-right">{{item['Month'+(i+1)]?.SalesTarget | LeoxCurrency }}</td>
+                                <td class="width-90 text-right back1" [class.text-success]="item['Month'+(i+1)]?.TotalSales > item['Month'+(i+1)]?.SalesTarget">{{item['Month'+(i+1)]?.TotalSales | LeoxCurrency }}</td>
+                                <td class="width-60 text-right">{{item['Month'+(i+1)]?.Achievement | LeoxCurrency }}</td>
+                                <td class="width-60 text-right group">{{item['Month'+(i+1)]?.Growth | LeoxCurrency }}
+                                    <small *ngIf="i>0" class="pull-right ml-2">
+                                        <i *ngIf="item['Month'+(i+1)]?.Growth > item['Month'+(i)]?.Growth" class="fa fa-caret-up text-success"></i>
+                                        <i *ngIf="item['Month'+(i+1)]?.Growth < item['Month'+(i)]?.Growth" class="fa fa-caret-down text-danger"></i>
+                                    </small>
+                                </td>
+                            </ng-container>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+        </table>
+    
+    </div>
+
+
+
+
+
+    <!-- // selected employees data -->
+
+    <div id="divMPOPerformanceEvaluation" *ngIf="selectedMPOs?.length > 0" class="content table-responsive table-full-width" style="margin-top: 50px">
+    
+        <table class="searchable table table-left table-font-md table-bordered table-centered">
+            <div class="rptDiv">
+                <thead>                    
+                    <tr class="header-md v-middle">
+                        <th rowspan="2" colspan="1" class="width-40">SL</th>
+
+                        <th rowspan="1" colspan="3">Location</th>
+                        <th rowspan="1" colspan="3" class="group">Employee</th>
+
+                        <th (click)="sortSelectedMPOSalesPerformanceReport('Weight')" rowspan="2" colspan="1" class="width-50">Weight</th>
+                        <th (click)="sortSelectedMPOSalesPerformanceReport('AchievementAverage')" rowspan="2" colspan="1" class="width-50">Ach. Avg</th>
+                        <th (click)="sortSelectedMPOSalesPerformanceReport('GrowthAverage')" rowspan="2" colspan="1" class="width-50 group">Gth. Avg.</th>
+
+                        <ng-container *ngFor="let month of Months">
+                            <th rowspan="1" colspan="2" class="group">{{month?.MonthName}}</th>
+                        </ng-container>
+                    </tr>
+                    <tr class="header-sm v-middle">
+                        <th class="width-30 link text-danger" title="remove" (click)="selectAllEmployees(0)">RM</th>
+                        <th (click)="sortSelectedMPOSalesPerformanceReport('LocationCode')" class="link sortable width-60">Code</th>
+                        <th (click)="sortSelectedMPOSalesPerformanceReport('LocationName')" class="link sortable width-250">Location</th>
+                        <th (click)="sortSelectedMPOSalesPerformanceReport('EmployeeCode')" class="link sortable width-80">Code</th>
+                        <th (click)="sortSelectedMPOSalesPerformanceReport('EmployeeName')" class="link sortable width-200">Employee</th> 
+                        <th (click)="sortSelectedMPOSalesPerformanceReport('JoiningDate')" class="sortable width-100 group">Joining Date</th> 
+                        
+                        <ng-container *ngFor="let month of Months">
+                            <th class="width-80">Target</th>
+                            <th class="width-80 back1">Sales</th>
+                            <th class="width-40">Ach (%)</th>
+                            <th class="width-40 group">Gth (%)</th>
+                        </ng-container>
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv" style="max-height:150px; overflow: auto;">
+                <tbody>
+                    <ng-container *ngFor="let item of selectedMPOs; let i = index">
+                        <tr>
+                            <td class="width-40">{{i+1}}</td>
+                            <td class="width-30" (click)="removeMPO(i)"><i class="fa fa-minus text-danger"></i></td>
+                            <td class="width-60">{{item?.LocationCode}}</td>
+                            <td class="width-250 text-left">{{item?.LocationName}}</td>
+                            <td class="width-80">{{item?.EmployeeCode}}</td>
+                            <td class="width-200 text-left ">{{item?.EmployeeName | ShortName}}</td> 
+                            <td class="width-100 group">{{item?.JoiningDate | date: 'dd MMM yyyy' }}</td>
+
+                            <td class="width-50 text-right">{{item?.Weight | LeoxCurrency }}</td>
+                            <td class="width-50 text-right">{{item?.AchievementAverage | LeoxCurrency }}</td>
+                            <td class="width-50 text-right group">{{item?.GrowthAverage | LeoxCurrency }}</td>
+
+                            <ng-container *ngFor="let month of Months; let i = index">
+                                <td class="width-80 text-right">{{item['Month'+(i+1)]?.SalesTarget | LeoxCurrency }}</td>
+                                <td class="width-80 text-right back1" [class.text-danger]="item['Month'+(i+1)]?.TotalSales < item['Month'+(i+1)]?.SalesTarget" [class.text-success]="item['Month'+(i+1)]?.TotalSales > item['Month'+(i+1)]?.SalesTarget">{{item['Month'+(i+1)]?.TotalSales | LeoxCurrency }}</td>
+                                <td class="width-40 text-right">{{item['Month'+(i+1)]?.Achievement | LeoxCurrency }}</td>
+                                <td class="width-40 text-right group">{{item['Month'+(i+1)]?.Growth | LeoxCurrency }}</td>
+                            </ng-container>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+        </table>
+    
+    </div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card card-body" style="width:800px; margin: 100px 0px;" >
+    <span>Achievement = <small>  (Achievement Percent / 100) * MPO's Achievement Average </small></span>
+    <span>Growth = <small>  (Growth Percent * MPO's Growth Average) / National Growth Average </small></span>
+    <span>Weighted Average = <small> Achievement ({{achievementPercent}}%) + Growth({{growthPercent}}%) </small></span>
+    
+       
+</div>
+        
+        

@@ -1,0 +1,370 @@
+<nav  aria-label="breadcrumb" class="hidden-sm-down">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li  class="breadcrumb-item">Home</li>
+        <li  class="breadcrumb-item">Inventory Management</li>
+        <li  class="breadcrumb-item active">Product Forecast Report</li>
+        <li class="ml-auto">
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search" style=""></i>
+            </div>
+
+            <i class="fa fa-font large " aria-hidden="true"></i>
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblProductForecast', 'Product Forecast Report')"></i>                                                          
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblProductForecast', 'Product Forecast Report')"></i>                                                        
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        </li>
+    </ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+
+
+
+
+<!-- // Main Content -->
+
+<div class="mainContent">
+
+    <!-- // CONTROLS -->
+    <div class="row col-md-12">
+
+    <div class="form-inline pull-left" style="margin:10px 0px 10px;">            
+        <div class="form-inline input-group input-group-sm" >
+            <div class="btn-group btn-selection" role="group" aria-label="Basic example">
+                <button class="btn btn-sm"  [class.active]="productionLocation == 'General'"  (click)="setProductionLocation('General')">General <span class="badge badge-info ml-2">{{totalGeneral}}</span> </button>
+                <button class="btn btn-sm"  [class.active]="productionLocation == 'Cepha'"    (click)="setProductionLocation('Cepha')">Cepha <span class="badge badge-info ml-2">{{totalCepha}}</span> </button>
+                <button class="btn btn-sm"  [class.active]="productionLocation == 'All'"      (click)="setProductionLocation('All')">All <span class="badge badge-info ml-2">{{totalAll}}</span> </button>
+            </div>
+        </div>
+
+        <div class="form-inline dropdown ml-3">
+            <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                From {{fromMonth}}
+            </button>
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="height: 40vh; overflow: auto">
+                <ng-container *ngFor="let month of MonthNames; let i = index">
+                    <a class="dropdown-item" href="#" onclick="return(false);" (click)="FromMonth(i)" style="font-size: 14px"> {{month}} </a>
+                </ng-container>
+            </div>
+        </div>
+
+        <div class="form-inline dropdown ml-2">
+            <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Upto {{toMonth}}
+            </button>
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="height: 40vh; overflow: auto">
+                <ng-container *ngFor="let month of MonthNames; let i = index">
+                    <a class="dropdown-item" href="#" onclick="return(false);" (click)="ToMonth(i)" style="font-size: 14px"> {{month}} </a>
+                </ng-container>
+            </div>
+        </div>
+
+        <!-- // month selection : 3 month, 6 month ... 1 year -->
+        <div class="input-group input-group-sm form-inline dropdown ml-2">
+            <div class="btn-group btn-selection" role="group" aria-label="Basic example">
+                <button class="btn btn-sm" [class.active]="ReportDateRangeType=='eighteenMonths'" (click)="setReportDateRangeType('eighteenMonths')">18 Months</button>
+                <button class="btn btn-sm" [class.active]="ReportDateRangeType=='twelveMonths'"   (click)="setReportDateRangeType('twelveMonths')">12 Months</button>
+                <button class="btn btn-sm" [class.active]="ReportDateRangeType=='sixMonths'"      (click)="setReportDateRangeType('sixMonths')">6 Months</button>
+                <button class="btn btn-sm" [class.active]="ReportDateRangeType=='threeMonths'"    (click)="setReportDateRangeType('threeMonths')">3 Months</button>
+                <button class="btn btn-sm" [class.active]="ReportDateRangeType=='currentMonth'"   (click)="setReportDateRangeType('currentMonth')">{{MonthNames[2]}}</button>
+            </div>
+        </div>
+
+        <div class="input-group form-inline ml-2">
+            <button style="margin: auto 0px;" class="btn btn-sm btn-secondary" onclick="tableToExcelByID('tblProductForecast', 'Product Forecast Report')">
+            <i class="fa fa-file-excel-o" style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true"></i> Export to Excel
+        </button>
+
+        </div>
+
+
+    </div>
+   
+    </div>
+    
+
+    <!-- Nav tabs -->
+    <div class="row col-md-12">
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item"><a  class="nav-link active" aria-controls="home" role="tab" data-toggle="tab" (click)="loadTab(1)"> Forecast Report </a></li>
+        <li class="nav-item"><a class="nav-link" aria-controls="profile" role="tab" data-toggle="tab" (click)="loadTab(2)"> Forecast Report </a></li>        
+    </ul>
+    </div>
+    <!-- End of nav tabs -->
+
+    <!-- // Tab Panes -->
+    <div class="row col-md-12">
+    <div class="tab-content">
+
+    <!-- Tab 1 -->            
+    <div class="tab-pane active" id="tblExport" >    
+
+    <table class="searchable table table-left table-font-md table-bordered table-centered mt-1 td-focus table-caption "  [class.showInPrint]="isShowInPrint">
+        <div  class="rptDiv ">
+            
+        <thead>
+            <tr class="v-middle header-md">
+                <td class="width-30"  rowspan="2" colspan="1">SN</td>
+                <td class="width-80 left"  rowspan="2" colspan="1">Brand</td>
+                <td class="width-240 left"  rowspan="2" colspan="1">Product</td>
+                <td class="width-70"  rowspan="2" colspan="1">Code</td>
+                <td class="width-30"  rowspan="2" colspan="1" title="Production Location">P.L.</td>
+                <td class="group" rowspan="1" colspan="2">Sold Quantity</td>            
+                <td class="group" rowspan="1" colspan="2">Total Quantity</td>
+        
+                <ng-container *ngFor="let month of MonthNames; let i = index">
+                    <ng-container *ngIf="months[i]">
+                        <td colspan="3" rowspan="1">
+                            <span class="pull-left ml-3 font-weight-bold" style="font-size:16px;">{{month}}</span>
+                            Sample 
+                        </td>
+                        <td colspan="1" rowspan="2" class="group">Comm. Qty</td>
+                    </ng-container>
+                </ng-container>
+
+                <td class="width-250 left less-important"  rowspan="2" colspan="1">Product</td>
+            </tr>
+
+            <tr class="v-middle header-sm">    
+                <td class="width-60">{{MonthNames[1]}}</td>
+                <td class="width-60 group">{{MonthNames[2]}}</td>
+
+                <td class="width-70">Sample</td>
+                <td class="width-70 group" title="Commercial">Comm.</td>
+
+                <ng-container *ngFor="let month of MonthNames; let i = index">
+                    <ng-container *ngIf="months[i]">
+                        <td class="width-60" title="Quantity">Qty</td>
+                        <td class="width-60" title="Quantity">Qty</td>
+                        <td class="width-60 group" title="Quantity">Qty</td>
+                    </ng-container>
+                </ng-container>    
+            </tr>
+
+        </thead>        
+        </div>
+            
+        <div  style="max-height: 60vh; overflow-y: auto;">
+            <tbody>
+                <ng-container *ngFor="let product of forecastForMonth;let i=index">
+                    
+                    <tr class="v-middle" [class.groupRow]="product?.BrandName?.length > 0" >
+                        <td class="width-30 ">{{i+1}}</td>
+                        <td class="width-80 left">{{product?.BrandName}}</td>
+                        <td class="width-240 left link" (click)="showProducts(product)">{{product?.ProductName}} 
+                             <i *ngIf="ReportDateRangeType == 'eighteenMonths' && product?.CommercialQuantity18 == null" class="pull-right mr-2 text-danger fa fa-exclamation-circle"></i>
+                             <i *ngIf="ReportDateRangeType == 'twelveMonths' && product?.CommercialQuantity14 == null" class="pull-right mr-2 text-danger fa fa-exclamation-circle"></i>
+                             <i *ngIf="ReportDateRangeType == 'sixMonths' && product?.CommercialQuantity8 == null" class="pull-right mr-2 text-danger fa fa-exclamation-circle"></i>
+                             <i *ngIf="ReportDateRangeType == 'threeMonths' && product?.CommercialQuantity5 == null" class="pull-right mr-2 text-danger fa fa-exclamation-circle"></i>
+                             <i *ngIf="ReportDateRangeType == 'currentMonth' && product?.CommercialQuantity3 == null"  class="pull-right mr-2 text-danger fa fa-exclamation-circle"></i>
+                        </td>
+                             
+                        <td class="width-70">{{product?.ProductCode}}</td>
+                        <td class="width-30">
+                            <span *ngIf="product?.ProductLocation == 'General'">G</span>
+                            <span *ngIf="product?.ProductLocation == 'Cepha'">C</span>
+                        </td>
+                        <td class="width-60 ">{{product?.TotalQuantity}}</td>
+                        <td class="width-60 group">{{product?.LastMonthQuantity}}</td>
+        
+                        <td class="width-70 right ">{{product?.totalSampleQty}}</td>
+                        <td class="width-70 right group">{{product?.totalCommQty}}</td>
+        
+        
+                        <ng-container *ngFor="let month of MonthNames; let i = index;">
+                            <ng-container *ngIf="months[i]">
+                                <ng-container *ngFor="let sample of product['SampleDetails'+(i+1)];">
+                                    <td class="width-60" style="text-align:center">
+                                        <div *ngIf="sample.PackSize" class="tdHead less-important">{{sample.PackSize}}</div>
+                                        <div class="tdContent" style="height:26px;">{{sample.Quantity}}</div>
+                                    </td>
+                                </ng-container>
+                                <td class="width-70 group" style="text-align:center">
+                                    <div class="tdHead less-important">{{product?.CommercialPackSize}}</div>
+                                    <div class="tdContent">{{product['CommercialQuantity'+(i+1)]}}</div>
+                                </td>
+                            </ng-container>
+                        </ng-container>
+        
+                        <td class="width-250 left less-important">{{product?.ProductName}} 
+                            <small class="pull-right">{{product?.ProductCode}}</small>
+                        </td>
+                    </tr>
+        
+                </ng-container>
+            </tbody>
+        </div>
+            
+    </table>
+
+    </div>
+    <!-- END of TAB 1 -->
+
+
+    <!-- TAB 2 -->
+    <div class="tab-pane active" id="tblProductForecast" >
+
+        <div class="showInPrint"> 
+            <h5>Product Forecast Report </h5> 
+            <h5 class="ml-2"> Print Date: {{today}} </h5> 
+        </div>
+
+        <table class="table table-left table-font-md table-bordered table-centered mt-1 td-focus table-caption" [class.showInPrint]="!isShowInPrint">
+            <div class="rptDiv ">
+                <thead>
+                    <tr class="v-middle header-md">
+                        
+                        <td class="width-30" rowspan="2" colspan="1">SN</td>
+                        <td class="width-250 left" rowspan="2" colspan="1">Product Name</td>
+                        <td class="width-30" rowspan="2" colspan="1" title="Production Location">P.L.</td>
+                        
+                        <td class="group" rowspan="1" colspan="2">Sold Quantity</td>
+                        
+                        <td class="group" rowspan="1" colspan="2">Total Quantity</td>
+
+                        <ng-container *ngFor="let month of MonthNames; let i = index">
+                            <ng-container *ngIf="months[i]">
+                                <td colspan="6" rowspan="1"><span class="pull-left ml-3 font-weight-bold" style="font-size:16px;">{{month}}</span>Sample</td>
+                                <td colspan="2" rowspan="1" class="group">Comm. Qty</td>
+                            </ng-container>
+                        </ng-container>
+                    </tr>
+
+                    <tr class="v-middle header-sm">
+                        <td class="width-60">{{MonthNames[1]}}</td>
+                        <td class="width-60 group">{{MonthNames[2]}}</td>
+
+                        <td class="width-70">Sample</td>
+                        <td class="width-70 group" title="Commercial">Comm.</td>
+
+                        <ng-container *ngFor="let month of MonthNames; let i = index">
+                            <ng-container *ngIf="months[i]">
+                                <td class="width-60" title="Pack Size">P.S.</td>
+                                <td class="width-60 group" title="Quantity">Qty</td>
+                                <td class="width-60" title="Pack Size">P.S.</td>
+                                <td class="width-60 group" title="Quantity">Qty</td>
+                                <td class="width-60" title="Pack Size">P.S.</td>
+                                <td class="width-60 group" title="Quantity">Qty</td>
+                                
+                                <td class="width-70" title="Pack Size">P.S.</td>
+                                <td class="width-70 group back1" title="Quantity">Qty</td>
+                            </ng-container>
+                        </ng-container>
+                    </tr>
+                </thead>
+            </div>
+
+            <div class="vh-Max-3" style="overflow-y: auto;">
+                <tbody>
+                    <ng-container *ngFor="let product of forecastForMonth;let i=index">
+                        <tr class="v-middle">
+                            <td class="width-30 ">{{i+1}}</td>
+                            <td class="width-250 left">{{product?.ProductName}}<small class="pull-right">{{product?.ProductCode}}</small></td>
+                            <td class="width-30 ">
+                                <span *ngIf="product?.ProductLocation == 'General'">G</span>
+                                <span *ngIf="product?.ProductLocation == 'Cepha'">C</span>
+                            </td>
+                            <td class="width-60 ">{{product?.TotalQuantity}}</td>
+                            <td class="width-60 group">{{product?.LastMonthQuantity}}</td>
+
+                            <td class="width-70 right ">{{product?.totalSampleQty}}</td>
+                            <td class="width-70 right group">{{product?.totalCommQty}}</td>
+
+
+                            <ng-container *ngFor="let month of MonthNames; let i = index;">
+                                <ng-container *ngIf="months[i]">
+                                    <ng-container *ngFor="let sample of product['SampleDetails'+(i+1)];">
+                                        <td class="width-60 less-important" style="text-align:center">{{sample.PackSize}}</td>
+                                        <td class="width-60 group" style="text-align:center">{{sample.Quantity}}</td>
+                                    </ng-container>
+                                    <td class="width-70 less-important" style="text-align:center">{{product?.CommercialPackSize}}</td>
+                                    <td class="width-70 group back1" style="text-align:center">{{product['CommercialQuantity'+(i+1)]}}</td>
+                                </ng-container>
+                            </ng-container>
+
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+
+        </table>
+
+    </div>
+    <!-- END of TAB 2 -->
+
+    </div>
+
+    </div>
+
+</div>
+<!-- // END of Tabs  -->
+
+
+<!-- // END of Main Content -->
+
+
+
+
+<!-- EDIT -->
+
+<div *ngIf="selectedProduct" class="rightPanel fullScreenTable" style="min-width: 800px; max-width: 900px; overflow: auto">
+            
+    <div class="rightPanel-head" style="text-align: center;">        
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="selectedProduct = null" title="Close this panel"></i>
+        <strong class='title text-center'> Forecast Entry : {{selectedProduct?.ProductName}}</strong>
+        <button style="float: right;" class="btn btn-success btn-sm" (click)="updateProductDetails()">Update Forecast</button>
+    </div>
+
+    <div class="rightPanel-content" style="width: 99%; padding: 10px; overflow: auto;">        
+
+        <table class="table table-centered table-bordered table-font-md table-sm" style="width:auto; margin:30px auto;">
+        <tbody>
+
+            <tr class="v-middle">               
+                <td class="col-width-30">SN</td>
+                <td class="width-120 v-middle upperText-sm">Month</td>         
+                <td class="width-100 group back1" >Commercial Quantity</td>                      
+                <ng-container *ngFor="let sample of selectedProduct['SampleDetails1']; let j = index;">
+                    <td *ngIf="sample.PackSize" colspan="2" class="v-middle">Sample P.S.</td>
+                </ng-container>                                                           
+            </tr>
+
+            <ng-container *ngFor="let month of MonthNames; let i = index;">
+                <tr *ngIf="i > 1">
+                    <td class="col-width-30">{{i-1}}</td>
+                    <td class="width-120 v-middle upperText-sm">{{month}}</td>         
+                    <td class="width-100 group back1">
+                        <input (keyup)="calculateTotalofSelectedProduct()" style="width:80px;margin:auto;padding:3px;text-align:center;" class="form-control form-control-sm" type="text" name="" id="" [(ngModel)]="selectedProduct['CommercialQuantity'+(i+1)]"/>
+                    </td>
+                    <ng-container *ngFor="let sample of selectedProduct['SampleDetails'+(i+1)]; let j = index;">
+                        <td *ngIf="sample.PackSize" class="width-50 v-middle">{{sample.PackSize}}</td>
+                        <td *ngIf="sample.PackSize" class="width-90">                
+                            <input (keyup)="calculateTotalofSelectedProduct()" style="width:70px;margin:auto;padding:3px;text-align:center;" class="form-control form-control-sm" type="text" name="" id="" [(ngModel)]="sample.Quantity"/>
+                        </td>
+                    </ng-container>                   
+                </tr>
+            </ng-container>
+
+
+            <tr class="v-middle">
+                <th colspan="2" class="text-right upperText-sm">Total = </th>
+                <td class="width-120 group back1" style="text-align:center">{{totalCommQty}}</td>
+                <ng-container *ngFor="let sample of selectedProduct['SampleDetails1']; let j = index;">
+                    <td *ngIf="sample.PackSize" class="width-50 v-middle hover-link"></td>
+                    <td *ngIf="sample.PackSize" class="width-90" style="text-align:center">{{totalSampleQuantity[j]}}</td>                    
+                </ng-container>        
+            </tr>
+
+            
+
+        </tbody>
+        </table>
+
+    </div>
+</div>
+

@@ -1,0 +1,15 @@
+<br/><br/>
+<div style="width:400px;margin:5px auto;text-align:center">
+
+    <h1 style="font-size:72px;">404</h1>
+
+<br/><br/>
+<h4 style="width: 600px;margin: 0px -80px;">Opss! your requested page is not found</h4>
+
+<img src="/assets/img/giphy.gif" alt="" style="margin-left:-80px;">
+
+<span *ngIf="!hasAuth" class="btn btn-default" routerLink=''>Back to Home</span>
+<span *ngIf="hasAuth" class="btn btn-primary mr-2" style="margin-top: 20px" (click)="navToDashboard()">Back to Dashboard</span>
+<span *ngIf="hasAuth" class="btn btn-secondary mr-2" style="margin-top: 20px" (click)="navToLogin()">Log out</span>
+
+</div>

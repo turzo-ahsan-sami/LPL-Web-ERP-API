@@ -1,0 +1,691 @@
+<nav aria-label="breadcrumb">
+<ol class="breadcrumb">
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li class="breadcrumb-item">Sales & Distribution</li>
+    <li class="breadcrumb-item">Operation</li>
+    <li class="breadcrumb-item active">Daily Depot Cashbook</li>
+
+    <li class="collapsed ml-auto">
+        
+        <i *ngIf="isDiC" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divDiCEntryForm','Daily Depot Cashbook')"></i>
+        <i *ngIf="isDiC" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divDiCEntryForm', 'Daily Depot Cashbook')"></i>
+        
+        <i *ngIf="!isDiC && selectedTabCode == 'DR'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divDailyCashbookReport','Daily Cashbook Report')"></i>
+        <i *ngIf="!isDiC && selectedTabCode == 'DR'" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divDailyCashbookReport', 'Daily Cashbook Report')"></i>
+        
+        <i *ngIf="selectedTabCode == 'DES'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divDepotExpenseSummary','Depot Expense Summary')"></i>
+        <i *ngIf="selectedTabCode == 'DES'" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divDepotExpenseSummary', 'Depot Expense Summary')"></i>
+        
+        <i *ngIf="selectedTabCode == 'ADES'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblAllDepotExpenseSummary','All Depot Expense Summary')"></i>
+        <i *ngIf="selectedTabCode == 'ADES'" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblAllDepotExpenseSummary', 'All Depot Expense Summary')"></i>
+    </li>
+</ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<div *ngIf="!isManagingDirector" class="maincontent">
+
+
+
+<!-- // nav tabs -->
+<ul class="nav nav-tabs" role="tablist">
+    
+    <li *ngIf="isDiC" class="nav-item"><a class="nav-link" [class.active]="selectedTabCode == 'EF'" 
+        href="#divEntryForm" data-toggle="tab" onclick="return false;" (click)="selectedTabCode = 'EF'; getDepotNewExpenseEntryData()"> Entry Form  </a></li>
+    
+    <li *ngIf="!isDiC" class="nav-item"><a class="nav-link" [class.active]="selectedTabCode == 'DR'" 
+        href="#divdailyReport" data-toggle="tab" onclick="return false;" (click)="selectedTabCode = 'DR'; loadDailyExpenseReport()"> Daily Report  </a></li>        
+    
+    <li class="nav-item"><a class="nav-link" [class.active]="selectedTabCode == 'DES'" 
+        href="#divDateRangeReport" data-toggle="tab" onclick="return false;" (click)="selectedTabCode = 'DES'; getDepotExpenseSummary()"> Depot Expense Summary  </a></li>        
+            
+    <li class="nav-item"><a class="nav-link" [class.active]="selectedTabCode == 'ADES'" 
+        href="#divAllDepotExpenseSummary" data-toggle="tab" onclick="return false;" (click)="selectedTabCode = 'ADES'; getAllDepotExpenseSummary()"> All Depot Expense Summary  </a></li>        
+    
+    <li *ngIf="!isDiC" class="nav-item"><a class="nav-link" [class.active]="selectedTabCode == 'ARP'"
+         href="#divAccountReceiptsInput" data-toggle="tab" onclick="return false;" (click)="selectedTabCode = 'ARP';"> Account Receipts and Payment</a></li>        
+
+
+</ul>
+
+
+<!-- Tab panes -->
+<div class="tab-content mt-2">
+
+<!-- DIC TAB 1 | Entry Form -->
+<div *ngIf="isDiC" role="tabpanel" class="tab-pane" [class.active]="selectedTabCode == 'EF'"  id="divEntryForm">
+
+    <DepotEntryForm [selectedLocationCode]="selectedLocationCode"></DepotEntryForm>
+
+</div>
+
+
+<!-- !DIC TAB 1 | Daily Report -->
+<div *ngIf="!isDiC" role="tabpanel" class="tab-pane" [class.active]="selectedTabCode == 'DR'"  id="divdailyReport">
+
+
+<div class="row col-lg-12 col-md-12 col-sm-12" style="margin-left: -30px;">
+
+<!-- // LOCATIONS -->
+<div class="col-lg-2 col-md-2 col-sm-2">
+
+<div class="rptDiv vh-8">
+    <ul class="list-group list-sm">
+        <ng-container *ngFor="let location of locations">
+            <li *ngIf="location?.LocationName != 'ALL'" (click)="selectedLocationCode = location.LocationID; loadExpenseHistory(1);" [class.active]="location?.LocationID == selectedLocationCode" class="list-group-item font-size-12">{{location?.LocationName}}</li>
+        </ng-container>
+    </ul>
+</div>
+
+</div>
+    
+        
+<!-- // EXPENSE DETAILS -->
+<div class="col-lg-8 col-md-8 col-sm-8">
+
+    <div class="form-inline">
+
+        <div class="input-group input-group-sm">
+            <div class="input-group-prepend">
+                <div class="input-group-text">Date</div>
+            </div>
+            <!-- <input type="date" class="dateInput form-control form-control-sm font-size-12" style="height: 32px" [(ngModel)]="reportDate" [ngModelOptions]="{standalone: true}"> -->
+            <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="reportDate" [ngModelOptions]="{standalone: true}">
+        </div>    
+
+        <div class="form-group ml-2">
+            <button class="btn btn-sm btn-outline-secondary" (click)="loadExpenseHistory(2)"><i class="fa fa-refresh" aria-hidden="true"></i> Load</button>
+            <button class="btn btn-sm btn-outline-secondary ml-2" (click)="IsManageExpenseHead = true">Manage Expense Heads</button>
+            
+            <!-- <button *ngIf="hasLockAuth && !isLocked" class="btn btn-sm btn-danger ml-2" (click)="unlockCashBookEntry()">Lock</button>
+            <button *ngIf="hasLockAuth && isLocked" class="btn btn-sm btn-success ml-2" (click)="unlockCashBookEntry()">Unlock</button> -->
+        </div>
+
+    </div>
+
+    <div class="mt-2" id="divDailyCashbookReport">
+
+    <div style="display: inline-flex">
+
+        <div class="report">
+
+            <table class="printTable table table-sm table-font-md table-bordered table-centered table-striped mt-2">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th class="width-120"></th>
+                        <th class="width-80">Cash</th>
+                        <th class="width-80">Instrument</th>
+                        <th class="width-80">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="v-middle">
+                        <td>Opening balance</td>
+                        <td class="text-right" [class.text-danger]="CashInHand < 0">{{CashInHand | LeoxCurrency}}</td>
+                        <td class="text-right"></td>
+                        <td class="text-right font-weight-bold font-size-14" [class.text-danger]="CashInHand < 0">{{CashInHand | LeoxCurrency}}</td>
+                    </tr>
+                    <tr class="v-middle">
+                        <td>Collection</td>
+                        <td class="text-right">{{CashCollectionAmount | LeoxCurrency}}</td>
+                        <td class="text-right">{{InstrumentCollectionAmount | LeoxCurrency}}</td>
+                        <td class="text-right">{{CollectionAmount | LeoxCurrency}}</td>
+                    </tr>
+                    <tr class="v-middle">
+                        <td>Expense Return</td>
+                        <td class="text-right">{{ExpenseReturn | LeoxCurrency}}</td>
+                        <td class="text-right"></td>
+                        <td class="text-right">{{ExpenseReturn | LeoxCurrency}}</td>
+                    </tr>
+                    <tr class="v-middle">
+                        <td>Available cash</td>
+                        <td class="text-right">{{AvailableCash | LeoxCurrency}}</td>
+                        <td class="text-right"></td>
+                        <td class="text-right">{{AvailableCash | LeoxCurrency}}</td>
+                    </tr>
+                    <tr class="v-middle">
+                        <td>Deposit</td>
+                        <td class="text-right">{{CashDepositAmount | LeoxCurrency}}</td>
+                        <td class="text-right">{{InstrumentDepositAmount | LeoxCurrency}}</td>
+                        <td class="text-right">{{BankDepositAmount | LeoxCurrency}}</td>
+                    </tr>
+                    <tr class="v-middle">
+                        <td>Expense</td>
+                        <td class="text-right">{{totalExpenseAmount | LeoxCurrency}}</td>
+                        <td class="text-right"></td>
+                        <td class="text-right">{{totalExpenseAmount | LeoxCurrency}}</td>
+                    </tr>
+                    <tr class="v-middle">
+                        <td>Cash to head office</td>
+                        <td class="text-right">{{CashToHeadOffice | LeoxCurrency}}</td>
+                        <td class="text-right"></td>
+                        <td class="text-right">{{CashToHeadOffice | LeoxCurrency}}</td>
+                    </tr>
+                    <tr class="v-middle">
+                        <td>Disbursement</td>
+                        <td class="text-right">{{Expenses | LeoxCurrency}}</td>
+                        <td class="text-right"></td>
+                        <td class="text-right">{{Expenses | LeoxCurrency}}</td>
+                    </tr>
+                    <tr class="v-middle">
+                        <td>Closing balance</td>  
+                        <td class="text-right" [class.text-danger]="ClosingBalance < 0">{{ClosingBalance | LeoxCurrency}}</td>                      
+                        <td class="text-right"></td>                      
+                        <td class="text-right font-weight-bold font-size-14" [class.text-danger]="ClosingBalance < 0">{{ClosingBalance | LeoxCurrency}}</td>
+                    </tr>
+
+                    <tr class="v-middle">
+                        <td title="Expense Return Cause">
+                            <span>Expense return</span> <br> <small>Remarks</small>
+                        </td>
+                        <td colspan="3" class="text-left">{{ExpenseReturnCause}}</td>
+                    </tr>
+
+                    <tr class="v-middle">
+                        <td title="Cash to Head Office Cause">
+                            <span>Cash to head office</span> <br> <small>Remarks</small>
+                        </td>
+                        <td colspan="3" class="text-left">{{CashToHeadCause}}</td>
+                    </tr>
+                   
+                    <tr class="v-middle">
+                        <td title="Closing Balance Cause">
+                            <span>Closing balance</span> <br> <small>Remarks</small>
+                        </td>
+                        <td colspan="3" class="text-left">{{ClosingBalanceCause}}</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+        </div>
+
+        <div class="nonPrintContent">
+            <div class="card card-body" style="width: 410px; margin: 10px 0px 0px 10px;" >
+                <span>Available Cash = <small> Opening Balance + Collection + Expense Return</small></span>
+                <span>Disbursement = <small>Bank Deposit + Expense Amount + Cash to Head Office</small></span>
+                <span>Closing Balance = <small>Available Cash - Disbursement</small></span>
+            </div>
+        </div>
+
+    </div>    
+
+
+    <NoDataFound *ngIf="ExpenseDetails?.length == 0" [Message]="'No expense list found today'"></NoDataFound>
+
+    <div class="report">
+        
+        <table *ngIf="ExpenseDetails?.length > 0" class="printTable searchable table table-sm table-font-md table-bordered table-centered">  
+    
+            <div class="rptDiv">
+                <thead>
+                    <tr class="v-middle upperText-md">
+                        <th colspan="5"> Details of Expenses </th>                            
+                    </tr>
+                    <tr class="v-middle header-md">
+                        <th class="width-30">SN</th>
+                        <th class="width-200">HeadName</th>
+                        <th class="width-200">Purpose</th>
+                        <th class="width-100">Amount</th>
+                        <th class="width-250">Remarks</th>
+                    </tr>
+                </thead>
+            </div>
+    
+            <div class="rptDiv vh-6">
+                <tbody>
+                    <ng-container *ngFor="let item of ExpenseDetails | sort: 'HeadName'; let i = index">
+                        <tr class="v-middle">
+                            <td class="width-30"> {{i+1}} </td>        
+                            <td class="width-200 left">{{item?.HeadName}}</td>
+                            <td class="width-200 left">{{item.Purpose}}</td>                                
+                            <td class="width-100 text-right">{{item.Amount | LeoxCurrency}}</td>                                
+                            <td class="width-250 left">{{item.Remarks}}</td>
+                                
+                        </tr>
+                    </ng-container>
+                </tbody>                
+                <tfoot>
+                    <tr class="v-middle">
+                        <th colspan="3" class="text-right">Total = </th>
+                        <th class="width-100 text-right">{{totalExpenseAmount | LeoxCurrency}}</th>
+                        <th class="width-250"></th>
+                    </tr>
+                </tfoot>
+            </div>
+    
+        </table>
+    
+    </div>
+
+    </div>
+
+
+</div>    
+
+</div>
+
+
+</div>
+<!-- // -->
+
+
+<!-- TAB 2 | Date Range Report -->
+<div role="tabpanel" class="tab-pane" [class.active]="selectedTabCode == 'DES'"  id="divDateRangeReport">
+
+<div class="row col-lg-12 col-md-12 col-sm-12" style="margin-left: -30px;">
+
+    <!-- // LOCATIONS -->
+    <div *ngIf="!isDiC" class="col-lg-2 col-md-2 col-sm-2">
+
+    <div class="rptDiv vh-8">
+        <ul class="list-group list-sm">
+            <ng-container *ngFor="let location of locations">
+                <li *ngIf="location?.LocationName != 'ALL'" (click)="selectedLocationName = location.LocationName; selectedLocationCode = location.LocationID; getDepotExpenseSummary();" [class.active]="location?.LocationID == selectedLocationCode" class="list-group-item font-size-12">{{location?.LocationName}}</li>
+            </ng-container>
+        </ul>
+    </div>
+
+    </div>
+            
+                
+    <!-- // EXPENSE DETAILS -->
+    <div class="col-lg-10 col-md-10 col-sm-10">
+
+        <DateRangeControl [DateRangeType]="'long'" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl>
+
+        <NoDataFound *ngIf="depotExpenseSummary?.length == 0" [Message]="'No expense details found'"></NoDataFound>
+
+        <div class="btn-group btn-selection" style="position: absolute; top: 0px; right: -30px">
+            <button class="btn btn-sm" [class.active]="reportType == 'summary'" (click)="viewReportBy('summary')">Summary</button>
+            <button class="btn btn-sm" [class.active]="reportType == 'detail'" (click)="viewReportBy('detail')">Detail</button>
+        </div>
+        
+        <div id="divDepotExpenseSummary" class="report">
+
+            <div *ngIf="depotExpenseSummary?.length > 0 && reportType=='summary'" style="display: inline-flex">
+
+                <table *ngIf="depotExpenseSummary?.length > 0 && reportType=='summary'" class="printTable searchable table table-sm table-font-md table-bordered table-centered mt-2">  
+            
+                    <div class="rptDiv">
+                        <thead>
+                            <tr class="v-middle upperText-md">
+                                <th colspan="3"> Expense Summary : {{selectedLocationName}} ({{fromDate | date: 'dd MMM yy'}} - {{toDate | date: 'dd MMM yy'}}) </th>                            
+                            </tr>
+                            <tr class="v-middle header-md">
+                                <th class="width-30">SN</th>
+                                <th class="width-300">Head Name</th>
+                                <th class="width-120">Expense</th>
+                            </tr>
+                        </thead>
+                    </div>
+            
+                    <div class="rptDiv vh-6">
+                        <tbody>
+                            <ng-container *ngFor="let item of depotExpenseSummary; let i = index">
+                                <ng-container *ngFor="let expense of item; let j = index">
+                                    <tr class="v-middle" *ngIf="j == 0 && item?.ExpenseAmount > 0">
+                                        <td class="width-30">{{i+1}} </td>
+                                        <td class="width-300 left">{{expense?.HeadName}}</td>
+                                        <td class="width-120 text-right back1">{{item?.ExpenseAmount | LeoxCurrency}}</td>                                  
+                                    </tr>                        
+                                </ng-container>
+                            </ng-container>
+                            <tr class="v-middle">
+                                <td colspan="2" class="text-right">Total Expense = </td>
+                                <td class="width-120 text-right back1">{{depotExpenseSummary?.GrandTotalAmount | LeoxCurrency}}</td>
+                            </tr>                    
+                        </tbody>
+                    </div>       
+                </table>
+        
+                <table *ngIf="depotExpenseSummary?.length > 0 && reportType=='summary'" class="printTable table table-sm table-font-md table-bordered table-centered table-striped mt-2 ml-2">
+                    <thead>
+                        <tr class="v-middle header-md">
+                            <th class="width-120"></th>
+                            <th class="width-80">Cash</th>
+                            <th class="width-80">Instrument</th>
+                            <th class="width-80">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="v-middle">
+                            <td>Opening balance</td>
+                            <td class="text-right">{{depotExpenseSummary?.totalOpeningBalance | LeoxCurrency}}</td>
+                            <td class="text-right"></td>
+                            <td class="text-right">{{depotExpenseSummary?.totalOpeningBalance | LeoxCurrency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Collection</td>
+                            <td class="text-right">{{depotExpenseSummary?.totalCashCollection | LeoxCurrency}}</td>
+                            <td class="text-right">{{depotExpenseSummary?.totalInstrumentCollection | LeoxCurrency}}</td>
+                            <td class="text-right">{{depotExpenseSummary?.totalCashCollection + depotExpenseSummary?.totalInstrumentCollection | LeoxCurrency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Expense return</td>
+                            <td class="text-right">{{depotExpenseSummary?.totalExpenseReturn | LeoxCurrency}}</td>
+                            <td class="text-right"></td>
+                            <td class="text-right">{{depotExpenseSummary?.totalExpenseReturn | LeoxCurrency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Available cash</td>
+                            <td class="text-right">{{depotExpenseSummary?.totalAvailableCash | LeoxCurrency}}</td>
+                            <td class="text-right"></td>
+                            <td class="text-right">{{depotExpenseSummary?.totalAvailableCash | LeoxCurrency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Deposit</td>
+                            <td class="text-right">{{depotExpenseSummary?.totalCashDeposit | LeoxCurrency}}</td>
+                            <td class="text-right">{{depotExpenseSummary?.totalInstrumentDeposit | LeoxCurrency}}</td>
+                            <td class="text-right">{{depotExpenseSummary?.totalCashDeposit + depotExpenseSummary?.totalInstrumentDeposit | LeoxCurrency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Expense</td>
+                            <td class="text-right">{{depotExpenseSummary?.GrandTotalAmount | LeoxCurrency}}</td>
+                            <td class="text-right"></td>
+                            <td class="text-right">{{depotExpenseSummary?.GrandTotalAmount | LeoxCurrency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Cash to Head Office</td>
+                            <td class="text-right">{{depotExpenseSummary?.totalCashToHeadOffice | LeoxCurrency}}</td>
+                            <td class="text-right"></td>
+                            <td class="text-right">{{depotExpenseSummary?.totalCashToHeadOffice | LeoxCurrency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Disbursement</td>
+                            <td class="text-right">{{depotExpenseSummary?.totalDisbursement | LeoxCurrency}}</td>
+                            <td class="text-right"></td>
+                            <td class="text-right">{{depotExpenseSummary?.totalDisbursement | LeoxCurrency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Closing balance</td>  
+                            <td class="text-right">{{depotExpenseSummary?.totalClosingBalance | LeoxCurrency}}</td>                      
+                            <td class="text-right"></td>                      
+                            <td class="text-right">{{depotExpenseSummary?.totalClosingBalance | LeoxCurrency}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+
+            <table *ngIf="depotExpenseSummary?.length > 0 && reportType=='detail'" class="printTable searchable table table-sm table-font-md table-bordered table-centered mt-2">  
+        
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle upperText-md">
+                            <th colspan="16"> Expense Summary : {{selectedLocationName}} ({{fromDate | date: 'dd MMM yy'}} - {{toDate | date: 'dd MMM yy'}})</th>                            
+                        </tr>
+                        <tr class="v-middle header-md">
+                            <th class="width-30">SN</th>
+                            <th class="width-80">Date</th>
+                            <th class="width-200">Head Name</th>
+                            <th class="width-80 group">Expense</th>
+
+                            <th class="width-80">Opening Balance</th>
+                            <th class="width-80">Cash Coll.</th>
+                            <th class="width-80">Ins. Coll.</th>
+                            <th class="width-80">Expense Return</th>
+                            <th class="width-80">Available Cash</th>
+                            <th class="width-80">Cash Dep.</th>
+                            <th class="width-80">Ins. Dep.</th>
+                            <th class="width-80">Cash to Head Office</th>
+                            <th class="width-80">Disbursement</th>
+                            <th class="width-80">Closing Balance</th>
+                            <th class="width-200">Expense Return Cause</th>
+                            <th class="width-200">Cash to Headoffice Cause</th>
+                        </tr>
+                    </thead>
+                </div>
+        
+                <div class="rptDiv vh-6">
+                    <tbody>
+                        <ng-container *ngFor="let item of depotExpenseSummary; let i = index">
+                            <tr *ngFor="let expense of item; let j = index"  class="v-middle" [class.groupRow]="j == 0">
+                                <td class="width-30"> {{j+1}} </td>
+                                <td class="width-80"> <span *ngIf="j == 0">{{expense?.ExpenseDate | date:'dd MMM yy'}}</span> </td>    
+                                <td class="width-200 left">{{expense?.HeadName}}</td>
+                                <td class="width-80 text-right group">{{expense?.Amount | LeoxCurrency}}</td>                                
+
+                                <td class="width-80 text-right"> <span *ngIf="j == 0">{{item?.OpeningBalance | LeoxCurrency}}</span> </td>
+                                <td class="width-80 text-right"> <span *ngIf="j == 0">{{item?.CashCollection | LeoxCurrency}}</span> </td>
+                                <td class="width-80 text-right"> <span *ngIf="j == 0">{{item?.InstrumentCollection | LeoxCurrency}}</span> </td>
+                                <td class="width-80 text-right"> <span >{{expense?.ExpenseReturn | LeoxCurrency | RemoveZero}}</span> </td>
+                                <td class="width-80 text-right"> <span *ngIf="j == 0">{{item?.AvailableCash | LeoxCurrency}}</span> </td>
+                                <td class="width-80 text-right"> <span *ngIf="j == 0">{{item?.CashDeposit | LeoxCurrency}}</span> </td>
+                                <td class="width-80 text-right"> <span *ngIf="j == 0">{{item?.InstrumentDeposit | LeoxCurrency}}</span> </td>
+                                <td class="width-80 text-right"> <span >{{expense?.CashToHeadOffice | LeoxCurrency | RemoveZero}}</span> </td>                                                            
+                                <td class="width-80 text-right"> <span *ngIf="j == 0">{{item?.Disbursement | LeoxCurrency}}</span> </td>
+                                <td class="width-80 text-right"> <span *ngIf="j == 0">{{item?.ClosingBalance | LeoxCurrency}}</span> </td>                                                            
+                                <td class="width-200 text-left"> <span>{{expense?.ExpenseReturnCause}}</span> </td>                                                            
+                                <td class="width-200 text-left"> <span>{{expense?.CashToHeadCause}}</span> </td>                                                            
+                            </tr>
+                            <tr class="v-middle">
+                                <td colspan="3" class="text-right">Total = </td>
+                                <td class="width-80 text-right group">{{item?.ExpenseAmount | LeoxCurrency}}</td>
+                                <td colspan="10"></td>
+                            </tr>
+                        </ng-container>
+                        <tr class="v-middle">
+                            <td colspan="3" class="text-right font-weight-bold font-size-12">Grand Total = </td>
+                            <td class="width-80 text-right group font-weight-bold font-size-12">{{depotExpenseSummary?.GrandTotalAmount | LeoxCurrency}}</td>
+                            <td class="width-80 text-right font-weight-bold font-size-12">{{depotExpenseSummary?.totalOpeningBalance | LeoxCurrency}}</td>
+                            <td class="width-80 text-right font-weight-bold font-size-12">{{depotExpenseSummary?.totalCashCollection | LeoxCurrency}}</td>
+                            <td class="width-80 text-right font-weight-bold font-size-12">{{depotExpenseSummary?.totalInstrumentCollection | LeoxCurrency}}</td>
+                            <td class="width-80 text-right font-weight-bold font-size-12">{{depotExpenseSummary?.totalExpenseReturn | LeoxCurrency}}</td>
+                            <td class="width-80 text-right font-weight-bold font-size-12">{{depotExpenseSummary?.totalAvailableCash | LeoxCurrency}}</td>
+                            <td class="width-80 text-right font-weight-bold font-size-12">{{depotExpenseSummary?.totalCashDeposit | LeoxCurrency}}</td>
+                            <td class="width-80 text-right font-weight-bold font-size-12">{{depotExpenseSummary?.totalInstrumentDeposit | LeoxCurrency}}</td>
+                            <td class="width-80 text-right font-weight-bold font-size-12">{{depotExpenseSummary?.totalCashToHeadOffice | LeoxCurrency}}</td>                       
+                            <td class="width-80 text-right font-weight-bold font-size-12">{{depotExpenseSummary?.totalDisbursement | LeoxCurrency}}</td>
+                            <td class="width-80 text-right font-weight-bold font-size-12">{{depotExpenseSummary?.totalClosingBalance | LeoxCurrency}}</td>   
+                            <td class="width-200"></td>                    
+                            <td class="width-200"></td>                    
+                        </tr>
+                    </tbody>
+                </div>       
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+<!-- // -->
+
+<!-- TAB 3 | All Depot Summary -->
+<div role="tabpanel" class="tab-pane" [class.active]="selectedTabCode == 'ADES'"  id="divAllDepotExpenseSummary">
+
+<div class="col-lg-12 col-md-12 col-sm-12">
+
+    <DateRangeControl [DateRangeType]="'long'" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl>
+
+    <NoDataFound *ngIf="AllDepotExpenseSummary?.length == 0" [Message]="'No expense details found'"></NoDataFound>
+
+    <div class="report" id="tblAllDepotExpenseSummary">
+
+    <table *ngIf="AllDepotExpenseSummary?.length > 0" class="printTable searchable table table-sm table-font-md table-bordered table-striped table-centered mt-2" id="tblAllDepotExpenseSummary">  
+    
+        <div class="rptDiv">
+            <thead>
+                <tr class="v-middle upperText-md">
+                    <th colspan="14"> Expense Summary : ({{fromDate | date: 'dd MMM yy'}} - {{toDate | date: 'dd MMM yy'}}) </th>                            
+                </tr>
+                <tr class="v-middle header-md">
+                    <th rowspan="2" colspan="1" class="width-150">Depot</th>
+                    <th rowspan="2" colspan="1" class="width-100">Opening Balance</th>
+                    <th rowspan="2" colspan="1" class="width-100">Opening Date</th>
+
+                    <th rowspan="1" colspan="2" class="width-100">Collection Amount</th>
+                    <th rowspan="2" colspan="1" class="width-100">Expense Return</th>
+                    <th rowspan="2" colspan="1" class="width-100 group">Available Cash</th>
+                    <th rowspan="1" colspan="2" class="width-100">Deposit Amount</th>
+                    <th rowspan="2" colspan="1" class="width-100">Expense</th>
+                    <th rowspan="2" colspan="1" class="width-100">Cash to Head Office</th>
+                    <th rowspan="2" colspan="1" class="width-100">Disbursement</th>
+                    <th rowspan="2" colspan="1" class="width-100">Closing Balance</th>
+                    <th rowspan="2" colspan="1" class="width-100">Closing Date</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th class="width-100">Cash</th>
+                    <th class="width-100">Instrument</th>
+                    <th class="width-100">Cash</th>
+                    <th class="width-100">Instrument</th>
+                </tr>
+            </thead>
+        </div>
+        <div class="rptDiv vh-6">
+            <tbody>                
+                <tr  *ngFor="let expense of AllDepotExpenseSummary; let i = index">
+                    <td class="width-150"> <span *ngIf="!isDiC">{{expense?.DepotName}}</span> <span *ngIf="isDiC">{{user.locationcode}}</span> </td>                               
+                    <td class="width-100 text-right calculatable">{{expense?.Opening | LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-100 text-right">{{expense?.OpeningDate | date:'dd MMM yyyy'}}</td>
+
+                    <td class="width-100 text-right calculatable">{{expense?.CashCollection | LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-100 text-right calculatable">{{expense?.InstrumentCollection | LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-100 text-right calculatable">{{expense?.ExpenseReturn | LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-100 text-right calculatable group">{{expense?.AvailableCash | LeoxCurrency | RemoveZero}}</td>
+
+                    <td class="width-100 text-right calculatable">{{expense?.CashDeposit | LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-100 text-right calculatable">{{expense?.InstrumentDeposit | LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-100 text-right calculatable">{{expense?.ExpenseAmount | LeoxCurrency | RemoveZero}}</td>                                
+                    <td class="width-100 text-right calculatable">{{expense?.CashToHeadOffice | LeoxCurrency | RemoveZero}}</td>                                
+                    <td class="width-100 text-right calculatable">{{expense?.Disbursement | LeoxCurrency | RemoveZero}} </td>
+                    <td class="width-100 text-right calculatable">{{expense?.Closing | LeoxCurrency | RemoveZero}}</td>  
+                    <td class="width-100 text-right">{{expense?.ClosingDate | date:'dd MMM yyyy'}}</td>                                              
+                </tr>                 
+            </tbody>
+            <tfoot>
+                <tr class="v-middle" *ngIf="!isDiC">
+                    <td class="width-150 text-right font-weight-bold">Total = </td>
+                    <td class="width-100 text-right font-weight-bold calculatable"></td>    
+                    <td class="width-100 text-right"></td>
+
+                    <td class="width-100 text-right font-weight-bold calculatable"></td>                    
+                    <td class="width-100 text-right font-weight-bold calculatable"></td>                    
+                    <td class="width-100 text-right font-weight-bold calculatable"></td>                    
+                    <td class="width-100 text-right font-weight-bold calculatable group"></td>  
+
+                    <td class="width-100 text-right font-weight-bold calculatable"></td>                    
+                    <td class="width-100 text-right font-weight-bold calculatable"></td>                    
+                    <td class="width-100 text-right font-weight-bold calculatable"></td>                    
+                    <td class="width-100 text-right font-weight-bold calculatable"></td>                    
+                    <td class="width-100 text-right font-weight-bold calculatable"></td>                    
+                    <td class="width-100 text-right font-weight-bold calculatable"></td>  
+                    <td class="width-100 text-right"></td>                       
+                </tr>
+            </tfoot>
+        </div>       
+    </table>
+
+    </div>
+
+</div>
+
+</div>
+<!-- // -->
+
+
+<!-- TAB 4 | Account Receipts and Payment Input -->
+<div *ngIf="!isDiC" role="tabpanel" class="tab-pane" [class.active]="selectedTabCode == 'ARP'"  id="divAccountReceiptsInput">
+    
+    <div *ngIf="selectedTabCode == 'ARP'">
+
+        <AccountReceiptsPayment></AccountReceiptsPayment>
+        
+    </div>
+
+</div>
+<!-- // -->
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- right panel | Manage Expense Heads -->
+<div *ngIf="IsManageExpenseHead" class="rightPanel fullScreenTable" style="width:30%; max-width: 600px;" >
+
+<div class="rightPanel-head" style="text-align: center">
+    
+<i class="fa fa-times-circle fa-close" aria-hidden="true" title="Close this panel" (click)="IsManageExpenseHead = false"></i>
+    <strong>Manage Expense Heads</strong>                              
+</div>
+
+
+<div class="rightPanel-content">
+
+<div *ngIf="removalCheck == 1" style="width:96%; margin:10px auto; text-align: center; border: 1px dashed rgba(255,0,0,.3)">
+
+    <div style="margin: 10px auto" >
+        <strong>Do you want to remove this head?</strong> 
+    </div>   
+
+    <div style="margin: 10px auto" class="btn-group">
+        <button class="btn btn-sm btn-success" (click)="removeExpenseHead(2)">Yes</button>
+        <button class="btn btn-sm btn-danger" (click)="removalCheck = 0">No</button>
+    </div>
+
+</div>
+
+<!-- // EXPENSE HEADS -->    
+<table class="table table-sm table-font-md table-bordered table-centered" style="margin: 0px auto">    
+    <div class="rptDiv">
+        <thead>
+            <tr class="v-middle upperText-md">
+                <th colspan="3" class="text-center">Add Expense Items [{{ExpenseHeads?.length}}]</th>   
+            </tr> 
+            <tr class="v-middle">
+                <th colspan="3" class="text-center" style="width: 330px">
+                    <div class="form-inline">
+                        <input autofocus type="text" class="form-control form-control-sm text-left width-250" [(ngModel)]="newExpenseHeadName">
+                        <i style="margin-left: 40px" class="fa fa-plus text-success" (click)="addNewExpenseHead()"></i>
+                        <!-- <i style="margin: 0 auto" class="fa fa-plus font-size-16 text-success" (click)="addNewExpenseHead()"></i> -->
+                    </div>
+                </th>    
+            </tr>           
+        </thead>
+    </div>
+    <div class="rptDiv vh-6">
+        <tbody>         
+            <ng-container *ngFor="let item of ExpenseHeads | sort: 'HeadName' | searchFilter: newExpenseHeadName; let i = index">
+                <tr class="v-middle">
+                    <td class="width-30">{{i+1}}</td>
+                    <td class="width-30" (click)="removalExpenseHeadID = item.ExpenseHeadID; removeExpenseHead(1)"><i class="fa fa-ban text-danger font-size-12"></i></td>
+                    <td class="width-270 pl-4 left">{{item?.HeadName}}</td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </div>
+</table>
+
+</div>
+
+
+</div>
+<!-- end of right panel  | Post LC Form -->
+
+
+
+
+
+
+
+
+<!-- // MANAGING DIRECTOR - Account Receipts and Payment -->
+
+
+<div *ngIf="isManagingDirector" class="maincontent">
+    <AccountReceiptsPayment></AccountReceiptsPayment>
+</div>

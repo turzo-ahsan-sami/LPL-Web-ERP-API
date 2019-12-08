@@ -1,0 +1,306 @@
+<div style="margin: 20px 20px">
+
+
+<div style="margin-top:30px;">
+    <h6>Product List : <strong> {{MaterialName}}</strong> </h6>
+</div>
+
+
+
+<div style="margin-top:30px;">
+
+<div style="display:inline-flex">
+
+<div style="width: 400px">
+
+    <table class="table table-hover table-bordered">
+
+        <div class="rptDiv" >
+    
+        <thead>
+            <tr>
+                <th class="width-200">Product Name [{{products?.length}}] </th>
+                <th class='width-100'>Batch Required Qty</th>
+                <th class='width-100 v-middle'>Booking Qty</th>
+    
+            </tr>
+        </thead>
+        </div>
+        <div class="rptDiv vh-4">
+            <tbody >
+                <tr *ngFor="let product of products;let i=index">
+    
+                    <td class="width-200 left font-size-11">{{product?.ProductName}}</td>
+                    <td class="width-100 text-right font-size-11">{{getBatchRequiredQuantity(product?.ID, product?.StandardQuantity) | number : '1.2-4' | RemoveZero}}</td>
+                    <td class="width-100 text-right font-size-11">{{product?.BookingQuantity | number : '1.2-4' | RemoveZero}}</td>
+    
+                </tr>
+            </tbody>
+        </div>
+        <div class="rptDiv">
+        <tfoot>
+            <tr>
+                <td class="width-200 text-right">Total = </td>
+                <td class="width-100 text-right font-size-11">{{allProductRequiredBatchQuantity | number : '1.2-4' | RemoveZero}}</td>
+                <td class="width-100 text-right font-size-11">{{allProductBookingQuantity | number : '1.2-4' | RemoveZero}}</td>
+            </tr>
+        </tfoot>
+        </div>
+    </table>
+        
+
+</div>    
+
+<div style="width: 600px; margin-left: 30px">
+
+    <table  class="table table-hover table-bordered">
+        <tr>        
+            <td class="left">Material Free Stock</td>
+            <td >{{MaterialFreeStock | number : '1.2-4' | RemoveZero}}</td>
+        </tr>        
+        <tr>        
+            <td class="left">Requisition Quantity</td>
+            <td >{{RequisitionQuantity | number : '1.2-4' | RemoveZero}}</td>
+        </tr>            
+        <tr>        
+            <td class="left">Actual Free Stock</td>
+            <td >{{ActualFreeStock | number : '1.2-4' | RemoveZero}}</td>
+        </tr>
+        <tr>        
+            <td class="left" style="padding:10px;font-size:20px;">Available Quantity</td>
+           
+            <td *ngIf="AvailableQuantity>=0"  style="padding:10px;font-size:24px;">{{AvailableQuantity | number : '1.2-4' | RemoveZero}}</td>
+            <td *ngIf="AvailableQuantity<0" class="text-danger"  style="padding:10px;font-size:24px;">{{AvailableQuantity | number : '1.2-4' | RemoveZero}}</td>
+        </tr>
+    </table>
+
+    <!-- Purchase History -->  
+
+    <table class="table table-left table-font-md table-bordered table-centered" style="margin-top:30px;">
+        <div class='rptDiv'>
+        <thead>
+            <tr class="header-md v-middle">
+                <td colspan="5" class="text-center">Last Purchase History</td>
+            </tr>
+            <tr class="header-sm v-middle">
+                <th class='width-80'>GRN Date</th>
+                <th class='width-80'>Qty</th>
+                <th class='width-60'>Rate</th>
+                <th class='width-60'>FC Rate</th>
+                <th class='width-250'>Supplier</th>
+            </tr>
+        </thead>
+        </div>
+        <div class='rptDiv vh-3'>
+        <tbody>
+            <tr *ngFor="let item of materialPurchaseHistory;let i=index">                      
+                <td class='width-80'>{{item?.GRNDate | date: 'dd MMM yy'}}</td>
+                <td class='width-80 text-right'>{{item?.ReceiveQty | number: '1.2-4' | RemoveZero}}</td>                
+                <td class='width-60 text-right'>{{item?.Rate | number: '1.2-4' | RemoveZero}}</td>
+                <td class='width-60 text-right'>{{item?.FCRate | number: '1.2-4' | RemoveZero}}</td>
+                <td class='width-250 left font-size-11'>
+                    <span>{{item?.SupplierName}}</span> 
+                    <br>
+                    <span class="ml-2">M: {{item?.ManufacturerName}}</span>
+                </td>
+            </tr>
+        </tbody>
+        </div>
+    
+    </table>
+  
+</div>    
+
+</div>
+
+
+
+<table class="table-bordered table-centered table-sub">
+
+<div id="rptHead" class="rptDiv">
+
+<thead >
+    <tr class="v-middle transparent">
+
+        <th rowspan="2" class="width-250 v-middle" style="width:150px;">
+            Product Name [{{filteredProducts?.length}}] 
+        </th>
+        <th rowspan="2" class="width-60">Free Stock</th>
+        <th colspan="2" class="width-100">In Progress</th>
+        <th colspan="2" class="width-100">In Release</th>
+
+        <th rowspan="2" class="width-60 v-middle">Sale {{twoMonthAgoMonthName}}</th>
+        <th rowspan="2" class="width-60 v-middle">Sale {{lastMonthName}}</th>
+        <th rowspan="2" class="width-60 v-middle group">Sales Upto</th>
+
+        <th rowspan="2" class="width-60 v-middle link">Day Cover Sale</th>
+        <th rowspan="2" class="width-70 v-middle link">Day Cover Forecast</th>
+
+        <th rowspan="2" class="width-110 v-middle">Batch Required</th>
+        <th rowspan="2" class="width-70 v-middle">STD Batch Output</th>
+        <th rowspan="2" class="width-80 v-middle">Est. Batch Output</th>
+
+        <th colspan="2" class="width-140 v-middle">Forecast Total</th>
+        <th rowspan="2" class="width-80 v-middle group">Total Batch Output</th>
+
+
+        <th rowspan="2" class="width-70 v-middle">Day Cover Sale</th>
+        <th rowspan="2" class="width-70 v-middle group">Day Cover Forecast</th>
+
+
+        <th colspan="3" class="width-180 v-middle group">
+            <span class="upperText-sm">{{Month1Name}}</span> <br><small>Forecast</small> 
+        </th>
+        <th colspan="3" class="width-180 v-middle group">
+            <span class="upperText-sm">{{Month2Name}}</span> <br><small>Forecast</small>
+        </th>
+        <th colspan="3" class="width-180 v-middle group">
+            <span class="upperText-sm">{{Month3Name}}</span> <br><small> Forecast </small>
+        </th>
+        <th colspan="3" class="width-180 v-middle group">
+            <span class="upperText-sm">{{Month4Name}}</span> <br><small>Forecast</small>
+        </th>
+        <th colspan="3" class="width-180 v-middle group">
+            <span class="upperText-sm">{{Month5Name}}</span> <br><small>Forecast</small>
+        </th>
+        <th colspan="3" class="width-180 v-middle group">
+            <span class="upperText-sm">{{Month6Name}}</span> <br><small>Forecast</small> 
+        </th>
+        
+
+    </tr>
+    <tr class="header-normal v-middle transparent">
+
+        <th class="width-40">Batch</th>
+        <th class="width-60">Output Qty</th>
+
+        <th class="width-40">Batch</th>
+        <th class="width-60">Output Qty</th>
+
+        <th class="width-70">Sample Qty</th>
+        <th class="width-80">Com. Qty</th>
+
+        
+        <th class="width-70">Sample Qty</th>
+        <th class="width-70">Com. Qty</th>
+        <th class="width-40 group">Batch</th>
+
+        <th class="width-70">Sample Qty</th>
+        <th class="width-70">Com. Qty</th>
+        <th class="width-40 group">Batch</th>
+
+        <th class="width-70">Sample Qty</th>
+        <th class="width-70">Com. Qty</th>
+        <th class="width-40 group">Batch</th>
+        
+        <th class="width-70">Sample Qty</th>
+        <th class="width-70">Com. Qty</th>
+        <th class="width-40 group">Batch</th>
+
+        <th class="width-70">Sample Qty</th>
+        <th class="width-70">Com. Qty</th>
+        <th class="width-40 group">Batch</th>
+
+        <th class="width-70">Sample Qty</th>
+        <th class="width-70">Com. Qty</th>
+        <th class="width-40 group">Batch</th>
+
+    </tr>
+</thead>
+
+</div>
+<div  class="rptDiv vh-Max-2" style="overflow:auto;">
+
+<tbody> 
+    <ng-container *ngFor="let product of filteredProducts;let i=index">
+    <tr class="v-middle" id="{{product?.ProductID}}">
+
+
+        <td class="width-250 left"  [class.subOpen]="product.IsOpen" (click)="showMaterialReport(i)" id="{{product?.ProductID}}" >
+            {{product?.ProductName}}
+        </td>
+        
+
+        <td class="width-60 link" data-toggle="modal" data-target="#divFreeStock" (click)="getProductFreeStocks(product)" > {{product?.TotalFreeStock | LeoxCurrency}}</td> 
+
+        <td class="width-40 link" id="{{product?.ProductID}}" data-target="#divProductBatchDetails"  (click)="getProductBatchDetails(product?.ProductID, product?.ProductName, 'inProgress')">{{product?.TotalBatchInProgress | LeoxCurrency}}</td> 
+        <td class="width-60 link" (click)="getInProgressBatchDetails(product?.ProductID, product?.ProductName)">{{product?.TotalBatchOutputInProgress | LeoxCurrency}}</td> 
+
+        <td class="width-40 link" id="{{product?.ProductID}}"  (click)="getProductBatchDetails(product?.ProductID, product?.ProductName, 'inRelease')">{{product?.TotalBatchInRelease | LeoxCurrency}}</td> 
+        <td class="width-60 ">{{product?.TotalBatchOutputInRelease | LeoxCurrency}}</td> 
+        
+        <td class="width-60 ">{{product?.TwoMonthsAgoSalesQty | LeoxCurrency}}</td>                
+
+        <td *ngIf="product?.LastMonthSalesQty>product?.TwoMonthsAgoSalesQty" class="width-60 text-success">{{product?.LastMonthSalesQty | LeoxCurrency}}</td>                
+        <td *ngIf="product?.LastMonthSalesQty <= product?.TwoMonthsAgoSalesQty" class="width-60">{{product?.LastMonthSalesQty | LeoxCurrency}}</td>                
+
+        <td class="width-60 group">{{product?.SalesUptoQty | LeoxCurrency}}</td>               
+
+        <td class="width-60">{{product?.DayCoverSale | LeoxCurrency}}</td>
+        <td class="width-70">{{product?.DayCoverForecast | LeoxCurrency}}</td> 
+        
+        
+        <td class="width-110 v-middle" id="nob{{product?.ProductID}}" title="{{product?.NoOfBatchRequired}}"  style="position: relative;" >
+            <span class="pull-left">{{product?.NoOfBatchRequired}}</span> 
+            <i style="font-size: 15px;" *ngIf="product?.NoOfBatchRequired>0" class="fa fa-list-alt pull-right"  [class.text-success]="product?.IsBatchScheduleCreated" aria-hidden="true" (click)="monthlyBatchCreation(product)" title="Monthly Batch Creation"></i>
+            <span class="pull-right"  *ngIf="product?.NoOfBatchRequired>0" >{{product?.BatchCreationQuantity}}</span>                 
+        </td>         
+        
+        <td class="width-70">{{product?.BatchUnitQuantity | LeoxCurrency}}</td>               
+        <td class="width-80 " id="bo{{product?.ProductID}}" title = "{{product?.NoOfBatchRequiredOutput | number:'1.0-2'}}" >{{product?.NoOfBatchRequiredOutput | LeoxCurrency}}</td> 
+
+
+
+        <td class="width-70">{{ product?.ForecastTotalSampleQty | LeoxCurrency}}</td> 
+        <td class="width-80">{{product?.ForecastTotalQty | LeoxCurrency}}</td> 
+        <td class="width-80 group">{{product?.TotalBatchOutputQty | LeoxCurrency}}</td> 
+
+        <td class="width-70 ">{{product?.TotalQuantityDayCoverSale | LeoxCurrency}}</td>               
+        <td class="width-70  group">{{product?.TotalQuantityDayCoverForecast | LeoxCurrency}}</td>               
+
+
+        <td class="width-70 link"  data-target="#divSampleDetails" (click)="getProductSampleDetails(i, product?.ProductID,0)">{{product?.ForecastMonth1SampleQty | LeoxCurrency}}</td> 
+        <td class="width-70">{{product?.ForecastMonth1CommercialQty | LeoxCurrency}}</td>
+        <td class="width-40 group">{{product?.BatchMonth1Quantity | RemoveZero}}</td> 
+
+        <td class="width-70 link"  data-target="#divSampleDetails" (click)="getProductSampleDetails(i, product?.ProductID,1)">{{product?.ForecastMonth2SampleQty | LeoxCurrency}}</td> 
+        <td class="width-70">{{product?.ForecastMonth2CommercialQty | LeoxCurrency}}</td> 
+        <td class="width-40 group">{{product?.BatchMonth2Quantity | RemoveZero}}</td> 
+
+        <td class="width-70 link"  data-target="#divSampleDetails" (click)="getProductSampleDetails(i, product?.ProductID,2)">{{product?.ForecastMonth3SampleQty | LeoxCurrency}}</td> 
+        <td class="width-70">{{product?.ForecastMonth3CommercialQty | LeoxCurrency}}</td> 
+        <td class="width-40 group">{{product?.BatchMonth3Quantity | RemoveZero}}</td> 
+
+        <td class="width-70 link"  data-target="#divSampleDetails" (click)="getProductSampleDetails(i, product?.ProductID,3)">{{product?.ForecastMonth4SampleQty | LeoxCurrency}}</td> 
+        <td class="width-70" >{{product?.ForecastMonth4CommercialQty | LeoxCurrency}}</td> 
+        <td class="width-40 group">{{product?.BatchMonth4Quantity | RemoveZero}}</td> 
+
+        <td class="width-70 link"  data-target="#divSampleDetails" (click)="getProductSampleDetails(i, product?.ProductID,4)">{{product?.ForecastMonth5SampleQty | LeoxCurrency}}</td> 
+        <td class="width-70" >{{product?.ForecastMonth5CommercialQty | LeoxCurrency}}</td> 
+        <td class="width-40 group">{{product?.BatchMonth5Quantity | RemoveZero}}</td> 
+
+        <td class="width-70 link"  data-target="#divSampleDetails" (click)="getProductSampleDetails(i, product?.ProductID,5)">{{product?.ForecastMonth6SampleQty | LeoxCurrency}}</td> 
+        <td class="width-70" >{{product?.ForecastMonth6CommercialQty | LeoxCurrency}}</td> 
+        <td class="width-40 group">{{product?.BatchMonth6Quantity | RemoveZero}}</td> 
+
+
+        
+
+    </tr>
+    
+</ng-container>
+</tbody>
+</div>
+
+</table>
+
+
+
+
+</div>
+
+
+
+
+
+</div>

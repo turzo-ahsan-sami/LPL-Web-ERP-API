@@ -1,0 +1,692 @@
+<div *ngIf="!DisplayContentOnly" class="rightPanel fullScreenTable" style="max-width: 1200px; width: 90%; overflow: auto; z-index: 999999;">
+    
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="closePanel()" title="Close this panel"></i>
+    <strong class='title'>Journal Voucher: {{VoucherID}}
+        <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divJournalVoucher', 'Journal Voucher')"></i>
+    </strong>
+</div>
+
+<div class="rightPanel-content">
+
+
+    <div id="divJournalVoucher" *ngIf="isJVDetails" style="padding: 10px;">
+
+    <div style="width: 800px">
+        <PrintHeader [Token]="'PrintHeader'" [Title]="'Journal Voucher : ' + VoucherID"></PrintHeader>
+    </div>
+
+    <!-- // Voucher Master -->
+    <div class="report">
+
+        <table class="printTable table table-sm table-font-md table-bordered table-left" style="width: 1100px; margin-top: 50px; margin-left: 20px">
+            <tr>
+                <td class="text-left" style="width: 140px; border:none">Reference NO.</td>
+                <td class="text-left pl-4 hoverlink" style="border:none" (click)="setReferenceModule('', JournalVoucherDetails?.VoucherMaster?.RefNo)">: <strong>{{JournalVoucherDetails?.VoucherMaster?.RefNo}}</strong></td>
+                <td class="text-left" style="width: 100px; border:none">Voucher ID</td>
+                <td class="text-left pl-4" style="border:none" >: {{JournalVoucherDetails?.VoucherMaster?.VoucherID}}</td>
+            </tr>
+            <tr>
+                <td class="text-left" style="border:none">Reference Date</td>
+                <td class="text-left pl-4" style="border:none">: {{JournalVoucherDetails?.VoucherMaster?.RefDate | date: 'dd MMM yyyy'}}</td>
+                <td class="text-left" style="border:none">Voucher NO.</td>
+                <td class="text-left pl-4" style="border:none">: {{JournalVoucherDetails?.VoucherMaster?.VoucherNo}}</td>
+            </tr>
+            <tr>
+                <td class="text-left" style="border:none">Total Amount</td>
+                <td class="text-left pl-4" style="border:none">: {{JournalVoucherDetails?.VoucherMaster?.Amount | LeoxCurrency}}</td>
+                <td class="text-left" style="border:none">Voucher Date</td>
+                <td class="text-left pl-4" style="border:none">: {{JournalVoucherDetails?.VoucherMaster?.VoucherDate | date:'dd MMM yyyy'}}</td>
+            </tr>
+            <tr>
+                <td class="text-left" style="border:none">Amount In Word</td>
+                <td colspan="3" class="text-left pl-4" style="border:none; text-transform: capitalize;">: {{JournalVoucherDetails?.VoucherMaster?.Amount | AmountInWords}}</td>                        
+            </tr>
+            <tr>
+                <td class="text-left" style="border:none">Narration</td>
+                <td colspan="3" class="text-left pl-4" style="border:none">: {{JournalVoucherDetails?.VoucherMaster?.Narration}}</td>                        
+            </tr>                    
+        </table>
+
+    </div>
+    <!-- // -->
+
+
+    <!-- // Voucher Details -->
+    <div class="report">
+
+        <table id="tblVoucherDetails" class="printTable table table-sm table-font-md table-bordered table-left" style="width: 1100px; margin-top: 50px; margin-left: 20px">
+        
+            <thead>
+                <tr class="v-middle header-md">
+                    <th colspan="1" rowspan="2" style="text-align: center" class="width-70">A. Code</th>
+                    <th colspan="1" rowspan="2" class="" style="min-width: 400px !important; max-width: 400px !important; text-align: center">Accounts Title</th>
+                    <th style="text-align: center" colspan="1" rowspan="2" class="width-150">Cost Center</th>
+                    <th style="text-align: center" colspan="2" rowspan="1" class="">Debit Amount</th>
+                    <th style="text-align: center" colspan="2" rowspan="1" class="">Credit Amount</th>
+                </tr>
+                <tr class="v-middle header-md">
+                    <th style="text-align: center" class="width-80">Control</th>
+                    <th style="text-align: center" class="width-80">Subsidiary</th>
+                    <th style="text-align: center" class="width-80">Control</th>
+                    <th style="text-align: center" class="width-80">Subsidiary</th>
+                </tr>
+            </thead>                
+            <tbody>
+                <tr *ngFor="let item of JournalVoucherDetails?.VoucherDetails; let i = index">
+                    <td class="text-left">
+                        <strong>{{item?.MainAccountCode}}</strong>
+                        <br>
+                        {{item?.ACode}}</td>
+                    <td class="text-left">
+                        <strong>{{item?.MainAccountsTitle}}</strong> 
+                        <br>
+                        {{item?.SubAccountsTitle}}</td>
+                    <td class="text-left">{{item?.CostCenterID}} <span class="ml-2">{{item?.CostCenterName}}</span> </td>
+                    <td class="text-right calculatable">{{item?.Debit | LeoxCurrency}}</td>
+                    <td class="text-right" style="padding-top: 15px;">{{item?.Debit | LeoxCurrency}}</td>
+                    <td class="text-right calculatable" [class.font-weight-bold]="item?.MainAccountsTitle == 'Trade Payable'">{{item?.Credit | LeoxCurrency}}</td>
+                    <td class="text-right" style="padding-top: 15px;">{{item?.Credit | LeoxCurrency}}</td>                            
+                </tr>
+            </tbody>                
+            <tfoot>
+                <td colspan="2" class="text-right">Total</td>
+                <td colspan="3" class="text-right calculatable"></td>
+                <td colspan="2" class="text-right calculatable"></td>
+            </tfoot>
+            
+        </table>
+
+    </div>
+    <!-- // -->
+
+
+    <!-- // GRN Transaction -->
+    <!-- <div class="report"> -->
+    <div class="report" *ngIf="JournalVoucherDetails?.GRNTransaction?.length > 0">
+
+        <table id="tblGRNTransaction" class="printTable table table-sm table-font-md table-bordered table-left" style="width: 1100px; margin-top: 50px; margin-left: 20px">                
+            <thead>
+                <tr class="v-middle header-md">
+                    <th colspan="10" style="font-size: 16px; text-align: center;">GRN Details of Inventory</th>
+                </tr>
+                <tr class="v-middle header-md">
+                    <th style="text-align: center;" class="width-70">A. Code</th>
+                    <th style="text-align: center" class="width-60">GRN ID</th>                            
+                    <th style="min-width: 400px !important; max-width: 400px !important; text-align: center">Material</th>
+
+                    <th style="text-align: center" class="width-60">LC ID</th>
+                    <th style="text-align: center" class="width-60">Project CD</th>
+                    <th style="text-align: center" class="width-60">Receive Qty</th>
+                    <th style="text-align: center" class="width-60">QC Qty</th>
+                    <th style="text-align: center" class="width-60">Unit Price</th>
+                    <th style="text-align: center" class="width-60">Debit</th>
+                    <th style="text-align: center" class="width-60">Credit</th>                        
+                </tr>                    
+            </thead>                
+            <tbody>
+                <tr *ngFor="let item of JournalVoucherDetails?.GRNTransaction; let i = index">
+                    <td class="">{{item?.ACode}}</td>
+                    <td class="">{{item?.GRNID}}</td>
+                    <td class="text-left">{{item?.MaterialCode}} - {{item?.MaterialName}}</td>
+                    <td class="">{{item?.LCID}}</td>
+                    <td class=""></td>
+                    <td class="text-right">{{item?.ReceiveQty | number: '1.2-4'}}</td>
+                    <td class="text-right">{{item?.QCQty}}</td>
+                    <td class="text-right">{{item?.UnitPrice}}</td>
+                    <td class="text-right calculatable">{{item?.Debit | LeoxCurrency}}</td>
+                    <td class="text-right calculatable">{{item?.Credit | LeoxCurrency}}</td>                            
+                </tr>
+            </tbody>                
+            <tfoot>                    
+                <td colspan="8" class="text-right">Total</td>
+                <td class="text-right calculatable"></td>
+                <td class="text-right calculatable"></td>                    
+            </tfoot>                
+        </table>
+
+    </div>
+    <!-- // -->
+
+
+    <!-- // Bill Transaction -->
+    <div class="report">
+
+        <table id="tblBILLTransaction" class="printTable table table-sm table-font-md table-bordered table-left" style="width: 1100px; margin-top: 50px; margin-left: 20px">                
+            <thead>
+                <tr class="v-middle header-md">
+                    <th colspan="7" style="text-align: center; font-size: 16px">Bill Transaction Details</th>
+                </tr>
+                <tr class="v-middle header-md">
+                    <th style="text-align: center;" class="width-70">A. Code</th>                        
+                    <th style="min-width: 400px !important; max-width: 400px !important; text-align: center">Supplier</th>
+
+                    <th style="text-align: center" class="width-100">PO NO.</th>
+                    <th style="text-align: center" class="width-100">Ref NO.</th>
+                    <th style="text-align: center" class="width-100">Ref Date</th>                        
+                    <th style="text-align: center" class="width-80">Debit</th>
+                    <th style="text-align: center" class="width-80">Credit</th>                        
+                </tr>                    
+            </thead>                
+            <tbody>
+                <tr *ngFor="let item of JournalVoucherDetails?.BillTransaction; let i = index">
+                    <td class="">{{item?.ACode}}</td>
+                    <td class="text-left">{{item?.SupplierID}} - {{item?.SupplierName}}</td>
+                    <td class="">{{item?.PONo}}</td>
+                    <td class="">{{item?.RefNo}}</td>
+                    <td class="">{{item?.RefDate | date:'dd MMM yyyy'}}</td>
+                    <td class="text-right calculatable">{{item?.Debit | LeoxCurrency}}</td>
+                    <td class="text-right calculatable">{{item?.Credit | LeoxCurrency}}</td>                                                      
+                </tr>
+            </tbody>                
+            <tfoot>
+                <td colspan="5" class="text-right">Total</td>
+                <td class="text-right calculatable"></td>
+                <td class="text-right calculatable"></td>
+            </tfoot>                
+        </table>
+
+    </div>
+    <!-- // -->
+
+
+
+
+    <!-- // VAT Transaction -->
+    
+    <div class="report" *ngIf="JournalVoucherDetails?.VATTransaction?.length > 0">
+
+        <table id="tblVATTransaction" class="printTable table table-sm table-font-md table-bordered table-left" style="width: 1100px; margin-top: 50px; margin-left: 20px">                
+            <thead>
+                <tr class="v-middle header-md">
+                    <th colspan="5" style="text-align: center; font-size: 16px;">AIT VAT Details</th>
+                </tr>
+                <tr class="v-middle header-md">
+                    <th style="text-align: center;" class="width-70">A. Code</th>
+                    <th style="min-width: 500px !important; max-width: 500px !important; text-align: center;" class="text-center">Challan NO.</th>
+                    <th style="text-align: center" class="width-100 text-center">Challan Date</th>                                          
+                    <th style="text-align: center" class="width-150 text-center">Debit</th>
+                    <th style="text-align: center" class="width-150 text-center">Credit</th>                        
+                </tr>                    
+            </thead>                
+            <tbody>
+                <tr *ngFor="let item of JournalVoucherDetails?.VATTransaction; let i = index">
+                    <td class="text-left">{{item?.ACode}}</td>
+                    <td class="text-left">{{item?.ChallanBLNo}}</td>                            
+                    <td class="text-center">{{item?.ChallanBLDate | date: 'dd MMM yyyy'}}</td>
+                    <td class="text-right calculatable">{{item?.Debit | LeoxCurrency}}</td>
+                    <td class="text-right calculatable">{{item?.Credit | LeoxCurrency}}</td>                                                      
+                </tr>
+            </tbody>                
+            <tfoot>
+                <td colspan="3" class="text-right">Total</td>
+                <td class="text-right calculatable"></td>
+                <td class="text-right calculatable"></td>
+            </tfoot>                
+        </table>
+
+    </div>
+
+    <!-- // -->
+
+
+
+
+
+
+
+    <!-- // Signatures -->
+
+    <div class="report nonPrintContent" style="margin: 170px 0px;">
+        
+
+        <table class="printTable table table-no-border table-left" style="width: 1100px; border: 0px  !important;">
+            <tr class="font-weight-bold">
+                <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+                    _______________
+                    <br> <strong>Bill Submitted by</strong>
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.BillSubmittedBy}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.BillSubmittedByDesignation}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.BillSubmittedOn | date: 'dd MMM yyyy'}} 
+                </td>
+                <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+                    _______________
+                    <br> <strong>Bill Received by</strong>
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReceivedBy}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReceivedByDesignation}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.AccountsReceiveDate | date: 'dd MMM yyyy'}}
+                </td>
+                <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+                    _______________
+                    <br> <strong>Reviewed by</strong>
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReviewedBy}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReviewedByDesignation}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReviewedOn | date: 'dd MMM yyyy'}}
+                </td>
+                <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+                    _______________
+                    <br> <strong>Verified by</strong>
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.VerifiedBy}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.VerifiedByDesignation}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.VerifiedOn | date: 'dd MMM yyyy'}}
+                </td>                                          
+                <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+                    _______________
+                    <br> <strong>Approved by</strong>
+                    <br>
+                    <br>
+                    <br>
+                </td>                        
+            </tr>      
+        </table>  
+        
+        <div *ngIf="JournalVoucherDetails?.VoucherMaster?.IsAutoGenerated" style="width: 200px; margin: 80px 0;">
+            <span class="info-text">Auto generated voucher</span> 
+        </div>
+        
+    
+        
+    </div>
+
+
+    <div class="report showInPrint" style="position: absolute; bottom: 100px;">
+
+        <table class="printTable table table-no-border table-left" style="width: 1100px; border: 0px  !important;">
+            <tr class="font-weight-bold">
+                <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+                    _______________
+                    <br> <strong>Bill Submitted by</strong>
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.BillSubmittedBy}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.BillSubmittedByDesignation}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.BillSubmittedOn | date: 'dd MMM yyyy'}}
+                </td>
+                <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+                    _______________
+                    <br> <strong>Bill Received by</strong>
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReceivedBy}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReceivedByDesignation}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.AccountsReceiveDate | date: 'dd MMM yyyy'}}
+                </td>
+                <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+                    _______________
+                    <br> <strong>Reviewed by</strong>
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReviewedBy}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReviewedByDesignation}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReviewedOn | date: 'dd MMM yyyy'}}
+                </td>
+                <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+                    _______________
+                    <br> <strong>Verified by</strong>
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.VerifiedBy}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.VerifiedByDesignation}}
+                    <br> {{JournalVoucherDetails?.FooterDetails[0]?.VerifiedOn | date: 'dd MMM yyyy'}}
+                </td>                                          
+                <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+                    _______________
+                    <br> <strong>Approved by</strong>
+                    <br>
+                    <br>
+                    <br>
+                </td>                        
+            </tr>      
+        </table>    
+        
+        <div *ngIf="JournalVoucherDetails?.VoucherMaster?.IsAutoGenerated" style="width: 200px; margin: 80px 0;">
+            <span style="font-style: italic; border: 1px solid #dcdcdc; padding: 10px">Auto generated voucher</span> 
+        </div>
+
+    </div>
+
+    <!-- // -->
+
+    </div>
+
+
+    
+</div>
+
+
+
+</div>
+
+<!-- BillSubmittedBy -->
+<!-- BillSubmittedByDesignation -->
+<!-- BillSubmittedOn -->
+
+
+
+
+
+
+
+
+<div *ngIf="DisplayContentOnly">
+
+<div style="width: 800px">
+<PrintHeader [Token]="'PrintHeader'" [Title]="'Journal Voucher : ' + VoucherID"></PrintHeader>
+</div>
+
+<!-- // Voucher Master -->
+<div class="report">
+
+<table class="printTable table table-sm table-font-md table-bordered table-left" style="width: 1100px; margin-top: 50px; margin-left: 20px">
+    <tr>
+        <td class="text-left" style="width: 140px; border:none">Reference NO.</td>
+        <td class="text-left pl-4 hoverlink" style="border:none" (click)="setReferenceModule('', JournalVoucherDetails?.VoucherMaster?.RefNo)">: <strong>{{JournalVoucherDetails?.VoucherMaster?.RefNo}}</strong></td>
+        <td class="text-left" style="width: 100px; border:none">Voucher ID</td>
+        <td class="text-left pl-4" style="border:none" >: {{JournalVoucherDetails?.VoucherMaster?.VoucherID}}</td>
+    </tr>
+    <tr>
+        <td class="text-left" style="border:none">Reference Date</td>
+        <td class="text-left pl-4" style="border:none">: {{JournalVoucherDetails?.VoucherMaster?.RefDate | date: 'dd MMM yyyy'}}</td>
+        <td class="text-left" style="border:none">Voucher NO.</td>
+        <td class="text-left pl-4" style="border:none">: {{JournalVoucherDetails?.VoucherMaster?.VoucherNo}}</td>
+    </tr>
+    <tr>
+        <td class="text-left" style="border:none">Total Amount</td>
+        <td class="text-left pl-4" style="border:none">: {{JournalVoucherDetails?.VoucherMaster?.Amount | LeoxCurrency}}</td>
+        <td class="text-left" style="border:none">Voucher Date</td>
+        <td class="text-left pl-4" style="border:none">: {{JournalVoucherDetails?.VoucherMaster?.VoucherDate | date:'dd MMM yyyy'}}</td>
+    </tr>
+    <tr>
+        <td class="text-left" style="border:none">Amount In Word</td>
+        <td colspan="3" class="text-left pl-4" style="border:none; text-transform: capitalize;">: {{JournalVoucherDetails?.VoucherMaster?.Amount | AmountInWords}}</td>                        
+    </tr>
+    <tr>
+        <td class="text-left" style="border:none">Narration</td>
+        <td colspan="3" class="text-left pl-4" style="border:none">: {{JournalVoucherDetails?.VoucherMaster?.Narration}}</td>                        
+    </tr>                    
+</table>
+
+</div>
+<!-- // -->
+
+
+<!-- // Voucher Details -->
+<div class="report">
+
+<table id="tblVoucherDetails" class="printTable table table-sm table-font-md table-bordered table-left" style="width: 1100px; margin-top: 50px; margin-left: 20px">
+
+    <thead>
+        <tr class="v-middle header-md">
+            <th colspan="1" rowspan="2" style="text-align: center" class="width-70">A. Code</th>
+            <th colspan="1" rowspan="2" class="" style="min-width: 400px !important; max-width: 400px !important; text-align: center">Accounts Title</th>
+            <th style="text-align: center" colspan="1" rowspan="2" class="width-150">Cost Center</th>
+            <th style="text-align: center" colspan="2" rowspan="1" class="">Debit Amount</th>
+            <th style="text-align: center" colspan="2" rowspan="1" class="">Credit Amount</th>
+        </tr>
+        <tr class="v-middle header-md">
+            <th style="text-align: center" class="width-80">Control</th>
+            <th style="text-align: center" class="width-80">Subsidiary</th>
+            <th style="text-align: center" class="width-80">Control</th>
+            <th style="text-align: center" class="width-80">Subsidiary</th>
+        </tr>
+    </thead>                
+    <tbody>
+        <tr *ngFor="let item of JournalVoucherDetails?.VoucherDetails; let i = index">
+            <td class="text-left">
+                <strong>{{item?.MainAccountCode}}</strong>
+                <br>
+                {{item?.ACode}}</td>
+            <td class="text-left">
+                <strong>{{item?.MainAccountsTitle}}</strong> 
+                <br>
+                {{item?.SubAccountsTitle}}</td>
+            <td class="text-left">{{item?.CostCenterID}} <span class="ml-2">{{item?.CostCenterName}}</span> </td>
+            <td class="text-right calculatable">{{item?.Debit | LeoxCurrency}}</td>
+            <td class="text-right" style="padding-top: 15px;">{{item?.Debit | LeoxCurrency}}</td>
+            <td class="text-right calculatable" [class.font-weight-bold]="item?.MainAccountsTitle == 'Trade Payable'">{{item?.Credit | LeoxCurrency}}</td>
+            <td class="text-right" style="padding-top: 15px;">{{item?.Credit | LeoxCurrency}}</td>                            
+        </tr>
+    </tbody>                
+    <tfoot>
+        <td colspan="2" class="text-right">Total</td>
+        <td colspan="3" class="text-right calculatable"></td>
+        <td colspan="2" class="text-right calculatable"></td>
+    </tfoot>
+    
+</table>
+
+</div>
+<!-- // -->
+
+
+<!-- // GRN Transaction -->
+<!-- <div class="report"> -->
+<div class="report" *ngIf="JournalVoucherDetails?.GRNTransaction?.length > 0">
+
+<table id="tblGRNTransaction" class="printTable table table-sm table-font-md table-bordered table-left" style="width: 1100px; margin-top: 50px; margin-left: 20px">                
+    <thead>
+        <tr class="v-middle header-md">
+            <th colspan="10" style="font-size: 16px; text-align: center;">GRN Details of Inventory</th>
+        </tr>
+        <tr class="v-middle header-md">
+            <th style="text-align: center;" class="width-70">A. Code</th>
+            <th style="text-align: center" class="width-60">GRN ID</th>                            
+            <th style="min-width: 400px !important; max-width: 400px !important; text-align: center">Material</th>
+
+            <th style="text-align: center" class="width-60">LC ID</th>
+            <th style="text-align: center" class="width-60">Project CD</th>
+            <th style="text-align: center" class="width-60">Receive Qty</th>
+            <th style="text-align: center" class="width-60">QC Qty</th>
+            <th style="text-align: center" class="width-60">Unit Price</th>
+            <th style="text-align: center" class="width-60">Debit</th>
+            <th style="text-align: center" class="width-60">Credit</th>                        
+        </tr>                    
+    </thead>                
+    <tbody>
+        <tr *ngFor="let item of JournalVoucherDetails?.GRNTransaction; let i = index">
+            <td class="">{{item?.ACode}}</td>
+            <td class="">{{item?.GRNID}}</td>
+            <td class="text-left">{{item?.MaterialCode}} - {{item?.MaterialName}}</td>
+            <td class="">{{item?.LCID}}</td>
+            <td class=""></td>
+            <td class="text-right">{{item?.ReceiveQty | number: '1.2-4'}}</td>
+            <td class="text-right">{{item?.QCQty}}</td>
+            <td class="text-right">{{item?.UnitPrice}}</td>
+            <td class="text-right calculatable">{{item?.Debit | LeoxCurrency}}</td>
+            <td class="text-right calculatable">{{item?.Credit | LeoxCurrency}}</td>                            
+        </tr>
+    </tbody>                
+    <tfoot>                    
+        <td colspan="8" class="text-right">Total</td>
+        <td class="text-right calculatable"></td>
+        <td class="text-right calculatable"></td>                    
+    </tfoot>                
+</table>
+
+</div>
+<!-- // -->
+
+
+<!-- // Bill Transaction -->
+<div class="report">
+
+<table id="tblBILLTransaction" class="printTable table table-sm table-font-md table-bordered table-left" style="width: 1100px; margin-top: 50px; margin-left: 20px">                
+    <thead>
+        <tr class="v-middle header-md">
+            <th colspan="7" style="text-align: center; font-size: 16px">Bill Transaction Details</th>
+        </tr>
+        <tr class="v-middle header-md">
+            <th style="text-align: center;" class="width-70">A. Code</th>                        
+            <th style="min-width: 400px !important; max-width: 400px !important; text-align: center">Supplier</th>
+
+            <th style="text-align: center" class="width-100">PO NO.</th>
+            <th style="text-align: center" class="width-100">Ref NO.</th>
+            <th style="text-align: center" class="width-100">Ref Date</th>                        
+            <th style="text-align: center" class="width-80">Debit</th>
+            <th style="text-align: center" class="width-80">Credit</th>                        
+        </tr>                    
+    </thead>                
+    <tbody>
+        <tr *ngFor="let item of JournalVoucherDetails?.BillTransaction; let i = index">
+            <td class="">{{item?.ACode}}</td>
+            <td class="text-left">{{item?.SupplierID}} - {{item?.SupplierName}}</td>
+            <td class="">{{item?.PONo}}</td>
+            <td class="">{{item?.RefNo}}</td>
+            <td class="">{{item?.RefDate | date:'dd MMM yyyy'}}</td>
+            <td class="text-right calculatable">{{item?.Debit | LeoxCurrency}}</td>
+            <td class="text-right calculatable">{{item?.Credit | LeoxCurrency}}</td>                                                      
+        </tr>
+    </tbody>                
+    <tfoot>
+        <td colspan="5" class="text-right">Total</td>
+        <td class="text-right calculatable"></td>
+        <td class="text-right calculatable"></td>
+    </tfoot>                
+</table>
+
+</div>
+<!-- // -->
+
+
+
+
+<!-- // VAT Transaction -->
+
+<div class="report" *ngIf="JournalVoucherDetails?.VATTransaction?.length > 0">
+
+<table id="tblVATTransaction" class="printTable table table-sm table-font-md table-bordered table-left" style="width: 1100px; margin-top: 50px; margin-left: 20px">                
+    <thead>
+        <tr class="v-middle header-md">
+            <th colspan="5" style="text-align: center; font-size: 16px;">AIT VAT Details</th>
+        </tr>
+        <tr class="v-middle header-md">
+            <th style="text-align: center;" class="width-70">A. Code</th>
+            <th style="min-width: 500px !important; max-width: 500px !important; text-align: center;" class="text-center">Challan NO.</th>
+            <th style="text-align: center" class="width-100 text-center">Challan Date</th>                                          
+            <th style="text-align: center" class="width-150 text-center">Debit</th>
+            <th style="text-align: center" class="width-150 text-center">Credit</th>                        
+        </tr>                    
+    </thead>                
+    <tbody>
+        <tr *ngFor="let item of JournalVoucherDetails?.VATTransaction; let i = index">
+            <td class="text-left">{{item?.ACode}}</td>
+            <td class="text-left">{{item?.ChallanBLNo}}</td>                            
+            <td class="text-center">{{item?.ChallanBLDate | date: 'dd MMM yyyy'}}</td>
+            <td class="text-right calculatable">{{item?.Debit | LeoxCurrency}}</td>
+            <td class="text-right calculatable">{{item?.Credit | LeoxCurrency}}</td>                                                      
+        </tr>
+    </tbody>                
+    <tfoot>
+        <td colspan="3" class="text-right">Total</td>
+        <td class="text-right calculatable"></td>
+        <td class="text-right calculatable"></td>
+    </tfoot>                
+</table>
+
+</div>
+
+<!-- // -->
+
+
+
+
+
+
+
+<!-- // Signatures -->
+
+<div class="report nonPrintContent" style="margin: 170px 0px;">
+
+
+<table class="printTable table table-no-border table-left" style="width: 1100px; border: 0px  !important;">
+    <tr class="font-weight-bold">
+        <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+            _______________
+            <br> <strong>Bill Submitted by</strong>
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.BillSubmittedBy}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.BillSubmittedByDesignation}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.BillSubmittedOn | date: 'dd MMM yyyy'}} 
+        </td>
+        <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+            _______________
+            <br> <strong>Bill Received by</strong>
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReceivedBy}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReceivedByDesignation}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.AccountsReceiveDate | date: 'dd MMM yyyy'}}
+        </td>
+        <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+            _______________
+            <br> <strong>Reviewed by</strong>
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReviewedBy}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReviewedByDesignation}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReviewedOn | date: 'dd MMM yyyy'}}
+        </td>
+        <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+            _______________
+            <br> <strong>Verified by</strong>
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.VerifiedBy}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.VerifiedByDesignation}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.VerifiedOn | date: 'dd MMM yyyy'}}
+        </td>                                          
+        <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+            _______________
+            <br> <strong>Approved by</strong>
+            <br>
+            <br>
+            <br>
+        </td>                        
+    </tr>      
+</table>  
+
+<div *ngIf="JournalVoucherDetails?.VoucherMaster?.IsAutoGenerated" style="width: 200px; margin: 80px 0;">
+    <span class="info-text">Auto generated voucher</span> 
+</div>
+
+
+
+</div>
+
+
+<div class="report showInPrint" style="position: absolute; bottom: 100px;">
+
+<table class="printTable table table-no-border table-left" style="width: 1100px; border: 0px  !important;">
+    <tr class="font-weight-bold">
+        <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+            _______________
+            <br> <strong>Bill Submitted by</strong>
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.BillSubmittedBy}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.BillSubmittedByDesignation}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.BillSubmittedOn | date: 'dd MMM yyyy'}}
+        </td>
+        <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+            _______________
+            <br> <strong>Bill Received by</strong>
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReceivedBy}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReceivedByDesignation}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.AccountsReceiveDate | date: 'dd MMM yyyy'}}
+        </td>
+        <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+            _______________
+            <br> <strong>Reviewed by</strong>
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReviewedBy}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReviewedByDesignation}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.ReviewedOn | date: 'dd MMM yyyy'}}
+        </td>
+        <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+            _______________
+            <br> <strong>Verified by</strong>
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.VerifiedBy}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.VerifiedByDesignation}}
+            <br> {{JournalVoucherDetails?.FooterDetails[0]?.VerifiedOn | date: 'dd MMM yyyy'}}
+        </td>                                          
+        <td style="border:none; text-align: center; vertical-align: top; max-width: 200px">
+            _______________
+            <br> <strong>Approved by</strong>
+            <br>
+            <br>
+            <br>
+        </td>                        
+    </tr>      
+</table>    
+
+<div *ngIf="JournalVoucherDetails?.VoucherMaster?.IsAutoGenerated" style="width: 200px; margin: 80px 0;">
+    <span style="font-style: italic; border: 1px solid #dcdcdc; padding: 10px">Auto generated voucher</span> 
+</div>
+
+</div>
+
+<!-- // -->
+
+</div>

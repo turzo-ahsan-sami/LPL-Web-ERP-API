@@ -1,0 +1,51 @@
+<nav aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb">
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li class="breadcrumb-item">Home</li>
+    <li class="breadcrumb-item">Inventory Management</li>
+    <li class="breadcrumb-item">Operation</li>
+    <li class="breadcrumb-item active">Comparative Study Approval</li>
+    <li class="ml-auto">
+
+        
+
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+            <i class="fa fa-search"></i>
+        </div>
+
+        <i class="fa fa-arrows-alt" aria-hidden="true" onclick='setFullWidth()'></i>
+        <i class="fa fa-font large " aria-hidden="true"></i>
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+
+    </li>
+</ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+
+<div class="btn-group btn-selection">
+
+    <button class="btn btn-sm" [class.active]="QuotationSource == 'local'" (click)="setQuotationSource('local')">Local </button>    
+    <button class="btn btn-sm" [class.active]="QuotationSource == 'import'" (click)="setQuotationSource('import')">Import </button>
+
+</div>
+
+
+<div style="margin-top: 10px">
+
+    <div *ngIf="QuotationSource == 'local' " >
+        <ComparativeStudyApprovalLocal></ComparativeStudyApprovalLocal>
+    </div>
+
+
+    <div *ngIf="QuotationSource == 'import' ">
+        <ComparativeStudyApprovalImport></ComparativeStudyApprovalImport>
+    </div>
+
+</div>
+    
+    

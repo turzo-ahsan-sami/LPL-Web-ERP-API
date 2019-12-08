@@ -1,0 +1,64 @@
+<div *ngIf="employees">
+
+    
+    <div class="row">
+    <div class="col-md-12">
+
+
+    <ng-container *ngFor="let emp of employees;let i=index">
+
+        <div class="card employeeCard pull-left mr-3 mt-3" (click)="loadSub(emp)">
+            <div class="card-body">
+
+                <div class="employeeCard-image">
+                    <img class="card-img-top profileImage" src="https://www.lplmis.com/lplmis/attachment/profileimage/{{emp?.ProfileImagename}}" alt="">
+                    <img class="card-img-top signature" src="https://www.lplmis.com/lplmis/attachment/signature/{{emp?.SignatureFilename}}" alt="">                    
+                </div>
+
+                <div class="employeeCard-content">
+
+                    <div style="height:150px;" class="card-text no-margin">
+                        <h6> {{emp?.EmployeeName}}</h6>
+                        <small> {{emp?.Designation}}</small><br/>
+                        <small>ID: {{emp?.EmployeeID}}, {{emp?.Mobile}}</small><br/>
+                        <small>DOJ: {{emp?.JoinningDate | date: 'dd MMM yyyy'}}, {{emp?.Mobile}}</small><br/>
+                        <strong> {{emp?.LocationCode}}</strong>, <small>{{emp?.LocationName}}</small>
+                    </div>
+
+                    <table class="table table-font-sm no-bg mt-2" style="margin:3px auto 3px;">
+                        <tr *ngFor="let sale of emp.Sales">
+                            <td>{{getMonthTitle(sale.YearNo, sale.MonthNo)}}</td>
+                            <td class="text-right">{{sale.TotalSales | LeoxCurrency}}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+        </div>
+
+    </ng-container>
+
+    </div>    
+    </div>
+
+
+<div *ngIf="LocationOrderNo<4">
+
+    <hr>
+    <div  class="text-center">
+        <div *ngIf="LocationOrderNo==1" class="subOpen"> <small>Zone:</small> <strong>{{ParentLocationName}}</strong></div>
+        <div *ngIf="LocationOrderNo==2" class="subOpen"><small>Region:</small> <strong>{{ParentLocationName}}</strong></div>
+        <div *ngIf="LocationOrderNo==3" class="subOpen"><small>Area:</small> <strong>{{ParentLocationName}}</strong></div>
+        <div *ngIf="LocationOrderNo==4" class="subOpen"><small>Territory:</small> <strong>{{ParentLocationName}}</strong></div>
+    </div>   
+
+
+    <div *ngIf="showSubReport" >
+            
+        <SubLocationView [ParentLocationID]="ParentLocationID" [LocationOrderNo]="LocationOrderNo+1"></SubLocationView>
+    </div>
+
+</div>
+                    
+</div>
+

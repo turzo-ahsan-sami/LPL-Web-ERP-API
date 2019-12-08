@@ -1,0 +1,1694 @@
+<div *ngIf="!DisplayContentOnly" class="rightPanel fullScreenTable" [class.NoFooter]="!isCreatePO" style="min-width: 90%; max-width: 1300px; overflow: auto;">
+    
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="isCreatePO = false; closePanel();" title="Close this panel"></i>
+        <strong class='title'>{{ReportTitle}}
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divCSdetails', 'CS Details')"></i>
+        </strong>
+    </div>
+    
+<div id="divCSdetails" class="rightPanel-content">
+
+
+<!-- // Cancel CS  -->
+<div class="nonPrintContent" *ngIf="IsCancelCS" id="divCancelCS" style="width: 1000px; margin: 20px auto; border: 2px dashed rgba(255, 0, 0, .3);">
+
+    <div style="margin: 20px">
+
+        <form class="form-horizontal">
+            <div class="form-group">
+                <label class="control-label">Reason to cancel</label>
+                <textarea class="form-control" rows="9" [(ngModel)]="cancelCSentry.Remarks" [ngModelOptions]="{standalone: true}"></textarea>
+            </div>
+        </form>
+
+        <div class="btn-group">
+            <button class="btn btn-sm btn-success" (click)="cancelCS()">Submit</button>
+            <button class="btn btn-sm btn-secondary" (click)="IsCancelCS = false; cancelCSentry.Remarks = ''">Close</button>
+        </div>
+
+    </div>
+
+</div>
+<!-- //  -->
+
+<div *ngIf="SourceType == 'local' && CSDetailsLocal?.IsCanceled" >
+    <Canceled [CanceledBy]="CSDetailsLocal?.CanceledBy" [Date]="CSDetailsLocal?.CanceledOn" [Reason]="CSDetailsLocal?.ReasonToCanceled"></Canceled>
+</div>
+
+<div *ngIf="SourceType == 'import' && CSDetails[0]?.IsCanceled" >
+    <Canceled [CanceledBy]="CSDetails[0]?.CanceledBy" [Date]="CSDetails[0]?.CanceledOn" [Reason]="CSDetails[0]?.ReasonToCanceled"></Canceled>
+</div>
+
+ 
+<div *ngIf="!isCreatePO">
+
+<div style="width: 800px">
+<PrintHeader [Token]="'PrintHeader'" [Title]="ReportTitle"></PrintHeader>
+</div>
+<!-- <NoDataFound [Token]="'PrintHeader'" [Title]="ReportTitle"></NoDataFound> -->
+
+    
+<!-- // LOCAL -->
+<div *ngIf="SourceType == 'local'">
+
+<!-- CS Details -->
+<div style="width:1200px; margin:30px 20px;">
+
+
+
+<span class=""  (click)="setReferenceModule('',CSDetailsLocal?.CSCode)">CS Code : <strong>{{CSDetailsLocal?.CSCode}}</strong> </span>
+<span class="ml-5">Amount : <strong>{{CSDetailsLocal?.CSAmount | LeoxCurrency}}</strong> </span>
+<span class="ml-5">Total Material : {{CSDetailsLocal?.TotalMaterial}}</span>
+<span class="ml-5">Date : {{CSDetailsLocal?.CreatedOn | date:'dd MMM, yyyy'}} </span>
+<span class="ml-5 nonPrintContent" title="CS ID">ID : {{CSDetailsLocal?.ID}} </span>
+
+
+</div>
+<!--End of CS Details -->
+
+
+<!-- Material Details -->
+<div style="width:1200px; margin:30px 20px;">
+
+
+<ng-container *ngFor="let material of MaterialDetails | sort: 'MaterialName'; let i=index">       
+
+            
+    <div style="margin:10px 0px;">
+        <strong class="">{{i+1}}.</strong>
+        <strong class="ml-2 link" (click)="setReferenceModule('',material?.MaterialCode)">{{material?.MaterialName}}</strong>
+        <span class="ml-5" (click)="setReferenceModule('',material?.MaterialCode)">Code: {{material?.MaterialCode}}</span>
+        <span class="ml-3 hoverlink" (click)="setReferenceModule('',material?.RequisitionCode)">Requisition.: {{material?.RequisitionCode}}</span>
+        <span class="ml-2" *ngIf="material?.VersionNo">{{getVersionNo(material?.VersionNo)}}</span>
+    </div>
+
+    <table class="table table-sm table-font-md table-bordered table-centered printTable" style="width: 1100px; margin:10px 0px 40px;">
+        <thead>
+            <tr class="v-middle header-md">                                   
+                <th rowspan="2">SN</th>
+                <th rowspan="2">Participated Supplier</th>                        
+
+                <th colspan="1">Invited</th>
+                <th colspan="2">Offered</th>
+                <th colspan="3">Selected</th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <!-- <th>UOM</th> -->
+                <th>Quantity</th>
+                
+                <th>Quantity</th>
+                <th>Rate</th>
+                
+                <th>Quantity</th>
+                <th>Rate</th>
+                <th>Amount in BDT</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let quotation of material.QuotationDetails; let j = index">
+                <tr class="v-middle">  
+                    <td class="width-30">{{j+1}}</td>                                    
+                    <td class="width-300 left" (click)="setReferenceModule('',quotation?.SupplierCode)">
+                        <span [class.font-weight-bold]="quotation?.IsSelected"> {{quotation?.SupplierName}}</span>
+                    </td>
+
+                    <!-- <td class="width-50">{{quotation?.UOM}}</td> -->
+                    <td class="width-100 text-right">
+                        <!-- {{quotation?.InvitedQuantity | number:'1.0-4'}} -->
+                        <DF [Type]="'qty-l'" [Value]="quotation?.InvitedQuantity" [UOM]="quotation?.UOM"></DF>
+                    </td>
+                    <td class="width-100 text-right">
+                        <!-- {{quotation?.OfferedQuantity | number:'1.0-4'}} -->
+                        <DF [Type]="'qty-l'" [Value]="quotation?.OfferedQuantity" [UOM]="quotation?.UOM"></DF>
+                    </td>
+                    <td class="width-60 text-right">{{quotation?.OfferedRate | number: '1.2-4'}}</td>
+                    
+                    <td class="width-100 text-right"> 
+                        <!-- <span *ngIf="quotation?.IsSelected"> <strong>{{material?.Quantity | number:'1.0-4'}}</strong></span>  -->
+                        <span *ngIf="quotation?.IsSelected"> <strong><DF [Type]="'qty-l'" [Value]="material?.Quantity" [UOM]="quotation?.UOM"></DF></strong></span> 
+                    </td>
+                    <td class="width-60 text-right"> <span *ngIf="quotation?.IsSelected"><strong>{{material?.Rate | number: '1.2-4'}}</strong></span> </td>
+                    <td class="width-120 text-right"> <span *ngIf="quotation?.IsSelected"><strong>{{quotation?.OfferedAmountInBDT | LeoxCurrency}}</strong></span> </td>
+
+                </tr>
+            </ng-container>
+            <tr>
+                <td class="text-right" colspan="7">Total = </td>
+                <td class="width-120 text-right font-weight-bold"> {{material?.TotalOfferedAmountInBDT | LeoxCurrency}} </td>
+            </tr>
+        </tbody>
+    </table>
+
+    
+</ng-container>
+</div>
+<!-- End of Material Details -->
+
+<!-- // Remarks -->
+<div style="width:1100px; margin:20px 20px;">
+    <div *ngIf="CSDetailsLocal?.Remarks">
+        <strong>Remarks:</strong> {{CSDetailsLocal?.Remarks}}
+    </div>
+    <div *ngIf="CSDetailsLocal?.ReviewRemarks" class="mt-2">
+        <strong>Review Remarks:</strong> {{CSDetailsLocal?.ReviewRemarks}}
+    </div>
+    <div *ngIf="CSDetailsLocal?.AccountsApprovalRemarks" class="mt-2">
+        <strong>Verification Remarks:</strong> {{CSDetailsLocal?.AccountsApprovalRemarks}}
+    </div>
+    <div *ngIf="CSDetailsLocal?.ManagementApprovalRemarks" class="mt-2">
+        <strong>Approval Remarks:</strong> {{CSDetailsLocal?.ManagementApprovalRemarks}}
+    </div>
+</div>
+
+<!-- Material Purchase History -->
+<div class="nonPrintContent" style="width:1200px; margin:60px 20px;">
+    
+    <div *ngIf="purchaseHistory?.length == 0" class="text-center mt-3">
+        <span class="info-text">'No Purchase History Found'</span>
+    </div>
+
+    <table *ngIf="purchaseHistory?.length > 0" class="table table-left table-font-md table-bordered table-centered">
+        <thead>
+            <tr class="v-middle upperText-md">
+                <td colspan="5" class="text-center">Purchase History</td>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-120'>GRN Date</th>
+                <th class='width-100'>Quantity</th>
+                <th class='width-80'>Rate</th>
+                <th class='width-80'>FC Rate</th>
+                <th class='width-350'>Supplier Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of purchaseHistory;let i=index">
+                <td class='width-120'>{{item?.GRNDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 text-right'>{{item?.ReceiveQty | number: '1.2-4'}}</td>
+                <td class='width-80 text-right'>{{item?.Rate | number: '1.2-4'}}</td>
+                <td class='width-80 text-right'>{{item?.FCRate | number: '1.2-4'}}</td>
+                <td class='width-350 left link'  (click)="getSupplierProfile(item?.SupplierID)">{{item?.SupplierName}}</td>                   
+            </tr>
+        </tbody>
+    </table>
+
+
+<!-- PO DETAILS -->
+
+    <table *ngIf="PODetails?.length > 0" class="table table-left table-font-md table-bordered table-centered">
+        <thead class="v-middle header-sm">
+            <tr>
+                <th colspan="15"> <strong>PO Details</strong></th>
+            </tr>
+            <tr>
+                <th class='width-30'>SN</th>
+                <th class='width-80 back1'>PO ID</th>
+                <th class='width-100'>Material Code</th>
+                <th class='width-250'>Material Name</th>
+                <th class='width-100 back1'>Quantity</th>
+                <th class='width-100'>Rate</th>
+                <th class='width-100'>Supplier ID</th>
+                <th class='width-100'>Supplier Name</th>
+                <th class='width-100'>Version No</th>
+                <th class='width-100'>CS Code</th>
+                <th class='width-100'>CS Date</th>
+                <th class='width-100'>CS Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of PODetails;let i=index">
+                <td class='width-30'>{{i+1}}</td>
+                <td class='width-80 back1 link'  (click)="setReferenceModule('',item?.POID)">{{item?.POID}}</td>
+                <td class='width-100' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td>
+                <td class='width-250 left'>{{item?.MaterialName}}</td>
+                <td class='width-100 back1'>{{item?.Quantity | number:'1.0-4'}}</td>
+                <td class='width-100'>{{item?.Rate | number : '1.2-2'}}</td>
+                <td class='width-100 link' (click)="setReferenceModule('',item?.SupplierID)">{{item?.SupplierID}}</td>
+                <td class='width-200 left'>{{item?.SupplierName}}</td>
+                <td class='width-100'>{{item?.VersionNo}}</td>
+                <td class='width-100 link' (click)="setReferenceModule('',item?.CSCode)">{{item?.CSCode}}</td>
+                <td class='width-100'>{{item?.CSDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100'>{{item?.CSQuantity | number:'1.0-4'}}</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" class="text-right">Total = </td>
+                <td class="back1">
+                    {{totalPOQuantity | number:'1.0-4'}}
+                </td>
+            </tr>
+        </tfoot>
+    
+    </table>
+
+
+
+    <!-- GRN DETAILS -->
+
+    <table *ngIf="GRNDetails?.length > 0" class="table table-left table-font-md table-bordered table-centered mt-5">
+        <thead class="v-middle header-sm">
+            <tr>
+                <th colspan="15"> <strong>GRN Details</strong></th>
+            </tr>
+            <tr>
+                <th class='width-30'>SN</th>
+                <th class='width-80 back1'>PO/LC ID</th>
+                <th class='width-100'>GRN ID</th>
+                <th class='width-80'>M. Code</th>
+                <th class='width-250'>Material Name</th>
+                
+                <th class='width-100'>Quantity</th>
+                <th class='width-100 back1'>Rec. Quantity</th>
+                
+                <th class='width-150'>Batch No</th>
+                <th class='width-100'>MFG Date</th>
+                <th class='width-100'>Expiry Date</th>
+                <th class='width-100'>Packing Info</th>
+                <th class='width-100'>Damage</th>
+                <th class='width-100'>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let item of GRNDetails;let i=index">
+
+            
+            <tr>
+                <td class='width-30'>{{i+1}}</td>
+                <td *ngIf="item?.LCID" class='width-80 back1' (click)="setReferenceModule('',item?.LCID)">{{item?.LCID}}</td>
+                <td *ngIf="item?.POID" class='width-80 back1' (click)="setReferenceModule('',item?.POID)">{{item?.POID}}</td>
+                <td class='width-100'>{{item?.GRNID}}</td>
+                <td class='width-80 link' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td>
+                <td class='width-250 left'>{{item?.MaterialName}}</td>
+
+                <td class='width-100'>{{item?.Quantity | number:'1.0-4'}}</td>
+                <td class='width-100 back1'>{{item?.ReceiveQuantity | number:'1.0-4'}}</td>
+                
+                <td class='width-150 left'>{{item?.BatchNo}}</td>
+                <td class='width-100'>{{item?.MFGDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100'>{{item?.ExpiryDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 left'>{{item?.PackingInfo}}</td>
+                <td class='width-100'>{{item?.Damage}}</td>
+                <td class='width-100 left'>{{item?.Remarks}}</td>
+            </tr>
+        </ng-container>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="6" class="text-right">Total = </td>
+                <td class="back1">
+                    {{totalGRNQuantity | number:'1.0-4'}}
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+
+</div>
+<!-- End of Material Purchase History -->
+
+
+<!-- Remarks & Signature-->
+<div style="width:1200px; margin:60px 20px;">
+
+<table class="printTable no-border" style="width: 1100px">              
+<tr>
+    <td>_________________</td>
+    <td>_________________</td>
+    <td>_________________</td>
+    <!-- <td>_________________</td> -->
+    <td>_________________</td>
+</tr>
+<tr>
+    <td style="font-size: 12px">Prepared by</td>
+    <td style="font-size: 12px">SCM Reviewed by</td>
+    <td style="font-size: 12px">Accounts Reviewed by</td>
+    <!-- <td style="font-size: 12px">Verified by</td> -->
+    <td style="font-size: 12px">Approved by</td>
+</tr>
+<tr>
+    <td style="font-size: 12px">{{CSDetailsLocal?.CreatedBy | ShortName}}</td>
+    <td style="font-size: 12px">{{CSDetailsLocal?.ReviewedBy | ShortName}}</td>
+    <td style="font-size: 12px">{{CSDetailsLocal?.AccountsApproveBy | ShortName}}</td>
+    <!-- <td style="font-size: 12px">{{CSDetailsLocal?.MarketingGMVerifiedBy | ShortName}}</td> -->
+    <td style="font-size: 12px">{{CSDetailsLocal?.ManagementApproveBy | ShortName}}</td>
+</tr>
+<tr>
+    <td style="font-size: 12px">{{CSDetailsLocal?.PreparedByDesignation}}</td>
+    <td style="font-size: 12px">{{CSDetailsLocal?.ReviewedDesignation}}</td>
+    <td style="font-size: 12px">{{CSDetailsLocal?.AccountsDesignation}}</td>
+    <!-- <td style="font-size: 12px">GM, Marketing</td> -->
+    <td style="font-size: 12px">Managing Director</td>
+</tr>
+<tr>
+    <td style="font-size: 11px">{{CSDetailsLocal?.CreatedOn | date:'dd MMM, yyyy'}}</td>
+    <td style="font-size: 11px">{{CSDetailsLocal?.ReviewedOn | date:'dd MMM, yyyy'}}</td>
+    <td style="font-size: 11px">{{CSDetailsLocal?.AccountsApprovedOn | date:'dd MMM, yyyy'}}</td>
+    <!-- <td style="font-size: 11px">{{CSDetailsLocal?.MarketingGMVerifiedOn | date:'dd MMM, yyyy'}}</td> -->
+    <td style="font-size: 11px">{{CSDetailsLocal?.ManagementApprovedOn | date:'dd MMM, yyyy'}}</td>
+</tr>
+</table>
+
+</div>
+<!--End of Remarks & Signature-->
+
+
+</div>
+<!-- // END of LOCAL -->
+
+
+
+
+<!-- // IMPORT -->
+<div *ngIf="SourceType == 'import'">
+
+<!-- CS Details -->
+<div style="width:1200px; margin:30px 20px;">
+
+
+
+<span class="" (click)="setReferenceModule('',CSDetails[0]?.CSCode)">CS Code : <strong>{{CSDetails[0]?.CSCode}}</strong> </span>
+<span class="ml-5">Amount : <strong>{{CSDetails[0]?.CSAmount | LeoxCurrency}}</strong> </span>
+<span class="ml-5">Total Material : {{CSDetails[0]?.TotalMaterial}}</span>
+<span class="ml-5">Date : {{CSDetails[0]?.CreatedOn | date:'dd MMM, yyyy'}} </span>
+<span class="ml-5 nonPrintContent" title="CS ID">ID : {{CSDetails[0]?.ID}} </span>
+<!-- <span class="ml-5"><button class="btn btn-sm btn-secondary" (click)="createPO()">Create PO</button> </span> -->
+
+
+</div>
+<!--End of CS Details -->
+
+<!-- Material Details -->
+<div style="width:1200px; margin:30px 20px;">
+
+
+    <ng-container *ngFor="let material of MaterialDetails | sort: 'MaterialName'; let i=index">       
+    
+                
+        <div style="margin:10px 0px;">
+            <strong class="">{{i+1}}.</strong>
+            <strong class="ml-2 link" (click)="setReferenceModule('',material?.MaterialCode)">{{material?.MaterialName}}</strong>
+            <span class="ml-5" (click)="setReferenceModule('',material?.MaterialCode)">Code: {{material?.MaterialCode}}</span>
+            <span class="ml-3 hoverlink" (click)="setReferenceModule('',material?.RequisitionCode)">Requisition.: {{material?.RequisitionCode}}</span>
+            <span class="ml-5" *ngIf="material?.MaterialGrade">Grade: {{material?.MaterialGrade}}</span>
+            <span class="ml-3" *ngIf="material?.Reference">Reference: {{material?.Reference}}</span>
+        </div>
+
+        <table class="table table-sm table-font-md table-bordered table-centered printTable" style="width: 1100px; margin:10px 0px 40px;">
+            <thead>
+                <tr class="v-middle header-md">                                   
+                    <th rowspan="2">SN</th>
+                    <th rowspan="2">Participated Indentor</th>                        
+    
+                    <th colspan="2">Invited</th>
+                    <th colspan="5">Offered</th>
+                    <th colspan="4">Selected</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <!-- <th>UOM</th> -->
+                    <th>MoS</th>
+                    <th>Quantity</th>
+                    
+                    <th>MoS</th>       
+                    <th>Currency</th>
+                    <th>Quantity</th>
+                    <th>FOB Rate</th>
+                    <th>CPT Rate</th>
+                    
+                    <th>Del. Mode</th>
+                    <th>Quantity</th>
+                    <th>Rate</th>
+                    <th>Amount in BDT</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let quotation of material.QuotationDetails; let j = index">
+                    <tr class="v-middle">  
+                        <td class="width-30">{{j+1}}</td>                                    
+                        <td class="width-300 left" >
+                            <span [class.font-weight-bold]="quotation?.IsSelected"> {{quotation?.IndentorName}}</span>
+                            <br>
+                            <span class="ml-3 font-size-10">Supplier: {{quotation?.SupplierName}}</span>
+                            <br>
+                            <span class="ml-3 font-size-10">Manufacturer: {{quotation?.ManufacturerName}}</span>
+
+                        </td>
+                        
+                        <!-- <td class="width-50">{{quotation?.UOM}}</td> -->
+                        <td class="width-50">{{quotation?.InvitedModeOfShipment}}</td>   
+                        <td class="width-100 text-right">
+                            <!-- {{quotation?.InvitedQuantity | number:'1.0-4'}} -->
+                            <DF [Type]="'qty-l'" [Value]="quotation?.InvitedQuantity" [UOM]="quotation?.UOM"></DF>
+                        </td>
+
+                        <td class="width-50">{{quotation?.OfferedModeOfShipment}}</td>  
+                        <td class="width-60">{{quotation?.OfferedCurrencyName}}</td>
+                        <td class="width-100 text-right">
+                            <!-- {{quotation?.OfferedQuantity | number:'1.0-4'}} -->
+                            <DF [Type]="'qty-l'" [Value]="quotation?.OfferedQuantity" [UOM]="quotation?.UOM"></DF>
+                        </td>
+                        <td class="width-60 text-right">{{quotation?.OfferedFOBRate | number: '1.2-4'}}</td>
+                        <td class="width-60 text-right">{{quotation?.OfferedCPTRate | number: '1.2-4'}}</td>
+                        
+                        <td class="width-60">{{material?.DeliveryMode}}</td>
+                        <td class="width-100 text-right"> 
+                            <!-- <span *ngIf="quotation?.IsSelected"> <strong>{{material?.Quantity | number:'1.0-4'}}</strong></span>  -->
+                            <span *ngIf="quotation?.IsSelected"> <strong><DF [Type]="'qty-l'" [Value]="material?.Quantity" [UOM]="quotation?.UOM"></DF></strong></span> 
+                        </td>
+                        <td class="width-60 text-right"> <span *ngIf="quotation?.IsSelected"><strong>{{material?.Rate | number: '1.2-4'}}</strong></span> </td>
+                        <td class="width-120 text-right"> <span *ngIf="quotation?.IsSelected"><strong>{{quotation?.AmountInBDT | LeoxCurrency}}</strong></span> </td>
+
+                    </tr>
+                </ng-container>
+                <tr>
+                    <td class="text-right" colspan="12">Total = </td>
+                    <td class="width-120 text-right font-weight-bold"> {{material?.TotalAmountInBDT | LeoxCurrency}} </td>
+                </tr>
+            </tbody>
+        </table>
+
+        
+    </ng-container>
+</div>
+<!-- End of Material Details -->
+
+<!-- // Remarks -->
+<div style="width:1100px; margin:20px 20px;">
+    <div *ngIf="CSDetails[0]?.Remarks">
+        <strong> Remarks: </strong> {{CSDetails[0]?.Remarks}}
+    </div>
+    <div *ngIf="CSDetails[0]?.ReviewRemarks" class="mt-2">
+        <strong> Review Remarks: </strong> {{CSDetails[0]?.ReviewRemarks}}
+    </div>
+    <div *ngIf="CSDetails[0]?.AccountsApprovalRemarks" class="mt-2">
+       <strong> Verification Remarks: </strong> {{CSDetails[0]?.AccountsApprovalRemarks}}
+    </div>
+    <div *ngIf="CSDetails[0]?.ManagementApprovalRemarks" class="mt-2">
+       <strong> Approval Remarks: </strong> {{CSDetails[0]?.ManagementApprovalRemarks}}
+    </div>
+</div>
+
+<!-- Material Purchase History -->
+<div class="nonPrintContent" style="width:1200px; margin:60px 20px;">
+    
+    <div *ngIf="purchaseHistory?.length == 0" class="text-center mt-3">
+        <span class="info-text">'No Purchase History Found'</span>
+    </div>
+
+    <table *ngIf="purchaseHistory?.length > 0" class="table table-left table-font-md table-bordered table-centered">
+        <thead>
+            <tr class="v-middle upperText-md">
+                <td colspan="5" class="text-center">Purchase History</td>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-120'>GRN Date</th>
+                <th class='width-100'>Quantity</th>
+                <th class='width-80'>Rate</th>
+                <th class='width-80'>FC Rate</th>
+                <th class='width-350'>Supplier Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of purchaseHistory;let i=index">
+                <td class='width-120'>{{item?.GRNDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 text-right'>{{item?.ReceiveQty | number: '1.2-4'}}</td>
+                <td class='width-80 text-right'>{{item?.Rate | number: '1.2-4'}}</td>
+                <td class='width-80 text-right'>{{item?.FCRate | number: '1.2-4'}}</td>
+                <td class='width-350 left link'  (click)="getSupplierProfile(item?.SupplierID)">{{item?.SupplierName}}</td>                   
+            </tr>
+        </tbody>
+    </table>
+
+
+
+    <!-- LC DETAILS -->
+    <div>
+        
+        <table *ngIf="LCDetails?.length > 0" class="table table-left table-font-md table-bordered table-centered mt-5">
+            <thead class="v-middle header-sm">
+                <tr>
+                    <th colspan="15"> <strong>LC Details</strong></th>
+                </tr>
+                <tr>
+                    <th class='width-30'>SN</th>
+                    <th class='width-60 back1'>LC ID</th>
+                    <th class='width-80'>M. Code</th>
+                    <th class='width-250'>Material</th>
+                    <th class='width-100 back1'>Quantity</th>
+                    <th class='width-60'>Rate</th>
+
+                    <th class='width-80'>Project CD</th>
+                    <th class='width-100'>Block List Ref No</th>
+                    <th class='width-100'>Country Of Origin</th>
+                    <th class='width-100'>Manufacturer ID</th>
+                    <th class='width-200'>Manufacturer Name</th>
+                    <th class='width-100'>Ship Mode</th>
+                    <th class='width-100'>Shipment Date</th>
+                    <th class='width-100'>Arrival Date</th>
+                    <th class='width-100'>RT Conv Rate</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let item of LCDetails;let i=index">
+                    <td class='width-30'>{{i+1}}</td>
+                    <td class='width-60 back1 link' (click)="setReferenceModule('',item?.LCID)">{{item?.LCID}}</td>
+                    <td class='width-80'>{{item?.MaterialCode}}</td>
+                    <td class='width-250 left'>{{item?.MaterialName}}</td>
+                    <td class='width-100 back1 text-right'>{{item?.Quantity | number:'1.0-4'}}</td>
+                    <td class='width-60 text-right'>{{item?.Rate | number : '1.2-2'}}</td>
+
+                    <td class='width-80'>{{item?.ProjectCD}}</td>
+                    <td class='width-100 left'>{{item?.BlockListRefNo}}</td>
+                    <td class='width-100 left'>{{item?.CountryOfOrigin}}</td>
+                    <td class='width-100'>{{item?.ManufacturerID}}</td>
+                    <td class='width-200 left'>{{item?.ManufacturerName}}</td>
+                    <td class='width-100'>{{item?.ShipMode}}</td>
+                    <td class='width-100'>{{item?.ShipmentDate | date: 'dd MMM yyyy'}}</td>
+                    <td class='width-100'>{{item?.ArrivalDate | date: 'dd MMM yyyy'}}</td>
+                    <td class='width-100'>{{item?.RTConvRate | number : '1.2-2'}}</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-right">Total = </td>
+                    <td class="back1 text-right width-100">{{totalLCQuantity | number:'1.0-4'}} </td>
+                </tr>
+            </tfoot>
+
+        </table>
+    
+    </div>
+
+
+    <!-- GRN REPORT -->
+    <table *ngIf="GRN?.length > 0" class="table table-left table-font-md table-bordered table-centered mt-5">
+            <thead class="v-middle header-sm">
+            <tr>
+                <th colspan="15"> <strong>GRN</strong></th>
+            </tr>
+            <tr>
+                <th class='width-30'>SN</th>
+                <th *ngIf="isImport" class='width-80 back1'>LC ID</th>
+                <th *ngIf="!isImport" class='width-80 back1'>PO ID</th>
+                <th class='width-100'>GRN ID</th>
+                <th class='width-100'>GRN Date</th>
+                
+                <th class='width-100'>Project CD</th>
+                <th class='width-100'>QC Priority</th>
+                <th class='width-100'>Approved Date</th>
+                <th class='width-200'>Source</th>
+                <th class='width-70'>Challan No</th>
+                <th class='width-100'>Challan Date</th>
+                <th class='width-100'>Local Batch No</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of GRN;let i=index">
+                
+                <td class='width-30'>{{i+1}}</td>
+                <td *ngIf="isImport" class='width-80 back1 hoverlink' (click)="setReferenceModule('', item.LCID)">{{item?.LCID}}</td>
+                <td *ngIf="!isImport" class='width-80 back1 hoverlink' (click)="setReferenceModule('', item.POID)">{{item?.POID}}</td>
+                <td class='width-100'>{{item?.GRNID}}</td>
+                <td class='width-100'>{{item?.GRNDate | date: 'dd MMM yyyy'}}</td>
+                
+                <td class='width-100'>{{item?.ProjectCD}}</td>
+                <td class='width-100'>{{item?.QCPriority}}</td>
+                <td class='width-100'>{{item?.ApprovedDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-200 left'>{{item?.Source}}</td>
+                <td class='width-70 '>{{item?.ChallanNo}}</td>
+                <td class='width-100'>{{item?.ChallanDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100'>{{item?.LocalBatchNo}}</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <!-- GRN DETAILS -->
+
+    <table *ngIf="GRNDetails?.length > 0" class="table table-left table-font-md table-bordered table-centered mt-5">
+        <thead class="v-middle header-sm">
+            <tr>
+                <th colspan="15"> <strong>GRN Details</strong></th>
+            </tr>
+            <tr>
+                <th class='width-30'>SN</th>
+                <th class='width-80 back1'>PO/LC ID</th>
+                <th class='width-100'>GRN ID</th>
+                <th class='width-80'>M. Code</th>
+                <th class='width-250'>Material Name</th>
+                
+                <th class='width-100'>Quantity</th>
+                <th class='width-100 back1'>Rec. Quantity</th>
+                
+                <th class='width-150'>Batch No</th>
+                <th class='width-100'>MFG Date</th>
+                <th class='width-100'>Expiry Date</th>
+                <th class='width-100'>Packing Info</th>
+                <th class='width-100'>Damage</th>
+                <th class='width-100'>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let item of GRNDetails;let i=index">
+
+            
+            <tr>
+                <td class='width-30'>{{i+1}}</td>
+                <td *ngIf="item?.LCID" class='width-80 back1'>{{item?.LCID}}</td>
+                <td *ngIf="item?.POID" class='width-80 back1'>{{item?.POID}}</td>
+                <td class='width-100'>{{item?.GRNID}}</td>
+                <td class='width-80 link' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td>
+                <td class='width-250 left'>{{item?.MaterialName}}</td>
+
+                <td class='width-100 text-right'>{{item?.Quantity | number:'1.0-4'}}</td>
+                <td class='width-100 text-right back1'>{{item?.ReceiveQuantity | number:'1.0-4'}}</td>
+                
+                <td class='width-150 left'>{{item?.BatchNo}}</td>
+                <td class='width-100'>{{item?.MFGDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100'>{{item?.ExpiryDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 left'>{{item?.PackingInfo}}</td>
+                <td class='width-100'>{{item?.Damage}}</td>
+                <td class='width-100 left'>{{item?.Remarks}}</td>
+            </tr>
+        </ng-container>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="6" class="text-right">Total = </td>
+                <td class="back1">
+                    {{totalGRNQuantity | number:'1.0-4'}}
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+
+</div>
+<!-- End of Material Purchase History -->
+
+
+<!-- Remarks & Signature-->
+<div style="width:1200px; margin:60px 20px;">
+
+<table class="printTable no-border" style="width: 1100px">              
+    <tr>
+        <td>_________________</td>
+        <td>_________________</td>
+        <td>_________________</td>
+        <!-- <td>_________________</td> -->
+        <td>_________________</td>
+    </tr>
+    <tr>
+        <td style="font-size: 12px">Prepared by</td>
+        <td style="font-size: 12px">SCM Reviewed by</td>
+        <td style="font-size: 12px">Accounts Reviewed by</td>
+        <!-- <td style="font-size: 12px">Verified by</td> -->
+        <td style="font-size: 12px">Approved by</td>
+    </tr>
+    <tr>
+        <td style="font-size: 12px">{{CSDetails[0]?.CreatedBy | ShortName}}</td>
+        <td style="font-size: 12px">{{CSDetails[0]?.ReviewedBy | ShortName}}</td>
+        <td style="font-size: 12px">{{CSDetails[0]?.AccountsApproveBy | ShortName}}</td>
+        <!-- <td style="font-size: 12px">{{CSDetails[0]?.MarketingGMVerifiedBy | ShortName}}</td> -->
+        <td style="font-size: 12px">{{CSDetails[0]?.ManagementApproveBy | ShortName}}</td>
+    </tr>
+    <tr>
+        <td style="font-size: 12px">{{CSDetails[0]?.PreparedByDesignation}}</td>
+        <td style="font-size: 12px">{{CSDetails[0]?.ReviewedDesignation}}</td>
+        <td style="font-size: 12px">{{CSDetails[0]?.AccountsDesignation}}</td>
+        <!-- <td style="font-size: 12px">GM, Marketing</td> -->
+        <td style="font-size: 12px">Managing Director</td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px">{{CSDetails[0]?.CreatedOn | date:'dd MMM, yyyy'}}</td>
+        <td style="font-size: 11px">{{CSDetails[0]?.ReviewedOn | date:'dd MMM, yyyy'}}</td>
+        <td style="font-size: 11px">{{CSDetails[0]?.AccountsApprovedOn | date:'dd MMM, yyyy'}}</td>
+        <!-- <td style="font-size: 11px">{{CSDetails[0]?.MarketingGMVerifiedOn | date:'dd MMM, yyyy'}}</td> -->
+        <td style="font-size: 11px">{{CSDetails[0]?.ManagementApprovedOn | date:'dd MMM, yyyy'}}</td>
+    </tr>
+</table>
+
+</div>
+<!--End of Remarks & Signature-->
+
+
+
+
+
+
+
+
+</div>    
+<!-- // END of IMPORT -->
+
+</div>
+
+
+<!-- // NEW PO -->
+<div *ngIf="isCreatePO" class="mt-2">
+
+    <!-- Material Quantity Edit -->
+    <table class="table table-sm table-left" style="width:950px; margin:50px auto;">
+        <tbody>
+            <tr>
+                <td style="max-width:120px;" class="back1">Code</td>
+                <td class="text-left pl-4">{{POMaterial?.MaterialCode}}</td>
+            </tr>
+            <tr>
+                <td style="max-width:120px;" class="back1">Name</td>
+                <td class="text-left pl-4 font-weight-bold">{{POMaterial?.MaterialName}}</td>
+            </tr>
+            <tr>
+                <td style="max-width:120px;" class="back1">Grade</td>
+                <td class="text-left pl-4">{{POMaterial?.MaterialGrade}}</td>
+            </tr>
+            <tr>
+                <td style="max-width:120px;" class="back1">Rate</td>
+                <td class="text-left pl-4">
+                    <input type="number" class="form-control form-control-sm pull-left mr-2" style="width:150px;font-weight: bold;font-size:17px;" [(ngModel)]="POMaterial.Rate">
+                </td>
+            </tr>
+            <tr>
+                <td style="max-width:120px;" class="back1">Quantity</td>
+                <td class="text-left pl-4">
+                    <input type="number" class="form-control form-control-sm pull-left mr-2" style="width:150px;font-weight: bold;font-size:17px;" [(ngModel)]="POMaterial.Quantity">
+                    <span class="pull-left">{{POMaterial?.QuotationDetails[0]?.UOM}}</span>
+                </td>
+            </tr>            
+            <tr>
+                <td style="max-width:120px;" class="back1">Amount</td>
+                <td class="text-left pl-4">{{POMaterial?.Rate * POMaterial.Quantity | LeoxCurrency}}</td>
+            </tr>
+            
+        </tbody>
+
+
+    </table>
+
+
+    <!-- Purchase Order Report -->
+    <table *ngIf="NewPurchaseOrder?.length > 0" class="table table-left table-font-md table-bordered table-centered" style="width:950px; margin:50px auto;">
+        <thead>
+            <tr class="v-middle header-md">
+                <th colspan="6" class="upperText-md">New PO Items</th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-30'></th>
+                <th class='width-500'>Material</th>
+                <th class='width-80'>Rate</th>
+                <th class='width-120'>Quantity</th>
+                <th class='width-120'>Amount</th>
+                <th class='width-100'>Delivery Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let item of NewPurchaseOrder; let i=index">
+                <tr class="v-middle">
+                    <td class="width-30"><i class="fa fa-ban text-danger" style="font-size: 14px" aria-hidden="true"
+                            (click)="deletePO(i)"></i></td>
+                    <td class="width-500 text-left">{{item?.MaterialName}} <span *ngIf="item?.VersionNo" class="text-success pull-right">Version: {{item?.VersionNo}}</span></td>
+                    <td class="width-80 text-right">{{item?.Rate}}</td>
+                    <td class="width-120 text-right">{{item?.Quantity}}</td>
+                    <td class="width-120 text-right">{{item?.Amount | LeoxCurrency}}</td>
+                    <td class="width-100">{{item?.DeliveryDate | date: 'dd MMM yyyy'}}</td>
+                </tr>
+            </ng-container>
+            <tr class="v-middle">
+                <td colspan="3"></td>
+                <td class="width-120 text-right">Total <small>(without VAT)</small> </td>
+                <td class="width-120 text-right">{{NewPurchaseOrder?.TotalAmount | LeoxCurrency}}</td>
+                <td class="width-100"></td>
+            </tr>
+            <tr class="v-middle">
+                <td colspan="2" class="text-right" style="font-size: 12px">VAT % </td>
+                <td class="width-80 text-center"><input type="text" class="form-control form-control-sm" style="width: 70px"
+                        [(ngModel)]="PO_VAT" (keyup)="calculatePO_TotalAmount()" /> </td>
+                <td class="width-120 text-right">(+) VAT Amount</td>
+                <td class="width-120 text-right">
+                    <span *ngIf="POMaterial?.SupplierCode != 'S-0406'">{{NewPurchaseOrder?.VatAmount | LeoxCurrency}}</span>
+                    <input *ngIf="POMaterial?.SupplierCode == 'S-0406'" type="text" class="form-control form-control-sm text-right" style="width: 70px; float: right" [(ngModel)]="NewPurchaseOrder.VatAmount" (keyup)="calculateNewPurchaseOrderGrandTotal()" /> 
+                </td>
+                <td class="width-100"></td>
+            </tr>
+            <tr class="v-middle">
+                <td colspan="2" class="text-right" style="font-size: 12px">Discount</td>
+                <td class="width-80 text-center"><input type="text" class="form-control form-control-sm" style="width: 70px"
+                        [(ngModel)]="PO_Discount" (keyup)="calculatePO_TotalAmount()" /> </td>
+                <td class="width-120 text-right">(-) Discount</td>
+                <td class="width-120 text-right">{{NewPurchaseOrder?.DiscountAmount | LeoxCurrency}}</td>
+                <td class="width-100"></td>
+            </tr>
+            <tr class="v-middle">
+                <td colspan="3"></td>
+                <td class="width-120 text-right">Grand Total</td>
+                <td class="width-120 text-right">{{NewPurchaseOrder?.GrandTotal | LeoxCurrency}}</td>
+                <td class="width-100"></td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <!-- Terms and Conditions -->
+    <table *ngIf="NewPurchaseOrder?.length>0" class="table table-sm" style="width:950px; margin:50px auto;">
+        <tr>
+            <td style="width:15%; max-width:200px;">Subject</td>
+            <td class="pl-4">
+                <input class="form-control form-control-sm" [(ngModel)]="PO_Subject" />
+            </td>
+        </tr>
+        <tr>
+            <td>Delivery Date</td>
+            <td class="pl-4">
+                <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="form-control form-control-sm dateInput" [(ngModel)]="PO_DeliveryDate">
+            </td>
+        </tr>
+        <tr>
+            <td>Mode Of Payment</td>
+            <td class="pl-4 text-left">
+                <div class="btn-group btn-selection">
+                    <button class="btn btn-sm" [class.active]="PO_ModeOfPayment == 'Cash'" (click)="PO_ModeOfPayment = 'Cash'">Cash</button>
+                    <button class="btn btn-sm" [class.active]="PO_ModeOfPayment == 'Credit'" (click)="PO_ModeOfPayment = 'Credit'">Credit</button>
+                    <button class="btn btn-sm" [class.active]="PO_ModeOfPayment == 'Cheque'" (click)="PO_ModeOfPayment = 'Cheque'">Cheque</button>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td style="width:15%;max-width:200px;">Country Of Origin</td>
+            <td class="pl-4">
+                <input class="form-control form-control-sm" [(ngModel)]="PO_CountryOfOrigin" />
+            </td>
+        </tr>
+        <tr>
+            <td>Terms & Conditions</td>
+            <td class="pl-4">
+                <textarea class="form-control form-control-sm" rows="10" [(ngModel)]="PO_TermsConditions"></textarea>
+            </td>
+        </tr>
+        <tr>
+            <td>Remarks</td>
+            <td class="pl-4">
+                <textarea class="form-control form-control-sm" rows="3" [(ngModel)]="PO_Remarks"></textarea>
+            </td>
+        </tr>
+    </table>
+
+
+    <!-- PRINT -->    
+    <div class="showInPrint" id="rptNewPO">
+
+        <div style="margin:30px auto; width: 99%;">
+
+            <table *ngIf="NewPurchaseOrder?.length > 0" class="searchable table table-left table-font-md table-bordered table-centered"
+                style="width:auto">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th colspan="6" class="upperText-md">New PO Items</th>
+                    </tr>
+                    <tr class="v-middle header-sm">
+                        <th class='width-30'>SN</th>
+                        <th class='width-400'>Material</th>
+                        <th class='width-80'>Rate</th>
+                        <th class='width-80'>Quantity</th>
+                        <th class='width-100'>Total Amount</th>
+                        <th class='width-100'>Delivery Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let item of NewPurchaseOrder; let i=index">
+                        <tr class="v-middle">
+                            <td class="width-30">{{i+1}}</td>
+                            <td class="width-400 text-left">{{item?.MaterialName}} <span *ngIf="item?.VersionNo"
+                                    class="text-success pull-right">Version : {{item?.VersionNo}}</span></td>
+                            <td class="width-80 text-right">{{item?.Rate}}</td>
+                            <td class="width-80 text-right">{{item?.Quantity}}</td>
+                            <td class="width-80 text-right">{{item?.Price * item?.Quantity | LeoxCurrency}}</td>
+                            <td class="width-100">{{item?.DeliveryDate | date: 'dd MMM yyyy'}}</td>
+                        </tr>
+                    </ng-container>
+                    <tr class="v-middle">
+                        <td colspan="3"></td>
+                        <td class="width-120 text-right">Total <small>(without VAT)</small> </td>
+                        <td class="width-120 text-right">{{NewPurchaseOrder?.TotalAmount | LeoxCurrency}}</td>
+                        <td class="width-100"></td>
+                    </tr>
+                    <tr class="v-middle">
+                        <td colspan="3"></td>
+                        <td class="width-120 text-right">(+) VAT: {{PO_VAT}}% </td>
+                        <td class="width-120 text-right">{{NewPurchaseOrder?.VatAmount | LeoxCurrency}}</td>
+                        <td class="width-100"></td>
+                    </tr>
+                    <tr class="v-middle">
+                        <td colspan="3"></td>
+                        <td class="width-120 text-right">(-) Discount: {{PO_Discount}} </td>
+                        <td class="width-120 text-right">{{NewPurchaseOrder?.DiscountAmount | LeoxCurrency}}</td>
+                        <td class="width-100"></td>
+                    </tr>
+                    <tr class="v-middle">
+                        <td colspan="3"></td>
+                        <td class="width-120 text-right">Grand Total</td>
+                        <td class="width-120 text-right">{{NewPurchaseOrder?.GrandTotal | LeoxCurrency}}</td>
+                        <td class="width-100"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div style="margin:30px auto; width: 99%;">
+            <table class="table table-sm">
+                <tr>
+                    <td class="width-150">Subject</td>
+                    <td class="width-600 pl-4">{{PO_Subject}}</td>
+                </tr>
+                <tr>
+                    <td class="width-150">Delivery Date</td>
+                    <td class="width-600 pl-4">{{PO_DeliveryDate}}</td>
+                </tr>
+                <tr>
+                    <td class="width-150">Mode Of Payment</td>
+                    <td class="width-600 pl-4"> {{PO_ModeOfPayment}}</td>
+                </tr>
+                <tr>
+                    <td class="width-150">Country Of Origin</td>
+                    <td class="width-600 pl-4"> {{PO_CountryOfOrigin}}</td>
+                </tr>
+                <tr>
+                    <td class="width-150">Terms & Conditions</td>
+                    <td class="width-600 pl-4">{{PO_TermsConditions}}</td>
+                </tr>
+                <tr>
+                    <td class="width-150">Terms & Conditions</td>
+                    <td class="width-600 pl-4">{{PO_Remarks}}</td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+</div>  
+
+
+<div *ngIf="userPermission?.HasFullAccess" class="rightPanel-footer">
+    <button class="btn btn-sm btn-danger pull-left ml-4" (click)="openCancelCSPanel(); IsCancelCS = true;">Cancel CS</button>
+</div>
+
+<div *ngIf="userPermission?.HasFullAccess && !IsApproved" class="rightPanel-footer">
+    <button class="btn btn-sm btn-danger pull-left ml-4" (click)="rollbackToCSReview()">Rollback to CS Review</button>
+</div>
+
+<div *ngIf="isCreatePO" class="rightPanel-footer">
+    <button *ngIf="!isCreatingNewPO" class="btn btn-sm btn-success pull-left ml-4" (click)="createNewPurchaseOrder()">Create Purchase Order</button>
+</div>
+
+</div>
+    
+
+
+
+
+<div *ngIf="DisplayContentOnly" style="min-width: 85%; max-width: 1300px;">
+
+
+<!-- // LOCAL -->
+<div *ngIf="SourceType == 'local'">
+
+<!-- CS Details -->
+<div style="width:1200px; margin:30px 20px;">
+
+
+
+<span class=""  (click)="setReferenceModule('',CSDetailsLocal?.CSCode)">CS Code : <strong>{{CSDetailsLocal?.CSCode}}</strong> </span>
+<span class="ml-5">Amount : <strong>{{CSDetailsLocal?.CSAmount | LeoxCurrency}}</strong> </span>
+<span class="ml-5">Total Material : {{CSDetailsLocal?.TotalMaterial}}</span>
+<span class="ml-5">Date : {{CSDetailsLocal?.CreatedOn | date:'dd MMM, yyyy'}} </span>
+
+
+</div>
+<!--End of CS Details -->
+
+
+<!-- Material Details -->
+<div style="width:1200px; margin:30px 20px;">
+
+
+<ng-container *ngFor="let material of MaterialDetails | sort: 'MaterialName'; let i=index">       
+
+            
+    <div style="margin:10px 0px;">
+        <strong class="">{{i+1}}.</strong>
+        <strong class="ml-2 link" (click)="setReferenceModule('',material?.MaterialCode)">{{material?.MaterialName}}</strong>
+        <span class="ml-5" (click)="setReferenceModule('',material?.MaterialCode)">Code: {{material?.MaterialCode}}</span>
+        <span class="ml-3 hoverlink" (click)="setReferenceModule('',material?.RequisitionCode)">Requisition.: {{material?.RequisitionCode}}</span>
+        <span class="ml-2" *ngIf="material?.VersionNo">{{getVersionNo(material?.VersionNo)}}</span>
+    </div>
+
+    <table class="table table-sm table-font-md table-bordered table-centered printTable" style="width: 1100px; margin:10px 0px 40px;">
+        <thead>
+            <tr class="v-middle header-md">                                   
+                <th rowspan="2">SN</th>
+                <th rowspan="2">Participated Supplier</th>                        
+
+                <th colspan="2">Invited</th>
+                <th colspan="2">Offered</th>
+                <th colspan="3">Selected</th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th>UOM</th>
+                <th>Quantity</th>
+                
+                <th>Quantity</th>
+                <th>Rate</th>
+                
+                <th>Quantity</th>
+                <th>Rate</th>
+                <th>Amount in BDT</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let quotation of material.QuotationDetails; let j = index">
+                <tr class="v-middle">  
+                    <td class="width-30">{{j+1}}</td>                                    
+                    <td class="width-300 left" (click)="setReferenceModule('',quotation?.SupplierCode)">
+                        <span [class.font-weight-bold]="quotation?.IsSelected"> {{quotation?.SupplierName}}</span>
+                    </td>
+
+                    <td class="width-50">{{quotation?.UOM}}</td>
+                    <td class="width-100 text-right">{{quotation?.InvitedQuantity | number:'1.0-4'}}</td>
+                    <td class="width-100 text-right">{{quotation?.OfferedQuantity | number:'1.0-4'}}</td>
+                    <td class="width-60 text-right">{{quotation?.OfferedRate | number: '1.2-4'}}</td>
+                    
+                    <td class="width-100 text-right"> <span *ngIf="quotation?.IsSelected"> <strong>{{material?.Quantity | number:'1.0-4'}}</strong></span> </td>
+                    <td class="width-60 text-right"> <span *ngIf="quotation?.IsSelected"><strong>{{material?.Rate | number: '1.2-4'}}</strong></span> </td>
+                    <td class="width-120 text-right"> <span *ngIf="quotation?.IsSelected"><strong>{{quotation?.OfferedAmountInBDT | LeoxCurrency}}</strong></span> </td>
+
+                </tr>
+            </ng-container>
+            <tr>
+                <td class="text-right" colspan="8">Total = </td>
+                <td class="width-120 text-right font-weight-bold"> {{material?.TotalOfferedAmountInBDT | LeoxCurrency}} </td>
+            </tr>
+        </tbody>
+    </table>
+
+    
+</ng-container>
+</div>
+<!-- End of Material Details -->
+
+<!-- // Remarks -->
+<div style="width:1100px; margin:20px 20px;">
+    <div *ngIf="CSDetailsLocal?.Remarks">
+        <strong>Remarks:</strong> {{CSDetailsLocal?.Remarks}}
+    </div>
+    <div *ngIf="CSDetailsLocal?.ReviewRemarks" class="mt-2">
+        <strong>Review Remarks:</strong> {{CSDetailsLocal?.ReviewRemarks}}
+    </div>
+    <div *ngIf="CSDetailsLocal?.AccountsApprovalRemarks" class="mt-2">
+        <strong>Verification Remarks:</strong> {{CSDetailsLocal?.AccountsApprovalRemarks}}
+    </div>
+    <div *ngIf="CSDetailsLocal?.ManagementApprovalRemarks" class="mt-2">
+        <strong>Approval Remarks:</strong> {{CSDetailsLocal?.ManagementApprovalRemarks}}
+    </div>
+</div>
+
+<!-- Material Purchase History -->
+<div class="nonPrintContent" style="width:1200px; margin:60px 20px;">
+    
+    <div *ngIf="purchaseHistory?.length == 0" class="text-center mt-3">
+        <span class="info-text">'No Purchase History Found'</span>
+    </div>
+
+    <table *ngIf="purchaseHistory?.length > 0" class="table table-left table-font-md table-bordered table-centered">
+        <thead>
+            <tr class="v-middle upperText-md">
+                <td colspan="5" class="text-center">Purchase History</td>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-120'>GRN Date</th>
+                <th class='width-100'>Quantity</th>
+                <th class='width-80'>Rate</th>
+                <th class='width-80'>FC Rate</th>
+                <th class='width-350'>Supplier Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of purchaseHistory;let i=index">
+                <td class='width-120'>{{item?.GRNDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 text-right'>{{item?.ReceiveQty | number: '1.2-4'}}</td>
+                <td class='width-80 text-right'>{{item?.Rate | number: '1.2-4'}}</td>
+                <td class='width-80 text-right'>{{item?.FCRate | number: '1.2-4'}}</td>
+                <td class='width-350 left link'  (click)="getSupplierProfile(item?.SupplierID)">{{item?.SupplierName}}</td>                   
+            </tr>
+        </tbody>
+    </table>
+
+
+<!-- PO DETAILS -->
+
+    <table *ngIf="PODetails?.length > 0" class="table table-left table-font-md table-bordered table-centered">
+        <thead class="v-middle header-sm">
+            <tr>
+                <th colspan="15"> <strong>PO Details</strong></th>
+            </tr>
+            <tr>
+                <th class='width-30'>SN</th>
+                <th class='width-80 back1'>PO ID</th>
+                <th class='width-100'>Material Code</th>
+                <th class='width-250'>Material Name</th>
+                <th class='width-100 back1'>Quantity</th>
+                <th class='width-100'>Rate</th>
+                <th class='width-100'>Supplier ID</th>
+                <th class='width-100'>Supplier Name</th>
+                <th class='width-100'>Version No</th>
+                <th class='width-100'>CS Code</th>
+                <th class='width-100'>CS Date</th>
+                <th class='width-100'>CS Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of PODetails;let i=index">
+                <td class='width-30'>{{i+1}}</td>
+                <td class='width-80 back1 link'  (click)="setReferenceModule('',item?.POID)">{{item?.POID}}</td>
+                <td class='width-100' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td>
+                <td class='width-250 left'>{{item?.MaterialName}}</td>
+                <td class='width-100 back1'>{{item?.Quantity | number:'1.0-4'}}</td>
+                <td class='width-100'>{{item?.Rate | number : '1.2-2'}}</td>
+                <td class='width-100 link' (click)="setReferenceModule('',item?.SupplierID)">{{item?.SupplierID}}</td>
+                <td class='width-200 left'>{{item?.SupplierName}}</td>
+                <td class='width-100'>{{item?.VersionNo}}</td>
+                <td class='width-100 link' (click)="setReferenceModule('',item?.CSCode)">{{item?.CSCode}}</td>
+                <td class='width-100'>{{item?.CSDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100'>{{item?.CSQuantity | number:'1.0-4'}}</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" class="text-right">Total = </td>
+                <td class="back1">
+                    {{totalPOQuantity | number:'1.0-4'}}
+                </td>
+            </tr>
+        </tfoot>
+    
+    </table>
+
+
+
+    <!-- GRN DETAILS -->
+
+    <table *ngIf="GRNDetails?.length > 0" class="table table-left table-font-md table-bordered table-centered mt-5">
+        <thead class="v-middle header-sm">
+            <tr>
+                <th colspan="15"> <strong>GRN Details</strong></th>
+            </tr>
+            <tr>
+                <th class='width-30'>SN</th>
+                <th class='width-80 back1'>PO/LC ID</th>
+                <th class='width-100'>GRN ID</th>
+                <th class='width-80'>M. Code</th>
+                <th class='width-250'>Material Name</th>
+                
+                <th class='width-100'>Quantity</th>
+                <th class='width-100 back1'>Rec. Quantity</th>
+                
+                <th class='width-150'>Batch No</th>
+                <th class='width-100'>MFG Date</th>
+                <th class='width-100'>Expiry Date</th>
+                <th class='width-100'>Packing Info</th>
+                <th class='width-100'>Damage</th>
+                <th class='width-100'>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let item of GRNDetails;let i=index">
+
+            
+            <tr>
+                <td class='width-30'>{{i+1}}</td>
+                <td *ngIf="item?.LCID" class='width-80 back1' (click)="setReferenceModule('',item?.LCID)">{{item?.LCID}}</td>
+                <td *ngIf="item?.POID" class='width-80 back1' (click)="setReferenceModule('',item?.POID)">{{item?.POID}}</td>
+                <td class='width-100'>{{item?.GRNID}}</td>
+                <td class='width-80 link' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td>
+                <td class='width-250 left'>{{item?.MaterialName}}</td>
+
+                <td class='width-100'>{{item?.Quantity | number:'1.0-4'}}</td>
+                <td class='width-100 back1'>{{item?.ReceiveQuantity | number:'1.0-4'}}</td>
+                
+                <td class='width-150 left'>{{item?.BatchNo}}</td>
+                <td class='width-100'>{{item?.MFGDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100'>{{item?.ExpiryDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 left'>{{item?.PackingInfo}}</td>
+                <td class='width-100'>{{item?.Damage}}</td>
+                <td class='width-100 left'>{{item?.Remarks}}</td>
+            </tr>
+        </ng-container>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="6" class="text-right">Total = </td>
+                <td class="back1">
+                    {{totalGRNQuantity | number:'1.0-4'}}
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+
+</div>
+<!-- End of Material Purchase History -->
+
+
+<!-- Remarks & Signature-->
+<div style="width:1200px; margin:60px 20px;">
+
+<table class="printTable no-border" style="width: 1100px">              
+<tr>
+    <td>_________________</td>
+    <td>_________________</td>
+    <td>_________________</td>
+    <!-- <td>_________________</td> -->
+    <td>_________________</td>
+</tr>
+<tr>
+    <td style="font-size: 12px">Prepared by</td>
+    <td style="font-size: 12px">SCM Reviewed by</td>
+    <td style="font-size: 12px">Accounts Reviewed by</td>
+    <!-- <td style="font-size: 12px">Verified by</td> -->
+    <td style="font-size: 12px">Approved by</td>
+</tr>
+<tr>
+    <td style="font-size: 12px">{{CSDetailsLocal?.CreatedBy | ShortName}}</td>
+    <td style="font-size: 12px">{{CSDetailsLocal?.ReviewedBy | ShortName}}</td>
+    <td style="font-size: 12px">{{CSDetailsLocal?.AccountsApproveBy | ShortName}}</td>
+    <!-- <td style="font-size: 12px">{{CSDetailsLocal?.MarketingGMVerifiedBy | ShortName}}</td> -->
+    <td style="font-size: 12px">{{CSDetailsLocal?.ManagementApproveBy | ShortName}}</td>
+</tr>
+<tr>
+    <td style="font-size: 12px">{{CSDetailsLocal?.PreparedByDesignation}}</td>
+    <td style="font-size: 12px">{{CSDetailsLocal?.ReviewedDesignation}}</td>
+    <td style="font-size: 12px">{{CSDetailsLocal?.AccountsDesignation}}</td>
+    <!-- <td style="font-size: 12px">GM, Marketing</td> -->
+    <td style="font-size: 12px">Managing Director</td>
+</tr>
+<tr>
+    <td style="font-size: 11px">{{CSDetailsLocal?.CreatedOn | date:'dd MMM, yyyy'}}</td>
+    <td style="font-size: 11px">{{CSDetailsLocal?.ReviewedOn | date:'dd MMM, yyyy'}}</td>
+    <td style="font-size: 11px">{{CSDetailsLocal?.AccountsApprovedOn | date:'dd MMM, yyyy'}}</td>
+    <!-- <td style="font-size: 11px">{{CSDetailsLocal?.MarketingGMVerifiedOn | date:'dd MMM, yyyy'}}</td> -->
+    <td style="font-size: 11px">{{CSDetailsLocal?.ManagementApprovedOn | date:'dd MMM, yyyy'}}</td>
+</tr>
+</table>
+
+</div>
+<!--End of Remarks & Signature-->
+
+
+</div>
+<!-- // END of LOCAL -->
+
+
+
+
+<!-- // IMPORT -->
+<div *ngIf="SourceType == 'import'">
+
+<!-- CS Details -->
+<div style="width:1200px; margin:30px 20px;">
+
+
+
+<span class="" (click)="setReferenceModule('',CSDetails[0]?.CSCode)">CS Code : <strong>{{CSDetails[0]?.CSCode}}</strong> </span>
+<span class="ml-5">Amount : <strong>{{CSDetails[0]?.CSAmount | LeoxCurrency}}</strong> </span>
+<span class="ml-5">Total Material : {{CSDetails[0]?.TotalMaterial}}</span>
+<span class="ml-5">Date : {{CSDetails[0]?.CreatedOn | date:'dd MMM, yyyy'}} </span>
+<!-- <span class="ml-5"><button class="btn btn-sm btn-secondary" (click)="createPO()">Create PO</button> </span> -->
+
+
+</div>
+<!--End of CS Details -->
+
+<!-- Material Details -->
+<div style="width:1200px; margin:30px 20px;">
+
+
+    <ng-container *ngFor="let material of MaterialDetails | sort: 'MaterialName'; let i=index">       
+    
+                
+        <div style="margin:10px 0px;">
+            <strong class="">{{i+1}}.</strong>
+            <strong class="ml-2 link" (click)="setReferenceModule('',material?.MaterialCode)">{{material?.MaterialName}}</strong>
+            <span class="ml-5" (click)="setReferenceModule('',material?.MaterialCode)">Code: {{material?.MaterialCode}}</span>
+            <span class="ml-3 hoverlink" (click)="setReferenceModule('',material?.RequisitionCode)">Requisition.: {{material?.RequisitionCode}}</span>
+            <span class="ml-5" *ngIf="material?.MaterialGrade">Grade: {{material?.MaterialGrade}}</span>
+            <span class="ml-3" *ngIf="material?.Reference">Reference: {{material?.Reference}}</span>
+        </div>
+
+        <table class="table table-sm table-font-md table-bordered table-centered printTable" style="width: 1100px; margin:10px 0px 40px;">
+            <thead>
+                <tr class="v-middle header-md">                                   
+                    <th rowspan="2">SN</th>
+                    <th rowspan="2">Participated Indentor</th>                        
+    
+                    <th colspan="3">Invited</th>
+                    <th colspan="5">Offered</th>
+                    <th colspan="4">Selected</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th>UOM</th>
+                    <th>MoS</th>
+                    <th>Quantity</th>
+                    
+                    <th>MoS</th>       
+                    <th>Currency</th>
+                    <th>Quantity</th>
+                    <th>FOB Rate</th>
+                    <th>CPT Rate</th>
+                    
+                    <th>Del. Mode</th>
+                    <th>Quantity</th>
+                    <th>Rate</th>
+                    <th>Amount in BDT</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let quotation of material.QuotationDetails; let j = index">
+                    <tr class="v-middle">  
+                        <td class="width-30">{{j+1}}</td>                                    
+                        <td class="width-300 left" >
+                            <span [class.font-weight-bold]="quotation?.IsSelected"> {{quotation?.IndentorName}}</span>
+                            <br>
+                            <span class="ml-3 font-size-10">Supplier: {{quotation?.SupplierName}}</span>
+                            <br>
+                            <span class="ml-3 font-size-10">Manufacturer: {{quotation?.ManufacturerName}}</span>
+
+                        </td>
+                        
+                        <td class="width-50">{{quotation?.UOM}}</td>
+                        <td class="width-50">{{quotation?.InvitedModeOfShipment}}</td>   
+                        <td class="width-100 text-right">{{quotation?.InvitedQuantity | number:'1.0-4'}}</td>
+
+                        <td class="width-50">{{quotation?.OfferedModeOfShipment}}</td>  
+                        <td class="width-60">{{quotation?.OfferedCurrencyName}}</td>
+                        <td class="width-100 text-right">{{quotation?.OfferedQuantity | number:'1.0-4'}}</td>
+                        <td class="width-60 text-right">{{quotation?.OfferedFOBRate | number: '1.2-4'}}</td>
+                        <td class="width-60 text-right">{{quotation?.OfferedCPTRate | number: '1.2-4'}}</td>
+                        
+                        <td class="width-60">{{material?.DeliveryMode}}</td>
+                        <td class="width-100 text-right"> <span *ngIf="quotation?.IsSelected"> <strong>{{material?.Quantity | number:'1.0-4'}}</strong></span> </td>
+                        <td class="width-60 text-right"> <span *ngIf="quotation?.IsSelected"><strong>{{material?.Rate | number: '1.2-4'}}</strong></span> </td>
+                        <td class="width-120 text-right"> <span *ngIf="quotation?.IsSelected"><strong>{{quotation?.AmountInBDT | LeoxCurrency}}</strong></span> </td>
+
+                    </tr>
+                </ng-container>
+                <tr>
+                    <td class="text-right" colspan="13">Total = </td>
+                    <td class="width-120 text-right font-weight-bold"> {{material?.TotalAmountInBDT | LeoxCurrency}} </td>
+                </tr>
+            </tbody>
+        </table>
+
+        
+    </ng-container>
+</div>
+<!-- End of Material Details -->
+
+<!-- // Remarks -->
+<div style="width:1100px; margin:20px 20px;">
+    <div *ngIf="CSDetails[0]?.Remarks">
+        <strong> Remarks: </strong> {{CSDetails[0]?.Remarks}}
+    </div>
+    <div *ngIf="CSDetails[0]?.ReviewRemarks" class="mt-2">
+        <strong> Review Remarks: </strong> {{CSDetails[0]?.ReviewRemarks}}
+    </div>
+    <div *ngIf="CSDetails[0]?.AccountsApprovalRemarks" class="mt-2">
+        <strong> Verification Remarks: </strong> {{CSDetails[0]?.AccountsApprovalRemarks}}
+    </div>
+    <div *ngIf="CSDetails[0]?.ManagementApprovalRemarks" class="mt-2">
+        <strong> Approval Remarks: </strong> {{CSDetails[0]?.ManagementApprovalRemarks}}
+    </div>
+</div>
+
+<!-- Material Purchase History -->
+<div class="nonPrintContent" style="width:1200px; margin:60px 20px;">
+    
+    <div *ngIf="purchaseHistory?.length == 0" class="text-center mt-3">
+        <span class="info-text">'No Purchase History Found'</span>
+    </div>
+
+    <table *ngIf="purchaseHistory?.length > 0" class="table table-left table-font-md table-bordered table-centered">
+        <thead>
+            <tr class="v-middle upperText-md">
+                <td colspan="5" class="text-center">Purchase History</td>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-120'>GRN Date</th>
+                <th class='width-100'>Quantity</th>
+                <th class='width-80'>Rate</th>
+                <th class='width-80'>FC Rate</th>
+                <th class='width-350'>Supplier Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of purchaseHistory;let i=index">
+                <td class='width-120'>{{item?.GRNDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 text-right'>{{item?.ReceiveQty | number: '1.2-4'}}</td>
+                <td class='width-80 text-right'>{{item?.Rate | number: '1.2-4'}}</td>
+                <td class='width-80 text-right'>{{item?.FCRate | number: '1.2-4'}}</td>
+                <td class='width-350 left link'  (click)="getSupplierProfile(item?.SupplierID)">{{item?.SupplierName}}</td>                   
+            </tr>
+        </tbody>
+    </table>
+
+
+
+    <!-- LC DETAILS -->
+    <div>
+        
+        <table *ngIf="LCDetails?.length > 0" class="table table-left table-font-md table-bordered table-centered mt-5">
+            <thead class="v-middle header-sm">
+                <tr>
+                    <th colspan="15"> <strong>LC Details</strong></th>
+                </tr>
+                <tr>
+                    <th class='width-30'>SN</th>
+                    <th class='width-60 back1'>LC ID</th>
+                    <th class='width-80'>M. Code</th>
+                    <th class='width-250'>Material</th>
+                    <th class='width-100 back1'>Quantity</th>
+                    <th class='width-60'>Rate</th>
+
+                    <th class='width-80'>Project CD</th>
+                    <th class='width-100'>Block List Ref No</th>
+                    <th class='width-100'>Country Of Origin</th>
+                    <th class='width-100'>Manufacturer ID</th>
+                    <th class='width-200'>Manufacturer Name</th>
+                    <th class='width-100'>Ship Mode</th>
+                    <th class='width-100'>Shipment Date</th>
+                    <th class='width-100'>Arrival Date</th>
+                    <th class='width-100'>RT Conv Rate</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let item of LCDetails;let i=index">
+                    <td class='width-30'>{{i+1}}</td>
+                    <td class='width-60 back1 link' (click)="setReferenceModule('',item?.LCID)">{{item?.LCID}}</td>
+                    <td class='width-80'>{{item?.MaterialCode}}</td>
+                    <td class='width-250 left'>{{item?.MaterialName}}</td>
+                    <td class='width-100 back1 text-right'>{{item?.Quantity | number:'1.0-4'}}</td>
+                    <td class='width-60 text-right'>{{item?.Rate | number : '1.2-2'}}</td>
+
+                    <td class='width-80'>{{item?.ProjectCD}}</td>
+                    <td class='width-100 left'>{{item?.BlockListRefNo}}</td>
+                    <td class='width-100 left'>{{item?.CountryOfOrigin}}</td>
+                    <td class='width-100'>{{item?.ManufacturerID}}</td>
+                    <td class='width-200 left'>{{item?.ManufacturerName}}</td>
+                    <td class='width-100'>{{item?.ShipMode}}</td>
+                    <td class='width-100'>{{item?.ShipmentDate | date: 'dd MMM yyyy'}}</td>
+                    <td class='width-100'>{{item?.ArrivalDate | date: 'dd MMM yyyy'}}</td>
+                    <td class='width-100'>{{item?.RTConvRate | number : '1.2-2'}}</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-right">Total = </td>
+                    <td class="back1 text-right width-100">{{totalLCQuantity | number:'1.0-4'}} </td>
+                </tr>
+            </tfoot>
+
+        </table>
+    
+    </div>
+
+
+    <!-- GRN REPORT -->
+    <table *ngIf="GRN?.length > 0" class="table table-left table-font-md table-bordered table-centered mt-5">
+            <thead class="v-middle header-sm">
+            <tr>
+                <th colspan="15"> <strong>GRN</strong></th>
+            </tr>
+            <tr>
+                <th class='width-30'>SN</th>
+                <th *ngIf="isImport" class='width-80 back1'>LC ID</th>
+                <th *ngIf="!isImport" class='width-80 back1'>PO ID</th>
+                <th class='width-100'>GRN ID</th>
+                <th class='width-100'>GRN Date</th>
+                
+                <th class='width-100'>Project CD</th>
+                <th class='width-100'>QC Priority</th>
+                <th class='width-100'>Approved Date</th>
+                <th class='width-200'>Source</th>
+                <th class='width-70'>Challan No</th>
+                <th class='width-100'>Challan Date</th>
+                <th class='width-100'>Local Batch No</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of GRN;let i=index">
+                
+                <td class='width-30'>{{i+1}}</td>
+                <td *ngIf="isImport" class='width-80 back1 hoverlink' (click)="setReferenceModule('', item.LCID)">{{item?.LCID}}</td>
+                <td *ngIf="!isImport" class='width-80 back1 hoverlink' (click)="setReferenceModule('', item.POID)">{{item?.POID}}</td>
+                <td class='width-100'>{{item?.GRNID}}</td>
+                <td class='width-100'>{{item?.GRNDate | date: 'dd MMM yyyy'}}</td>
+                
+                <td class='width-100'>{{item?.ProjectCD}}</td>
+                <td class='width-100'>{{item?.QCPriority}}</td>
+                <td class='width-100'>{{item?.ApprovedDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-200 left'>{{item?.Source}}</td>
+                <td class='width-70 '>{{item?.ChallanNo}}</td>
+                <td class='width-100'>{{item?.ChallanDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100'>{{item?.LocalBatchNo}}</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <!-- GRN DETAILS -->
+
+    <table *ngIf="GRNDetails?.length > 0" class="table table-left table-font-md table-bordered table-centered mt-5">
+        <thead class="v-middle header-sm">
+            <tr>
+                <th colspan="15"> <strong>GRN Details</strong></th>
+            </tr>
+            <tr>
+                <th class='width-30'>SN</th>
+                <th class='width-80 back1'>PO/LC ID</th>
+                <th class='width-100'>GRN ID</th>
+                <th class='width-80'>M. Code</th>
+                <th class='width-250'>Material Name</th>
+                
+                <th class='width-100'>Quantity</th>
+                <th class='width-100 back1'>Rec. Quantity</th>
+                
+                <th class='width-150'>Batch No</th>
+                <th class='width-100'>MFG Date</th>
+                <th class='width-100'>Expiry Date</th>
+                <th class='width-100'>Packing Info</th>
+                <th class='width-100'>Damage</th>
+                <th class='width-100'>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let item of GRNDetails;let i=index">
+
+            
+            <tr>
+                <td class='width-30'>{{i+1}}</td>
+                <td *ngIf="item?.LCID" class='width-80 back1'>{{item?.LCID}}</td>
+                <td *ngIf="item?.POID" class='width-80 back1'>{{item?.POID}}</td>
+                <td class='width-100'>{{item?.GRNID}}</td>
+                <td class='width-80 link' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td>
+                <td class='width-250 left'>{{item?.MaterialName}}</td>
+
+                <td class='width-100 text-right'>{{item?.Quantity | number:'1.0-4'}}</td>
+                <td class='width-100 text-right back1'>{{item?.ReceiveQuantity | number:'1.0-4'}}</td>
+                
+                <td class='width-150 left'>{{item?.BatchNo}}</td>
+                <td class='width-100'>{{item?.MFGDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100'>{{item?.ExpiryDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-100 left'>{{item?.PackingInfo}}</td>
+                <td class='width-100'>{{item?.Damage}}</td>
+                <td class='width-100 left'>{{item?.Remarks}}</td>
+            </tr>
+        </ng-container>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="6" class="text-right">Total = </td>
+                <td class="back1">
+                    {{totalGRNQuantity | number:'1.0-4'}}
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+
+</div>
+<!-- End of Material Purchase History -->
+
+
+<!-- Remarks & Signature-->
+<div style="width:1200px; margin:60px 20px;">
+
+<table class="printTable no-border" style="width: 1100px">              
+    <tr>
+        <td>_________________</td>
+        <td>_________________</td>
+        <td>_________________</td>
+        <!-- <td>_________________</td> -->
+        <td>_________________</td>
+    </tr>
+    <tr>
+        <td style="font-size: 12px">Prepared by</td>
+        <td style="font-size: 12px">SCM Reviewed by</td>
+        <td style="font-size: 12px">Accounts Reviewed by</td>
+        <!-- <td style="font-size: 12px">Verified by</td> -->
+        <td style="font-size: 12px">Approved by</td>
+    </tr>
+    <tr>
+        <td style="font-size: 12px">{{CSDetails[0]?.CreatedBy | ShortName}}</td>
+        <td style="font-size: 12px">{{CSDetails[0]?.ReviewedBy | ShortName}}</td>
+        <td style="font-size: 12px">{{CSDetails[0]?.AccountsApproveBy | ShortName}}</td>
+        <!-- <td style="font-size: 12px">{{CSDetails[0]?.MarketingGMVerifiedBy | ShortName}}</td> -->
+        <td style="font-size: 12px">{{CSDetails[0]?.ManagementApproveBy | ShortName}}</td>
+    </tr>
+    <tr>
+        <td style="font-size: 12px">{{CSDetails[0]?.PreparedByDesignation}}</td>
+        <td style="font-size: 12px">{{CSDetails[0]?.ReviewedDesignation}}</td>
+        <td style="font-size: 12px">{{CSDetails[0]?.AccountsDesignation}}</td>
+        <!-- <td style="font-size: 12px">GM, Marketing</td> -->
+        <td style="font-size: 12px">Managing Director</td>
+    </tr>
+    <tr>
+        <td style="font-size: 11px">{{CSDetails[0]?.CreatedOn | date:'dd MMM, yyyy'}}</td>
+        <td style="font-size: 11px">{{CSDetails[0]?.ReviewedOn | date:'dd MMM, yyyy'}}</td>
+        <td style="font-size: 11px">{{CSDetails[0]?.AccountsApprovedOn | date:'dd MMM, yyyy'}}</td>
+        <!-- <td style="font-size: 11px">{{CSDetails[0]?.MarketingGMVerifiedOn | date:'dd MMM, yyyy'}}</td> -->
+        <td style="font-size: 11px">{{CSDetails[0]?.ManagementApprovedOn | date:'dd MMM, yyyy'}}</td>
+    </tr>
+</table>
+
+</div>
+<!--End of Remarks & Signature-->
+
+
+
+
+
+
+
+
+</div>    
+<!-- // END of IMPORT -->
+        
+        
+
+
+
+</div>

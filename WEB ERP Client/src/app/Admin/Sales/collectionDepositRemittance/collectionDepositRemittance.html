@@ -1,0 +1,235 @@
+<nav  aria-label="breadcrumb">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li  class="breadcrumb-item">Sales & Distribution</li>
+        <li  class="breadcrumb-item">Report</li>
+        <li  class="breadcrumb-item active">Deposit Remittance Collection</li>
+        <li class="collapsed ml-auto">                
+            <i class="fa fa-font large " aria-hidden="true"></i>
+
+            <div class="topSearch" style="display: inline;">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search" ></i>
+            </div>
+            <i class='fa fa-desktop' aria-hidden='true' onclick="setProjection()"></i>
+            <i class='fa fa-print'  aria-hidden='true' onclick="printContent('divPrint')"></i>
+        </li>
+    </ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<!-- ..Date Range -->
+<div class="row col-md-12">
+
+    <div *ngIf="showOffice==true" class="form-group mb-2 mr-2" style="width:260px;">
+        <select  class="form-control form-control-sm"  [(ngModel)]="selectedLocation" (change)="loadReport()">
+            <option *ngFor="let location of locations" [ngValue]="location.LocationID">{{location?.LocationName}}</option>
+        </select>  
+    </div>
+
+    
+    <div class="form-inline contentTop" style="position:absolute;top:0px;left:280px;">
+            <div class="input-group input-group-sm">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">From</span>
+                </div>
+                <input id="datepicker" class="form-control form-control-sm" style="width:105px;">
+            </div>
+            <div class="input-group input-group-sm ml-2">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">To</span>
+                </div>
+                <input id="datepicker2" class="form-control form-control-sm" style="width:105px;">
+            </div>
+            
+        <div class="form-group ml-1">
+            <button id="Date" type="submit" class="btn btn-outline-secondary btn-sm" (click)="loadReport()">
+                <i class="fa fa-refresh" aria-hidden="true"></i> Load
+            </button>
+        </div>                            
+    </div>
+
+</div>
+
+<!-- END of Report Controls -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Main Content -->
+<!-- .. Nav Tabs -->
+<!-- .. Tab Panes -->
+<!-- .. ..All  -->
+<!-- .. ..Approved -->
+<!-- .. ..Pending -->
+<div class="row col-md-12">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <!-- Nav tabs -->
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item" (click)="loadTab('all')">
+            <a  class="nav-link {{activeAllTAB}}"      href="#divAll" aria-controls="home" role="tab" data-toggle="tab">
+                Deposit Remittance Collection <small *ngIf="activeAllTAB == 'active'" class="less-important">[{{remittanceCollection.length}}]</small>
+            </a>
+        </li>
+        <li class="nav-item" (click)="loadTab('approved')">
+            <a  class="nav-link {{activeApprovedTAB}}" href="#divApproved" aria-controls="profile" role="tab" data-toggle="tab">   
+                Approved  <small *ngIf="activeApprovedTAB == 'active'" class="less-important">[{{remittanceCollection.length}}]</small>
+            </a>
+        </li>
+        <li class="nav-item" (click)="loadTab('pending')">
+            <a  class="nav-link {{activePendingTAB}}"  href="#divPending" aria-controls="profile" role="tab" data-toggle="tab">   
+                Pending  <small *ngIf="activePendingTAB == 'active'" class="less-important">[{{remittanceCollection.length}}]</small>
+            </a>
+        </li>
+    </ul>
+
+
+
+
+
+
+
+
+
+    <!-- Tab panes -->
+    <div id="divPrint" class="fullScreenTable" style="margin-top:5px !important;">
+    <div class="tab-content" >
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <!-- ALL DATA -->
+        <div role="tabpanel" class="tab-pane active" id="divAll">
+            <div class="content table-responsive table-full-width" >
+                <table class="table table-centered table-sm table-hover table-striped table-font-md table-bordered searchable" >                
+                    <div class="rptDiv">                        
+                        <thead>
+                            <tr class="v-middle header-sm">
+                                <th class="width-50"></th>
+                                <th class="width-50"  title="Remittance Confirmed">Status</th>
+                                <th class="width-120" (click)="sortRemittances('ReceivedDate')" >Received Date <i class="fa fa-sort text-info" style="font-size: 14px; margin-left:2px;" ></i></th>
+                                <th class="width-50"  (click)="sortRemittances('DepotID')" title="Depot ID">Depot</th>
+                                <th class="width-70"  (click)="sortRemittances('PaymentMode')" >Payment Mode</th>
+                                <th class="width-90"  (click)="sortRemittances('ChequeNumber')"  title="Cheque Number">Cheque No.</th>                            
+                                <th class="width-120" (click)="sortRemittances('collectionAmt')"  title="Collection Amount">Collection Amount</th>
+                                <th class="width-200" (click)="sortRemittances('BankName')" >Bank Name</th>
+                                <th class="width-100" (click)="sortRemittances('DepositDate')" >Deposit Date</th>
+                                <th class="width-100" (click)="sortRemittances('DepositType')" >Deposit Type</th>                            
+                                <th class="width-120" (click)="sortRemittances('InstrumentNumber')"  title="Instrument Number">Instrument No.</th>
+                                <th class="width-120" (click)="sortRemittances('DepositAmount')" >Deposit Amount</th>
+                                <th class="width-100" (click)="sortRemittances('ConfirmationDate')"  title="Confirmation Date">Confirmation Date</th> 
+                                <th class="width-200" (click)="sortRemittances('ConfirmedBy')"  title="Confirmed By">Confirmed By</th>                            
+                            </tr>                                           
+                        </thead>
+                    </div>                
+                    <div class="rptDiv vh-Max-2" style="overflow:auto; margin-bottom: 5px;">
+                        <tbody>
+                            <ng-container *ngFor="let collection of remittanceCollection; let i=index" >
+                                <tr [class.groupRow]="collection.ReceivedDate.length > 0">                            
+                                    <td class="width-50 text-left less-important">{{i+1}}</td>
+                                    <td class="width-50">
+                                        <span *ngIf='collection.RemitanceConfirmed == true && collection.ReceivedDate.length > 0'>
+                                            <i class="fa fa-check fa-lg" style="color:green" title="remittance confirmed"></i>
+                                        </span>
+                                    </td>
+                                    <td class="width-120">{{collection.ReceivedDate | date:'dd MMM, y'}}</td>
+                                    <td class="width-50">{{collection.DepotID}}</td>
+                                    <td class="width-70">{{collection.PaymentMode}}</td>
+                                    <td class="width-90">{{collection.ChequeNumber}}</td>
+                                    <td class="width-120 text-right">{{collection.collectionAmt | LeoxCurrency | RemoveZero}}</td>
+                                    <td class="width-200 text-left">{{collection.BankName}}</td>
+                                    <td class="width-100">{{collection.DepositDate | date:'dd MMM, y'}}</td>
+                                    <td class="width-100">{{collection.DepositType}}</td>                            
+                                    <td class="width-120">{{collection.InstrumentNumber}}</td>
+                                    <td class="width-120 text-right">{{collection.DepositAmount | LeoxCurrency}}</td>
+                                    <td class="width-100">{{collection.ConfirmationDate | date:'dd MMM, y'}}</td> 
+                                    <td class="width-200 text-left">{{collection.ConfirmedBy}}</td>
+                                </tr> 
+                            </ng-container>
+                        </tbody>
+                    </div>
+                    <div class="rptDiv">
+                        <tfoot>
+                            <tr>
+                                <th class="width-50"></th>
+                                <th class="width-50"></th>
+                                <th class="width-120"></th>
+                                <th class="width-50"></th>
+                                <th class="width-70"></th>
+                                <th class="width-90 text-right" > Total = </th>                            
+                                <th class="width-120 text-right back2 text-dark" title="Total Collection Amount" > {{totalCollAmount  | LeoxCurrency}} </th>
+                                <th class="width-200"></th>
+                                <th class="width-100"></th>
+                                <th class="width-100"></th>                            
+                                <th class="width-120" ></th>
+                                <th class="width-120 text-right back2 text-dark" title="Total Deposit Amount">{{totalDepoAmount  | LeoxCurrency}}</th>
+                                <th class="width-100" ></th> 
+                                <th class="width-200"></th>
+                            </tr>
+                        </tfoot>
+                    </div>
+                </table>
+            </div>
+        </div>
+
+        <!-- END OF ALL DATA -->
+
+
+
+
+
+
+
+
+    </div>
+    </div>
+
+    <!-- END of TAB PANES -->
+
+</div>
+<!-- END of MAIN CONTENT -->
+
+
+
+

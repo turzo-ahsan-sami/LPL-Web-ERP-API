@@ -1,0 +1,75 @@
+<nav aria-label="breadcrumb" role="navigation">
+<ol class="breadcrumb" >
+<li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+<li class="breadcrumb-item">Distribution Dashboard</li>
+<li class="ml-auto">
+        
+</li>
+</ol>
+</nav>
+
+<!-- BREADCRUMB END -->
+
+
+
+
+<!-- Distribution MANAGER -->
+<div *ngIf="isDistributionManager" class="row">
+<div class="col-md-12">                    
+<div style="margin-left:0px;margin-top:0px;">
+
+    <!-- Requested Challans -->
+    <div *ngIf="challansRequested?.length>0" class="col-md-4 pull-left" id="divRequested">
+        <table class="table table-hover table-bordered table-striped table-font-md table-centered searchable">
+            <div class="rptDiv">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th colspan="4">
+                            Pending Challan Approval
+                        </th>
+                    </tr>
+                    <tr class="v-middle header-md">
+                        <th class="width-30">SL</th>
+                        <th class="width-150 sortable" (click)="sortChallansRequested('ChallanID')">Challan ID</th>
+                        <th class="width-200 sortable" (click)="sortChallansRequested('IssueTo')">Issue To</th>
+                        <th class="width-200 sortable" (click)="sortChallansRequested('IssueFrom')">Issue From</th>                            
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv vh-60" style="overflow: auto">
+                <tbody>
+                    <tr *ngFor="let item of challansRequested; let i=index">
+                        <td class="width-30">{{i+1}}</td>
+                        <td class="width-150 text-left link" (click)="getChallanDetails(item)">{{item?.ChallanID}}
+                            <img class="pull-right newItem" *ngIf="IsNewData(item?.RequestedOn)" src="assets/img/new.png" /></td>
+                        <td class="width-200 text-left">{{item?.IssueTo}}</td>
+                        <td class="width-200 text-left">{{item?.IssueFrom}}</td>                            
+                    </tr>
+                </tbody>
+            </div>
+        </table>
+    </div>
+    <!-- End of Requested Challans -->
+
+
+</div>
+</div>
+</div>
+
+<!-- End of Distribution MANAGER -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div *ngIf="SelectedChallan!=null">
+    <ApproveChallan [Challan]="SelectedChallan" [ShowApproval]="true" (initialized)="initializeDatepicker($event)"></ApproveChallan>
+</div>

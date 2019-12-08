@@ -1,0 +1,47 @@
+<div class="form-inline">         
+
+
+    <div class="btn-group btn-selection" role="group" aria-label="Date Range Group">
+        
+        <button *ngIf="DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='lastYear'"  (click)="setReportDateRangeType('lastYear')">{{lastYear}}</button>
+        <button *ngIf="DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='thisYear'"  (click)="setReportDateRangeType('thisYear')">{{thisYear}}</button>
+        <button *ngIf="DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='2year'"      (click)="setReportDateRangeType('2year')" title="2 Years">2Y</button>
+        <button *ngIf="DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='year'"      (click)="setReportDateRangeType('year')" title="1 Year">1Y</button>
+        <button *ngIf="DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='sixMonths'" (click)="setReportDateRangeType('sixMonths')" title="6 Months">6M</button>
+        
+        <button *ngIf="DateRangeType == 'short' || DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='threeMonths'"  (click)="setReportDateRangeType('threeMonths')" title="3 Months">3M</button>
+        <button *ngIf="DateRangeType == 'short' || DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='lastMonth'"    (click)="setReportDateRangeType('lastMonth')">{{lastMonth}}</button>
+        <button *ngIf="DateRangeType == 'short' || DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='oneweek'"      (click)="setReportDateRangeType('oneweek')" title="1 Week">1W</button>
+        <button *ngIf="DateRangeType == 'short' || DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='currentMonth'" (click)="setReportDateRangeType('currentMonth')">{{currentMonth}}</button>   
+    
+    </div>
+        
+
+    <div class="row ml-1" [class.ml-2]="DateRangeType == 'short' || DateRangeType == 'long'">
+
+    <div class="input-group input-group-sm">
+        <div class="input-group-prepend">
+            <span class="input-group-text" id="inputGroup-sizing-sm">F</span>
+        </div>
+        <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="FromDate">
+        <!-- <input type="date" class="dateInput form-control form-control-sm" style="font-size: 12px; height: 32px;" [(ngModel)]="FromDate"> -->
+        <!-- <input type="date" id="datepicker3" class="dateInput form-control form-control-sm" style="font-size: 12px; height: 32px;" [(ngModel)]="FromDate"> -->
+    </div>
+
+    <div class="input-group input-group-sm ml-1">
+        <div class="input-group-prepend">
+            <span class="input-group-text" id="inputGroup-sizing-sm">T</span>
+        </div>
+        <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="ToDate">
+        <!-- <input type="date" class="dateInput form-control form-control-sm" style="font-size: 12px; height: 32px;" [(ngModel)]="ToDate"> -->
+        <!-- <input type="date" id="datepicker4" class="dateInput form-control form-control-sm" style="font-size: 12px; height: 32px;" [(ngModel)]="ToDate"> -->
+    </div>
+
+
+    <button class="btn btn-outline-secondary btn-sm ml-1" (click)="loadReportByDate()" style="height: 32px">Load</button>
+
+    </div>
+    
+
+    
+</div>

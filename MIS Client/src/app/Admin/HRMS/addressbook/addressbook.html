@@ -1,0 +1,824 @@
+<nav aria-label="breadcrumb" role="navigation">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">Human Resources Management</li>
+        <li class="breadcrumb-item">Report</li>
+        <li class="breadcrumb-item active">Address Book</li>
+        <li class="collapsed ml-auto">
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" (keydown)="searchEmployeeOnEnter($event)"  [(ngModel)]="searchText">
+                <i class="fa fa-search"></i>
+            </div>
+            <i class="fa fa-font large " aria-hidden="true"></i>
+            <i class='fa fa-thumb-tack' style='cursor:pointer;' aria-hidden='true' onclick="setFixedContent()"></i>
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblAddressbook', 'Addressbook')"></i>                                                          
+        </li>
+
+    </ol>
+
+</nav>
+
+<!-- BREADCRUMB END -->
+
+
+<!-- ADDRESSBOOK -->
+
+<div class="maincontent">
+<div style="display: flex">
+
+    <div style="flex: 0 0 15%; padding: 10px">
+        <div style="max-height: 70vh; overflow: auto;">        
+            <ul class="list-group list-sm">
+                <li *ngFor="let location of locations; let i = index" (click)="loadOfficeEmployees(location.LocationID, i);" [class.active]="location?.IsSelected == true" class="list-group-item" style="font-size: 12px">{{location?.LocationName}}</li>
+            </ul>
+        </div>
+    </div>
+
+    <div style="flex: 1; padding: 10px">
+
+        <div class="form-inline">
+
+            <div class="btn-group btn-selection" role="group" style="text-align: center">
+                <button class="btn btn-sm" [class.active]="selectedDepartment == 'Sales'" (click)="selectDepartment('Sales')">Sales</button>
+                <button class="btn btn-sm" [class.active]="selectedDepartment == 'Depot'" (click)="selectDepartment('Depot')">Depot</button>
+                <button class="btn btn-sm" [class.active]="selectedDepartment == 'Both'"  (click)="selectDepartment('Both')" >Both</button>
+            </div>
+            
+            <div class="btn-group btn-selection ml-4" role="group" style="text-align: center">
+                <button class="btn btn-sm" [class.active]="selectedVacantLocationBufferEmployees == 'Vacant Locations'" (click)="VacantLocationBufferEmployees('Vacant Locations')">Vacant Locations</button>
+                <button class="btn btn-sm" [class.active]="selectedVacantLocationBufferEmployees == 'Buffer Employees'" (click)="VacantLocationBufferEmployees('Buffer Employees')">Buffer Employees</button>
+            </div>
+
+            <div class="btn-group btn-selection ml-4" role="group" style="text-align: center">
+                <button class="btn btn-sm" [class.active]="searchText == 'ZSM'" (click)="setSearch('ZSM')">ZSM</button>
+                <button class="btn btn-sm" [class.active]="searchText == 'RSM'" (click)="setSearch('RSM')">RSM</button>
+                <button class="btn btn-sm" [class.active]="searchText == 'ASM'" (click)="setSearch('ASM')">ASM</button>
+                <button class="btn btn-sm" [class.active]="searchText == 'sales'" (click)="setSearch('sales')">Sales</button>
+                <button class="btn btn-sm" [class.active]="searchText == 'Information Technology'" (click)="setSearch('Information Technology')">IT</button>
+                <button class="btn btn-sm" [class.active]="searchText == 'DIC'" (click)="setSearch('DIC')">DIC</button>
+                <button class="btn btn-sm" [class.active]="searchText == 'Head Office'" (click)="setSearch('Head Office')">HO</button>
+                <button class="btn btn-sm" [class.active]="searchText == 'pmd'" (click)="setSearch('pmd')">PMD</button>
+                <button class="btn btn-sm" [class.active]="searchText == 'FAC'" (click)="setSearch('FAC')">FAC</button>
+            </div>
+
+            <!-- <div style="width:130px; margin:10px 20px;">
+                Show Photo
+                <label class="switch">
+                    <input type="checkbox" class="success">
+                    <span class="slider round" (click)="setPhoto()"></span>
+                </label>
+            </div> -->
+
+            <div class="custom-control custom-switch ml-3">
+                <input type="checkbox" class="custom-control-input" id="showPhotoSwitch" (click)="setPhoto()">
+                <label class="custom-control-label" for="showPhotoSwitch">Show Photo</label>
+            </div>
+
+            <div *ngIf="isHR">
+                <button *ngIf="!isSyncing" class="btn btn-info btn-sm pull-right ml-3" (click)="syncData('syncBaseTableEmployee')">Sync Employee</button>
+                <span *ngIf="isSyncing" class="ml-5">Syncing data. Please wait...</span>
+            </div>
+        </div>
+
+        <!-- BOTH -->
+        <div *ngIf="selectedDepartment == 'Both'" class="content table-full-width mt-2" id="divAddressBook">
+            <table id="tblAddressBook" class="table table-centered table table-sm table-hover table-striped table-font-md table-condensed table-bordered">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle header-md">
+                            <th style="min-width:  40px; max-width:  40px; text-align: center" >SL.</th>
+                            <th *ngIf="isIT || isHR" style="min-width:  50px; max-width:  50px; text-align: center" >SMS</th>
+                            <th (click)="sortEmployees('EmployeeName')" [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'" style="text-align: center" >
+                                Employee Name {{employees?.length}}
+                            </th>
+                            <th (click)="sortEmployees('Department')" style="min-width: 200px; max-width: 200px; text-align: center" >Department</th>
+                            <th (click)="sortEmployees('Designation')" style="min-width: 200px; max-width: 200px; text-align: center" >Designation</th>
+                            <th style="min-width: 250px; max-width: 250px; text-align: center" >Email</th>
+                            <th style="min-width: 150px; max-width: 150px; text-align: center" >Mobile</th>
+                            <th (click)="sortEmployees('Location')" style="min-width: 100px; max-width: 100px; text-align: center" >Location</th>
+                            
+                            <th (click)="sortEmployees('JoinningDate')" *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center" >JoinningDate</th>
+                            <th (click)="sortEmployees('DOB')" *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center" >Date Of Birth</th>
+                            <th (click)="sortEmployees('BloodGroup')" *ngIf="isIT || isHR" style="min-width:  80px; max-width:  80px; text-align: center" >Blood Group</th>
+                            <th (click)="sortEmployees('UserId')" *ngIf="isIT || isHR" style="min-width:  60px; max-width:  60px; text-align: center" >User ID</th>
+                            <th *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center" >Signature</th>
+                        </tr>
+                    </thead>
+                </div>
+                <div class="rptDiv" style="height: 70vh; overflow: auto">
+                    <tbody>
+                        <ng-container *ngFor="let user of employees;let i=index">
+                            <tr>
+                                <td style="min-width:  40px; max-width:  40px; text-align: center; word-wrap: break-word;" >{{i+1}} </td>
+                                <td style="min-width:  50px; max-width:  50px; text-align: center; word-wrap: break-word;" (click)="setSMSData(user)" *ngIf="isIT || isHR" >
+                                    <i class="fa fa-paper-plane" style="font-size: 12px;" aria-hidden="true" data-toggle="modal" data-target="#divSendUserCred" ></i> 
+                                    <img *ngIf="checkBirthday(user.DOB)"  src="https://thumbs.gfycat.com/FakeThirdAnglerfish-max-1mb.gif" alt="" style="width: 30px; height: 30px">
+                                </td>
+                                <td [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'" style="text-align: left  ; word-wrap: break-word;">
+                                    
+                                    <div class="clearfix">
+
+                                        <!-- Photo -->
+                                        <div *ngIf="showPhoto" class="pull-left profile" style="width:15%;">
+                                            <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{user?.ProfileImagename}}" alt="">
+                                        </div>
+                                    
+                                        <!-- Content -->
+                                        <div class="pull-left link" style="margin-left: 10px" [style.width]="showPhoto ? '75%' : '95%'" *ngIf="isIT" data-toggle="modal" data-target="#divEditAccount" (click)="loadUserAccount(user?.EmployeeID)">
+                                            {{user?.EmployeeName | ShortName}} <small class="pull-right">{{user?.EmployeeID}}</small>
+                                        </div>
+                                        
+                                        <!-- Content -->
+                                        <div class="pull-left link" style="margin-left: 10px" [style.width]="showPhoto ? '75%' : '95%'" *ngIf="!isIT">
+                                            {{user?.EmployeeName | ShortName}} <small class="pull-right">{{user?.EmployeeID}}</small>
+                                        </div>
+                                    
+                                    </div>
+
+                                </td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;" >{{user?.Department}}</td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;" >{{user?.Designation}}</td>
+                                <td style="min-width: 250px; max-width: 250px; text-align: left  ; word-wrap: break-word;" >
+                                    <a href="mailto:{{user?.Email}}" target="_top" class="link"> {{user?.Email}}</a>
+                                </td>
+                                <td style="min-width: 150px; max-width: 150px; text-align: left  ; word-wrap: break-word;" >
+                                    {{user?.Mobile}}
+                                    <a class="pull-left" href="tel:+{{user?.Mobile}}"><i *ngIf="user?.Mobile" class="fa fa-phone-square mr-2" aria-hidden="true" style="font-size:18px; color:#bbb;"></i></a>
+                                </td>
+                                <td style="min-width: 100px; max-width: 100px; text-align: left  ; word-wrap: break-word;" >{{user?.Location}}</td>
+                                
+                                <td *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center; word-wrap: break-word;" >{{user?.JoinningDate | date: 'dd MMM yyyy'}}</td>
+                                <td *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center; word-wrap: break-word;" >{{user?.DOB | date: 'dd MMM yyyy'}}</td>
+                                <td *ngIf="isIT || isHR" style="min-width: 80px;  max-width: 80px; text-align: center; word-wrap: break-word;" >{{user?.BloodGroup}}</td>
+                                <td *ngIf="isIT || isHR" style="min-width: 60px;  max-width: 60px; text-align: center; word-wrap: break-word;" >{{user?.UserId}}</td>
+                                <td *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center; word-wrap: break-word;" >
+                                    <img style="width: 200px; height: 60px" src="https://www.lplmis.com/lplmis/attachment/signature/{{user?.SignatureFilename}}" alt="">
+                                </td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>                
+            </table>
+        </div>
+
+        
+        <!-- BUFFER EMPLOYEES -->        
+        <div *ngIf="selectedVacantLocationBufferEmployees == 'Buffer Employees'" id="tblBufferEmployees" class="content table-full-width mt-2">
+            <table class="table table-centered table table-sm table-hover table-striped table-font-md table-condensed table-bordered">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle header-md">
+                            <th style="min-width:  40px; max-width:  40px; text-align: center" >SL.</th>
+                            <th *ngIf="isIT || isHR" style="min-width:  50px; max-width:  50px; text-align: center" >SMS</th>
+                            <th (click)="sortEmployees('EmployeeName')" [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'" style="text-align: center" >Employee Name {{employees?.length}}</th>
+                            <th (click)="sortEmployees('Department')" style="min-width: 200px; max-width: 200px; text-align: center" >Department</th>
+                            <th (click)="sortEmployees('Designation')" style="min-width: 200px; max-width: 200px; text-align: center" >Designation</th>
+                            <th style="min-width: 250px; max-width: 250px; text-align: center" >Email</th>
+                            <th style="min-width: 150px; max-width: 150px; text-align: center" >Mobile</th>
+                            <th (click)="sortEmployees('Location')" style="min-width: 100px; max-width: 100px; text-align: center" >Location</th>
+                            
+                            <th (click)="sortEmployees('JoinningDate')" *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center" >JoinningDate</th>
+                            <th (click)="sortEmployees('DOB')" *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center" >Date Of Birth</th>
+                            <th (click)="sortEmployees('BloodGroup')" *ngIf="isIT || isHR" style="min-width:  80px; max-width:  80px; text-align: center" >Blood Group</th>
+                            <th (click)="sortEmployees('UserId')" *ngIf="isIT || isHR" style="min-width:  60px; max-width:  60px; text-align: center" >User ID</th>
+                            <th *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center" >Signature</th>
+                        </tr>
+                    </thead>
+                </div>
+                <div class="rptDiv" style="height: 70vh; overflow: auto">
+                    <tbody>
+                        <ng-container *ngFor="let user of BufferEmployees | searchFilter:searchText; let i=index">
+                            <tr>
+                                <td style="min-width:  40px; max-width:  40px; text-align: center; word-wrap: break-word;" >{{i+1}} </td>
+                                <td style="min-width:  50px; max-width:  50px; text-align: center; word-wrap: break-word;" (click)="setSMSData(user)" *ngIf="isIT || isHR" >
+                                    <i class="fa fa-paper-plane" style="font-size: 12px;" aria-hidden="true" data-toggle="modal" data-target="#divSendUserCred" ></i> 
+                                    <!-- <i *ngIf="checkBirthday(user.DOB)" class="fa fa-birthday-cake text-danger" style="margin-left: 5px"></i> -->
+                                    <img *ngIf="checkBirthday(user.DOB)"  src="https://thumbs.gfycat.com/FakeThirdAnglerfish-max-1mb.gif" alt="" style="width: 30px; height: 30px">
+                                </td>
+                                <td [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'" style="text-align: left  ; word-wrap: break-word;">
+                                    
+                                    <div class="clearfix">
+
+                                        <!-- Photo -->
+                                        <div *ngIf="showPhoto" class="pull-left profile" style="width:15%;">
+                                            <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{user?.ProfileImagename}}" alt="">
+                                        </div>
+                                    
+                                        <!-- Content -->
+                                        <div class="pull-left" style="margin-left: 10px" [style.width]="showPhoto ? '75%' : '95%'" *ngIf="isIT" data-toggle="modal" data-target="#divEditAccount" (click)="loadUserAccount(user?.EmployeeID)">
+                                            {{user?.EmployeeName | ShortName}} <small class="pull-right">{{user?.EmployeeID}}</small>
+                                        </div>
+                                        
+                                        <!-- Content -->
+                                        <div class="pull-left" style="margin-left: 10px" [style.width]="showPhoto ? '75%' : '95%'" *ngIf="!isIT">
+                                            {{user?.EmployeeName | ShortName}} <small class="pull-right">{{user?.EmployeeID}}</small>
+                                        </div>
+                                    
+                                    </div>
+
+                                </td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;" >{{user?.Department}}</td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;" >{{user?.Designation}}</td>
+                                <td style="min-width: 250px; max-width: 250px; text-align: left  ; word-wrap: break-word;" >
+                                    <a href="mailto:{{user?.Email}}" target="_top" class="link"> {{user?.Email}}</a>
+                                </td>
+                                <td style="min-width: 150px; max-width: 150px; text-align: left  ; word-wrap: break-word;" >
+                                    {{user?.Mobile}}
+                                    <a class="pull-left" href="tel:+{{user?.Mobile}}"><i *ngIf="user?.Mobile" class="fa fa-phone-square mr-2" aria-hidden="true" style="font-size:18px; color:#bbb;"></i></a>
+                                </td>
+                                <td style="min-width: 100px; max-width: 100px; text-align: left  ; word-wrap: break-word;" >{{user?.Location}}</td>
+                                
+                                <td *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center; word-wrap: break-word;" >{{user?.JoinningDate | date: 'dd MMM yyyy'}}</td>
+                                <td *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center; word-wrap: break-word;" >{{user?.DOB | date: 'dd MMM yyyy'}}</td>
+                                <td *ngIf="isIT || isHR" style="min-width: 80px;  max-width: 80px; text-align: center; word-wrap: break-word;" >{{user?.BloodGroup}}</td>
+                                <td *ngIf="isIT || isHR" style="min-width: 60px;  max-width: 60px; text-align: center; word-wrap: break-word;" >{{user?.UserId}}</td>
+                                <td *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center; word-wrap: break-word;" >
+                                    <img style="width: 200px; height: 60px" src="https://www.lplmis.com/lplmis/attachment/signature/{{user?.SignatureFilename}}" alt="">
+                                </td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>                
+            </table>
+        </div>
+
+
+
+        <!-- VACANT LOCATIONS -->
+        <div *ngIf="selectedVacantLocationBufferEmployees == 'Vacant Locations'" id="tblVacantLocationList"  class="content table-full-width mt-2">
+            <table class="table table-centered table table-sm table-hover table-striped table-font-md table-condensed table-bordered">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle header-md">
+                        <th class='width-40'>SN</th>
+                        <th class='width-80'>Location</th>
+                        <th class='width-60'>Code</th>
+                        <th class='width-150'>Zone Name [{{VacantLocationList?.length}}]</th>
+                        <th class='width-60'>Code</th>
+                        <th class='width-200'>Region Name</th>
+                        <th class='width-60'>Code</th>
+                        <th class='width-200'>Area Name</th>
+                        <th class='width-60'>Code</th>
+                        <th class='width-300'>Territory Name</th>
+                        <th class='width-100'>ST Percent</th>
+                        <th class='width-100'>Updated on</th>
+                    </tr>
+                </thead>
+                </div>
+                <div class="rptDiv" style="height: 70vh; overflow: auto">
+                <tbody>
+                    <tr *ngFor="let item of VacantLocationList | searchFilter:searchText ;let i=index">
+                        <td class='width-40'>{{i+1}}</td>
+                        <td class='width-80 left'>{{item?.LocationType}}</td>
+                        <td class='width-60 left'>{{item?.ZoneCode}}</td>
+                        <td class='width-150 left'>{{item?.ZoneName}}</td>
+                        <td class='width-60 left'>{{item?.RegionCode}}</td>
+                        <td class='width-200 left'>{{item?.RegionName}}</td>
+                        <td class='width-60 left'>{{item?.AreaCode}}</td>
+                        <td class='width-200 left'>{{item?.AreaName}}</td>
+                        <td class='width-60 left'>{{item?.TerritoryCode}}</td>
+                        <td class='width-300 left'>{{item?.TerritoryName}}</td>
+                        <td class='width-100'>{{item?.STPercent | number: '1.2-2'}}</td>
+                        <td class='width-100'>{{item?.DateUpdated | date: 'dd MMM yyyy'}}</td>
+                    </tr>
+                </tbody>
+                </div>            
+            </table>    
+        </div>
+
+
+        <!-- OA -->
+        <div *ngIf="selectedDepartment == 'Sales'" class="content table-full-width mt-4"  id="divOASales{{openedOAId}}">
+            <table id="tblOA" class="table table-centered table table-sm table-hover table-font-md table-condensed table-bordered">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle header-md">
+                            <th style="min-width: 40px; max-width: 40px; text-align: center">SL.</th>
+                            <th style="min-width: 60px; max-width: 60px; text-align: center">Code</th>
+                            <th style="min-width: 200px; max-width: 200px; text-align: center">Location</th>
+                            <th [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'" style="text-align: center">Employee Name</th>
+                            <th style="min-width: 100px; max-width: 100px; text-align: center">Employee ID</th>
+                            <th style="min-width: 200px; max-width: 200px; text-align: center">Designation</th>
+                            <th *ngIf="isIT || isHR" style="min-width:  40px; max-width:  40px; text-align: center">SMS</th>
+                            <th style="min-width: 250px; max-width: 250px; text-align: center">Email</th>
+                            <th style="min-width: 150px; max-width: 150px; text-align: center">Mobile</th>           
+                            <th *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center">ST Percent</th>
+                            <th *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center">Signature</th>
+                        </tr>
+                    </thead>
+                </div>
+                <div class="rptDiv" style="max-height: 70vh; overflow: auto">
+                    <tbody>
+                        <ng-container *ngFor="let user of OAEmployees;let i=index">
+                            <tr (click)="getZoneEmployees(user)" [class.groupRow]="selectedOA?.EmployeeID == user?.EmployeeID">
+                                <td style="min-width:  40px; max-width:  40px; text-align: center; word-wrap: break-word;">{{i+1}}</td>
+                                <td style="min-width: 60px; max-width: 60px; text-align: left  ; word-wrap: break-word;"><strong>{{user?.LocationCode}}</strong></td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;">{{user?.LocationName}}</td>
+                                <td [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'"
+                                    style="text-align: left  ; word-wrap: break-word;">            
+                                    <div class="clearfix">            
+                                        <!-- Photo -->
+                                        <div *ngIf="showPhoto" class="pull-left profile" style="width:15%;">
+                                            <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{user?.ProfileImagename}}"alt="">
+                                        </div>            
+                                        <!-- Content -->                                        
+                                        <div class="pull-left" style="margin-left: 10px" [style.width]="showPhoto ? '75%' : '95%'">
+                                            {{user?.EmployeeName | ShortName}} 
+                                        </div>            
+                                    </div>            
+                                </td>
+                                <td style="min-width: 100px; max-width: 100px; text-align: center">{{user?.EmployeeID}}</td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;">{{user?.Designation}}</td>
+                                <td style="min-width:  40px; max-width:  40px; text-align: center; word-wrap: break-word;" *ngIf="isIT || isHR"><i *ngIf="user?.Mobile" class="fa fa-paper-plane" style="font-size: 15px;margin-top:10px;" aria-hidden="true" data-toggle="modal" data-target="#divSendUserCred" (click)="setSMSData(user)"></i></td>
+                                <td style="min-width: 250px; max-width: 250px; text-align: left  ; word-wrap: break-word;"><a href="mailto:{{user?.Email}}" target="_top" class="link"> {{user?.Email}}</a></td>
+                                <td style="min-width: 150px; max-width: 150px; text-align: left  ; word-wrap: break-word;">{{user?.Mobile}} <a class="pull-left" href="tel:+{{user?.Mobile}}"><i *ngIf="user?.Mobile" class="fa fa-phone-square mr-2" aria-hidden="true" style="font-size:18px; color:#bbb;"></i></a></td>            
+                                <td *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center; word-wrap: break-word;">{{user?.STPercent}}</td>
+                                <td *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center; word-wrap: break-word;"><img style="width: 200px; height: 60px" src="https://www.lplmis.com/lplmis/attachment/signature/{{user?.SignatureFilename}}"alt=""></td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+            </table>
+        </div>
+        
+        
+        <!-- ZONE -->
+        <div *ngIf="selectedDepartment == 'Sales' && openedOAId > 0" class="content table-full-width mt-4"  id="divZoneSales{{openedOAId}}">
+            <table id="tblZoneDetails{{selectedOA?.LocationCode}}" class="table table-centered table table-sm table-hover table-font-md table-condensed table-bordered">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle header-normal">
+                            <th [attr.colspan]="(isIT || isHR) ? '11' : '8'" class="text-left upperText-md">Zone</th>
+                        </tr>
+                        <tr class="v-middle header-sm">
+                            <th style="min-width:  40px; max-width:  40px; text-align: center">SL.</th>
+                            <th style="min-width: 60px; max-width: 60px; text-align: center">Code</th>
+                            <th style="min-width: 200px; max-width: 200px; text-align: center">Location</th>
+                            <th [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'" style="text-align: center">Employee Name</th>
+                            <th style="min-width: 100px; max-width: 100px; text-align: center">Employee ID</th>
+                            <th style="min-width: 200px; max-width: 200px; text-align: center">Designation</th>
+                            <th *ngIf="isIT || isHR" style="min-width:  40px; max-width:  40px; text-align: center">SMS</th>
+                            <th style="min-width: 250px; max-width: 250px; text-align: center">Email</th>
+                            <th style="min-width: 150px; max-width: 150px; text-align: center">Mobile</th>           
+                            <th *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center">ST Percent</th>
+                            <th *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center">Signature</th>
+                        </tr>
+                    </thead>
+                </div>
+                <div class="rptDiv" style="max-height: 70vh; overflow: auto">
+                    <tbody>
+                        <ng-container *ngFor="let user of ZoneEmployees;let i=index">
+                            <tr (click)="getRegionEmployees(user)" [class.groupRow]="selectedZone?.EmployeeID == user?.EmployeeID">
+                                <td style="min-width:  40px; max-width:  40px; text-align: center; word-wrap: break-word;">{{i+1}}</td>
+                                <td style="min-width: 60px; max-width: 60px; text-align: left  ; word-wrap: break-word;"><strong>{{user?.LocationCode}}</strong></td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;">{{user?.LocationName}}</td>
+                                <td [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'"
+                                    style="text-align: left  ; word-wrap: break-word;">            
+                                    <div class="clearfix">            
+                                        <!-- Photo -->
+                                        <div *ngIf="showPhoto" class="pull-left profile" style="width:15%;">
+                                            <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{user?.ProfileImagename}}"alt="">
+                                        </div>            
+                                        <!-- Content -->                                        
+                                        <div class="pull-left" style="margin-left: 10px" [style.width]="showPhoto ? '75%' : '95%'">
+                                            {{user?.EmployeeName | ShortName}} 
+                                        </div>            
+                                    </div>            
+                                </td>
+                                <td style="min-width: 100px; max-width: 100px; text-align: center">{{user?.EmployeeID}}</td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;">{{user?.Designation}}</td>
+                                <td style="min-width:  40px; max-width:  40px; text-align: center; word-wrap: break-word;" *ngIf="isIT || isHR"><i *ngIf="user?.Mobile" class="fa fa-paper-plane" style="font-size: 15px;margin-top:10px;" aria-hidden="true" data-toggle="modal" data-target="#divSendUserCred" (click)="setSMSData(user)"></i></td>
+                                <td style="min-width: 250px; max-width: 250px; text-align: left  ; word-wrap: break-word;"><a href="mailto:{{user?.Email}}" target="_top" class="link"> {{user?.Email}}</a></td>
+                                <td style="min-width: 150px; max-width: 150px; text-align: left  ; word-wrap: break-word;">{{user?.Mobile}} <a class="pull-left" href="tel:+{{user?.Mobile}}"><i *ngIf="user?.Mobile" class="fa fa-phone-square mr-2" aria-hidden="true" style="font-size:18px; color:#bbb;"></i></a></td>            
+                                <td *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center; word-wrap: break-word;">{{user?.STPercent}}</td>
+                                <td *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center; word-wrap: break-word;"><img style="width: 200px; height: 60px" src="https://www.lplmis.com/lplmis/attachment/signature/{{user?.SignatureFilename}}"alt=""></td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+            </table>
+        </div>
+        
+
+        <!-- Region -->
+        <div *ngIf="selectedDepartment == 'Sales' && openedZoneId > 0" class="content table-full-width mt-4" id="divRegionSales{{openedZoneId}}">
+            <table id="tblRegionDetails{{selectedZone?.LocationCode}}" class="table table-centered table table-sm table-hover table-font-md table-condensed table-bordered">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle header-normal">
+                            <th [attr.colspan]="(isIT || isHR) ? '11' : '8'" class="text-left upperText-md">Region</th>
+                        </tr>
+                        <tr class="v-middle header-sm">
+                            <th style="min-width: 40px; max-width: 40px; text-align: center">SL.</th>
+                            <th style="min-width: 60px; max-width: 60px; text-align: center">Code</th>
+                            <th style="min-width: 200px; max-width: 200px; text-align: center">Location</th>
+                            <th [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'" style="text-align: center">Employee Name</th>
+                            <th style="min-width: 100px; max-width: 100px; text-align: center">Employee ID</th>
+                            <th style="min-width: 200px; max-width: 200px; text-align: center">Designation</th>
+                            <th *ngIf="isIT || isHR" style="min-width:  40px; max-width:  40px; text-align: center">SMS</th>
+                            <th style="min-width: 250px; max-width: 250px; text-align: center">Email</th>
+                            <th style="min-width: 150px; max-width: 150px; text-align: center">Mobile</th>           
+                            <th *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center">ST Percent</th>
+                            <th *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center">Signature</th>
+                        </tr>
+                    </thead>
+                </div>
+                <div class="rptDiv" style="max-height: 70vh; overflow: auto">
+                    <tbody>
+                        <ng-container *ngFor="let user of RegionEmployees;let i=index">
+                            <tr (click)="getAreaEmployees(user)" [class.groupRow]="selectedRegion?.EmployeeID == user?.EmployeeID">
+                                <td style="min-width: 40px; max-width: 40px; text-align: center; word-wrap: break-word;">{{i+1}}</td>
+                                <td style="min-width: 60px; max-width: 60px; text-align: left  ; word-wrap: break-word;"><strong>{{user?.LocationCode}}</strong></td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;">{{user?.LocationName}}</td>
+                                <td [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'"
+                                    style="text-align: left  ; word-wrap: break-word;">            
+                                    <div class="clearfix">            
+                                        <!-- Photo -->
+                                        <div *ngIf="showPhoto" class="pull-left profile" style="width:15%;">
+                                            <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{user?.ProfileImagename}}"alt="">
+                                        </div>            
+                                        <!-- Content -->                                        
+                                        <div class="pull-left" style="margin-left: 10px" [style.width]="showPhoto ? '75%' : '95%'">
+                                            {{user?.EmployeeName | ShortName}} 
+                                        </div>            
+                                    </div>            
+                                </td>
+                                <td style="min-width: 100px; max-width: 100px; text-align: center">{{user?.EmployeeID}}</td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;">{{user?.Designation}}</td>
+                                <td style="min-width:  40px; max-width:  40px; text-align: center; word-wrap: break-word;" *ngIf="isIT || isHR"><i *ngIf="user?.Mobile" class="fa fa-paper-plane" style="font-size: 15px;margin-top:10px;" aria-hidden="true" data-toggle="modal" data-target="#divSendUserCred" (click)="setSMSData(user)"></i></td>
+                                <td style="min-width: 250px; max-width: 250px; text-align: left  ; word-wrap: break-word;"><a href="mailto:{{user?.Email}}" target="_top" class="link"> {{user?.Email}}</a></td>
+                                <td style="min-width: 150px; max-width: 150px; text-align: left  ; word-wrap: break-word;">{{user?.Mobile}} <a class="pull-left" href="tel:+{{user?.Mobile}}"><i *ngIf="user?.Mobile" class="fa fa-phone-square mr-2" aria-hidden="true" style="font-size:18px; color:#bbb;"></i></a></td>            
+                                <td *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center; word-wrap: break-word;">{{user?.STPercent}}</td>
+                                <td *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center; word-wrap: break-word;"><img style="width: 200px; height: 60px" src="https://www.lplmis.com/lplmis/attachment/signature/{{user?.SignatureFilename}}"alt=""></td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+            </table>
+        </div>
+        
+
+        <!-- AREA -->
+        <div *ngIf="selectedDepartment == 'Sales' && openedRegionId > 0" class="content table-full-width mt-4" id="divAreaSales{{openedRegionId}}">
+            <table id="tblAreaDetails{{selectedRegion?.LocationCode}}" class="table table-centered table table-sm table-hover table-font-md table-condensed table-bordered">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle header-normal">
+                            <th [attr.colspan]="(isIT || isHR) ? '11' : '8'" class="text-left upperText-md">Area</th>
+                        </tr>
+                        <tr class="v-middle header-sm">
+                            <th style="min-width: 40px; max-width: 40px; text-align: center">SL.</th>
+                            <th style="min-width: 60px; max-width: 60px; text-align: center">Code</th>
+                            <th style="min-width: 200px; max-width: 200px; text-align: center">Location</th>
+                            <th [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'" style="text-align: center">Employee Name</th>
+                            <th style="min-width: 100px; max-width: 100px; text-align: center">Employee ID</th>
+                            <th style="min-width: 200px; max-width: 200px; text-align: center">Designation</th>
+                            <th *ngIf="isIT || isHR" style="min-width:  40px; max-width:  40px; text-align: center">SMS</th>
+                            <th style="min-width: 250px; max-width: 250px; text-align: center">Email</th>
+                            <th style="min-width: 150px; max-width: 150px; text-align: center">Mobile</th>           
+                            <th *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center">ST Percent</th>
+                            <th *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center">Signature</th>
+                        </tr>
+                    </thead>
+                </div>
+                <div class="rptDiv" style="max-height: 70vh; overflow: auto">
+                    <tbody>
+                        <ng-container *ngFor="let user of AreaEmployees;let i=index">
+                            <tr (click)="getTerritoryEmployees(user)" [class.groupRow]="selectedArea?.EmployeeID == user?.EmployeeID">
+                                <td style="min-width:  40px; max-width:  40px; text-align: center; word-wrap: break-word;">{{i+1}}</td>
+                                <td style="min-width: 60px; max-width: 60px; text-align: left  ; word-wrap: break-word;"><strong>{{user?.LocationCode}}</strong></td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;">{{user?.LocationName}}</td>
+                                <td [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'"
+                                    style="text-align: left  ; word-wrap: break-word;">            
+                                    <div class="clearfix">            
+                                        <!-- Photo -->
+                                        <div *ngIf="showPhoto" class="pull-left profile" style="width:15%;">
+                                            <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{user?.ProfileImagename}}"alt="">
+                                        </div>            
+                                        <!-- Content -->                                        
+                                        <div class="pull-left" style="margin-left: 10px" [style.width]="showPhoto ? '75%' : '95%'">
+                                            {{user?.EmployeeName | ShortName}} 
+                                        </div>            
+                                    </div>            
+                                </td>
+                                <td style="min-width: 100px; max-width: 100px; text-align: center">{{user?.EmployeeID}}</td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;">{{user?.Designation}}</td>
+                                <td style="min-width:  40px; max-width:  40px; text-align: center; word-wrap: break-word;" *ngIf="isIT || isHR"><i *ngIf="user?.Mobile" class="fa fa-paper-plane" style="font-size: 15px;margin-top:10px;" aria-hidden="true" data-toggle="modal" data-target="#divSendUserCred" (click)="setSMSData(user)"></i></td>
+                                <td style="min-width: 250px; max-width: 250px; text-align: left  ; word-wrap: break-word;"><a href="mailto:{{user?.Email}}" target="_top" class="link"> {{user?.Email}}</a></td>
+                                <td style="min-width: 150px; max-width: 150px; text-align: left  ; word-wrap: break-word;">{{user?.Mobile}} <a class="pull-left" href="tel:+{{user?.Mobile}}"><i *ngIf="user?.Mobile" class="fa fa-phone-square mr-2" aria-hidden="true" style="font-size:18px; color:#bbb;"></i></a></td>            
+                                <td *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center; word-wrap: break-word;">{{user?.STPercent}}</td>
+                                <td *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center; word-wrap: break-word;"><img style="width: 200px; height: 60px" src="https://www.lplmis.com/lplmis/attachment/signature/{{user?.SignatureFilename}}"alt=""></td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+            </table>
+        </div>
+        
+        <!-- Territory -->
+        <div *ngIf="selectedDepartment == 'Sales' && openedAreaId > 0" class="content table-full-width mt-4" id="divTerritorySales{{openedAreaId}}">
+            <table id="tblTerritoryDetails{{selectedArea?.LocationCode}}" class="table table-centered table table-sm table-hover table-font-md table-condensed table-bordered">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle header-normal">
+                            <th [attr.colspan]="(isIT || isHR) ? '11' : '8'" class="text-left upperText-md">Territory</th>
+                        </tr>
+                        <tr class="v-middle header-sm">
+                            <th style="min-width:  40px; max-width:  40px; text-align: center">SL.</th>
+                            <th style="min-width: 60px; max-width: 60px; text-align: center">Code</th>
+                            <th style="min-width: 200px; max-width: 200px; text-align: center">Location</th>
+                            <th [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'" style="text-align: center">Employee Name</th>
+                            <th style="min-width: 100px; max-width: 100px; text-align: center">Employee ID</th>
+                            <th style="min-width: 200px; max-width: 200px; text-align: center">Designation</th>
+                            <th *ngIf="isIT || isHR" style="min-width:  40px; max-width:  40px; text-align: center">SMS</th>
+                            <th style="min-width: 250px; max-width: 250px; text-align: center">Email</th>
+                            <th style="min-width: 150px; max-width: 150px; text-align: center">Mobile</th>           
+                            <th *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center">ST Percent</th>
+                            <th *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center">Signature</th>
+                        </tr>
+                    </thead>
+                </div>
+                <div class="rptDiv" style="max-height: 70vh; overflow: auto">
+                    <tbody>
+                        <ng-container *ngFor="let user of TerritoryEmployees;let i=index">
+                            <tr>
+                                <td style="min-width:  40px; max-width:  40px; text-align: center; word-wrap: break-word;">{{i+1}}</td>
+                                <td style="min-width: 60px; max-width: 60px; text-align: left  ; word-wrap: break-word;"><strong>{{user?.LocationCode}}</strong></td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;">{{user?.LocationName}}</td>
+                                <td [style.min-width]="showPhoto ? '300px' : '250px'" [style.max-width]="showPhoto ? '300px' : '250px'"
+                                    style="text-align: left  ; word-wrap: break-word;">            
+                                    <div class="clearfix">            
+                                        <!-- Photo -->
+                                        <div *ngIf="showPhoto" class="pull-left profile" style="width:15%;">
+                                            <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{user?.ProfileImagename}}"alt="">
+                                        </div>            
+                                        <!-- Content -->                                        
+                                        <div class="pull-left" style="margin-left: 10px" [style.width]="showPhoto ? '75%' : '95%'">
+                                            {{user?.EmployeeName | ShortName}} 
+                                        </div>            
+                                    </div>            
+                                </td>
+                                <td style="min-width: 100px; max-width: 100px; text-align: center">{{user?.EmployeeID}}</td>
+                                <td style="min-width: 200px; max-width: 200px; text-align: left  ; word-wrap: break-word;">{{user?.Designation}}</td>
+                                <td style="min-width:  40px; max-width:  40px; text-align: center; word-wrap: break-word;" *ngIf="isIT || isHR"><i *ngIf="user?.Mobile" class="fa fa-paper-plane" style="font-size: 15px;margin-top:10px;" aria-hidden="true" data-toggle="modal" data-target="#divSendUserCred" (click)="setSMSData(user)"></i></td>
+                                <td style="min-width: 250px; max-width: 250px; text-align: left  ; word-wrap: break-word;"><a href="mailto:{{user?.Email}}" target="_top" class="link"> {{user?.Email}}</a></td>
+                                <td style="min-width: 150px; max-width: 150px; text-align: left  ; word-wrap: break-word;">{{user?.Mobile}} <a class="pull-left" href="tel:+{{user?.Mobile}}"><i *ngIf="user?.Mobile" class="fa fa-phone-square mr-2" aria-hidden="true" style="font-size:18px; color:#bbb;"></i></a></td>            
+                                <td *ngIf="isIT || isHR" style="min-width: 100px; max-width: 100px; text-align: center; word-wrap: break-word;">{{user?.STPercent}}</td>
+                                <td *ngIf="(isIT || isHR) && showPhoto" style="min-width: 210px; max-width: 210px; text-align: center; word-wrap: break-word;"><img style="width: 200px; height: 60px" src="https://www.lplmis.com/lplmis/attachment/signature/{{user?.SignatureFilename}}"alt=""></td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+            </table>
+        </div>
+
+
+
+        <!-- // showInPrint -->
+        <div id="tblAddressbook" class="showInPrint">
+
+            <table class="table table-hover table-font-md table-striped mt-3 searchable">
+                <thead>
+                    <tr>
+                        <th class="width-40">SN</th>
+                        <th class="width-100">ID</th>
+                        <th class="width-250">Employee Name</th>
+                        <th class="width-200">Department</th>
+                        <th class="width-150">Designation</th>
+                        <th class="width-150">Mobile</th>
+                        <th class="width-150">Email</th>
+                        <th class="width-100">Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="v-middle" *ngFor="let user of employees;let i=index">
+                        <td class="width-40">{{i+1}}</td>
+                        <td class="width-100">{{user?.EmployeeID}}</td>
+                        <td class="width-250">{{user?.EmployeeName}} </td>
+                        <td class="width-200">{{user?.Department}}</td>                    
+                        <td class="width-150">{{user?.Designation}}</td>
+                        <td class="width-150">{{user?.Mobile}}</td>
+                        <td class="width-150">{{user?.Email}}</td>
+                        <td class="width-100">{{user?.Location}}</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<!-- VACANT LOCATIONS -->
+<!-- <div *ngIf="VacantLocationList?.length > 0" class="rightPanel fullScreenTable" style="min-width: 1100px; width: 90%; height: 95%; overflow: auto">
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="VacantLocationList=[]" title="Close this panel"
+            style="float:left"></i>
+        <strong class='title'>Vacant Locations
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblVacantLocationList', 'Vacant Location List')"></i>
+        </strong>
+
+        <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblVacantLocationList', 'Vacant Locations')"></i>
+
+    </div>
+
+    <div id="tblVacantLocationList" class="rightPanel-content" style="padding: 10px; overflow: auto;">
+
+            <table class="table table-left table-font-md table-bordered table-centered">
+                    <div  class='rptDiv'>
+                    <thead>
+                        <tr class="v-middle">
+                            <th class='width-40'>SN</th>
+                            <th class='width-80'>Location</th>
+                            <th class='width-60'>Code</th>
+                            <th class='width-150'>Zone Name [{{VacantLocationList?.length}}]</th>
+                            <th class='width-60'>Code</th>
+                            <th class='width-200'>Region Name</th>
+                            <th class='width-60'>Code</th>
+                            <th class='width-200'>Area Name</th>
+                            <th class='width-60'>Code</th>
+                            <th class='width-300'>Territory Name</th>
+                            <th class='width-100'>ST Percent</th>
+                            <th class='width-100'>Updated on</th>
+                        </tr>
+                    </thead>
+                    </div>
+                    <div  class='rptDiv vh-Max' style='overflow: auto;'>
+                    <tbody>
+                        <tr *ngFor="let item of VacantLocationList;let i=index">
+                            <td class='width-40'>{{i+1}}</td>
+                            <td class='width-80 left'>{{item?.LocationType}}</td>
+                            <td class='width-60 left'>{{item?.ZoneCode}}</td>
+                            <td class='width-150 left'>{{item?.ZoneName}}</td>
+                            <td class='width-60 left'>{{item?.RegionCode}}</td>
+                            <td class='width-200 left'>{{item?.RegionName}}</td>
+                            <td class='width-60 left'>{{item?.AreaCode}}</td>
+                            <td class='width-200 left'>{{item?.AreaName}}</td>
+                            <td class='width-60 left'>{{item?.TerritoryCode}}</td>
+                            <td class='width-300 left'>{{item?.TerritoryName}}</td>
+                            <td class='width-100'>{{item?.STPercent | number: '1.2-2'}}</td>
+                            <td class='width-100'>{{item?.DateUpdated | date: 'dd MMM yyyy'}}</td>
+                        </tr>
+                    </tbody>
+                    </div>
+                
+                </table>
+
+    </div>
+
+</div> -->
+
+
+
+
+
+
+<!--EDIT USER INFO -->
+
+<div id='divEditAccount' class='modal fade' role='dialog'>
+    <div class='modal-dialog' style="max-width:440px;">
+        <div class='modal-content'>
+
+
+
+            <div class='modal-header'>
+                <h4 class='title'>Update User Account</h4>
+            </div>
+
+            <div class='modal-body'>
+
+
+                <!-- EMPLOYEE FORM -->
+                <form *ngIf="employeeInfo" class="form-horizontal" [formGroup]="employeeForm" (ngSubmit)='saveEmployee()'>
+
+                    <div class="form-group">
+                        ID: {{employeeInfo?.EmployeeID}}
+                    </div>
+                    <div class="form-group">
+                        Name: <strong> {{employeeInfo?.EmployeeName}}</strong>
+                    </div>
+                    <div class="form-group">
+                        Department:{{employeeInfo?.Department}}
+                    </div>
+                    <div class="form-group">
+                        Designation: {{employeeInfo?.Designation}}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">Mobile <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control form-control-sm" placeholder="" formControlName="mobile" [(ngModel)]="employeeInfo.Mobile">
+                    </div>
+                    <!-- <div class="errors" *ngIf="employeeForm.controls['mobile'].invalid && employeeForm.controls['mobile'].touched">Mobile is required</div> -->
+
+                    <div class="form-group">
+                        <label class="control-label">Email <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control form-control-sm" placeholder="" formControlName="email" [(ngModel)]="employeeInfo.Email">
+                    </div>
+                    <!-- <div class="errors" *ngIf="employeeForm.controls['email'].invalid && employeeForm.controls['email'].touched">Email is required</div> -->
+
+                    <div class="form-group">
+                        <label class="control-label">Signature </label>
+                        <input class=" form-control-sm" type="file" id="u_file" placeholder="" (change)="fileChange($event)" #adAttachment>
+                    </div>
+
+                    <div class="form-group btn-group btn-selection">
+                        <button type="submit" class="btn btn-sm btn-success" [disabled]="employeeForm.invalid"> Save</button>
+                        <button id='btnCloseModal' type='button' class='btn btn-sm btn-dark' data-dismiss='modal'>Close</button>
+
+                    </div>
+
+                </form>
+
+
+
+
+
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+<!-- // END OF EDIT USER INFO -->
+
+
+
+
+
+
+
+
+<!-- SEND SMS -->
+
+<div id='divSendUserCred' class='modal fade' role='dialog'>
+    <div class='modal-dialog' style="max-width:420px;">
+        <div class='modal-content'>
+
+
+
+            <div class='modal-header' style="padding:3px 10px;">
+                <i id="closeSMSCred" class="fa fa-times-circle fa-close" style="font-size: 22px;cursor: pointer;" aria-hidden="true"
+                    data-dismiss='modal' title="Close this panel"></i>
+                <h6 class='title'>Send SMS</h6>
+            </div>
+
+            <div class='modal-body'>
+
+
+                <div class="row">
+                    <div class="col-md-3 text-center" style="display: bloack;">
+                        <img style="font-size:26px;vertical-align:middle;height:90px;width:90px;border-radius: 180px;margin-top:0px"
+                            aria-hidden="true" src="https://www.lplmis.com/lplmis/attachment/profileimage/{{userShortDetails?.ProfileImageName}}" />
+                    </div>
+                    <div class="col-md-9">
+
+
+                        <!-- EMPLOYEE FORM -->
+                        <form *ngIf="userShortDetails" class="form-horizontal" style="margin-left: 10px">
+
+
+                            <strong> {{userShortDetails?.EmployeeName}}</strong>
+                            <br> {{userShortDetails?.Designation}}
+                            <br> {{userShortDetails?.Mobile}} {{userShortDetails?.Email}}
+
+                        </form>
+                    </div>
+                </div>
+
+
+
+
+                <div class="subOpen mb-1" style="margin-top:5px;">SMS Content</div>
+                <div class="input-group mb-2">
+                    <textarea class="form-control" aria-label="With textarea" [(ngModel)]="SMSContent" style="min-height: 160px;"></textarea>
+                </div>
+
+
+                <button class="btn btn-sm btn-outline-success" type="button" (click)="sendSMS()">
+                    <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                    send
+                </button>
+
+
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+
+
+<!-- // END OF SEND SMS -->
+
+
+

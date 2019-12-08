@@ -1,0 +1,570 @@
+<div  style="margin:40px auto 50px;position: relative;">
+
+
+
+<div class="content PrintContent">
+
+
+    <!-- Product Yearly Sales -->
+
+    <table id="tblProductYearly{{Brand.BrandId}}" class="table table-left table-font-md table-bordered table-centered" style="width: auto;">
+        <thead>
+            <tr class="v-middle">
+                <th rowspan="2" class="width-30">SN</th>
+                <th rowspan="2" class='width-200'>ProductName</th>
+                <th rowspan="2" class='width-70'>PackSize</th>
+                <th rowspan="2" class='width-50'>TP</th>
+                <th rowspan="2" class='width-50 group'>Vat</th>
+
+                <th colspan="3" class="group">Yearly Qty</th>
+                <th colspan="3" class=" group">
+                        Qty Upto <br/>
+                    <small>{{monthFirstDate | date: 'dd MMM'}} - {{today | date: 'dd MMM'}}</small>
+                </th>
+                <th colspan="3" class=" group">Yearly Value</th>
+                <th colspan="3" class=" group">
+                    Value Upto<br>
+                    <small>{{monthFirstDate | date: 'dd MMM'}} - {{today | date: 'dd MMM'}}</small>
+                </th>
+
+                <th colspan="2" class="group">Growth</th>
+                <th colspan="3" class="group">Monthly Qty</th>
+                <th colspan="3" class="group">Monthly Value</th>
+
+            </tr>
+            <tr>
+                <th class='width-60'>{{yearOne}}</th>
+                <th class='width-60'>{{yearTwo}}</th>
+                <th class='width-60 group'>{{yearThree}}</th>
+
+
+                <th class='width-60'>{{yearOne}}</th>
+                <th class='width-60'>{{yearTwo}}</th>
+                <th class='width-60 group'>{{yearThree}}</th>
+
+                <th class='width-90'>{{yearOne}}</th>
+                <th class='width-90'>{{yearTwo}}</th>
+                <th class='width-90 group'>{{yearThree}}</th>
+
+
+                <th class='width-70'>{{yearOne}}</th>
+                <th class='width-70'>{{yearTwo}}</th>
+                <th class='width-70 group'>{{yearThree}}</th>
+
+                <th class='width-50'>{{yearTwo}}</th>
+                <th class='width-50 group'>{{yearThree}}</th>
+
+                <th class='width-80'>{{threeMonthAgo | date: 'MMM, yy'}}</th>
+                <th class='width-80'>{{twoMonthAgo | date: 'MMM, yy'}}</th>
+                <th class='width-80 group'>{{oneMonthAgo | date: 'MMM, yy'}}</th>
+                <th class='width-80'>{{threeMonthAgo | date: 'MMM, yy'}}</th>
+                <th class='width-80'>{{twoMonthAgo | date: 'MMM, yy'}}</th>
+                <th class='width-80 group'>{{oneMonthAgo | date: 'MMM, yy'}}</th>
+
+
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of productSales;let i=index">
+                <td class="width-30">{{i+1}}</td>
+
+                <td class='width-200 left'>{{item?.ProductName}}</td>
+                <td class='width-70'>{{item?.PackSize}}</td>
+                <td class='width-50'>{{item?.TP | LeoxCurrency}}</td>
+                <td class='width-50 group'>{{item?.Vat | LeoxCurrency}}</td>
+
+                <td class='width-60 calculatable'>{{item?.YearOneQuantity | LeoxCurrency}}</td>
+                <td class='width-60 calculatable'>{{item?.YearTwoQuantity | LeoxCurrency}}</td>
+                <td class='width-60 calculatable group'>{{item?.YearThreeQuantity | LeoxCurrency}}</td>
+
+                <td class='width-60 calculatable'>{{item?.Upto1Quantity | LeoxCurrency}}</td>
+                <td class='width-60 calculatable'>{{item?.Upto2Quantity | LeoxCurrency}}</td>
+                <td class='width-60 calculatable group'>{{item?.Upto3Quantity | LeoxCurrency}}</td>
+
+                <td class='width-90 calculatable'>{{item?.YearOneSales | LeoxCurrency}}</td>
+                <td class='width-90 calculatable'>{{item?.YearTwoSales | LeoxCurrency}}</td>
+                <td class='width-90 calculatable group'>{{item?.YearThreeSales | LeoxCurrency}}</td>
+                
+                <td class='width-70 calculatable'>{{item?.Upto1Sales | LeoxCurrency}}</td>
+                <td class='width-70 calculatable'>{{item?.Upto2Sales | LeoxCurrency}}</td>
+                <td class='width-70 calculatable group'>{{item?.Upto3Sales | LeoxCurrency}}</td>
+
+                    
+                <!-- GROWTH -->
+                <td class="width-50" *ngIf="item?.Growth1>=0">{{item?.Growth1 | LeoxCurrency}}</td>
+                <td class="width-50" *ngIf="item?.Growth1<0" ><span class="badge badge-danger">{{item?.Growth1 | LeoxCurrency}}</span></td>
+                
+                <td class="width-50 group" *ngIf="item?.Growth2>=0">{{item?.Growth2 | LeoxCurrency}}</td>
+                <td class="width-50 group" *ngIf="item?.Growth2<0"><span class="badge badge-danger">{{item?.Growth2 | LeoxCurrency}}</span></td>
+
+                <!-- MONTH -->
+                <td class='width-80 calculatable'>{{item?.MonthOneQuantity | LeoxCurrency}}</td>
+                <td class='width-80 calculatable'>{{item?.MonthTwoQuantity | LeoxCurrency}}</td>
+                <td class='width-80 calculatable group'>{{item?.MonthThreeQuantity | LeoxCurrency}}</td>
+                
+                <td class='width-80 calculatable'>{{item?.MonthOneSales | LeoxCurrency}}</td>
+                <td class='width-80 calculatable'>{{item?.MonthTwoSales | LeoxCurrency}}</td>
+                <td class='width-80 calculatable group'>{{item?.MonthThreeSales | LeoxCurrency}}</td>
+
+
+
+            </tr>            
+        </tbody>
+        <tfoot>
+            <tr class="footer-normal">
+                <td colspan="5" class="text-right group">Total = </td>
+                
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable group"></td>
+
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable group"></td>
+
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable group"></td>
+
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable group"></td>
+                
+                <td colspan="2" class="group"></td>
+                
+                <td class="width-80 calculatable"></td>
+                <td class="width-80 calculatable"></td>
+                <td class="width-80 calculatable group"></td>
+                <td class="width-80 calculatable"></td>
+                <td class="width-80 calculatable"></td>
+                <td class="width-80 calculatable group"></td>
+            </tr>
+        </tfoot>
+
+
+    
+    </table>
+    
+
+
+    <!-- Product Daily Sales -->
+
+
+    <table  id="tblProductDaily{{Brand.BrandId}}"  class="table table-left table-font-md table-bordered table-centered" style="margin-top:60px; width: auto">
+        <thead>
+            <tr class="v-middle">
+                <th rowspan="2" class="width-30">SN</th>
+                <th rowspan="2" class='width-200'>Product Name</th>
+                <th rowspan="2" class='width-70'>Pack Size</th>
+                <th rowspan="2" class='width-50'>TP</th>
+                <th rowspan="2" class='width-50 group'>Vat</th>
+
+                <th colspan="3" class="group">{{threeDaysAgo}}</th>
+                <th colspan="3" class="group">{{twoDaysAgo}}</th>
+                <th colspan="3" class="group">{{yesterDay}}</th>
+
+            </tr>
+            <tr>                
+                <!-- <th class='width-60'>Day3Quantity1</th> -->
+                <th class='width-70'>{{twoMonthAgo | date: 'MMM yy'}}</th>
+                <!-- <th class='col-w7dth-60'>Day3Quantity2</th> -->
+                <th class='width-70'>{{oneMonthAgo | date: 'MMM yy'}}</th>
+                <!-- <th class='col-w7dth-60'>Day3Quantity3</th> -->
+                <th class='width-70 group'>{{thisMonth | date: 'MMM yy'}}</th>
+                <!-- <th class='col-w7dth-60'>Day2Quantity1</th> -->
+                <th class='width-70'>{{twoMonthAgo | date: 'MMM yy'}}</th>
+                <!-- <th class='col-w7dth-60'>Day2Quantity2</th> -->
+                <th class='width-70'>{{oneMonthAgo | date: 'MMM yy'}}</th>
+                <!-- <th class='col-w7dth-60'>Day2Quantity3</th> -->
+                <th class='width-70 group'>{{thisMonth | date: 'MMM yy'}}</th>
+                <!-- <th class='col-w7dth-60'>Day1Quantity1</th> -->
+                <th class='width-70'>{{twoMonthAgo | date: 'MMM yy'}}</th>
+                <!-- <th class='col-w7dth-60'>Day1Quantity2</th> -->
+                <th class='width-70'>{{oneMonthAgo | date: 'MMM yy'}}</th>
+                <!-- <th class='col-w7dth-60'>Day1Quantity3</th> -->
+                <th class='width-70 group'>{{thisMonth | date: 'MMM yy'}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of productDailySales;let i=index">
+                <td class="width-30">{{i+1}}</td>
+
+                <td class='width-200 left'>{{item?.ProductName}}</td>
+                <td class='width-70'>{{item?.PackSize}}</td>
+                <td class='width-50'>{{item?.TP | LeoxCurrency}}</td>
+                <td class='width-50 group'>{{item?.Vat | LeoxCurrency}}</td>
+
+                <!-- <td class='width-60'>{{item?.Day3Quantity1}}</td> -->
+                <td class='width-70 calculatable'>{{item?.Day3Sales1 | LeoxCurrency}}</td>
+                <!-- <td class='width-60'>{{item?.Day3Quantity2}}</td> -->
+                <td class='width-70 calculatable'>{{item?.Day3Sales2 | LeoxCurrency}}</td>
+                <!-- <td class='width-60'>{{item?.Day3Quantity3}}</td> -->
+                <td class='width-70 calculatable group'>{{item?.Day3Sales3 | LeoxCurrency}}</td>
+                <!-- <td class='width-60'>{{item?.Day2Quantity1}}</td> -->
+                <td class='width-70 calculatable'>{{item?.Day2Sales1 | LeoxCurrency}}</td>
+                <!-- <td class='width-60'>{{item?.Day2Quantity2}}</td> -->
+                <td class='width-70 calculatable'>{{item?.Day2Sales2 | LeoxCurrency}}</td>
+                <!-- <td class='width-60'>{{item?.Day2Quantity3}}</td> -->
+                <td class='width-70 calculatable group'>{{item?.Day2Sales3 | LeoxCurrency}}</td>
+                <!-- <td class='width-60'>{{item?.Day1Quantity1}}</td> -->
+                <td class='width-70 calculatable'>{{item?.Day1Sales1 | LeoxCurrency}}</td>
+                <!-- <td class='width-60'>{{item?.Day1Quantity2}}</td> -->
+                <td class='width-70 calculatable'>{{item?.Day1Sales2 | LeoxCurrency}}</td>
+                <!-- <td class='width-60'>{{item?.Day1Quantity3}}</td> -->
+                <td class='width-70 calculatable group'>{{item?.Day1Sales3 | LeoxCurrency}}</td>
+
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr class="footer-normal">
+                <td colspan="5" class="text-right group">Total = </td>
+
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable group"></td>
+
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable group"></td>
+
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable"></td>
+                <td class="width-70 calculatable group"></td>
+
+            </tr>
+        </tfoot>        
+    </table>
+
+
+
+<!-- ZONE DETAILS -->
+
+<table id="tblZoneDetails{{Brand.BrandId}}" class="table table-left table-font-md table-bordered" style="margin-top:50px;width: auto;">
+	<thead>
+        <tr class="v-middle">
+
+            <th rowspan="2" class='width-150'>Zone</th>
+            <th rowspan="2" class='width-60 group'>ST(%)</th>
+
+            <th colspan="4"class="group">Value <small>(Monthly)</small> </th>
+            <th colspan="3" class="group">Upto 
+                [<small>{{monthFirstDate | date: 'dd MMM'}} - {{today | date: 'dd MMM'}}</small>]
+            </th>
+            <th rowspan="2" class='group width-100 '>Average</th>
+
+            <th rowspan="2" class="width-60 text-success">Growth</th>
+        </tr>
+		<tr>
+            
+            
+			<th class='width-100'>{{lastYearTwoMonthAgo | date: 'MMM yy'}}</th>
+			<th class='width-100'>{{lastYearOneMonthAgo | date: 'MMM yy'}}</th>
+			<th class='width-100'>{{twoMonthAgo | date: 'MMM yy'}}</th>
+            <th class='width-100 group'>{{oneMonthAgo | date: 'MMM yy'}}</th>
+            
+			<th class='width-100'>{{lastYearCurrentMonth | date: 'MMM yy'}}</th>
+			<th class='width-100'>{{oneMonthAgo | date: 'MMM yy'}}</th>
+            <th class='width-100 group'>{{thisMonth | date: 'MMM yy'}}</th>         
+                        
+		</tr>
+	</thead>
+	<tbody>
+		<tr *ngFor="let item of zoneSales;let i=index">
+            
+			<td class='width-150 left link' [class.subOpen]="item.IsOpen" (click)="getRegionSales(item)">{{item?.LocationName}}</td>
+            <td class='width-60 text-center group'>{{item?.STPercent | LeoxCurrency}}</td>
+            
+			<td class='width-100 calculatable'>{{item?.MonthlySales1 | LeoxCurrency}}</td>
+			<td class='width-100 calculatable'>{{item?.MonthlySales2 | LeoxCurrency}}</td>
+			<td class='width-100 calculatable'>{{item?.MonthlySales3 | LeoxCurrency}}</td>
+            <td class='width-100 calculatable group'>{{item?.MonthlySales4 | LeoxCurrency}}</td>
+            
+			<td class='width-100 calculatable'>{{item?.UptoSales1 | LeoxCurrency}}</td>
+			<td class='width-100 calculatable'>{{item?.UptoSales2 | LeoxCurrency}}</td>
+            <td class='width-100 calculatable group'>{{item?.UptoSales3 | LeoxCurrency}}</td>
+            <td class='group width-100'>{{getAverage(item?.UptoSales3, item?.STPercent) | LeoxCurrency}}</td>
+
+            <!-- GROWTH -->
+            <td class="width-60" *ngIf="item?.Growth >=0"> <span class="badge badge-success">{{item?.Growth | LeoxCurrency}}</span></td>
+            <td class="width-60" *ngIf="item?.Growth <0" ><span class="badge badge-danger">{{item?.Growth | LeoxCurrency}}</span></td>     
+                        
+		</tr>
+    </tbody>
+    <tfoot>
+        <tr class="footer-normal">
+            <td colspan="2" class="text-right group">Total = </td>
+
+            <td class="width-100 calculatable"></td>
+            <td class="width-100 calculatable"></td>
+            <td class="width-100 calculatable"></td>
+            <td class="width-100 calculatable group"></td>
+
+            <td class="width-100 calculatable"></td>
+            <td class="width-100 calculatable"></td>
+            <td class="width-100 calculatable group"></td>
+
+            <td></td>
+            <td></td>
+ 
+        </tr>
+    </tfoot>  
+</table>
+<!-- End of Zone Details -->
+
+
+<!-- Region SALES -->
+<div *ngIf="openedZoneId>0" id="divRegionSales{{openedZoneId}}" class="content PrintContent" style="margin-top:50px;">
+
+<table id="tblRegionDetails{{selectedZone?.LocationID}}" class="table table-left table-font-md table-bordered" style="margin-top:50px;width: auto;">
+	<thead>
+        <tr class="v-middle">
+
+            <th rowspan="2" class='width-150'>Region</th>
+            <th rowspan="2" class='width-60 group'>ST(%)</th>
+
+            <th colspan="4"class="group">Value <small>(Monthly)</small> </th>
+            <th colspan="3" class="group">Upto 
+                [<small>{{monthFirstDate | date: 'dd MMM'}} - {{today | date: 'dd MMM'}}</small>]
+            </th>
+            <th rowspan="2" class='group width-100 '>Average</th>
+
+            <th rowspan="2" class="width-60 text-success">Growth</th>
+        </tr>
+		<tr>
+            
+            
+            <th class='width-100'>{{lastYearTwoMonthAgo | date: 'MMM yy'}}</th>
+            <th class='width-100'>{{lastYearOneMonthAgo | date: 'MMM yy'}}</th>
+            <th class='width-100'>{{twoMonthAgo | date: 'MMM yy'}}</th>
+            <th class='width-100 group'>{{oneMonthAgo | date: 'MMM yy'}}</th>
+            
+            <th class='width-100'>{{lastYearCurrentMonth | date: 'MMM yy'}}</th>
+            <th class='width-100'>{{oneMonthAgo | date: 'MMM yy'}}</th>
+            <th class='width-100 group'>{{thisMonth | date: 'MMM yy'}}</th>         
+                
+		</tr>
+	</thead>
+	<tbody>
+        <ng-container *ngFor="let item of regionSales;let i=index">
+        <tr id="tr{{item?.LocationID}}" class="row-middle">		
+            
+			<td class='width-150 left link' [class.subOpen]="item.IsOpen" (click)="getAreaSales(item)">{{item?.LocationName}}</td>
+            <td class='width-60 text-center group'>{{item?.STPercent | LeoxCurrency}}</td>
+            
+			<td class='width-100 calculatable'>{{item?.MonthlySales1 | LeoxCurrency}}</td>
+			<td class='width-100 calculatable'>{{item?.MonthlySales2 | LeoxCurrency}}</td>
+			<td class='width-100 calculatable'>{{item?.MonthlySales3 | LeoxCurrency}}</td>
+            <td class='width-100 calculatable group'>{{item?.MonthlySales4 | LeoxCurrency}}</td>
+            
+			<td class='width-100 calculatable'>{{item?.UptoSales1 | LeoxCurrency}}</td>
+			<td class='width-100 calculatable'>{{item?.UptoSales2 | LeoxCurrency}}</td>
+            <td class='width-100 calculatable group'>{{item?.UptoSales3 | LeoxCurrency}}</td>
+            <td class='group width-100'>{{getAverage(item?.UptoSales3, item?.STPercent) | LeoxCurrency}}</td>
+
+            <!-- GROWTH -->
+            <td class="width-60" *ngIf="item?.Growth >=0"> <span class="badge badge-success">{{item?.Growth | LeoxCurrency}}</span></td>
+            <td class="width-60" *ngIf="item?.Growth <0" ><span class="badge badge-danger">{{item?.Growth | LeoxCurrency}}</span></td>
+            
+        </tr>
+        </ng-container>
+    </tbody>
+    <tfoot>
+        <tr class="footer-normal">
+            <td colspan="2" class="text-right group">Total = </td>
+
+            <td class="width-100 calculatable"></td>
+            <td class="width-100 calculatable"></td>
+            <td class="width-100 calculatable"></td>
+            <td class="width-100 calculatable group"></td>
+
+            <td class="width-100 calculatable"></td>
+            <td class="width-100 calculatable"></td>
+            <td class="width-100 calculatable group"></td>
+
+            <td></td>
+            <td></td>
+ 
+        </tr>
+    </tfoot>  
+</table>
+                    
+</div>
+<!--END OF Region SALES -->
+
+
+
+
+
+<!-- Area SALES -->
+<div *ngIf="openedRegionId>0" id="divAreaSales{{openedRegionId}}" class="content PrintContent" style="margin-top:50px;">
+
+    <table id="tblAreaDetails{{selectedRegion?.LocationID}}" class="table table-left table-font-md table-bordered" style="margin-top:50px;width: auto;">
+        <thead>
+            <tr class="v-middle">
+    
+                <th rowspan="2" class='width-150'>Area</th>
+                <th rowspan="2" class='width-60 group'>ST(%)</th>
+    
+                <th colspan="4"class="group">Value <small>(Monthly)</small> </th>
+                <th colspan="3" class="group">Upto 
+                    [<small>{{monthFirstDate | date: 'dd MMM'}} - {{today | date: 'dd MMM'}}</small>]
+                </th>
+                <th rowspan="2" class='group width-100 '>Average</th>
+
+                <th rowspan="2" class="width-60 text-success">Growth</th>
+            </tr>
+            <tr>
+                
+                
+                <th class='width-100'>{{lastYearTwoMonthAgo | date: 'MMM yy'}}</th>
+                <th class='width-100'>{{lastYearOneMonthAgo | date: 'MMM yy'}}</th>
+                <th class='width-100'>{{twoMonthAgo | date: 'MMM yy'}}</th>
+                <th class='width-100 group'>{{oneMonthAgo | date: 'MMM yy'}}</th>
+                
+                <th class='width-100'>{{lastYearCurrentMonth | date: 'MMM yy'}}</th>
+                <th class='width-100'>{{oneMonthAgo | date: 'MMM yy'}}</th>
+                <th class='width-100 group'>{{thisMonth | date: 'MMM yy'}}</th>         
+                  
+                
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let item of areaSales;let i=index">
+            <tr id="tr{{item?.LocationID}}" class="row-middle">	
+                <td class='width-150 left link' [class.subOpen]="item.IsOpen" (click)="getTerritorySales(item)">{{item?.LocationName}}</td>
+                <td class='width-60 text-center group'>{{item?.STPercent | LeoxCurrency}}</td>
+                
+                <td class='width-100 calculatable'>{{item?.MonthlySales1 | LeoxCurrency}}</td>
+                <td class='width-100 calculatable'>{{item?.MonthlySales2 | LeoxCurrency}}</td>
+                <td class='width-100 calculatable'>{{item?.MonthlySales3 | LeoxCurrency}}</td>
+                <td class='width-100 calculatable group'>{{item?.MonthlySales4 | LeoxCurrency}}</td>
+                
+                <td class='width-100 calculatable'>{{item?.UptoSales1 | LeoxCurrency}}</td>
+                <td class='width-100 calculatable'>{{item?.UptoSales2 | LeoxCurrency}}</td>
+                <td class='width-100 calculatable group'>{{item?.UptoSales3 | LeoxCurrency}}</td>
+                <td class='group width-100'>{{getAverage(item?.UptoSales3, item?.STPercent) | LeoxCurrency}}</td>   
+                
+                <!-- GROWTH -->
+                <td class="width-60" *ngIf="item?.Growth >=0"> <span class="badge badge-success">{{item?.Growth | LeoxCurrency}}</span></td>
+                <td class="width-60" *ngIf="item?.Growth <0" ><span class="badge badge-danger">{{item?.Growth | LeoxCurrency}}</span></td>
+
+            </tr>
+            </ng-container>
+        </tbody>
+        <tfoot>
+            <tr class="footer-normal">
+                <td colspan="2" class="text-right group">Total = </td>
+    
+                <td class="width-100 calculatable"></td>
+                <td class="width-100 calculatable"></td>
+                <td class="width-100 calculatable"></td>
+                <td class="width-100 calculatable group"></td>
+    
+                <td class="width-100 calculatable"></td>
+                <td class="width-100 calculatable"></td>
+                <td class="width-100 calculatable group"></td>
+    
+                <td></td>
+                <td></td>
+     
+            </tr>
+        </tfoot>  
+    </table>
+                        
+    </div>
+    <!--END OF Area SALES -->
+
+
+
+<!-- Territory SALES -->
+<div *ngIf="openedAreaId>0" id="divTerritorySales{{openedAreaId}}" class="content PrintContent" style="margin-top:50px;">
+
+    <table id="tblTerritoryDetails{{selectedArea?.LocationID}}" class="table table-left table-font-md table-bordered" style="margin-top:50px;width: auto;">
+        <thead>
+            <tr class="v-middle">
+    
+                <th rowspan="2" class='width-150'>Territory</th>
+                <th rowspan="2" class='width-60 group'>ST(%)</th>
+    
+                <th colspan="4"class="group">Value <small>(Monthly)</small> </th>
+                <th colspan="3" class="group">Upto 
+                    [<small>{{monthFirstDate | date: 'dd MMM'}} - {{today | date: 'dd MMM'}}</small>]
+                </th>
+                <th rowspan="2" class='group width-100 '>Average</th>
+
+                <th rowspan="2" class="width-60 text-success">Growth</th>
+            </tr>
+            <tr>
+                
+                
+                <th class='width-100'>{{lastYearTwoMonthAgo | date: 'MMM yy'}}</th>
+                <th class='width-100'>{{lastYearOneMonthAgo | date: 'MMM yy'}}</th>
+                <th class='width-100'>{{twoMonthAgo | date: 'MMM yy'}}</th>
+                <th class='width-100 group'>{{oneMonthAgo | date: 'MMM yy'}}</th>
+                
+                <th class='width-100'>{{lastYearCurrentMonth | date: 'MMM yy'}}</th>
+                <th class='width-100'>{{oneMonthAgo | date: 'MMM yy'}}</th>
+                <th class='width-100 group'>{{thisMonth | date: 'MMM yy'}}</th>         
+
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let item of territorySales;let i=index">
+            <tr id="tr{{item?.LocationID}}" class="row-middle">	
+                <td class='width-150 left'>{{item?.LocationName}}</td>
+                <td class='width-60 text-center group'>{{item?.STPercent | LeoxCurrency}}</td>
+                
+                <td class='width-100 calculatable'>{{item?.MonthlySales1 | LeoxCurrency}}</td>
+                <td class='width-100 calculatable'>{{item?.MonthlySales2 | LeoxCurrency}}</td>
+                <td class='width-100 calculatable'>{{item?.MonthlySales3 | LeoxCurrency}}</td>
+                <td class='width-100 calculatable group'>{{item?.MonthlySales4 | LeoxCurrency}}</td>
+                
+                <td class='width-100 calculatable'>{{item?.UptoSales1 | LeoxCurrency}}</td>
+                <td class='width-100 calculatable'>{{item?.UptoSales2 | LeoxCurrency}}</td>
+                <td class='width-100 calculatable group'>{{item?.UptoSales3 | LeoxCurrency}}</td>
+                <td class='group width-100'>{{getAverage(item?.UptoSales3, item?.STPercent) | LeoxCurrency}}</td>
+                
+                <!-- GROWTH -->
+                <td class="width-60" *ngIf="item?.Growth >=0"> <span class="badge badge-success">{{item?.Growth | LeoxCurrency}}</span></td>
+                <td class="width-60" *ngIf="item?.Growth <0" ><span class="badge badge-danger">{{item?.Growth | LeoxCurrency}}</span></td>
+
+            </tr>
+            </ng-container>
+        </tbody>
+        <tfoot>
+            <tr class="footer-normal">
+                <td colspan="2" class="text-right group">Total = </td>
+    
+                <td class="width-100 calculatable"></td>
+                <td class="width-100 calculatable"></td>
+                <td class="width-100 calculatable"></td>
+                <td class="width-100 calculatable group"></td>
+    
+                <td class="width-100 calculatable"></td>
+                <td class="width-100 calculatable"></td>
+                <td class="width-100 calculatable group"></td>
+    
+                <td></td>
+                <td></td>
+     
+            </tr>
+        </tfoot>  
+    </table>
+                        
+    </div>
+    <!--END OF Territory SALES -->
+
+    
+    
+    
+    
+    
+</div>
+<br><br>
+
+<div class="d-inline " style="position: absolute;bottom: -25px;left: 10px;">    
+    <div class="btn btn-outline-dark btn-sm" (click)="closeThis()" style="font-size:12px;"> Close</div>
+</div>
+
+
+</div>

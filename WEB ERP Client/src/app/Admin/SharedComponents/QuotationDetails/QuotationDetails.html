@@ -1,0 +1,577 @@
+<div *ngIf="!DisplayContentOnly"  class="rightPanel fullScreenTable" style="min-width:1100px; max-width: 90%; overflow: auto;">
+
+<div class="rightPanel-head" style="text-align: center">
+
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="closePanel()" title="Close this panel"></i>
+    
+    <strong class='title'>
+        Quotation Report ({{sourceType}}): {{QuotationCode}}       
+        <i class='fa fa-print pull-right' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divQuotationDetails', 'Quotation Details')"></i>
+    </strong>
+
+</div>
+
+
+<div id="divQuotationDetails" class="rightPanel-content" style="max-height: 85vh; overflow: auto;">
+
+    
+    <div style="width: 800px">
+        <PrintHeader [Token]="'PrintHeader'" [Title]="'Quotation Details : ' + QuotationCode"></PrintHeader>
+    </div>
+
+    <!-- // Cancel Quotation  -->
+    
+    <div class="nonPrintContent" *ngIf="IsCancel" id="divCancelCS" style="width: 1000px; margin: 20px auto; border: 2px dashed rgba(255, 0, 0, .3);">
+        
+        <div style="margin: 20px">
+    
+            <form class="form-horizontal">
+                <div class="form-group">
+                    <label class="control-label">Reason to cancel</label>
+                    <textarea class="form-control" rows="9" [(ngModel)]="cancelEntry.Remarks" [ngModelOptions]="{standalone: true}"></textarea>
+                </div>
+            </form>
+    
+            <div class="btn-group">
+                <button class="btn btn-sm btn-success" (click)="cancelQuotation()">Submit</button>
+                <button class="btn btn-sm btn-secondary" (click)="IsCancel = false; cancelEntry.Remarks = ''">Close</button>
+            </div>
+    
+        </div>
+        
+    </div>
+    
+    <div *ngIf="QuotationMaterials[0]?.IsCanceled" >
+        <Canceled [CanceledBy]="QuotationMaterials[0]?.CanceledBy" [Date]="QuotationMaterials[0]?.CanceledOn" [Reason]="QuotationMaterials[0]?.ReasonToCanceled"></Canceled>
+    </div>    
+    
+    <!-- //  -->
+
+
+    <!-- // LOCAL -->
+
+    <div *ngIf="sourceType == 'local'" style="width:96%; margin:10px auto;">
+
+        <table class="table table-left table-font-md  table-centered mt-2" style="width:auto">
+            <div class='rptDiv'>
+                <thead>
+                    <tr class="v-middle header-sm">
+                        <th class='width-40'>SN</th>
+                        <th class='width-120'>R. Code</th>                        
+                        <th class='width-600'>Material</th>                        
+                    </tr>
+                </thead>
+            </div>
+            <div class='rptDiv vh-Max' style='overflow: auto;'>
+                <tbody>
+                    <ng-container *ngFor="let item of QuotationMaterials;let i=index">
+                        <tr [class.less-important]="item.IsReceived==1">
+                            <td class='width-40'>{{i+1}}</td>
+                            <td class='width-120' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>                            
+                            <td class='width-600 left' (click)="setReferenceModule('',item?.MaterialCode)">
+                                <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+        </table>
+
+
+        <div [class.mt-5]="QuotationMaterials?.length < 5">
+
+            <div *ngIf="QuotationDetails?.length == 0">
+                <h5>No Quotation Details Found</h5>
+            </div>
+
+            <table *ngIf="QuotationDetails?.length > 0"
+                class="searchable table table-left table-font-md table-bordered table-centered">
+                <thead>
+                    <tr class="v-middle header-sm">
+                        <th rowspan="2" colspan="1" class="width-30">SN</th>
+                        <th rowspan="2" colspan="1" class='width-250'>Supplier</th>
+                        <th rowspan="2" colspan="1" class='width-150' title="Received Quantity">Quantity</th>
+                        <th rowspan="2" colspan="1" class='width-100' title="Received Price">Rate</th>
+                        <th rowspan="2" colspan="1" class="width-50">UOM</th>
+                        <th rowspan="1" colspan="3">Previous Purchase History</th>
+                        <th rowspan="2" colspan="1" class='width-80'>R. Code</th>
+                    </tr>
+                    <tr class="v-middle header-sm">
+                        <th class='width-150' title="Previous Purchased Quantity">Quantity</th>
+                        <th class='width-100' title="Previous Purchased Price">Rate</th>
+                        <th class='width-100' title="Last Purchased On">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let item of QuotationDetails | sort:LastPurchaseQuantity:0; let i=index">
+                        <tr class="v-middle">
+                            <td class="width-30">{{i+1}}</td>
+                            <td class='width-250 left link' (click)="setReferenceModule('SP', item?.SupplierCode)">
+                                {{item?.SupplierName}}</td>
+                            <td class='width-150'>{{item.Qty}}</td>
+                            <td class='width-100'>{{item.ReceivedPrice}}</td>
+                            <td class="width-50">{{item?.UOM}}</td>
+                            <td class='width-150'>{{item.LastPurchaseQuantity | number:'1.0-2'}}</td>
+                            <td class='width-100'>{{item.LastPurchaseRate}}</td>
+                            <td class='width-100'>{{item.LastPurchasedOn | date:'dd MMM yyyy'}}</td>
+                            <td class='width-80 less-important' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+            
+        </div>
+
+    </div>
+
+    <!-- // End of LOCAL -->
+
+
+
+    <!-- // IMPORT -->
+ 
+    <div *ngIf="sourceType == 'import'" style="width:96%; margin:10px auto;">
+        
+        <!-- // Quotation Materials -->
+
+        <div class="report mt-2">
+
+            <table class="printTable table table-sm table-font-md table-centered">
+                <div class='rptDiv'>
+                    <thead>                        
+                        <tr class="v-middle header-sm">
+                            <th class='width-40'>SN</th>
+                            <th class='width-120'>R. Code</th>                        
+                            <th class='width-600'>Material</th>                        
+                        </tr>
+                    </thead>
+                </div>
+                <div class='rptDiv vh-3'>
+                    <tbody>
+                        <ng-container *ngFor="let item of QuotationMaterials;let i=index">
+                            <tr class="v-middle" [class.less-important]="item.IsReceived==1">
+                                <td class='width-40'>{{i+1}}</td>
+                                <td class='width-120' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>                            
+                                <td class='width-600 left' (click)="setReferenceModule('',item?.MaterialCode)">
+                                    <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                                </td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+            </table>
+
+        </div>
+
+        <!-- // Supplier Details -->
+
+        <div class="mt-5">
+
+            <InlineMessage class="nonPrintContent" *ngIf="QuotationDetails?.SupplierDetails?.length == 0" [Message]="'No supplier details found'" [MessageType]="'warning'"></InlineMessage>
+            
+            <table *ngIf="QuotationDetails?.SupplierDetails?.length > 0" class="printTable table table-sm table-font-md table-bordered table-centered">
+                <div class='rptDiv'>
+                    <thead>
+                        <tr class="v-middle header-normal">
+                            <th colspan="11" class="text-center">Supplier Details</th>
+                        </tr>
+                        <tr class="v-middle header-sm">
+                            <th class='width-30'>SN</th>
+                            <th class='width-300'>Supplier</th>  
+    
+                            <th class='width-120'>Invited Qty.</th>    
+                            <th class='width-120'>Offered Qty.</th>    
+
+                            <th class='width-80'>Offered CPT</th>          
+                            <th class='width-80'>Offered FOB</th>          
+                            <th class='width-80'>Offered MoS</th>          
+                            
+                            <th class="width-100">Quotation</th>
+                            <th class="width-100">Requisition</th>
+                            
+                            <th class='width-80'>Packaging</th>                                           
+                            <th class='width-150'>Updated on</th>                      
+                        </tr>
+                    </thead>
+                </div>
+                <div class='rptDiv vh-3'>
+                    <tbody>
+                        <ng-container *ngFor="let item of QuotationDetails?.SupplierDetails; let i=index">
+                            <tr class="v-middle">
+                                <td class='width-30'>{{i+1}}</td>
+                                <td class='width-300 left' (click)="setReferenceModule('',item?.SupplierCode)">
+                                    <span>{{item?.SupplierName}}</span>
+                                    <br> <small class="ml-2 less-important">M: {{item?.ManufacturerName}}</small>
+                                    <br> <small class="ml-4 less-important">I: {{item?.IndentorName}}</small>
+                                </td>           
+                                
+                                <td class="width-120 right">
+                                    <DF [Type]="'qty-l'" [Value]="item?.InvitedQuantity" [UOM]="item?.UOM"></DF>
+                                </td>
+                                <td class="width-120 right">
+                                    <DF [Type]="'qty-l'" [Value]="item?.OfferedQuantity" [UOM]="item?.UOM"></DF>
+                                </td>
+                                
+                                <td class="width-80 right">{{item?.OfferedCPTRate | number:'1.0-2' | RemoveZero}}</td>
+                                <td class="width-80 right">{{item?.OfferedFOBRate | number:'1.0-2' | RemoveZero}}</td>
+                                <td class="width-80">{{item?.OfferedModeOfShipment}}</td>
+    
+
+                                <td class="width-100 left hoverlink" (click)="setReferenceModule('',item?.QuotationCode)">{{item?.QuotationCode}}</td>
+                                <td class="width-100 left hoverlink" (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+
+                                <td class="width-80 left">{{item?.PackagingInfo}}</td>
+                                <td class="width-150 left">
+                                    {{item?.UpdatedOn | date:'dd MMM yy'}}
+                                    <small *ngIf="item?.Remarks" class="less-important"> <br> {{item?.Remarks}} </small>
+                                </td>
+                                
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+            </table>
+           
+        </div>
+            
+        <!-- // Purchase History -->
+
+        <div class="report mt-5">
+
+            <InlineMessage class="nonPrintContent" *ngIf="QuotationDetails?.PurchaseHistory?.length == 0" [Message]="'No purchase history found'" [MessageType]="'warning'"></InlineMessage>
+            
+            <table *ngIf="QuotationDetails?.PurchaseHistory?.length > 0" class="printTable table table-sm table-font-md table-bordered table-centered">
+                <div class='rptDiv'>
+                    <thead>
+                        <tr class="v-middle header-normal">
+                            <th colspan="9" class="text-center">Purchase History</th>
+                        </tr>
+                        <tr class="v-middle header-sm">
+                            <th class='width-30'>SN</th>
+                            <th class='width-300'>Supplier</th>  
+
+                            <th class='width-100'>Quantity</th>          
+                            <th class='width-100'>Rate</th>          
+                            <th class='width-100'>FC Rate</th>          
+
+                            <th class='width-80'>Currency</th>   
+                            
+                            <th class='width-80'>Packaging</th>   
+                            <th class='width-80'>MoS</th>                      
+                            <th class='width-80'>Origin</th>                      
+                        </tr>
+                    </thead>
+                </div>
+                <div class='rptDiv vh-3'>
+                    <tbody>
+                        <ng-container *ngFor="let item of QuotationDetails?.PurchaseHistory;let i=index">
+                            <tr class="v-middle">
+                                <td class='width-30'>{{i+1}}</td>
+                                <td class='width-300 left' (click)="setReferenceModule('',item?.SupplierID)">
+                                    <span>{{item?.SupplierName}}</span>
+                                    <br> <small class="ml-2 less-important">M: {{item?.LCManufacturerName}}</small>
+                                    <br> <small class="ml-4 less-important">I: {{item?.IndentorName}}</small>
+                                </td>           
+                                
+                                <td class="width-100 text-right">{{item?.ReceiveQty | number:'1.0-4' | RemoveZero}}</td>
+                                <td class="width-100 text-right">{{item?.Rate | number:'1.0-2' | RemoveZero}}</td>
+                                <td class="width-100 text-right">{{item?.FCRate | number:'1.0-2' | RemoveZero}}</td>
+                                
+                                <td class="width-80">
+                                    {{item?.RTConvRate | number:'1.0-2' | RemoveZero}}
+                                    <br> <span class="less-important">{{item.Currency}}</span>
+                                </td>
+
+                                <td class="width-80 left">{{item?.PackingInfo}}</td>
+                                <td class="width-80">{{item?.ShipMode}}</td>
+                                <td class="width-80">{{item?.CountryOfOrigin}}</td>
+                                
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+            </table>
+
+        </div>
+
+    </div>
+            
+    <!-- // End of IMPORT -->
+
+
+</div>
+
+
+<div *ngIf="hasCancelAuth" class="rightPanel-footer">
+    <button class="btn btn-sm btn-danger pull-left ml-4" (click)="openCancelQuotationPanel(); IsCancel = true;">Cancel Quotation</button>
+</div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<div *ngIf="DisplayContentOnly" style="width:1100px; max-width:900px;">
+
+
+<!-- // LOCAL -->
+
+<div *ngIf="sourceType == 'local'" style="margin-left:20px;">
+
+    <table class="table table-left table-font-md  table-centered mt-2" style="width:auto">
+        <div class='rptDiv'>
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th class='width-40'>SN</th>
+                    <th class='width-120'>R. Code</th>                        
+                    <th class='width-600'>Material</th>                        
+                </tr>
+            </thead>
+        </div>
+        <div class='rptDiv vh-Max' style='overflow: auto;'>
+            <tbody>
+                <ng-container *ngFor="let item of QuotationMaterials;let i=index">
+                    <tr [class.less-important]="item.IsReceived==1">
+                        <td class='width-40'>{{i+1}}</td>
+                        <td class='width-120' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>                            
+                        <td class='width-600 left' (click)="setReferenceModule('',item?.MaterialCode)">
+                            <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                        </td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </div>
+    </table>
+
+
+    <div [class.mt-5]="QuotationMaterials?.length < 5">
+
+        <div *ngIf="QuotationDetails?.length == 0">
+            <h5>No Quotation Details Found</h5>
+        </div>
+
+        <table *ngIf="QuotationDetails?.length > 0"
+            class="searchable table table-left table-font-md table-bordered table-centered">
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th rowspan="2" colspan="1" class="width-30">SN</th>
+                    <th rowspan="2" colspan="1" class='width-250'>Supplier</th>
+                    <th rowspan="2" colspan="1" class='width-150' title="Received Quantity">Quantity</th>
+                    <th rowspan="2" colspan="1" class='width-100' title="Received Price">Rate</th>
+                    <th rowspan="2" colspan="1" class="width-50">UOM</th>
+                    <th rowspan="1" colspan="3">Previous Purchase History</th>
+                    <th rowspan="2" colspan="1" class='width-80'>R. Code</th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th class='width-150' title="Previous Purchased Quantity">Quantity</th>
+                    <th class='width-100' title="Previous Purchased Price">Rate</th>
+                    <th class='width-100' title="Last Purchased On">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let item of QuotationDetails | sort:LastPurchaseQuantity:0; let i=index">
+                    <tr class="v-middle">
+                        <td class="width-30">{{i+1}}</td>
+                        <td class='width-250 left link' (click)="setReferenceModule('SP', item?.SupplierCode)">
+                            {{item?.SupplierName}}</td>
+                        <td class='width-150'>{{item.Qty}}</td>
+                        <td class='width-100'>{{item.ReceivedPrice}}</td>
+                        <td class="width-50">{{item?.UOM}}</td>
+                        <td class='width-150'>{{item.LastPurchaseQuantity | number:'1.0-2'}}</td>
+                        <td class='width-100'>{{item.LastPurchaseRate}}</td>
+                        <td class='width-100'>{{item.LastPurchasedOn | date:'dd MMM yyyy'}}</td>
+                        <td class='width-80 less-important' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+        
+    </div>
+
+</div>
+
+<!-- // End of LOCAL -->
+
+
+
+<!-- // IMPORT -->
+
+<div *ngIf="sourceType == 'import'" style="margin-left:20px;">
+    
+
+    <!-- // Quotation Materials -->
+
+    <div class="report mt-2">
+
+        <table class="printTable table table-sm table-font-md table-centered">
+            <div class='rptDiv'>
+                <thead>                        
+                    <tr class="v-middle header-sm">
+                        <th class='width-40'>SN</th>
+                        <th class='width-120'>R. Code</th>                        
+                        <th class='width-600'>Material</th>                        
+                    </tr>
+                </thead>
+            </div>
+            <div class='rptDiv vh-3'>
+                <tbody>
+                    <ng-container *ngFor="let item of QuotationMaterials;let i=index">
+                        <tr class="v-middle" [class.less-important]="item.IsReceived==1">
+                            <td class='width-40'>{{i+1}}</td>
+                            <td class='width-120' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>                            
+                            <td class='width-600 left' (click)="setReferenceModule('',item?.MaterialCode)">
+                                <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+        </table>
+
+    </div>
+
+    
+    <!-- // Supplier Details -->
+
+    <div class="mt-5">
+
+        <InlineMessage class="nonPrintContent" *ngIf="QuotationDetails?.SupplierDetails?.length == 0" [Message]="'No supplier details found'" [MessageType]="'warning'"></InlineMessage>
+        
+        <table *ngIf="QuotationDetails?.SupplierDetails?.length > 0" class="printTable table table-sm table-font-md table-bordered table-centered">
+            <div class='rptDiv'>
+                <thead>
+                    <tr class="v-middle header-normal">
+                        <th colspan="11" class="text-center">Supplier Details</th>
+                    </tr>
+                    <tr class="v-middle header-sm">
+                        <th class='width-30'>SN</th>
+                        <th class='width-300'>Supplier</th>  
+
+                        <th class='width-120'>Invited Qty.</th>    
+                        <th class='width-120'>Offered Qty.</th>    
+
+                        <th class='width-80'>Offered CPT</th>          
+                        <th class='width-80'>Offered FOB</th>          
+                        <th class='width-80'>Offered MoS</th>          
+                        
+                        <th class="width-100">Quotation</th>
+                        <th class="width-100">Requisition</th>
+                        
+                        <th class='width-80'>Packaging</th>                                           
+                        <th class='width-150'>Updated on</th>                      
+                    </tr>
+                </thead>
+            </div>
+            <div class='rptDiv vh-3'>
+                <tbody>
+                    <ng-container *ngFor="let item of QuotationDetails?.SupplierDetails; let i=index">
+                        <tr class="v-middle">
+                            <td class='width-30'>{{i+1}}</td>
+                            <td class='width-300 left' (click)="setReferenceModule('',item?.SupplierCode)">
+                                <span>{{item?.SupplierName}}</span>
+                                <br> <small class="ml-2 less-important">M: {{item?.ManufacturerName}}</small>
+                                <br> <small class="ml-4 less-important">I: {{item?.IndentorName}}</small>
+                            </td>           
+                            
+                            <td class="width-120 right">
+                                <DF [Type]="'qty-l'" [Value]="item?.InvitedQuantity" [UOM]="item?.UOM"></DF>
+                            </td>
+                            <td class="width-120 right">
+                                <DF [Type]="'qty-l'" [Value]="item?.OfferedQuantity" [UOM]="item?.UOM"></DF>
+                            </td>
+                            
+                            <td class="width-80 right">{{item?.OfferedCPTRate | number:'1.0-2' | RemoveZero}}</td>
+                            <td class="width-80 right">{{item?.OfferedFOBRate | number:'1.0-2' | RemoveZero}}</td>
+                            <td class="width-80">{{item?.OfferedModeOfShipment}}</td>
+
+
+                            <td class="width-100 left hoverlink" (click)="setReferenceModule('',item?.QuotationCode)">{{item?.QuotationCode}}</td>
+                            <td class="width-100 left hoverlink" (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+
+                            <td class="width-80 left">{{item?.PackagingInfo}}</td>
+                            <td class="width-150 left">
+                                {{item?.UpdatedOn | date:'dd MMM yy'}}
+                                <small *ngIf="item?.Remarks" class="less-important"> <br> {{item?.Remarks}} </small>
+                            </td>
+                            
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+        </table>
+        
+    </div>
+        
+
+    <!-- // Purchase History -->
+
+    <div class="report mt-5">
+
+        <InlineMessage class="nonPrintContent" *ngIf="QuotationDetails?.PurchaseHistory?.length == 0" [Message]="'No purchase history found'" [MessageType]="'warning'"></InlineMessage>
+        
+        <table *ngIf="QuotationDetails?.PurchaseHistory?.length > 0" class="printTable table table-sm table-font-md table-bordered table-centered">
+            <div class='rptDiv'>
+                <thead>
+                    <tr class="v-middle header-normal">
+                        <th colspan="9" class="text-center">Purchase History</th>
+                    </tr>
+                    <tr class="v-middle header-sm">
+                        <th class='width-30'>SN</th>
+                        <th class='width-300'>Supplier</th>  
+
+                        <th class='width-100'>Quantity</th>          
+                        <th class='width-100'>Rate</th>          
+                        <th class='width-100'>FC Rate</th>          
+
+                        <th class='width-80'>Currency</th>   
+                        
+                        <th class='width-80'>Packaging</th>   
+                        <th class='width-80'>MoS</th>                      
+                        <th class='width-80'>Origin</th>                      
+                    </tr>
+                </thead>
+            </div>
+            <div class='rptDiv vh-3'>
+                <tbody>
+                    <ng-container *ngFor="let item of QuotationDetails?.PurchaseHistory;let i=index">
+                        <tr class="v-middle">
+                            <td class='width-30'>{{i+1}}</td>
+                            <td class='width-300 left' (click)="setReferenceModule('',item?.SupplierID)">
+                                <span>{{item?.SupplierName}}</span>
+                                <br> <small class="ml-2 less-important">M: {{item?.LCManufacturerName}}</small>
+                                <br> <small class="ml-4 less-important">I: {{item?.IndentorName}}</small>
+                            </td>           
+                            
+                            <td class="width-100 text-right">{{item?.ReceiveQty | number:'1.0-4' | RemoveZero}}</td>
+                            <td class="width-100 text-right">{{item?.Rate | number:'1.0-2' | RemoveZero}}</td>
+                            <td class="width-100 text-right">{{item?.FCRate | number:'1.0-2' | RemoveZero}}</td>
+                            
+                            <td class="width-80">
+                                {{item?.RTConvRate | number:'1.0-2' | RemoveZero}}
+                                <br> <span class="less-important">{{item.Currency}}</span>
+                            </td>
+
+                            <td class="width-80 left">{{item?.PackingInfo}}</td>
+                            <td class="width-80">{{item?.ShipMode}}</td>
+                            <td class="width-80">{{item?.CountryOfOrigin}}</td>
+                            
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+        </table>
+
+    </div>
+    
+</div>
+        
+<!-- // End of IMPORT -->
+
+
+</div>

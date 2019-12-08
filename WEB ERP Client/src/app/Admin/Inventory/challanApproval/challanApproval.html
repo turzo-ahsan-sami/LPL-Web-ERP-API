@@ -1,0 +1,341 @@
+
+<nav  aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Home</li>
+    <li  class="breadcrumb-item">Inventory Management</li>
+    <li  class="breadcrumb-item active">Challan Approval</li>
+    <li class="ml-auto">
+
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+            <i class="fa fa-search"></i>
+        </div>
+
+        <i *ngIf="status == 0" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divRequested','Challan Approval')"></i>                                                          
+        <i *ngIf="status == 0" class='fa fa-file-excel-o ml-1' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divRequested','PrintContent', 'Challan Approval')"></i>                                                          
+        
+        <i *ngIf="status == 1" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divPending','Challan Approval')"></i>                                                          
+        <i *ngIf="status == 1" class='fa fa-file-excel-o ml-1' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divPending','PrintContent', 'Challan Approval')"></i>                                                          
+        
+        <i *ngIf="status == 2" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divApprovedToday','Challan Approval')"></i>                                                          
+        <i *ngIf="status == 2" class='fa fa-file-excel-o ml-1' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divApprovedToday','PrintContent', 'Challan Approval')"></i>                                                          
+        
+        <i *ngIf="status == 3" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divApproved','Challan Approval')"></i>                                                          
+        <i *ngIf="status == 3" class='fa fa-file-excel-o ml-1' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divApproved','PrintContent', 'Challan Approval')"></i>                                                          
+        
+        <i *ngIf="status == 4" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divAll','Challan Approval')"></i>                                                          
+        <i *ngIf="status == 4" class='fa fa-file-excel-o ml-1' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divAll','PrintContent', 'Challan Approval')"></i>                                                          
+ 
+    </li>
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<div class="row">
+<div class="col-md-12">
+                
+<div style="margin-left:20px;margin-top:0px;">
+    <!-- Nav tabs -->
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item"><a  class="nav-link active" href="#divRequested"   aria-controls="home"    role="tab" data-toggle="tab" (click)="loadChallans(0)">   Requested      <span *ngIf="totalChallans[0] > 0" class="badge badge-secondary">{{totalChallans[0]}}</span></a></li>
+        <li class="nav-item"><a  class="nav-link" href="#divPending"            aria-controls="home"    role="tab" data-toggle="tab" (click)="loadChallans(1)">   Pending        <span *ngIf="totalChallans[1] > 0" class="badge badge-secondary">{{totalChallans[1]}}</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="#divApprovedToday"       aria-controls="profile" role="tab" data-toggle="tab" (click)="loadChallans(2)">   Approved Today <span *ngIf="totalChallans[2] > 0" class="badge badge-secondary">{{totalChallans[2]}}</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="#divApproved"            aria-controls="profile" role="tab" data-toggle="tab" (click)="loadChallans(3)">   Approved List  <span *ngIf="totalChallans[3] > 0" class="badge badge-secondary">{{totalChallans[3]}}</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="#divAll"                 aria-controls="profile" role="tab" data-toggle="tab" (click)="loadChallans(4)">   All Challans   <span *ngIf="totalChallans[4] > 0" class="badge badge-secondary">{{totalChallans[4]}}</span></a></li>
+    </ul>
+
+    <!-- Tab panes -->
+<div class="tab-content">
+
+        <div *ngIf="status == 3" class="form-group mb-2 mr-2 mt-2" style="width:260px;">
+            <select  class="form-control form-control-sm"  [(ngModel)]="selectedLocation" (change)="filterChallans()">
+                <option *ngFor="let location of locations" [ngValue]="location.LocationName">{{location?.LocationName}}</option>
+            </select>  
+        </div>
+        <div *ngIf="status == 4" class="form-group mb-2 mr-2 mt-2" style="width:260px;">
+            <select  class="form-control form-control-sm"  [(ngModel)]="selectedLocation" (change)="filterChallans()">
+                <option *ngFor="let location of locations" [ngValue]="location.LocationID">{{location?.LocationName}}</option>
+            </select>  
+        </div>
+
+
+    <!-- TAB Requested -->
+    <div role="tabpanel" class="tab-pane active" id="divRequested">    
+
+        <table class="table table-hover table-bordered table-striped table-font-md table-centered searchable">
+            <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-md showInPrint">
+                    <th colspan="11">
+                        Requested Challan List
+                    </th>
+                </tr>
+                <tr class="v-middle header-md">
+                    <th class="width-30">SL</th>
+                    <th class="width-150 sortable" (click)="sortChallansRequested('ChallanID')">Challan ID</th>
+                    <th class="width-80 sortable"  (click)="sortChallansRequested('ChallanDate')">Date</th>
+                    <th class="width-200 sortable" (click)="sortChallansRequested('IssueTo')">Issue To</th>
+                    <th class="width-200 sortable" (click)="sortChallansRequested('IssueFrom')">Issue From</th>
+                    <th class="width-200 sortable" (click)="sortChallansRequested('RequestedBy')">Requested By</th>
+                    <th class="width-200 sortable" (click)="sortChallansRequested('RequisitionFor')">Requisition For</th>
+                    <th class="width-200 sortable" (click)="sortChallansRequested('IssueType')">Issue Type</th>
+                    <th class="width-150">Request Reason</th>
+                    <th class="width-100 sortable" (click)="sortChallansRequested('RequestedOn')">Requested On</th>
+                    <th class="width-150">Remarks</th>
+                </tr>        
+            </thead>
+            </div>
+            <div class="rptDiv vh-60" style="overflow: auto">
+            <tbody>
+                <ng-container *ngFor="let item of challansRequested | sort:'ChallanDate' : true; let i=index">
+
+                    <tr [class.italic]="item?.IssueFrom=='WareHouse Commercial'">
+                        <td class="width-30">{{i+1}}</td>
+                        <td class="width-150 text-left link" (click)="getChallanDetails(item)">{{item?.ChallanID}} <img class="pull-right newItem" *ngIf="IsNewData(item?.ChallanDate)" src="assets/img/new.png"/></td>
+                        <td class="width-80  text-left" >{{item?.ChallanDate | date:'dd MMM, yy'}}</td>
+                        <td class="width-200 text-left" >{{item?.IssueTo}}</td>
+                        <td class="width-200 text-left" >{{item?.IssueFrom}}</td>
+                        <td class="width-200 text-left" >{{item?.RequestedBy}}</td>
+                        <td class="width-200 text-left" >{{item?.RequisitionFor}}</td>
+                        <td class="width-200 text-left" >{{item?.IssueType}}</td>
+                        <td class="width-150 text-left" >{{item?.Reason}}</td>
+                        <td class="width-100 text-left">{{item?.RequestedOn | date:'dd MMM hh:mm'}}</td>
+                        <td class="width-150 text-left" >{{item?.Remarks}}</td>                    
+                    </tr>
+                </ng-container>
+
+            </tbody>
+            </div>            
+        </table>
+
+    </div>
+    <!--  End  -->
+
+
+
+    <!-- TAB Pending -->
+    <div role="tabpanel" class="tab-pane" id="divPending">
+
+
+    <div class=" content table-responsive table-full-width PrintContent">
+
+        <table class="table table-hover table-striped table-font-md searchable">
+            <thead>
+                <tr>
+                    <th style="min-width:120px;" class="sortable" (click)="sortPendingChallans('ChallanID')">ID</th>
+                    <th class="sortable" (click)="sortPendingChallans('IssueTo')">Issue To</th>
+                    <th class="sortable" (click)="sortPendingChallans('ChallanDate')">Date</th>
+                    <th class="sortable" (click)="sortPendingChallans('IssueFrom')">Issue From</th>
+                    <th class="sortable" (click)="sortPendingChallans('IssueType')">Issue Type</th>
+                    <th class="sortable" (click)="sortPendingChallans('IssueCause')">Issue Cause</th>
+                    <th>Remarks</th>
+                    <th class="sortable" (click)="sortPendingChallans('DateAdded')">Upload on</th>
+                </tr>        
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let whissue of challansPending | sort:'ChallanDate' : true; let i=index">
+
+                <tr [class.italic]="whissue?.IssueFrom=='WareHouse Commercial'">
+                    <td  class="">
+                        <span class="link" (click)="getChallanDetails(whissue)"> {{whissue?.ChallanID}}</span>
+                        <img class="pull-right newItem" *ngIf="IsNewData(whissue?.ChallanDate)" src="assets/img/new.png"/>
+                    </td>
+                    <td>{{whissue?.IssueTo}}</td>
+                    <td style="min-width:80px;">{{whissue?.ChallanDate | date:'dd MMM, yy'}}</td>
+                    <td>{{whissue?.IssueFrom}}</td>
+                    <td>{{whissue?.IssueType}}</td>
+                    <td>{{whissue?.IssueCause}}</td>
+                    <td>{{whissue?.Remarks}}</td>
+                    <td style="min-width:100px;">{{whissue?.DateAdded | date:'dd MMM hh:mm'}}</td>
+                </tr>
+            </ng-container>
+        </tbody>
+        
+        </table>
+        
+    </div>
+
+    </div>
+    <!-- End -->
+
+
+
+    <!-- TAB Approved Today -->
+    <div role="tabpanel" class="tab-pane" id="divApprovedToday">
+
+
+            <div class="content table-responsive table-full-width  PrintContent">
+        
+                <table class="table table-hover table-striped table-font-md searchable">
+                    <thead >
+                        <tr class="v-middle header-md">
+                            <th class="width-150">ID</th>
+                            <th class="width-100">Date</th>
+                            <th class="width-200">Issue To</th>
+                            <th class="width-200">Issue From</th>
+                            <th class="width-100">Issue Type</th>
+                            <th class="width-150">Issue Cause</th>
+                            <th class="width-200">Remarks</th>
+                            <th class="width-100">Approved on</th>
+                            <th class="width-250">Approval Remarks</th>
+                            <th class="width-250">Request Reason</th>
+                            <th class="width-120">Requested By</th>
+                        </tr>                        
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let whissue of challansApprovedToday | sort:'ChallanDate' : true; let i=index">
+                            <td class="width-150">
+                                <span class="link" (click)="getChallanDetails(whissue)">{{whissue?.ChallanID}}</span>
+                                <img class="pull-right newItem" *ngIf="IsNewData(whissue?.ApprovedOn)" src="assets/img/new.png"/>
+                            </td>
+                            <td class="width-100">{{whissue?.ChallanDate | date:'dd MMM, yy'}}</td>
+                            <td class="width-200 text-left">{{whissue?.IssueTo}}</td>
+                            <td class="width-200 text-left">{{whissue?.IssueFrom}}</td>
+                            <td class="width-100 text-left">{{whissue?.IssueType}}</td>
+                            <td class="width-150 text-left">{{whissue?.IssueCause}}</td>
+                            <td class="width-200 text-left">{{whissue?.Remarks}}</td>
+                            <td class="width-100">{{whissue?.ApprovedOn | date:'dd MMM hh:mm'}}</td>
+                            <td class="width-250 text-left">{{whissue?.ApprovalRemarks}}</td>
+                            <td class="width-250 text-left">{{whissue?.Reason}}</td>
+                            <td class="width-120 text-left">{{whissue?.RequestedBy}}</td>
+                        </tr>
+                    </tbody>
+                
+                </table>
+                
+            </div>
+        
+        
+        
+    </div>
+    <!-- End -->
+
+
+
+    <!-- TAB Approved -->
+    <div role="tabpanel" class="tab-pane" id="divApproved">
+
+
+        <div class="content table-responsive table-full-width  PrintContent">
+
+            <table class="table table-hover table-striped table-font-md searchable">
+                <thead >
+                    <tr>
+                        <th class="width-150 sortable" (click)="sortApprovedChallans('ChallanID')"> ID</th>
+                        <th class="width-100 sortable" (click)="sortApprovedChallans('ChallanDate')">Date</th>
+                        <th class="width-200 sortable" (click)="sortApprovedChallans('IssueTo')">Issue To</th>
+                        <th class="width-200 sortable" (click)="sortApprovedChallans('IssueFrom')">Issue From</th>
+                        <th class="width-100 sortable" (click)="sortApprovedChallans('IssueType')">Issue Type</th>
+                        <th class="width-150 sortable" (click)="sortApprovedChallans('IssueCause')">Issue Cause</th>
+                        <th class="width-200">Remarks</th>
+                        <th class="width-100 sortable" (click)="sortApprovedChallans('ApprovedOn')">Approved on</th>
+                        <th class="width-250">Approval Remarks</th>
+                        <th class="width-250">Request Reason</th>
+                        <th class="width-120">Requested By</th>
+                    </tr>
+                    
+                </thead>
+                <tbody>
+                    <tr *ngFor="let whissue of challansApproved | sort:'ChallanDate' : true; let i=index">
+                        <td class="width-150">
+                            <span class="link" (click)="getChallanDetails(whissue)">{{whissue?.ChallanID}}</span>
+                            <img class="pull-right newItem" *ngIf="IsNewData(whissue?.ApprovedOn)" src="assets/img/new.png"/>
+                        </td>
+                        <td class="width-100">{{whissue?.ChallanDate | date:'dd MMM, yy'}}</td>
+                        <td class="width-200 text-left">{{whissue?.IssueTo}}</td>
+                        <td class="width-200 text-left">{{whissue?.IssueFrom}}</td>
+                        <td class="width-100 text-left">{{whissue?.IssueType}}</td>
+                        <td class="width-150 text-left">{{whissue?.IssueCause}}</td>
+                        <td class="width-200 text-left">{{whissue?.Remarks}}</td>
+                        <td class="width-100">{{whissue?.ApprovedOn | date:'dd MMM hh:mm'}}</td>
+                        <td class="width-250 text-left">{{whissue?.ApprovalRemarks}}</td>
+                        <td class="width-250 text-left">{{whissue?.Reason}}</td>
+                        <td class="width-120 text-left">{{whissue?.RequestedBy}}</td>
+                    </tr>
+                </tbody>
+            
+            </table>
+            
+        </div>
+
+
+
+    </div>
+    <!-- End -->
+
+
+
+
+
+    <!-- TAB All -->
+    <div role="tabpanel" class="tab-pane" id="divAll">
+
+        <table class="table table-hover table-bordered table-striped table-font-md table-centered searchable">
+            <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-md showInPrint">
+                    <th colspan="10">
+                        All Challans
+                    </th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th class="width-30">SL</th>
+                    <th class="width-150 sortable" (click)="sortAllChallans('ChallanID')">Challan ID</th>
+                    <th class="width-80  sortable" (click)="sortAllChallans('ChallanDate')">Challan Date</th>
+                    <th class="width-80  sortable" (click)="sortAllChallans('DateAdded')">Date Added</th>
+                    <th class="width-200 sortable" (click)="sortAllChallans('IssueTo')">Issue To</th>
+                    <th class="width-200 sortable" (click)="sortAllChallans('IssueFrom')">Issue From</th>
+                    <th class="width-200 sortable" (click)="sortAllChallans('IssueCause')">Issue Cause</th>
+                    <th class="width-200 sortable" (click)="sortAllChallans('IssueType')">Issue Type</th>
+                    <th class="width-80 sortable"  (click)="sortAllChallans('LocationID')">Location</th>
+                    <th class="width-200">Remarks</th>                        
+                </tr>        
+            </thead>
+            </div>
+            <div class="rptDiv vh-60" style="overflow: auto">
+            <tbody>
+                <tr *ngFor="let item of AllChallans | sort:'ChallanDate' : true; let i=index">
+                    <td class="width-30">{{i+1}}</td>
+                    <td class="width-150 text-left link" (click)="getChallanDetails(item)">{{item?.ChallanID}} <img class="pull-right newItem" *ngIf="IsNewData(item?.DateAdded)" src="assets/img/new.png"/></td>
+                    <td class="width-80  text-left" >{{item?.ChallanDate | date:'dd MMM, yy'}}</td>
+                    <td class="width-80  text-left" >{{item?.DateAdded | date:'dd MMM, yy'}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueTo}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueFrom}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueCause}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueType}}</td>
+                    <td class="width-80 text-left" >{{item?.LocationID}}</td>
+                    <td class="width-200 text-left" >{{item?.Remarks}}</td>
+                </tr>
+            </tbody>
+            </div>            
+        </table>
+
+    </div>
+    <!-- End -->
+
+
+
+</div>
+<!-- End of Tab panes -->
+
+
+
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+<div *ngIf="SelectedChallan!=null">
+    <ApproveChallan [Challan]="SelectedChallan" [ShowApproval]="true" (initialized)="initializeDatepicker($event)"></ApproveChallan>
+</div>
+
+

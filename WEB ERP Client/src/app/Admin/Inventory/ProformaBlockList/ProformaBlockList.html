@@ -1,0 +1,1021 @@
+<nav aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb">
+
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li class="breadcrumb-item">Home</li>
+    <li class="breadcrumb-item">Inventory Management</li>
+    <li class="breadcrumb-item">Operation</li>
+    <li class="breadcrumb-item active">Proforma Block List</li>
+    
+    <li class="collapsed ml-auto">
+                   
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+            <i class="fa fa-search"></i>
+        </div>
+
+        <i class="fa fa-font large " aria-hidden="true"></i>
+        <i class='fa fa-thumb-tack' style='cursor:pointer;' aria-hidden='true' onclick="setFixedContent()"></i>
+        <!-- <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divBlockListEntry', 'Proforma Block List')"></i> -->
+                                                     
+    </li>
+
+</ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<div class="">
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs" role="tablist">
+
+<li class="nav-item">
+    <a onclick="return false;" class="nav-link active" href="#divBlockList" role="tab" data-toggle="tab" (click)="getProformaInvitations(proformaReceiveStatus.received)">Proforma Block List </a>   
+</li>
+
+<li class="nav-item">
+    <a onclick="return false;" class="nav-link" href="#divWaitingForApproval" role="tab" data-toggle="tab" (click)="getBlockListWaitingForApproval()">Waiting for Approval</a>
+</li>
+
+<li class="nav-item">
+    <a onclick="return false;" class="nav-link" href="#divWaitingForAmendment" role="tab" data-toggle="tab" (click)="getBlockListWaitingForAmendment()">Waiting for Amendment</a>
+</li>
+
+</ul>
+<!--End of Nav tabs -->    
+
+
+<!-- TABS -->
+<div class="tab-content mt-2 nonPrintContent">
+
+<!-- TAB 1 | Block List -->
+<div role="tabpanel" class="tab-pane active" id="divBlockList">
+
+<!-- // Save Blocklist Form -->
+<form action="" class="form-inline">
+    
+    
+
+    <div class="input-group input-group-sm">
+        <select style="width: 110px; font-size: 12px" class="form-control form-control-sm" #fyear (change)="NewBlockListEntry.FinancialYear = fyear.value">
+            <option [value]="CurrentFinancialYear">{{CurrentFinancialYear}}</option>
+            <ng-container *ngFor="let item of FinancialYearList; let i=index">
+                <option [value]="item.FinancialYear">{{item?.FinancialYear}}</option>
+            </ng-container>
+        </select>  
+    </div>
+    
+    <div class="input-group input-group-sm ml-2">
+        <select style="width: 200px; font-size: 12px" class="form-control form-control-sm" #employee (change)="NewBlockListEntry.ProductExecutiveID = employee.value;">
+            <option [value]="'LPL00038'">Nurul Islam Rasel</option>
+            <ng-container *ngFor="let employee of PMDEmployeeList | sort: 'EmployeeName'; let i=index">
+                <option [value]="employee.EmployeeID">{{employee?.EmployeeName | ShortName}}</option>
+            </ng-container>
+        </select> 
+    </div>
+
+    <div class="input-group input-group-sm ml-2">
+        <div class="input-group-prepend">
+            <span class="input-group-text font-size-12">Ref. Code</span>
+        </div>
+        <input type="text" class="form-control form-control-sm width-200 text-left font-size-12" [(ngModel)]="NewBlockListEntry.ReferenceCode" [ngModelOptions]="{standalone: true}"/>
+    </div>
+
+    
+    <div class="input-group input-group-sm ml-2">
+        <div class="input-group-prepend">
+            <span class="input-group-text font-size-12" title="Submission Date">S. Date</span>
+        </div>
+        <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="form-control form-control-sm dateInput text-left font-size-12" [(ngModel)]="NewBlockListEntry.SubmissionDate" [ngModelOptions]="{standalone: true}" />               
+
+    </div>
+
+    <div class="input-group input-group-sm ml-2">
+        <button class="btn btn-sm btn-success font-size-12" (click)="saveNewBlockList();">Save</button>
+        <button class="btn btn-sm btn-secondary font-size-12 ml-2" onclick="printReportById('divBlockListEntry', 'Proforma Block List')">Print</button>
+    </div>
+                
+</form>
+
+<!-- // Added Materials -->
+<div class="report mt-2">
+<table class="table table-sm table-font-md table-bordered table-centered">
+<div class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm">
+            <th *ngIf="SelectedBlockListCode == '0' " class='width-30'></th>
+            <th class='width-30'>SN</th>
+            
+            <th class='width-350' (click)="sortData(ProformaMaterials, 'MaterialName')">Material [{{ProformaMaterials?.length}}]</th>
+           
+            <th class="width-150">Block Status</th>
+
+            <th class='width-40'>UOM</th>
+            <th class='width-80' (click)="sortData(ProformaMaterials, 'Quantity')">Quantity</th>
+            <th class='width-60' (click)="sortData(ProformaMaterials, 'UnitPrice')">Unit Price</th>
+            <th class='width-100 back1'  (click)="sortData(ProformaMaterials, 'Amount')">Amount (BDT)</th>
+            <th class='width-50'  title="Mode of Shipment">MoS</th>
+
+            <th class="width-200">Finish Good Product Name</th>
+            <th class="width-100">DML Include</th>
+            <th class="width-100">{{LastYear}} Finish Good Qty.</th>
+            <th class="width-100">{{LastYear}} Import Qty.</th>
+            <th class="width-100">{{CurrentYear}} Import Qty.</th>
+            <!-- <th class="width-100">{{CurrentYear}} Approved Qty.</th> -->
+            <th class="width-200">Remarks</th>
+            <th class="width-100">R. Code</th>
+        </tr>
+    </thead>
+</div>
+<div class='rptDiv vh-6'>
+    <tbody>
+        <ng-container *ngFor="let item of ProformaMaterials; let i=index" >
+            <tr class="v-middle">
+                <td *ngIf="SelectedBlockListCode == '0' " class="width-30 text-center" (click)="removeMaterial(i)"> <i class="fa fa-ban text-danger"></i></td>      
+                <td class='width-30'>{{i+1}}</td>        
+                                
+                <td class='width-350 left hoverlink' (click)="setReferenceModule('', item?.MaterialCode)">
+                    <b> {{item?.MaterialName}}</b>
+                    <strong *ngIf="material?.MaterialGrade" class="text-success">| Grade: {{material?.MaterialGrade}}</strong>
+                    <div class="ml-2">S: {{item?.SupplierName}}</div>
+                    <div class="ml-3">M: {{item?.ManufacturerName}}</div>
+
+                </td>
+
+                <td class='width-150 left' title="{{item.ReasonToAmendment}}" style="position:relative;">
+                    <select style="font-size: 12px" class="form-control form-control-sm width-120" [(ngModel)]="item.BlockStatus" #selectedblockstatus (change)="item.BlockStatus = selectedblockstatus.value;">
+                        <option [value]="'New Apply'">New Apply</option>
+                        <option [value]="'Amendment'">Amendment</option>
+                        <option [value]="'Available'">Available</option>
+                    </select>
+                    <div style="position:absolute; top:20px; right:5px;">
+                        <i style="font-size: 15px;" class="fa fa-list-alt pull-right" (click)="getBlockListLedger(item)"></i>
+                    </div>
+                </td>
+
+                <td class='width-40'>{{item?.UOM}}</td>
+
+                <td *ngIf="item.BlockStatus != 'New Apply'" class='width-80 text-right'>{{item?.Quantity | number:'1.0-2'}}</td>
+                <td *ngIf="item.BlockStatus == 'New Apply'" class='width-80 text-right'>
+                    <input style="height: 30px" type="number" class="width-70 form-control form-control-sm text-right" [(ngModel)]="item.Quantity" (keyup)="item.AmountInBDT = item.Quantity * item.UnitPrice * item.CurrencyConversionRate">
+                </td>
+
+                <td class='width-60'>{{item?.UnitPrice | number:'1.0-2'}}</td>
+                <td class='width-100 back1 text-right'>{{item?.AmountInBDT | number:'1.0-2'}}</td>
+                <td class='width-50'>{{item?.ModeOfShipment}}</td>
+
+                <td class="width-200 ">
+                    <input style="font-size: 12px" type="text" class="width-180 form-control form-control-sm text-left" [(ngModel)]="item.FinishGoodProductName">
+                </td>
+                <td class="width-100 ">
+                    <input style="font-size: 12px" type="text" class="width-80 form-control form-control-sm text-left" [(ngModel)]="item.DMLInclude">
+                </td>                        
+                <td class="width-100 ">
+                    <input style="height: 30px" type="number" class="width-80 form-control form-control-sm text-right" [(ngModel)]="item.LastYearFinishGoodQuantity">
+                </td>
+                <td class="width-100 ">
+                    <input style="height: 30px" type="number" class="width-80 form-control form-control-sm text-right" [(ngModel)]="item.LastYearImportQuantity">
+                </td>
+                <td class="width-100 ">
+                    <input style="height: 30px" type="number" class="width-80 form-control form-control-sm text-right" [(ngModel)]="item.CurrentYearImportQuantity">
+                </td>
+
+                <!-- <td class="width-100 ">
+                    <input type="number" class="width-80 form-control form-control-sm text-right" [(ngModel)]="item.CurrentYearApprovedQuantity">
+                </td> -->
+                <td class="width-200 ">
+                    <input style="font-size: 12px" type="text" class="width-180 form-control form-control-sm text-left" [(ngModel)]="item.Remarks">
+                </td>        
+                <td class='width-80 hoverlink left' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>                
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+
+</table>
+</div>
+
+<!-- // PRINT -->
+<div class="showInPrint" id="divBlockListEntry">
+
+
+<div *ngIf="SelectedBlockListCode == '0' " style="min-width: 1100px; max-width: 1100px;">
+<table style="border: none;">
+<tr>
+<td style="border: none; width: 300px;">Reference Code</td>
+<td style="border: none; width: 800px;">: {{NewBlockListEntry?.ReferenceCode}}</td>
+</tr>
+<tr>
+<td style="border: none;">Submission Date</td>
+<td style="border: none;">: {{NewBlockListEntry?.SubmissionDate}}</td>
+</tr>
+<tr>
+<td style="border: none; text-align: left; text-transform: uppercase;" colspan="2">Application for prior approval to import pharmaceutical raw/packing material for the shipping period {{NewBlockListEntry.FinancialYear}}</td>
+</tr>
+<tr>
+<td style="border: none;">Name of the company with address</td>
+<td style="border: none;">: <strong>LABAID PHARMACEUTICALS LIMITED,</strong> &nbsp; <span>12 Green Square, Green Road, Dhaka-1205.</span> </td>
+</tr>
+<tr>
+<td style="border: none;"></td>
+<td style="border: none;">: <strong>Factory:</strong> &nbsp; <span>15 Genda, Savar, Dhaka-1340.</span> </td>
+</tr>
+<tr>
+<td style="border: none;">C.C.I. & E's Category & registration</td>
+<td style="border: none;">: Pharmaceuticals (Allopathy) Industry, Registration No. BA-0218913</td>
+</tr>
+<tr>
+<td style="border: none;">Last year's Total Import (C & F) in Taka.</td>
+<td style="border: none;">: {{lastyeartotalimportamount}}</td>
+</tr>
+<tr>
+<td style="border: none;">Type of License</td>
+<td style="border: none;">: Pharmaceuticals, Non-Biological & Biological.</td>
+</tr>
+<tr>
+<td style="border: none;">Intended Port of Arrival</td>
+<td style="border: none;">: By Sea Port/Airport/Land Port.</td>
+</tr>
+<tr>
+<td style="border: none;">VAT Paid Last year in Taka</td>
+<td style="border: none;">: {{lastyearvatamount}}</td>
+</tr>
+</table>
+</div>
+
+<div *ngIf="SelectedBlockListCode != '0' " style="min-width: 1100px; max-width: 1100px;">
+<table style="border: none;">
+<tr>
+    <td style="border: none; width: 300px;">Reference Code</td>
+    <td style="border: none; width: 800px;">: {{SelectedBlockList?.ReferenceCode}}</td>
+</tr>
+<tr>
+    <td style="border: none;">Submission Date</td>
+    <td style="border: none;">: {{SelectedBlockList?.SubmissionDate}}</td>
+</tr>
+<tr>
+    <td style="border: none; text-align: left; text-transform: uppercase;" colspan="2">Application for prior approval to import pharmaceutical raw/packing material for the shipping period {{NewBlockListEntry.FinancialYear}}</td>
+</tr>
+<tr>
+    <td style="border: none;">Name of the company with address</td>
+    <td style="border: none;">: <strong>LABAID PHARMACEUTICALS LIMITED,</strong> &nbsp; <span>12 Green Square, Green Road, Dhaka-1205.</span> </td>
+</tr>
+<tr>
+    <td style="border: none;"></td>
+    <td style="border: none;">: <strong>Factory:</strong> &nbsp; <span>15 Genda, Savar, Dhaka-1340.</span> </td>
+</tr>
+<tr>
+    <td style="border: none;">C.C.I. & E's Category & registration</td>
+    <td style="border: none;">: Pharmaceuticals (Allopathy) Industry, Registration No. BA-0218913</td>
+</tr>
+<tr>
+    <td style="border: none;">Last year's Total Import (C & F) in Taka.</td>
+    <td style="border: none;">: {{lastyeartotalimportamount}}</td>
+</tr>
+<tr>
+    <td style="border: none;">Type of License</td>
+    <td style="border: none;">: Pharmaceuticals, Non-Biological & Biological.</td>
+</tr>
+<tr>
+    <td style="border: none;">Intended Port of Arrival</td>
+    <td style="border: none;">: By Sea Port/Airport/Land Port.</td>
+</tr>
+<tr>
+    <td style="border: none;">VAT Paid Last year in Taka</td>
+    <td style="border: none;">: {{lastyearvatamount}}</td>
+</tr>
+</table>
+</div>
+
+<div style="min-width: 1100px; max-width: 1100px; margin-top: 20px">
+<table class="table table-sm table-font-md table-bordered table-centered">
+    <thead>
+        <tr class="v-middle header-sm">
+            <th rowspan="2" colspan="1" style="min-width: 30px; max-width: 30px;">SN</th>                
+            <th rowspan="2" colspan="1" style="min-width: 200px; max-width: 200px;">Name of Pharmaceutial Raw Materials</th>
+            <th rowspan="1" colspan="2">Name of Manufacturer & Supplier with country of origin</th>
+            <th rowspan="1" colspan="2">Quantity</th>
+            
+            <th rowspan="2" colspan="1" style="min-width: 60px; max-width: 60px;">C & F Price Per Unit</th>
+            <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Total Value in Taka</th>
+            
+            <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Name of correspondng finished product</th>
+            <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Quantity of finished product produced last year</th>
+            <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Whether in D.M.L./Recipe approved</th>
+            <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Quantity Imported last year</th>
+            <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Quantity Approved this year</th>
+            <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Quantity Required this year</th>
+        </tr>
+        <tr>
+            <th style="min-width: 200px; max-width: 200px;">Manufacturer</th>
+            <th style="min-width: 200px; max-width: 200px;">Supplier</th>
+            
+            <th style="min-width: 150px; max-width: 150px;">In Figure</th>
+            <th style="min-width: 150px; max-width: 150px;">In Words</th>
+        </tr>
+    </thead>        
+    <tbody>
+            <tr *ngFor="let item of ProformaMaterials; let i=index">
+                        
+                <td style="min-width: 30px; max-width: 30px;">{{i+1}}</td>        
+                                
+                <td style="min-width: 200px; max-width: 200px; text-align: left">{{item?.MaterialName}} (Grade: {{material?.MaterialGrade}})</td>
+                
+                <td style="min-width: 200px; max-width: 200px; text-align: left">{{item?.ManufacturerName}}</td>
+                <td style="min-width: 200px; max-width: 200px; text-align: left">{{item?.SupplierName}}</td>
+                    
+                <td style="min-width: 150px; max-width: 150px;">{{item?.Quantity | number:'1.0-2'}} &nbsp; {{item?.UOM}}</td>
+                <td style="min-width: 150px; max-width: 150px;">{{item?.QuantityInWords}} &nbsp; {{item?.UOM}}</td>
+
+                <td style="min-width: 60px; max-width: 60px; text-align: left">{{item?.CurrencyName}} {{item?.UnitPrice | number:'1.0-2'}} / {{item?.UOM}}</td>
+
+                <td style="min-width: 100px; max-width: 100px; text-align: right">TK. {{item?.AmountInBDT | number:'1.0-2'}} /-</td>
+
+                <td style="min-width: 100px; max-width: 100px; text-align: right">{{item.FinishGoodProductName}}</td>
+                <td style="min-width: 100px; max-width: 100px; text-align: right"></td>
+                <td style="min-width: 100px; max-width: 100px; text-align: right">{{item.DMLInclude}}</td>
+                <td style="min-width: 100px; max-width: 100px; text-align: right">{{item.CurrentYearImportQuantity}}</td>
+                <td style="min-width: 100px; max-width: 100px; text-align: right">{{item.CurrentYearApprovedQuantity}}</td>
+                <td style="min-width: 100px; max-width: 100px; text-align: right"></td>                  
+            </tr>
+    </tbody>        
+</table>
+</div>
+
+
+
+</div>
+
+
+</div>
+<!-- END of Block List -->
+
+
+
+
+<!-- TAB 2 | Waiting for Approval  -->
+<div role="tabpanel" class="tab-pane" id="divWaitingForApproval">
+
+<!-- // Save Blocklist Form -->
+<form action="" class="form-inline">
+    
+    
+    <div class="input-group input-group-sm">   
+        <select style="width: 120px; font-size: 12px" class="form-control form-control-sm" #pbitem (change)="getProformaBlockListDetails(pbitem.value)">                
+            <option [value]=""></option>
+            <ng-container *ngFor="let item of ProformaBlockList; let i=index">
+                <option [value]="item.BlockListCode">{{item?.BlockListCode}}</option>
+            </ng-container>
+        </select> 
+    </div>
+    
+
+    <div class="input-group input-group-sm ml-2">
+        <div class="input-group-prepend">
+            <span class="input-group-text font-size-12">Approval No.</span>
+        </div>
+        <input type="text" class="form-control form-control-sm width-150 text-left font-size-12" [(ngModel)]="ApprovalNumber" [ngModelOptions]="{standalone: true}"/>
+    </div>
+
+    <div class="input-group input-group-sm ml-2">
+        <div class="input-group-prepend">
+            <span class="input-group-text font-size-12">Import Amt. <small> ({{lastyear}})</small></span>
+        </div>
+        <input type="text" class="form-control form-control-sm width-120 text-left font-size-12" [(ngModel)]="lastyeartotalimportamount" [ngModelOptions]="{standalone: true}"/>
+    </div>
+
+    <div class="input-group input-group-sm ml-2">
+        <div class="input-group-prepend">
+            <span class="input-group-text font-size-12">Vat Amt. <small> ({{lastyear}})</small></span>
+        </div>
+        <input type="text" class="form-control form-control-sm width-120 text-left font-size-12" [(ngModel)]="lastyearvatamount" [ngModelOptions]="{standalone: true}"/>
+    </div>
+
+    
+    <div class="input-group input-group-sm ml-2">
+        <div class="input-group-prepend">
+            <span class="input-group-text font-size-12" title="Submission Date">Approved on</span>
+        </div>
+        <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="form-control form-control-sm dateInput text-left font-size-12" [(ngModel)]="ApprovedOn" [ngModelOptions]="{standalone: true}" />               
+    </div>
+
+    <div class="input-group input-group-sm ml-2">
+        <button class="btn btn-sm btn-success font-size-12" (click)="saveApprovedBlockList();">Save</button>
+        <button *ngIf="!ApprovalNumber" class="btn btn-sm btn-danger font-size-12 ml-2" (click)="deleteApprovedBlockList();">Delete</button>
+        <button class="btn btn-sm btn-secondary font-size-12 ml-2" onclick="printReportById('divBlockListforApproval', 'Proforma Block List')">Print</button>
+    </div>
+                
+</form>
+  
+<!-- // Added Materials -->
+<div class="report mt-2">
+<table class="table table-sm table-font-md table-bordered table-centered">
+    <div class='rptDiv'>
+        <thead>
+            <tr class="v-middle header-sm">
+                <th *ngIf="SelectedBlockListCode == '0' " class='width-30'></th>
+                <th class='width-30'>SN</th>
+                
+                <th class='width-350' (click)="sortData(BlockListMaterials, 'MaterialName')">Material [{{BlockListMaterials?.length}}]</th>
+
+                <th class='width-80' (click)="sortData(BlockListMaterials, 'Quantity')">Quantity</th>
+                <th class="width-100 back1">{{CurrentYear}} Approved Qty.</th>
+                <th class='width-60' (click)="sortData(BlockListMaterials, 'UnitPrice')">UnitPrice</th>
+                <th class='width-100'  (click)="sortData(BlockListMaterials, 'Amount')">Amount (BDT)</th>
+
+                <th class="width-200">Finish Good Product Name</th>
+                <th class="width-100">DML Include</th>
+                <th class="width-100">{{LastYear}} Finish Good Qty.</th>
+                <th class="width-100">{{LastYear}} Import Qty.</th>
+                <th class="width-100">{{CurrentYear}} Import Qty.</th>
+                <th class="width-200">Remarks</th>
+                <th class="width-100">R.Code</th>
+            </tr>
+        </thead>
+    </div>
+    <div class='rptDiv vh-6'>
+        <tbody>
+            <ng-container *ngFor="let item of BlockListMaterials; let i=index" >
+                <tr class="v-middle">
+                    <td class="width-30 text-center" (click)="removeMaterial(i)"> <i class="fa fa-ban text-danger"></i></td>      
+                                          
+                    <td class='width-350 left hoverlink' (click)="setReferenceModule('', item?.MaterialCode)">
+                        <b> {{item?.MaterialName}}</b>
+                        <strong *ngIf="material?.MaterialGrade" class="text-success">| Grade: {{material?.MaterialGrade}}</strong>
+                        <div class="ml-2">S: {{item?.SupplierName}}</div>
+                        <div class="ml-3">M: {{item?.ManufacturerName}}</div>
+                    </td>
+                        
+                    <td class='width-80 text-right'>{{item?.Quantity | number:'1.0-2'}} {{item?.UOM}}</td>
+                    <td class="width-100 back1">
+                        <input type="number" class="width-80 form-control form-control-sm text-right" [(ngModel)]="item.CurrentYearApprovedQuantity">
+                    </td>
+
+                    <td class='width-60'>{{item?.UnitPrice | number:'1.0-2'}}</td>
+                    <td class='width-100 text-right'>{{item?.AmountInBDT | number:'1.0-2'}}</td>
+
+                    <td class="width-200 ">
+                        <input style="height: 23px; font-size: 12px" type="text" class="width-180 form-control form-control-sm text-left" [(ngModel)]="item.FinishGoodProductName">
+                    </td>
+                    <td class="width-100 ">
+                        <input style="height: 23px; font-size: 12px" type="text" class="width-80 form-control form-control-sm text-left" [(ngModel)]="item.DMLInclude">
+                    </td>                        
+                    <td class="width-100 ">
+                        <input type="number" class="width-80 form-control form-control-sm text-right" [(ngModel)]="item.LastYearFinishGoodQuantity">
+                    </td>
+                    <td class="width-100 ">
+                        <input type="number" class="width-80 form-control form-control-sm text-right" [(ngModel)]="item.LastYearImportQuantity">
+                    </td>
+                    <td class="width-100 ">
+                        <input type="number" class="width-80 form-control form-control-sm text-right" [(ngModel)]="item.CurrentYearImportQuantity">
+                    </td>
+
+                    <td class="width-200 ">
+                        <input style="height: 23px; font-size: 12px" type="text" class="width-180 form-control form-control-sm text-left" [(ngModel)]="item.Remarks">
+                    </td>  
+                    <td class='width-80 hoverlink left' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>                   
+                </tr>
+            </ng-container>
+        </tbody>
+    </div>
+    
+</table>
+</div>
+
+<!-- // PRINT -->
+<div class="showInPrint" id="divBlockListforApproval">
+
+
+<div *ngIf="SelectedBlockListCode == '0' " style="min-width: 1100px; max-width: 1100px;">
+<table style="border: none;">
+<tr>
+    <td style="border: none; width: 300px;">Reference Code</td>
+    <td style="border: none; width: 800px;">: {{NewBlockListEntry?.ReferenceCode}}</td>
+</tr>
+<tr>
+    <td style="border: none;">Submission Date</td>
+    <td style="border: none;">: {{NewBlockListEntry?.SubmissionDate}}</td>
+</tr>
+<tr>
+    <td style="border: none; text-align: left; text-transform: uppercase;" colspan="2">Application for prior approval to import pharmaceutical raw/packing material for the shipping period {{NewBlockListEntry.FinancialYear}}</td>
+</tr>
+<tr>
+    <td style="border: none;">Name of the company with address</td>
+    <td style="border: none;">: <strong>LABAID PHARMACEUTICALS LIMITED,</strong> &nbsp; <span>12 Green Square, Green Road, Dhaka-1205.</span> </td>
+</tr>
+<tr>
+    <td style="border: none;"></td>
+    <td style="border: none;">: <strong>Factory:</strong> &nbsp; <span>15 Genda, Savar, Dhaka-1340.</span> </td>
+</tr>
+<tr>
+    <td style="border: none;">C.C.I. & E's Category & registration</td>
+    <td style="border: none;">: Pharmaceuticals (Allopathy) Industry, Registration No. BA-0218913</td>
+</tr>
+<tr>
+    <td style="border: none;">Last year's Total Import (C & F) in Taka.</td>
+    <td style="border: none;">: {{lastyeartotalimportamount}}</td>
+</tr>
+<tr>
+    <td style="border: none;">Type of License</td>
+    <td style="border: none;">: Pharmaceuticals, Non-Biological & Biological.</td>
+</tr>
+<tr>
+    <td style="border: none;">Intended Port of Arrival</td>
+    <td style="border: none;">: By Sea Port/Airport/Land Port.</td>
+</tr>
+<tr>
+    <td style="border: none;">VAT Paid Last year in Taka</td>
+    <td style="border: none;">: {{lastyearvatamount}}</td>
+</tr>
+</table>
+</div>
+
+<div *ngIf="SelectedBlockListCode != '0' " style="min-width: 1100px; max-width: 1100px;">
+<table style="border: none;">
+    <tr>
+        <td style="border: none; width: 300px;">Reference Code</td>
+        <td style="border: none; width: 800px;">: {{SelectedBlockList?.ReferenceCode}}</td>
+    </tr>
+    <tr>
+        <td style="border: none;">Submission Date</td>
+        <td style="border: none;">: {{SelectedBlockList?.SubmissionDate}}</td>
+    </tr>
+    <tr>
+        <td style="border: none; text-align: left; text-transform: uppercase;" colspan="2">Application for prior approval to import pharmaceutical raw/packing material for the shipping period {{NewBlockListEntry.FinancialYear}}</td>
+    </tr>
+    <tr>
+        <td style="border: none;">Name of the company with address</td>
+        <td style="border: none;">: <strong>LABAID PHARMACEUTICALS LIMITED,</strong> &nbsp; <span>12 Green Square, Green Road, Dhaka-1205.</span> </td>
+    </tr>
+    <tr>
+        <td style="border: none;"></td>
+        <td style="border: none;">: <strong>Factory:</strong> &nbsp; <span>15 Genda, Savar, Dhaka-1340.</span> </td>
+    </tr>
+    <tr>
+        <td style="border: none;">C.C.I. & E's Category & registration</td>
+        <td style="border: none;">: Pharmaceuticals (Allopathy) Industry, Registration No. BA-0218913</td>
+    </tr>
+    <tr>
+        <td style="border: none;">Last year's Total Import (C & F) in Taka.</td>
+        <td style="border: none;">: {{lastyeartotalimportamount}}</td>
+    </tr>
+    <tr>
+        <td style="border: none;">Type of License</td>
+        <td style="border: none;">: Pharmaceuticals, Non-Biological & Biological.</td>
+    </tr>
+    <tr>
+        <td style="border: none;">Intended Port of Arrival</td>
+        <td style="border: none;">: By Sea Port/Airport/Land Port.</td>
+    </tr>
+    <tr>
+        <td style="border: none;">VAT Paid Last year in Taka</td>
+        <td style="border: none;">: {{lastyearvatamount}}</td>
+    </tr>
+</table>
+</div>
+
+<div style="min-width: 1100px; max-width: 1100px; margin-top: 20px">
+    <table class="table table-sm table-font-md table-bordered table-centered">
+        <thead>
+            <tr class="v-middle header-sm">
+                <th rowspan="2" colspan="1" style="min-width: 30px; max-width: 30px;">SN</th>                
+                <th rowspan="2" colspan="1" style="min-width: 200px; max-width: 200px;">Name of Pharmaceutial Raw Materials</th>
+                <th rowspan="1" colspan="2">Name of Manufacturer & Supplier with country of origin</th>
+                <th rowspan="1" colspan="2">Quantity</th>
+                
+                <th rowspan="2" colspan="1" style="min-width: 60px; max-width: 60px;">C & F Price Per Unit</th>
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Total Value in Taka</th>
+                
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Name of correspondng finished product</th>
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Quantity of finished product produced last year</th>
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Whether in D.M.L./Recipe approved</th>
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Quantity Imported last year</th>
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Quantity Approved this year</th>
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Quantity Required this year</th>
+            </tr>
+            <tr>
+                <th style="min-width: 200px; max-width: 200px;">Manufacturer</th>
+                <th style="min-width: 200px; max-width: 200px;">Supplier</th>
+                
+                <th style="min-width: 150px; max-width: 150px;">In Figure</th>
+                <th style="min-width: 150px; max-width: 150px;">In Words</th>
+            </tr>
+        </thead>        
+        <tbody>
+                <tr *ngFor="let item of BlockListMaterials; let i=index">
+                            
+                    <td style="min-width: 30px; max-width: 30px;">{{i+1}}</td>        
+                                    
+                    <td style="min-width: 200px; max-width: 200px; text-align: left">{{item?.MaterialName}} (Grade: {{material?.MaterialGrade}})</td>
+                    
+                    <td style="min-width: 200px; max-width: 200px; text-align: left">{{item?.ManufacturerName}}</td>
+                    <td style="min-width: 200px; max-width: 200px; text-align: left">{{item?.SupplierName}}</td>
+                        
+                    <td style="min-width: 150px; max-width: 150px;">{{item?.Quantity | number:'1.0-2'}} &nbsp; {{item?.UOM}}</td>
+                    <td style="min-width: 150px; max-width: 150px;">{{item?.QuantityInWords}} &nbsp; {{item?.UOM}}</td>
+
+                    <td style="min-width: 60px; max-width: 60px; text-align: left">{{item?.CurrencyName}} {{item?.UnitPrice | number:'1.0-2'}} / {{item?.UOM}}</td>
+
+                    <td style="min-width: 100px; max-width: 100px; text-align: right">TK. {{item?.AmountInBDT | number:'1.0-2'}} /-</td>
+
+                    <td style="min-width: 100px; max-width: 100px; text-align: right">{{item.FinishGoodProductName}}</td>
+                    <td style="min-width: 100px; max-width: 100px; text-align: right"></td>
+                    <td style="min-width: 100px; max-width: 100px; text-align: right">{{item.DMLInclude}}</td>
+                    <td style="min-width: 100px; max-width: 100px; text-align: right">{{item.CurrentYearImportQuantity}}</td>
+                    <td style="min-width: 100px; max-width: 100px; text-align: right">{{item.CurrentYearApprovedQuantity}}</td>
+                    <td style="min-width: 100px; max-width: 100px; text-align: right"></td>                  
+                </tr>
+        </tbody> 
+     
+    </table>
+</div>
+
+<table class="table table-sm table-font-md table-no-border table-centered" style="min-width: 1700px; max-width: 1700px; margin-top: 20px; border: 0px !important;">
+<tr>
+    <td style="border: 0 !important; width: 1450px;"></td>
+    <td style="border: 0 !important; width: 250px; text-align: left">
+        For, Labaid Pharmaceuticals Ltd.  
+        <br> 
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>Md. Nurul Islam
+        <br>M. Pharm
+        <br>Sr. Exeutive, PMD 
+        <br> <strong>Registration No.: A-5025</strong>
+    </td>
+</tr>
+</table>
+
+</div>
+
+
+</div>
+
+
+
+
+<!-- TAB 3 | Waiting for Amendment  -->
+<div role="tabpanel" class="tab-pane" id="divWaitingForAmendment">
+
+<!-- // Save Blocklist Form -->
+<form action="" class="form-inline">
+    
+    
+    <div class="input-group input-group-sm">   
+        <select style="width: 120px; font-size: 12px" class="form-control form-control-sm">                
+            <option [value]=""></option>
+            <ng-container *ngFor="let item of ProformaBlockList; let i=index">
+                <option [value]="item.BlockListCode">{{item?.BlockListCode}}</option>
+            </ng-container>
+        </select> 
+    </div>
+    
+
+    <div class="input-group input-group-sm ml-2">
+        <div class="input-group-prepend">
+            <span class="input-group-text font-size-12">Approval Number</span>
+        </div>
+        <input type="text" class="form-control form-control-sm width-200 text-left font-size-12" [(ngModel)]="ApprovalNumber" [ngModelOptions]="{standalone: true}"/>
+    </div>
+
+    
+    <div class="input-group input-group-sm ml-2">
+        <div class="input-group-prepend">
+            <span class="input-group-text font-size-12" title="Submission Date">Approved on</span>
+        </div>
+        <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="form-control form-control-sm dateInput text-left font-size-12" [(ngModel)]="ApprovedOn" [ngModelOptions]="{standalone: true}" />               
+    </div>
+
+    <div class="input-group input-group-sm ml-2">
+        <button class="btn btn-sm btn-success font-size-12" (click)="saveApprovedBlockList();">Save</button>
+        <button *ngIf="!ApprovalNumber" class="btn btn-sm btn-danger font-size-12 ml-2" (click)="deleteApprovedBlockList();">Delete</button>
+        <button class="btn btn-sm btn-secondary font-size-12 ml-2" onclick="printReportById('divBlockListforApproval', 'Proforma Block List')">Print</button>
+    </div>
+                
+</form>
+  
+<!-- // Added Materials -->
+<div class="report mt-2">
+<table class="table table-sm table-font-md table-bordered table-centered">
+    <div class='rptDiv'>
+        <thead>
+            <tr class="v-middle header-sm">
+                <th *ngIf="SelectedBlockListCode == '0' " class='width-30'></th>
+                <th class='width-30'>SN</th>
+                
+                <th class='width-350' (click)="sortData(BlockListMaterials, 'MaterialName')">Material [{{BlockListMaterials?.length}}]</th>
+
+                <th class='width-80' (click)="sortData(BlockListMaterials, 'Quantity')">Quantity</th>
+                <th class="width-100 back1">{{CurrentYear}} Approved Qty.</th>
+                <th class='width-60' (click)="sortData(BlockListMaterials, 'UnitPrice')">UnitPrice</th>
+                <th class='width-100'  (click)="sortData(BlockListMaterials, 'Amount')">Amount (BDT)</th>
+
+                <th class="width-200">Finish Good Product Name</th>
+                <th class="width-100">DML Include</th>
+                <th class="width-100">{{LastYear}} Finish Good Qty.</th>
+                <th class="width-100">{{LastYear}} Import Qty.</th>
+                <th class="width-100">{{CurrentYear}} Import Qty.</th>
+                <th class="width-200">Remarks</th>
+            </tr>
+        </thead>
+    </div>
+    <div class='rptDiv vh-6'>
+        <tbody>
+            <ng-container *ngFor="let item of BlockListMaterials; let i=index" >
+                <tr class="v-middle">
+                    <td class="width-30 text-center" (click)="removeMaterial(i)"> <i class="fa fa-ban text-danger"></i></td>      
+                                          
+                    <td class='width-350 left hoverlink' (click)="setReferenceModule('', item?.MaterialCode)">
+                        <b> {{item?.MaterialName}}</b>
+                        <strong *ngIf="material?.MaterialGrade" class="text-success">| Grade: {{material?.MaterialGrade}}</strong>
+                        <div class="ml-2">S: {{item?.SupplierName}}</div>
+                        <div class="ml-3">M: {{item?.ManufacturerName}}</div>
+                    </td>
+                        
+                    <td class='width-80 text-right'>{{item?.Quantity | number:'1.0-2'}} {{item?.UOM}}</td>
+                    <td class="width-100 back1">
+                        <input type="number" class="width-80 form-control form-control-sm text-right" [(ngModel)]="item.CurrentYearApprovedQuantity">
+                    </td>
+
+                    <td class='width-60'>{{item?.UnitPrice | number:'1.0-2'}}</td>
+                    <td class='width-100 text-right'>{{item?.AmountInBDT | number:'1.0-2'}}</td>
+
+                    <td class="width-200 ">
+                        <input style="height: 23px; font-size: 12px" type="text" class="width-180 form-control form-control-sm text-left" [(ngModel)]="item.FinishGoodProductName">
+                    </td>
+                    <td class="width-100 ">
+                        <input style="height: 23px; font-size: 12px" type="text" class="width-80 form-control form-control-sm text-left" [(ngModel)]="item.DMLInclude">
+                    </td>                        
+                    <td class="width-100 ">
+                        <input type="number" class="width-80 form-control form-control-sm text-right" [(ngModel)]="item.LastYearFinishGoodQuantity">
+                    </td>
+                    <td class="width-100 ">
+                        <input type="number" class="width-80 form-control form-control-sm text-right" [(ngModel)]="item.LastYearImportQuantity">
+                    </td>
+                    <td class="width-100 ">
+                        <input type="number" class="width-80 form-control form-control-sm text-right" [(ngModel)]="item.CurrentYearImportQuantity">
+                    </td>
+
+                    <td class="width-200 ">
+                        <input style="height: 23px; font-size: 12px" type="text" class="width-180 form-control form-control-sm text-left" [(ngModel)]="item.Remarks">
+                    </td>                        
+                </tr>
+            </ng-container>
+        </tbody>
+    </div>
+    
+</table>
+</div>
+
+<!-- // PRINT -->
+<div class="showInPrint" id="divBlockListforApproval">
+
+
+<div *ngIf="SelectedBlockListCode == '0' " style="min-width: 1100px; max-width: 1100px;">
+<table style="border: none;">
+<tr>
+    <td style="border: none; width: 300px;">Reference Code</td>
+    <td style="border: none; width: 800px;">: {{NewBlockListEntry?.ReferenceCode}}</td>
+</tr>
+<tr>
+    <td style="border: none;">Submission Date</td>
+    <td style="border: none;">: {{NewBlockListEntry?.SubmissionDate}}</td>
+</tr>
+<tr>
+    <td style="border: none; text-align: left; text-transform: uppercase;" colspan="2">Application for prior approval to import pharmaceutical raw/packing material for the shipping period {{NewBlockListEntry.FinancialYear}}</td>
+</tr>
+<tr>
+    <td style="border: none;">Name of the company with address</td>
+    <td style="border: none;">: <strong>LABAID PHARMACEUTICALS LIMITED,</strong> &nbsp; <span>12 Green Square, Green Road, Dhaka-1205.</span> </td>
+</tr>
+<tr>
+    <td style="border: none;"></td>
+    <td style="border: none;">: <strong>Factory:</strong> &nbsp; <span>15 Genda, Savar, Dhaka-1340.</span> </td>
+</tr>
+<tr>
+    <td style="border: none;">C.C.I. & E's Category & registration</td>
+    <td style="border: none;">: Pharmaceuticals (Allopathy) Industry, Registration No. BA-0218913</td>
+</tr>
+<tr>
+    <td style="border: none;">Last year's Total Import (C & F) in Taka.</td>
+    <td style="border: none;">: {{lastyeartotalimportamount}}</td>
+</tr>
+<tr>
+    <td style="border: none;">Type of License</td>
+    <td style="border: none;">: Pharmaceuticals, Non-Biological & Biological.</td>
+</tr>
+<tr>
+    <td style="border: none;">Intended Port of Arrival</td>
+    <td style="border: none;">: By Sea Port/Airport/Land Port.</td>
+</tr>
+<tr>
+    <td style="border: none;">VAT Paid Last year in Taka</td>
+    <td style="border: none;">: {{lastyearvatamount}}</td>
+</tr>
+</table>
+</div>
+
+<div *ngIf="SelectedBlockListCode != '0' " style="min-width: 1100px; max-width: 1100px;">
+<table style="border: none;">
+    <tr>
+        <td style="border: none; width: 300px;">Reference Code</td>
+        <td style="border: none; width: 800px;">: {{SelectedBlockList?.ReferenceCode}}</td>
+    </tr>
+    <tr>
+        <td style="border: none;">Submission Date</td>
+        <td style="border: none;">: {{SelectedBlockList?.SubmissionDate}}</td>
+    </tr>
+    <tr>
+        <td style="border: none; text-align: left; text-transform: uppercase;" colspan="2">Application for prior approval to import pharmaceutical raw/packing material for the shipping period {{NewBlockListEntry.FinancialYear}}</td>
+    </tr>
+    <tr>
+        <td style="border: none;">Name of the company with address</td>
+        <td style="border: none;">: <strong>LABAID PHARMACEUTICALS LIMITED,</strong> &nbsp; <span>12 Green Square, Green Road, Dhaka-1205.</span> </td>
+    </tr>
+    <tr>
+        <td style="border: none;"></td>
+        <td style="border: none;">: <strong>Factory:</strong> &nbsp; <span>15 Genda, Savar, Dhaka-1340.</span> </td>
+    </tr>
+    <tr>
+        <td style="border: none;">C.C.I. & E's Category & registration</td>
+        <td style="border: none;">: Pharmaceuticals (Allopathy) Industry, Registration No. BA-0218913</td>
+    </tr>
+    <tr>
+        <td style="border: none;">Last year's Total Import (C & F) in Taka.</td>
+        <td style="border: none;">: {{lastyeartotalimportamount}}</td>
+    </tr>
+    <tr>
+        <td style="border: none;">Type of License</td>
+        <td style="border: none;">: Pharmaceuticals, Non-Biological & Biological.</td>
+    </tr>
+    <tr>
+        <td style="border: none;">Intended Port of Arrival</td>
+        <td style="border: none;">: By Sea Port/Airport/Land Port.</td>
+    </tr>
+    <tr>
+        <td style="border: none;">VAT Paid Last year in Taka</td>
+        <td style="border: none;">: {{lastyearvatamount}}</td>
+    </tr>
+</table>
+</div>
+
+<div style="min-width: 1100px; max-width: 1100px; margin-top: 20px">
+    <table class="table table-sm table-font-md table-bordered table-centered">
+        <thead>
+            <tr class="v-middle header-sm">
+                <th rowspan="2" colspan="1" style="min-width: 30px; max-width: 30px;">SN</th>                
+                <th rowspan="2" colspan="1" style="min-width: 200px; max-width: 200px;">Name of Pharmaceutial Raw Materials</th>
+                <th rowspan="1" colspan="2">Name of Manufacturer & Supplier with country of origin</th>
+                <th rowspan="1" colspan="2">Quantity</th>
+                
+                <th rowspan="2" colspan="1" style="min-width: 60px; max-width: 60px;">C & F Price Per Unit</th>
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Total Value in Taka</th>
+                
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Name of correspondng finished product</th>
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Quantity of finished product produced last year</th>
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Whether in D.M.L./Recipe approved</th>
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Quantity Imported last year</th>
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Quantity Approved this year</th>
+                <th rowspan="2" colspan="1" style="min-width: 100px; max-width: 100px;">Quantity Required this year</th>
+            </tr>
+            <tr>
+                <th style="min-width: 200px; max-width: 200px;">Manufacturer</th>
+                <th style="min-width: 200px; max-width: 200px;">Supplier</th>
+                
+                <th style="min-width: 150px; max-width: 150px;">In Figure</th>
+                <th style="min-width: 150px; max-width: 150px;">In Words</th>
+            </tr>
+        </thead>        
+        <tbody>
+                <tr *ngFor="let item of BlockListMaterials; let i=index">
+                            
+                    <td style="min-width: 30px; max-width: 30px;">{{i+1}}</td>        
+                                    
+                    <td style="min-width: 200px; max-width: 200px; text-align: left">{{item?.MaterialName}} (Grade: {{material?.MaterialGrade}})</td>
+                    
+                    <td style="min-width: 200px; max-width: 200px; text-align: left">{{item?.ManufacturerName}}</td>
+                    <td style="min-width: 200px; max-width: 200px; text-align: left">{{item?.SupplierName}}</td>
+                        
+                    <td style="min-width: 150px; max-width: 150px;">{{item?.Quantity | number:'1.0-2'}} &nbsp; {{item?.UOM}}</td>
+                    <td style="min-width: 150px; max-width: 150px;">{{item?.QuantityInWords}} &nbsp; {{item?.UOM}}</td>
+
+                    <td style="min-width: 60px; max-width: 60px; text-align: left">{{item?.CurrencyName}} {{item?.UnitPrice | number:'1.0-2'}} / {{item?.UOM}}</td>
+
+                    <td style="min-width: 100px; max-width: 100px; text-align: right">TK. {{item?.AmountInBDT | number:'1.0-2'}} /-</td>
+
+                    <td style="min-width: 100px; max-width: 100px; text-align: right">{{item.FinishGoodProductName}}</td>
+                    <td style="min-width: 100px; max-width: 100px; text-align: right"></td>
+                    <td style="min-width: 100px; max-width: 100px; text-align: right">{{item.DMLInclude}}</td>
+                    <td style="min-width: 100px; max-width: 100px; text-align: right">{{item.CurrentYearImportQuantity}}</td>
+                    <td style="min-width: 100px; max-width: 100px; text-align: right">{{item.CurrentYearApprovedQuantity}}</td>
+                    <td style="min-width: 100px; max-width: 100px; text-align: right"></td>                  
+                </tr>
+        </tbody>        
+    </table>
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+</div>
+<!-- END of TABS -->
+
+
+
+</div>
+<!-- // END of MAINCONTENT -->
+
+
+
+
+
+<!-- right panel | Block List Ledger -->
+<div *ngIf="selectedMaterialForLedger" class="rightPanel fullScreenTable" style="min-width:80%; max-width: 1100px; overflow: auto !important;" >
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" title="Close this panel" (click)="selectedMaterialForLedger = null"></i>
+    <strong>Block List Ledger</strong>      
+    <i class="fa fa-print ml-2" onclick="printReportById('divBlockListLedger', 'Block List Ledger')"></i>                        
+</div>
+
+
+<div class="rightPanel-content">
+
+    <div id="divBlockListLedger" class="report" style="text-align: center">
+
+    <table class="printTable table table-sm table-font-md table-info mt-5 ml-3">
+        <tr class="v-middle">
+            <td class="width-100">Material</td>
+            <td class="pl-4 left font-size-16">: {{selectedMaterialForLedger?.MaterialName}}
+                <small *ngIf="selectedMaterialForLedger?.MaterialGrade" class="text-success">| Grade: {{selectedMaterialForLedger?.MaterialGrade}}</small>
+            </td>
+        </tr>
+        <tr class="v-middle">
+            <td>Quantity</td>
+            <td class="pl-4 left font-size-16">: <strong>{{selectedMaterialForLedger?.Quantity | number:'1.0-2'}}</strong> {{selectedMaterialForLedger?.UOM}}</td>
+        </tr>
+        <tr class="v-middle">
+            <td>Unit Price</td>
+            <td class="pl-4 left font-size-16">: {{selectedMaterialForLedger?.UnitPrice | number:'1.0-2'}} {{selectedMaterialForLedger?.CurrencyName}}</td>
+        </tr>
+        <tr class="v-middle">
+            <td>MoS</td>
+            <td class="pl-4 left font-size-16">: {{selectedMaterialForLedger?.ModeOfShipment}} </td>
+        </tr>
+        <tr class="v-middle">
+            <td>Block Status</td>
+            <td class="pl-4 left font-size-16" [class.text-success]="selectedMaterialForLedger?.BlockStatus == 'Available'">: {{selectedMaterialForLedger?.BlockStatus}} </td>
+        </tr>
+        <tr class="v-middle">
+            <td colspan="2" class="left font-size-12"><small class="pl-2">{{selectedMaterialForLedger?.ReasonToAmendment}}</small></td>
+        </tr>
+    </table>
+    
+    <table class="printTable table table-sm table-font-md table-bordered mt-5 ml-3">
+        <thead>
+            <tr class="v-middle header-sm">
+                <th class="width-100">Block List</th>
+                <th class="width-100">S. Date</th>
+                <th class="width-100">Financial Year</th>
+                <th class="width-300">Supplier</th>
+                <th class="width-50">MoS</th>
+                <th class="width-100">Approved Qty.</th>
+                <th class="width-100">LC Qty.</th>
+                <th class="width-100 back1">Available Qty.</th>
+                <th class="width-70">Unit Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of BlockListLedger; let i = index">
+                <td class="width-100">{{item?.BlockListCode}}</td>
+                <td class="width-100">{{item?.SubmissionDate | date: 'dd, MMM yyyy'}}</td>
+                <td class="width-100">{{item?.FinancialYear}}</td>
+                <td class="width-300 left hoverlink" (click)="setReferenceModule('', item.SupplierCode)">
+                    <b> {{item?.SupplierName}}</b>
+                    <div class="ml-2">M: {{item?.ManufacturerName}}</div>
+                </td>
+                <td class="width-50">{{item?.ModeOfShipment}}</td>
+                <td class="width-100 text-right">{{item?.CurrentYearApprovedQuantity | number:'1.0-2'}}</td>
+                <td class="width-100 text-right">{{item?.LCQuantity | number:'1.0-2'}}</td>
+                <td class="width-100 back1 text-right">{{item?.AvailableQuantity | number:'1.0-2'}}</td>
+                <td class="width-70 text-right">{{item?.UnitPrice | number:'1.0-2'}}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    </div>
+
+</div>
+
+</div>
+<!-- end of right panel  -->

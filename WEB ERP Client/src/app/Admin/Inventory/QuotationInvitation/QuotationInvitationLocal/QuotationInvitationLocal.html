@@ -1,0 +1,1148 @@
+<div class="btn-group btn-selection mb-2" style="margin-left:150px;">
+        
+    <button class="btn btn-sm" [class.active]="searchText == ''" (click)="setSearch('')">All</button>
+    <button class="btn btn-sm" [class.active]="searchText == 'Alu-lid'" (click)="setSearch('Alu-lid')">Alu-lid</button>
+    <button class="btn btn-sm" [class.active]="searchText == 'Inner Carton'" (click)="setSearch('Inner Carton')">Inner Carton</button>
+    <button class="btn btn-sm" [class.active]="searchText == 'Shipper Carton'" (click)="setSearch('Shipper Carton')">Shipper Carton</button>
+    <button class="btn btn-sm" [class.active]="searchText == 'Master Carton'" (click)="setSearch('Master Carton')">Master Carton</button>
+    <button class="btn btn-sm" [class.active]="searchText == 'Catch Cover'" (click)="setSearch('Catch Cover')">Catch Cover</button>
+    <button class="btn btn-sm" [class.active]="searchText == 'Insert'" (click)="setSearch('Insert')">Insert</button>
+    <button class="btn btn-sm" [class.active]="searchText == 'Ampoule'" (click)="setSearch('Ampoule')">Ampoule</button>         
+
+</div>
+
+<div class="btn-group btn-selection" style="position:absolute; top:83px; right:20px">
+    <button *ngIf="selectedTabCode=='PR'" class="btn btn-sm" onclick="printReportById('divPendingRequisition','Pending Requisition')"><i class='fa fa-print'></i> Print</button>
+    <button *ngIf="selectedTabCode=='PR'" class="btn btn-sm" onclick="tableToExcelByID('divPendingRequisition', 'Pending Requisition')"><i class='fa fa-file-excel-o'></i> Export to Excel</button>
+    
+    <button *ngIf="selectedTabCode=='IQ'" class="btn btn-sm" onclick="printReportById('tblQuotationPending','Invited Quotation')"><i class='fa fa-print'></i> Print</button>
+    <button *ngIf="selectedTabCode=='IQ'" class="btn btn-sm" onclick="tableToExcelByID('tblQuotationPending', 'Invited Quotation')"><i class='fa fa-file-excel-o'></i> Export to Excel</button>
+    
+    <button *ngIf="selectedTabCode=='SR'" class="btn btn-sm" onclick="printReportById('divSearchRequisition','Search Requisition')"><i class='fa fa-print'></i> Print</button>
+    <button *ngIf="selectedTabCode=='SR'" class="btn btn-sm" onclick="tableToExcelByID('divSearchRequisition', 'Search Requisition')"><i class='fa fa-file-excel-o'></i> Export to Excel</button>
+    
+    <button *ngIf="selectedTabCode=='LR'" class="btn btn-sm" onclick="printReportById('divRequisitionSummary','Latest Requisitions')"><i class='fa fa-print'></i> Print</button>
+    <button *ngIf="selectedTabCode=='LR'" class="btn btn-sm" onclick="tableToExcelByID('divRequisitionSummary','Latest Requisitions')"><i class='fa fa-file-excel-o'></i> Export to Excel</button>
+    
+    <button *ngIf="selectedTabCode=='CR'" class="btn btn-sm" onclick="printReportById('divCanceledRequisitions','Canceled Requisitions')"><i class='fa fa-print'></i> Print</button>
+    <button *ngIf="selectedTabCode=='CR'" class="btn btn-sm" onclick="tableToExcelByID('divCanceledRequisitions','Canceled Requisitions')"><i class='fa fa-file-excel-o'></i> Export to Excel</button>
+    
+    <button *ngIf="selectedTabCode=='RS'" class="btn btn-sm" onclick="printReportById('divRequisitionStatus','Requisition Status')"><i class='fa fa-print'></i> Print</button>
+    <button *ngIf="selectedTabCode=='RS'" class="btn btn-sm" onclick="tableToExcelByID('divRequisitionStatus','Requisition Status')"><i class='fa fa-file-excel-o'></i> Export to Excel</button>
+</div>
+
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs" role="tablist">
+
+<li class="nav-item"><a onclick="return false;" class="nav-link active" href="#divPendingRequisition" aria-controls="home" role="tab" data-toggle="tab" (click)="getPendingRequisition()">Pending Requisition 
+    <span *ngIf="requisitionPendingList?.length > 0" class="badge badge-secondary">{{requisitionPendingList?.length}}</span>
+</a></li>
+
+<li class="nav-item"><a onclick="return false;" class="nav-link" href="#tblQuotationPending" aria-controls="profile" role="tab" data-toggle="tab" (click)="getQuotationPendingList('0')">Invited Quotation 
+    <span *ngIf="quotationPendingList?.length > 0" class="badge badge-secondary">{{quotationPendingList?.length}}</span>
+</a></li>
+
+<li class="nav-item"><a onclick="return false;" class="nav-link" href="#divRequisitions" aria-controls="profile" role="tab" data-toggle="tab" (click)="getInventoryRequisitionsbySearch()">Search Requisition</a></li>
+
+<li class="nav-item"><a onclick="return false;" class="nav-link" href="#divRequisitionSummary" aria-controls="profile" role="tab" data-toggle="tab" (click)="getRequisitionQuantitySummary()">Latest Requisitions
+    <span *ngIf="latestRequistions?.length > 0" class="badge badge-secondary">{{latestRequistions?.length}}</span>
+</a></li>
+
+<li class="nav-item"><a onclick="return false;" class="nav-link" href="#divCanceledRequisitions" aria-controls="profile" role="tab" data-toggle="tab" (click)="getRequisitionCanceled()">Canceled Requisitions
+    <span *ngIf="canceledRequisitions?.length > 0" class="badge badge-secondary">{{canceledRequisitions?.length}}</span>
+</a></li>   
+
+<li class="nav-item"><a onclick="return false;" class="nav-link" href="#divRequisitionStatus" aria-controls="home" role="tab" data-toggle="tab" (click)="getRequisitionStatus()">Requisition Status 
+    <span *ngIf="RequisitionStatus?.length > 0" class="badge badge-secondary">{{RequisitionStatus?.length}}</span>
+</a></li>
+
+</ul>
+<!--End of Nav tabs -->
+
+
+<!-- Tab panes -->
+<div class="tab-content">
+        
+
+<!-- TAB 1 | Pending Requisition -->
+<div role="tabpanel" class="tab-pane active" id="divPendingRequisition">
+
+    <NoDataFound *ngIf="requisitionPendingList?.length == 0" [Message]="'No Pending Requisitions Found'"></NoDataFound>
+
+    <div class="report mt-2">            
+    <table *ngIf="requisitionPendingList?.length > 0" class="printTable searchable table table-left table-font-md table-bordered table-centered">
+        <div class='rptDiv'>
+        <thead>
+            <tr class="v-middle header-sm">
+                <th class="width-30">SN</th>
+                <th class="width-30" style="cursor: pointer;" (click)="clearSelection();">
+                    <i *ngIf="isAllSelected" class="fa fa-window-close text-danger" aria-hidden="true"></i>
+                    <i *ngIf="!isAllSelected" class="fa fa-check text-secondary" aria-hidden="true" ></i>
+                </th>
+                <th class='width-120 sortable back1'  (click)="sortPendingRequisition('RequisitionID')" >Req. Code</th>                                
+                <th class='width-600' >Materials</th>
+
+                <th class='width-90 sortable' (click)="sortPendingRequisition('ReqDate')" >Req. Date</th>            
+                <th class='width-50 sortable'  (click)="sortPendingRequisition('ReqAge')" >Req. Age</th>     
+                <!-- <th class='width-50 group'>Source</th>      -->
+
+                <th class='width-250 sortable' (click)="sortPendingRequisition('EmployeeName')" >Req. by</th>
+                <th class='width-50 sortable'  (click)="sortPendingRequisition('QuotationPending')" title="Quotation Pending">Q.P.</th>
+                <th class='width-50 sortable'  (click)="sortPendingRequisition('QuotationCreated')" title="Quotation Created">Q.C.</th>            
+                <!-- <th class='width-600'>Remarks</th>     -->
+            </tr>
+        </thead>
+        </div>
+        <div class='rptDiv vh-6'>
+        <tbody>
+            <ng-container *ngFor="let item of requisitionPendingList; let i=index"> 
+
+                <!-- <tr *ngIf="item?.Materials?.length > 0" class="row-middle">             -->
+                <tr class="row-middle">   
+                    <td class="width-30">{{i+1}}</td>         
+                    <td class="width-30">
+                        <input type="checkbox" *ngIf="item.IsSelected" checked="checked" name="" id="" (click)="setSelected(i)">
+                        <input type="checkbox" *ngIf="!item.IsSelected" name="" id="" (click)="setSelected(i)">
+                    </td>
+                    <td class='width-120 text-left back1'  (click)="setReferenceModule('',item?.RequisitionID)">
+                        {{item?.RequisitionID}}
+                        <img class="pull-right newItem" *ngIf="IsNewData(item?.ReqDate)" src="assets/img/new.png"/>
+                    </td>
+                    
+                    <td class='width-600 font-size-10 text-left'> 
+                        <ng-container *ngFor="let material of item?.Materials"> 
+                            <div class="item" (click)="setReferenceModule('',material?.MaterialCode)" style="border: 0">
+                                {{material?.MaterialName}} 
+                                <strong class="text-success">{{getVersionNo(material?.VersionNo)}}</strong>
+                            </div>                                    
+                        </ng-container>
+                        <br>
+                        <span *ngIf="item?.Source" class="ml-2">Source: {{item?.Source}}</span>                        
+                        <span *ngIf="item?.Remarks" class="ml-2"> Remarks: {{item?.Remarks}}</span>
+                    </td>
+                    
+                    <td class='width-90'>{{item?.ReqDate | date: 'dd MMM yyyy'}}</td>            
+                    <td class='width-50'>{{item?.ReqAge}}</td>     
+                    <!-- <td class='width-50 group'>{{item?.Source}}</td>      -->
+                            
+                    <td class='width-250 left'>            
+                        <div class="profile ">
+                            <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.ProfileImagename}}" alt="">
+                        </div>            
+                        <div class="profile-content">
+                            {{item?.EmployeeName | ShortName}}
+                        </div>
+                    </td>
+                    <td class='width-50 left'>{{item?.QuotationPending}}</td>            
+                    <td class='width-50 left'>{{item?.QuotationCreated}}</td>            
+                    <!-- <td class='width-600 left'> <small> {{item?.Remarks}}</small></td>             -->
+                </tr>   
+
+            </ng-container>            
+        </tbody> 
+        </div>           
+    </table>            
+    </div>        
+</div>
+<!-- End of TAB 1 | Pending Requisition -->
+
+
+<!-- TAB 2 | Invited Requisition -->
+<div role="tabpanel" class="tab-pane" id="tblQuotationPending">
+
+<NoDataFound *ngIf="quotationPendingList?.length == 0" [Message]="'No Invited Quotations Found'"></NoDataFound>
+
+<div class="report mt-2">    
+
+    <table *ngIf="quotationPendingList?.length > 0" class="printTable searchable table table-left table-font-md table-bordered table-centered">
+        <div class="rptDiv">
+        <thead>
+            <tr class="v-middle header-sm">
+                <!-- <th class="width-30">SN</th>
+                <th class='width-150'>Quotation Code</th>
+                <th class='width-600'>Materials</th>
+
+                <th class='width-60'>Material</th>
+                <th class='width-60 text-warning'>Pending</th>
+                <th class='width-60 text-success'>Received</th>
+                <th class='width-200'>Created By</th> -->
+
+                <th class='width-30'>SN</th>
+                <th class='width-150 back1 sortable' (click)="sortData(quotationPendingList, 'QuotationCode')">Quotation Code</th>
+                <th class='width-80 sortable' (click)="sortData(quotationPendingList, 'RequisitionCode')">R. Code</th>
+                <th class='width-500 sortable' (click)="sortData(quotationPendingList, 'MaterialName')">Material</th>
+                <th class='width-100 back1 sortable' (click)="sortData(quotationPendingList, 'InvitedQuantity')">Invited Qty.</th>                
+                <th class='width-80 sortable' (click)="sortData(quotationPendingList, 'LastReceivedDate')">Last Received</th>
+                <th class='width-200 sortable' (click)="sortData(quotationPendingList, 'CreatedBy')">Created By</th>
+
+            </tr>
+        </thead>
+        </div>
+        <div class="rptDiv vh-6">
+        <tbody>
+            <ng-container *ngFor="let item of quotationPendingList; let i=index">
+
+                <!-- <tr *ngIf="item?.MaterialList?.length > 0" class="row-middle">   -->
+                <!-- <tr class="row-middle">
+                    <td class="width-30">{{i+1}}</td>
+                    <td class='width-150 link text-left' (click)="getQuotationDetails(item,0)">
+                        {{item?.QuotationCode}}
+                        <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                    </td>
+
+                    <td class='width-600 font-size-10 text-left'> 
+                        <ng-container *ngFor="let material of item?.MaterialList"> 
+                            <div class="item" (click)="setReferenceModule('',material?.MaterialCode)">
+                                {{material?.MaterialName}} 
+                                <small *ngIf="material?.VersionNo" class="ml-2 text-success">| Ver: {{material?.VersionNo}}</small>
+                                <small class="ml-2"  (click)="setReferenceModule('',material?.RequisitionCode)">| {{material?.RequisitionCode}}</small>
+                            </div>                                    
+                        </ng-container>
+                    </td>
+
+                        
+                    <td class='width-60'>{{item?.TotalMaterial}}</td>
+                    <td class='width-60'>{{item?.TotalPending}}</td>
+                    <td class='width-60'>{{item?.TotalReceived}}</td>
+                    
+                    
+                    <td class='width-200 left'>
+                        <DF [Type]="'global'" [TopContent]="item?.CreatedBy | ShortName" [BottomContent]="item?.CreatedOn | date: 'dd MMM yy'"></DF>
+                    </td>
+                </tr> -->
+
+                <tr class="row-middle">
+                <td class="width-30">{{i+1}}</td>
+
+                <td class='width-150 link back1 left' (click)="setReferenceModule('',item?.QuotationCode)">{{item?.QuotationCode}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                </td>
+                
+                <td class='width-80 left link' (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>   
+
+                <td class='width-500 left'>
+                    <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                </td>
+
+                <td class='width-100 back1 text-right'>
+                    <DF [Type]="'qty-l'" [UOM]="item?.UOM" [Value]="item?.InvitedQuantity"></DF>
+                </td>      
+
+                <td class='width-80'>{{item?.LastReceivedDate | date: 'dd MMM yy'}}</td>
+
+                <td class='width-200 left'><DF [Type]="'global'" [TopContent]="item?.CreatedBy | ShortName" [BottomContent]="item?.CreatedOn | date: 'dd MMM yy'"></DF></td>
+            </tr>   
+
+            </ng-container>
+        </tbody>
+        </div>
+    </table>
+
+</div>
+
+</div>
+<!-- End of TAB 2 -->
+
+
+<!-- TAB 3 | Search Requisitions -->
+<div role="tabpanel" class="tab-pane" id="divRequisitions">
+
+    <div class="mt-2">    
+
+
+        <div style="display: inline-block; vertical-align: middle;" class="btn-group btn-selection">
+
+            <button class="btn btn-sm" [class.active]="RequisitionSearchText == currentMonth" (click)="setSearchByDate(currentMonth)">{{currentMonth}}</button>
+            <button class="btn btn-sm" [class.active]="RequisitionSearchText == lastMonth" (click)="setSearchByDate(lastMonth)">{{lastMonth}}</button>
+            <button class="btn btn-sm" [class.active]="RequisitionSearchText == secondLastMonth" (click)="setSearchByDate(secondLastMonth)">{{secondLastMonth}}</button>
+
+        </div>
+
+
+        <div class="topSearch ml-1" style="display: inline-block; vertical-align: middle;">
+            <input style="height: 32px !important;" class="form-control form-control-sm" placeholder="Search here" (keyup.enter)="loadInventoryRequisitionsbySearch()" [(ngModel)]="RequisitionSearchText">
+            <i class="fa fa-search"></i>
+        </div>
+
+        <div class="ml-1" style="display: inline-block; vertical-align: middle;">
+            <button class="btn btn-sm btn-secondary" (click)="loadInventoryRequisitionsbySearch()">Load</button>
+        </div>
+
+        <!-- <button class="btn btn-sm btn-outline-secondary ml-3" onclick="tableToExcelByID('divSearchRequisition', 'Reqisitions')">
+            <i class="fa fa-file-excel-o" style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true"></i> Export to Excel
+        </button> -->
+    </div>
+
+    <NoDataFound *ngIf="InventoryRequisitions?.length == 0" [Message]="'No Requisitions Found'"></NoDataFound>
+
+
+    <div id="divSearchRequisition" class="report">
+    
+        <table  *ngIf="InventoryRequisitions?.length > 0" class="printTable searchable table table-left table-font-md table-bordered table-centered mt-2 ml-1" >
+        <div class="rptDiv">
+        <thead>
+            <tr class="v-middle header-sm">
+                <th class='width-40'>SN</th>
+                <th class='width-100'>Requisition</th>
+                <th class='width-100 back1'>Req. Quantity</th>
+                <th class='width-350'>Material</th>
+                <!-- <th class='width-90'>M. Code</th> -->
+                
+                <th class='width-100 '>PO.</th>
+                <th class='width-100 '>LC.</th>
+                <th class='width-100 back1'>GRN</th>
+                <th class='width-100 group'>Req. Remaining</th>
+    
+
+                <!-- <th class='width-100'>Material Grade</th> -->
+                <th class='width-100'>MOQ</th>
+                <!-- <th class='width-100'>Source</th> -->
+                <!-- <th class='width-300'>Short Spec</th> -->
+            </tr>
+        </thead>
+        </div>
+        <div class="rptDiv vh-6">
+        <tbody>
+            <ng-container *ngFor="let item of InventoryRequisitions; let i = index">
+                <tr class="v-middle" [class.text-success]="item?.IsClosed">
+                    <td class='width-40'>{{i+1}}</td>
+                    <!-- <td class='width-90'>{{item?.RequisitionDate | date: 'dd MMM yyyy'}}</td>
+                    <td class='width-80 link' (click)="setReferenceModule('',item?.RequisitionID)">{{item?.RequisitionID}}</td> -->
+                    <!-- <td class='width-90 link' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td> -->
+                    <td class='width-100 hoverlink left' (click)="setReferenceModule('',item?.RequisitionID)">
+                        {{item?.RequisitionID}}
+                        <img class="pull-right newItem" *ngIf="IsNewData(item?.RequisitionDate)" src="assets/img/new.png"/>
+                    </td>
+                    <td class='width-100 back1' (click)="setReferenceModule('',item?.RequisitionID)">                   
+                        <DF [Type]="'qty-uom-code-l'" [UOM]="item?.UOM" [Value]="item?.RequisitionQuantity" [Code]="item?.RequisitionDate | date: 'dd MMM yy'"></DF>
+                    </td>
+
+                    <td class='width-350 left'>
+                        <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)" [AdditionalInformation]="item?.ShortSpec"></DF>
+                        <!-- {{item?.MaterialName}} <br>
+                        <small *ngIf="item?.VersionNo"> Version:  {{item?.VersionNo}}</small> -->
+                    </td>
+
+                    <!-- <td class='width-100 back1 text-right'>{{item?.RequisitionQuantity | number:'1.0-4'}}</td> -->
+                    <td class='width-100 text-right'>{{item?.POQuantity | number:'1.0-4'}}</td>
+                    <td class='width-100 text-right'>{{item?.LCQuantity | number:'1.0-4'}}</td>
+                    <td class='width-100 back1 text-right'>{{item?.GRNQuantity | number:'1.0-4'}}</td>
+                    <td class='width-100 group text-right'>{{item?.RemainingQuantity | number:'1.0-4'}}</td>
+                    
+                    <!-- <td class='width-100 left'>{{item?.MaterialGrade}}</td> -->
+                    <td class='width-100'>{{item?.MOQ | number:'1.0-4'}}</td>
+                    <!-- <td class='width-100'>{{item?.Source}}</td> -->
+                    <!-- <td class='width-300 left' style="font-size: 10px">{{item?.ShortSpec}}</td> -->
+                </tr>
+            </ng-container>
+        </tbody>
+        </div>
+        </table>
+
+    </div>
+
+</div>
+<!-- End of TAB 3 -->
+
+
+<!-- TAB 4 | Latest Requisitions -->
+
+
+<div role="tabpanel" class="tab-pane mt-2" id="divRequisitionSummary">
+
+<NoDataFound *ngIf="latestRequistions?.length == 0" [Message]="'No Requisitions Found'"></NoDataFound>
+
+
+<div class="report mt-2">            
+<table *ngIf="latestRequistions?.length > 0" class="printTable searchable table table-left table-font-md table-bordered table-centered">
+    <div class="rptDiv">
+    <thead>
+        <tr class="v-middle header-sm">
+            <th class='width-40'>SN</th>
+            <th class='width-100 back1' (click)="sortData(latestRequistions,'RequisitionID')">Requisition</th>
+            <th class='width-100' (click)="sortData(latestRequistions,'RequisitionQuantity')">Req. Qty.</th>
+            <th class='width-300' (click)="sortData(latestRequistions,'MaterialName')">Material</th>   
+
+            <!-- <th class='width-100' (click)="sortData(latestRequistions,'CSCode')">CS</th> -->
+            <th class='width-100' (click)="sortData(latestRequistions,'POQuantity')">PO</th>
+            <th class='width-100' (click)="sortData(latestRequistions,'LCQuantity')">LC</th>
+            <!-- <th class='width-300' (click)="sortData(latestRequistions,'SupplierName')">Supplier/Indentor</th>
+            <th class='width-150' (click)="sortData(latestRequistions,'QuotationCode')" title="Quotation Code">Quotation</th> -->
+            
+            <th class='width-100 back1'>GRN Quantity</th>
+            <th class='width-100'>Req. Remaining</th>
+            <th class='width-100'>Material Remaining</th>            
+            <th class='width-150'>Created By</th>
+            <th class='width-80'>Approved On</th>
+        </tr>
+    </thead>
+    </div>
+    <div class="rptDiv vh-6">
+    <tbody>
+        <ng-container *ngFor="let item of latestRequistions; let i = index">
+            <tr class="v-middle" >
+                <!-- <td class='width-40'>{{i+1}}</td>
+                <td class='width-100' [class.text-success]="item?.IsApproved">{{item?.ReqDate | date: 'dd MMM yyyy'}}</td>
+                <td class='width-80 link' (click)="setReferenceModule('',item?.RequisitionID)">{{item?.RequisitionID}}</td>
+                <td class='width-90 link' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td>
+                <td class='width-350 left group'>
+                    {{item?.MaterialName}}
+                    <small *ngIf="item?.VersionNo" class="ml-2 text-success">| Ver: {{item?.VersionNo}}</small>
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.ReqDate)" src="assets/img/new.png"/>
+                </td>
+                <td class='width-100 back1 text-right'>{{item?.RequisitionQuantity | number:'1.0-4'}}</td>
+                <td class='width-100 text-right'>{{item?.POQuantity | number:'1.0-4'}}</td>
+                <td class='width-100 text-right'>{{item?.LCQuantity | number:'1.0-4'}}</td> -->
+
+                <td class='width-40'>{{i+1}}</td>
+                <td class='width-100 hoverlink back1 left' (click)="setReferenceModule('',item?.RequisitionID)">
+                    {{item?.RequisitionID}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.ReqDate)" src="assets/img/new.png"/>
+                </td>
+                <td class='width-100' (click)="setReferenceModule('',item?.RequisitionID)">                   
+                    <DF [Type]="'qty-uom-code-l'" [UOM]="item?.UOM" [Value]="item?.RequisitionQuantity" [Code]="item?.ReqDate | date: 'dd MMM yy'"></DF>
+                </td>
+                <td class='width-300 hoverlink left font-size-12' (click)="setReferenceModule('',item?.MaterialCode)" [class.text-success]="(item?.RequisitionQuantity == item?.POQuantity) || (item?.RequisitionQuantity == item?.LCQuantity)">
+                    <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                </td>
+                <!-- <td class='width-100' (click)="setReferenceModule('',item?.CSCode)">                   
+                    <DF [Type]="'qty-uom-code-l'" [UOM]="item?.UOM" [Value]="item?.CSQuantity" [Code]="item?.CSCode"></DF>
+                </td>
+                <td class='width-100' (click)="setReferenceModule('',item?.POID)">                   
+                    <DF [Type]="'qty-uom-code-l'" [UOM]="item?.UOM" [Value]="item?.POQuantity" [Code]="item?.POID"></DF>
+                </td>
+                <td class='width-100' (click)="setReferenceModule('',item?.LCID)">                   
+                    <DF [Type]="'qty-uom-code-l'" [UOM]="item?.UOM" [Value]="item?.LCQuantity" [Code]="item?.LCID"></DF>
+                </td>
+                <td class='width-300 hoverlink left font-size-12' (click)="setReferenceModule('',item?.SupplierCode)">{{item?.SupplierName}} </td>                
+                <td class='width-150 left' (click)="setReferenceModule('',item?.QuotationCode)">
+                    <DF [Type]="'global'" [TopContent]="item?.QuotationCode" [BottomContent]="item?.QuotationDate | date: 'dd MMM yy'"></DF>
+                </td> -->
+                <!-- <td class='width-100 back1 text-right'>{{item?.RequisitionQuantity | number:'1.0-4'}}</td> -->
+                <td class='width-100 text-right'>{{item?.POQuantity | number:'1.0-4'}}</td>
+                <td class='width-100 text-right'>{{item?.LCQuantity | number:'1.0-4'}}</td>
+
+                <td class='width-100 back1 text-right'>{{item?.GRNQuantity | number:'1.0-4'}}</td>
+                <td class='width-100 text-right'>{{item?.RemainingQuantity | number:'1.0-4'}}</td>
+                <td class='width-100 text-right'>{{item?.MaterialRemainingQuantity | number:'1.0-4'}}</td>
+                <td class='width-150 left'>{{item?.CreatedBy | ShortName}}</td>
+                <td class='width-80'>{{item?.ApprovedDate | date: 'dd MMM yy'}}</td>
+
+
+            </tr>
+        </ng-container>
+    </tbody>
+    </div>
+</table>
+
+</div>
+    
+
+</div>
+<!-- End of TAB 4 -->
+
+
+
+<!-- TAB 5 | CANCELED Requisitions -->
+<div role="tabpanel" class="tab-pane" id="divCanceledRequisitions">
+
+
+<NoDataFound *ngIf="canceledRequisitions?.length == 0" [Message]="'No Requisitions Found'"></NoDataFound>
+
+<div class="report mt-2">            
+<table *ngIf="canceledRequisitions?.length > 0" class="printTable searchable table table-left table-font-md table-bordered table-centered">
+    <div  class='rptDiv'>
+    <thead class="v-middle header-sm">            
+        <tr class="v-middle header-sm">
+            <th class='width-40'>SN</th>
+
+            <th class='width-100 back1' (click)="sortData(canceledRequisitions,'RequisitionID')">Requisition</th>
+            <th class='width-100' (click)="sortData(canceledRequisitions,'Quantity')">Req. Qty.</th>
+            <!-- <th class='width-90'>M. Code</th> -->
+            <th class='width-400 group' (click)="sortData(canceledRequisitions,'MaterialCode')">Material</th>
+
+            <!-- <th class='width-100 back1'>Req. Quantity</th>                     -->
+                            
+            <th class='width-150' (click)="sortData(canceledRequisitions,'CreatedOn')">Created By</th>
+            <th class='width-80' (click)="sortData(canceledRequisitions,'ApprovedOn')">Approved on</th>
+            <th class='width-250'>Reason to Cancel</th>
+            <th class='width-150' (click)="sortData(canceledRequisitions,'CanceledOn')">Canceled by</th>
+        </tr>            
+    </thead>
+    </div>
+    <div  class='rptDiv vh-6'>
+    <tbody>
+        <tr *ngFor="let item of canceledRequisitions;let i=index">              
+
+            <td class='width-40'>{{i+1}}</td>
+            
+            <!-- <td class='width-100' [class.text-success]="item?.IsApproved">{{item?.ReqDate | date: 'dd MMM yyyy'}}</td>
+            <td class='width-80 left hoverlink' (click)="setReferenceModule('',item?.RequisitionID)">{{item?.RequisitionID}}</td> -->
+
+            <td class='width-100 hoverlink back1 left' (click)="setReferenceModule('',item?.RequisitionID)" [class.text-success]="item?.IsApproved">
+                {{item?.RequisitionID}}
+                <img class="pull-right newItem" *ngIf="IsNewData(item?.ReqDate)" src="assets/img/new.png"/>
+            </td>
+            <td class='width-100' (click)="setReferenceModule('',item?.RequisitionID)">                   
+                <DF [Type]="'qty-code-l'" [Value]="item?.Quantity" [Code]="item?.ReqDate | date: 'dd MMM yy'"></DF>
+            </td>
+
+            <!-- <td class='width-90 link' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td> -->
+
+            <td class='width-400 left group'>
+                <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                <!-- {{item?.MaterialName}}
+                <strong class="text-success">{{getVersionNo(item?.VersionNo)}}</strong> -->
+            </td>
+            <!-- <td class='width-100 back1 text-right'>{{item?.Quantity | number:'1.0-4'}}</td>                 -->
+            
+            
+            <td class='width-150 left'><DF [Type]="'global'" [TopContent]="item?.EmployeeName | ShortName" [BottomContent]="item?.CreatedOn | date: 'dd MMM yy'"></DF></td>
+            <td class='width-80'>{{item?.ApprovedOn | date: 'dd MMM yy'}}</td>
+            <td class='width-250 left'>{{item?.ReasonToCancel}}</td>
+            <td class='width-150 left'><DF [Type]="'global'" [TopContent]="item?.CanceledBy | ShortName" [BottomContent]="item?.CanceledOn | date: 'dd MMM yy'"></DF></td>
+        </tr>
+    </tbody>
+    </div>
+
+</table>
+</div>
+
+</div>
+<!-- End of TAB 5 -->
+    
+
+
+
+<!-- TAB 6 | Requisition Status -->
+<div role="tabpanel" class="tab-pane" id="divRequisitionStatus">
+<div class="report mt-2">            
+<table class="printTable searchable table table-left table-font-md table-bordered table-centered">
+    <div class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm">
+            <th class='width-40'>SL</th>
+            <th class='width-100 back1' (click)="sortData(RequisitionStatus,'RequisitionID')">Requisition</th>
+            <th class='width-100' (click)="sortData(RequisitionStatus,'Quantity')">Req. Qty.</th>
+
+            <th class='width-300' (click)="sortData(RequisitionStatus,'MaterialName')">Material</th>
+            
+            <th class='width-100' (click)="sortData(RequisitionStatus,'CSCode')">CS</th>
+            <!-- <th class='width-90' (click)="sortData(RequisitionStatus,'CSQuantity')">CS Quantity</th> -->
+            <th class='width-100' (click)="sortData(RequisitionStatus,'POID')">PO</th>
+            <!-- <th class='width-90' (click)="sortData(RequisitionStatus,'POQuantity')">PO Quantity</th> -->
+            <th class='width-100' (click)="sortData(RequisitionStatus,'LCID')">LC</th>
+            <!-- <th class='width-90' (click)="sortData(RequisitionStatus,'LCQuantity')">LC Quantity</th> -->
+
+            <th class='width-300' (click)="sortData(RequisitionStatus,'SupplierName')">Supplier/Indentor</th>
+
+            
+            <!-- <th class='width-80' (click)="sortData(RequisitionStatus,'LCQuantity')">GRN NO.</th>
+            <th class='width-90' (click)="sortData(RequisitionStatus,'LCQuantity')">GRN Qty.</th> -->
+
+            <!-- <th class='width-80' (click)="sortData(RequisitionStatus,'MaterialCode')">Material Code</th>
+            <th class='width-40'>UOM</th>
+            <th class='width-40' (click)="sortData(RequisitionStatus,'Source')">Source</th>     -->
+            <!-- <th class='width-80' (click)="sortData(RequisitionStatus,'RequisitionDate')">Req. Date</th> -->
+            <th class='width-150' (click)="sortData(RequisitionStatus,'QuotationCode')" title="Quotation Code">Quotation</th>
+            <!-- <th class='width-80' (click)="sortData(RequisitionStatus,'QuotationDate')" title="Quotation Date">Q. Date</th>
+            <th class='width-80' (click)="sortData(RequisitionStatus,'CSDate')">CS Date</th>
+            <th class='width-80' (click)="sortData(RequisitionStatus,'PODate')">PO Date</th>
+            <th class='width-80' (click)="sortData(RequisitionStatus,'LCDate')">LC Date</th>                       -->
+        </tr>
+    </thead>
+    </div>
+    <div class='rptDiv vh-6'>
+    <tbody>
+        <ng-container *ngFor="let item of RequisitionStatus; let i=index"> 
+            <tr class="v-middle">
+                <td class='width-40'>{{i+1}}</td>
+                <!-- <td class='width-80 back1 link left' (click)="setReferenceModule('',item?.RequisitionID)">{{item?.RequisitionID}}</td>
+                <td class='width-90 text-right'>{{item?.Quantity | number:'1.0-4'}}</td> -->
+
+                <!-- <td class='width-80 hoverlink back1 left' (click)="setReferenceModule('',item?.RequisitionID)">{{item?.RequisitionID}}</td> -->
+                <td class='width-100 hoverlink back1 left' (click)="setReferenceModule('',item?.RequisitionID)">
+                    {{item?.RequisitionID}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.RequisitionDate)" src="assets/img/new.png"/>
+                </td>
+
+                <td class='width-100' (click)="setReferenceModule('',item?.RequisitionID)">                   
+                    <DF [Type]="'qty-uom-code-l'" [UOM]="item?.UOM" [Value]="item?.Quantity" [Code]="item?.RequisitionDate | date: 'dd MMM yy'"></DF>
+                </td>
+
+                <td class='width-300 hoverlink left font-size-12' (click)="setReferenceModule('',item?.MaterialCode)" [class.text-success]="(item?.Quantity == item?.POQuantity) || (item?.Quantity == item?.LCQuantity)">
+                    <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="getMaterialSpecs(item)"></DF>
+                </td>
+                
+                <!-- <td class='width-100 left hoverlink' (click)="setReferenceModule('',item?.CSCode)">{{item?.CSCode}}</td>
+                <td class='width-90 text-right'>{{item?.CSQuantity | number:'1.0-4'}}</td> -->
+
+                <td class='width-100' (click)="setReferenceModule('',item?.CSCode)">                   
+                    <DF [Type]="'qty-uom-code-l'" [UOM]="item?.UOM" [Value]="item?.CSQuantity" [Code]="item?.CSCode"></DF>
+                </td>
+
+                <td class='width-100' (click)="setReferenceModule('',item?.POID)">                   
+                    <DF [Type]="'qty-uom-code-l'" [UOM]="item?.UOM" [Value]="item?.POQuantity" [Code]="item?.POID"></DF>
+                </td>
+
+                <td class='width-100' (click)="setReferenceModule('',item?.LCID)">                   
+                    <DF [Type]="'qty-uom-code-l'" [UOM]="item?.UOM" [Value]="item?.LCQuantity" [Code]="item?.LCID"></DF>
+                </td>
+
+                <td class='width-300 hoverlink left font-size-12' (click)="setReferenceModule('',item?.SupplierCode)">{{item?.SupplierName}} </td>
+                
+                <!-- <td class='width-80 left hoverlink' (click)="setReferenceModule('',item?.POID)">{{item?.POID}}</td>   
+                <td class='width-90 text-right'>{{item?.POQuantity | number:'1.0-4'}}</td>
+                <td class='width-80 left hoverlink' (click)="setReferenceModule('',item?.LCID)">{{item?.LCID}}</td>
+                <td class='width-90 text-right'>{{item?.LCQuantity | number:'1.0-4'}}</td> -->
+                
+                <!-- <td class='width-80 left hoverlink' (click)="setReferenceModule('',item?.LCID)"></td>
+                <td class='width-90 text-right'></td> -->
+
+                <!-- <td class='width-80 hoverlink left' (click)="setReferenceModule('',item?.MaterialCode)">{{item?.MaterialCode}}</td>                
+                <td class='width-40'>{{item?.UOM}}</td>
+                <td class='width-40' title="{{item?.Source}}">{{getSource(item?.Source)}}</td>                     -->
+                <!-- <td class='width-80'>{{item?.RequisitionDate | date: 'dd MMM yy'}}</td> -->
+
+                <td class='width-150 left' (click)="setReferenceModule('',item?.QuotationCode)">
+                    <DF [Type]="'global'" [TopContent]="item?.QuotationCode" [BottomContent]="item?.QuotationDate | date: 'dd MMM yy'"></DF>
+                </td>
+                <!-- <td class='width-80'>{{item?.QuotationDate | date: 'dd MMM yy'}}</td>
+                <td class='width-80'>{{item?.CSDate | date: 'dd MMM yy'}}</td>
+                <td class='width-80'>{{item?.PODate | date: 'dd MMM yy'}}</td>                 
+                <td class='width-80'>{{item?.LCDate | date: 'dd MMM yy'}}</td>  -->
+            </tr>   
+        </ng-container>            
+    </tbody> 
+    </div>           
+</table>         
+</div>
+</div>
+<!-- End of TAB 6 | Requisition Status -->
+
+
+
+
+</div>
+<!-- End of Tab panes -->
+
+
+
+
+
+
+
+
+
+<!-- RIGHT PANEL Requisition Materials -->
+
+<div *ngIf="requisitionMaterials" class="rightPanel fullScreenTable" style="width:80%; max-width: 1300px;">
+
+<div class="rightPanel-head" style="text-align:center">
+
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" title="Close this panel" (click)="closePanel()"></i>
+    <strong>Quotation Invitation (Local)</strong>      
+    <button class="btn btn-sm btn-secondary pull-right" onclick="printReportById('tblrequisitionMaterialDetails', 'Quotation Invitation')"><i class='fa fa-print font-size-14' ></i>Print</button>
+
+</div>
+
+<div id="tblrequisitionMaterialDetails" class="rightPanel-content">
+
+
+    <!-- Material List -->
+    <div style="width: 1000px;">
+        
+        <table class="searchable table table-left table-font-md table-bordered table-centered" style="width:auto;">
+            <thead>
+                <tr class="v-middle header-sm">
+                    <!-- <th class="width-30">SN</th> -->
+                    <th class="width-30"><input type="checkbox" value="" [attr.checked]="selectAllMaterial ? true : null" (click)="setAllMaterial()"></th>
+                    <th class='width-100'>Requisition</th>
+                    <!-- <th class='width-100'>Mat. Code</th> -->
+                    <th class='width-500'>Material</th>
+                    <!-- <th class='width-80 back1'>R. Qty</th> -->
+    
+                    <th class='width-80'>Delivery</th>
+                    <!-- <th class='width-80'>Grade</th>
+                    <th class='width-60'>MoS</th>
+                    <th class='width-50'>UOM</th> -->
+    
+                    <th class='width-300'>Suppliers</th>
+                    <!-- <th class='width-600'>Specification</th> -->
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let details of requisitionMaterials;let i=index" class=" v-middle">
+                    <!-- <td class="width-30">{{i+1}}</td> -->
+                    <td class="width-30">
+                        <div (click)="setMaterialSelected(i)">
+                            <label *ngIf="details?.IsSelected"><input type="checkbox" value="" checked = "checked"></label>
+                            <label *ngIf="!details?.IsSelected"><input type="checkbox" value=""></label>
+                        </div>
+                    </td>
+                    <td class='width-100'>
+                        <!-- {{details?.RequisitionID}} -->
+                        <DF [Type]="'qty-uom-code-l'" [UOM]="details?.UOM" [Value]="details?.Qty" [Code]="details?.RequisitionID"></DF>
+                    </td>
+                    <!-- <td class='width-100'>
+                        <span class="link" (click)="setReferenceModule('',details?.MaterialCode)"> {{details?.MaterialCode}}</span>
+                        <div style="height:10px;width:10px;" class="pull-left" [style.background]="details.ColorCode"></div>
+                    </td> -->
+
+                    <td class='width-500 left' (click)="setReferenceModule('',details?.MaterialCode)">
+                        <DF [Type]="'global'" [TopContent]="details?.MaterialName" [BottomContent]="getMaterialSpecs(details)" [AdditionalInformation]="details.ShortSpec"></DF>
+                        <div style="height:10px;width:10px;" class="pull-right" [style.background]="details.ColorCode"></div>
+                    </td>
+                    <!-- <td class='width-350 left'>{{details?.MaterialName}}
+                        <small *ngIf="details?.VersionNo" class="ml-2 text-success">| Ver: {{details?.VersionNo}}</small>
+                    </td> -->
+                    <!-- <td class='width-80 back1 text-right'>
+                        {{details?.Qty | number : '1.2-4'}}
+                        <DF [Type]="'qty-uom-code-l'" [UOM]="item?.UOM" [Value]="item?.Qty" [Code]="item?.RequisitionID"></DF>
+                    </td> -->
+
+                    
+    
+                    <td class='width-80'>{{details?.DeliveryDate | date: 'dd MMM yy'}}</td>
+                    <!-- <td class='width-80 text-center'>{{details?.MaterialGrade}}</td>
+                    <td class='width-60 text-center'>{{details?.ModeOfShipment}}</td>
+                    <td class='width-50'>{{details?.UOM}}</td> -->
+    
+                    <td class='width-300 left'>{{details?.Suppliers}}</td>
+                    <!-- <td class='width-600'>{{details?.ShortSpec}}</td> -->
+                </tr>
+            </tbody>
+            <!-- <tfoot>
+                <td colspan="12" *ngIf="!hasSpecifications" class="text-left">
+                    <div class="alert-text">
+                        Specification is empty
+                    </div>
+                </td>
+            </tfoot> -->
+        </table>
+
+    </div>
+
+
+    <!-- Date Selection -->
+    <div style="width: 1000px; margin-top:30px;">
+       
+        <form class="form-inline">
+            <div class="input-group input-group-sm">
+                <div class="input-group-prepend">
+                    <div class="input-group-text">Last Receive Date</div>
+                </div>
+                <input id="datepicker" class="form-control form-control-sm" style="width:110px;">
+            </div>
+    
+        </form>
+
+        <div *ngIf="!hasSpecifications"  class="ml-2 alert-text">Specification is empty</div>
+
+    </div>
+
+
+    <!-- Supplier List -->
+    <!-- <NoDataFound *ngIf="supplierList?.length == 0" [Message]="'No Supplier Found'"></NoDataFound> -->
+
+    <div *ngIf="supplierList?.length > 0" style="width: 1000px; margin-top:30px;">
+        
+        <table class="searchable table table-left table-font-md table-bordered table-centered">
+            <div class="rptDiv">
+            <thead>
+                <tr>
+                    <th class="width-30">SN</th>
+                    <th class="width-30"><input type="checkbox" value="" [attr.checked]="selectAllSupplier ? true : null" (click)="setAllSupplier()"></th>
+
+                    <th class='width-450'>Supplier</th>
+                    <th class='width-200'>Type</th>
+
+                    <!-- <th class='width-80'>ID</th> -->
+
+                    <!-- <th class='width-250'>Email</th> -->
+                    <th class='width-300'>Contact Person</th>
+                    <!-- <th class='width-150'>Phone</th> -->
+                    <!-- <th class='width-600'>Address</th> -->
+                </tr>
+            </thead>
+            </div>
+            <div class="rptDiv vh-3">
+            <tbody>
+                <tr *ngFor="let supplier of supplierList | sort:'Email':1 ;let i=index" class="row-middle">
+
+                    <td class="width-30">{{i+1}}</td>
+                    <td class="width-30">
+                        <div *ngIf="supplier?.Email" (click)="setSupplierSelected(i)">
+                            <label *ngIf="supplier?.IsSelected"><input type="checkbox" value="" checked="checked"></label>
+                            <label *ngIf="!supplier?.IsSelected"><input type="checkbox" value=""></label>
+                        </div>
+                    </td>
+                    <td class='width-450 left' (click)="setReferenceModule('', supplier?.SupplierID)">
+                        <span [class.less-important] = "supplier.noEmail" class="hoverlink">{{supplier?.SupplierName}}</span>
+                        <ng-container *ngFor="let code of supplier.ColorCodeList;">
+                            <div style="height:10px;width:10px;margin-left:5px;" class="pull-right" [style.background]="code.ColorCode"></div>
+                        </ng-container>
+                        <br>
+                        <small *ngIf="supplier?.SupplierID">ID: {{supplier?.SupplierID}}</small>
+                        <br>
+                        <small *ngIf="supplier?.Address">Address: {{supplier?.Address}}</small>                                            
+                    </td>
+                    <td class='width-200 left' [class.less-important] = "supplier.noEmail">{{supplier?.SupplierType}}</td>
+                    <!-- <td class='width-80' [class.less-important] = "supplier.noEmail">{{supplier?.SupplierID}}</td> -->
+
+                    <!-- <td class='width-250 left' [class.less-important] = "supplier.noEmail">{{supplier?.Email}}</td> -->
+
+                    <td class='width-300 left' [class.less-important] = "supplier.noEmail">
+                        {{supplier?.ContactPerson | ShortName}}
+                        <br/>
+                        <small *ngIf="supplier?.Phone">Phone: {{supplier?.Phone}}</small>
+                        <br/>
+                        <small *ngIf="supplier?.Email">Email: {{supplier?.Email}}</small>
+                    </td>
+                    <!-- <td class='width-150 left' [class.less-important] = "supplier.noEmail">{{supplier?.Phone}}</td> -->
+                    <!-- <td class='width-600 left font-size-10' [class.less-important] = "supplier.noEmail">{{supplier?.Address}}</td> -->
+                </tr>
+            </tbody>
+            </div>
+        </table>
+
+    </div>
+
+    <div style="width: 1000px; margin-top:30px; display: flex;">
+
+        <button *ngIf="indentorList?.length == 0" class="btn btn-sm btn-outline-secondary" (click)="getIndentorList()">Add more supplier</button>     
+        <button *ngIf="indentorList?.length > 0" class="btn btn-sm btn-outline-dark" (click)="indentorList = []">Hide</button>
+        
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search here" [(ngModel)]="searchindentors">
+            <i class="fa fa-search"></i>
+        </div>
+
+    </div>
+   
+
+    <!-- Indentor List -->
+    <div *ngIf="indentorList?.length > 0"  style="width: 1000px; margin-top:30px;">
+
+        <table class="searchable table table-left table-font-md table-bordered table-centered">
+            <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th class="width-30">SN</th>
+                    <th class="width-30"></th>
+                    <th class='width-450'>Supplier</th>
+                    <th class='width-200'>Type</th>
+                    <!-- <th class='width-80'>ID</th> -->
+                    <!-- <th class='width-250'>Email</th> -->
+                    <th class='width-300'>Contact Person</th>
+                    <!-- <th class='width-150'>Phone</th> -->
+                    <!-- <th class='width-600'>Address</th> -->
+                </tr>
+            </thead>
+            </div>
+            <div class="rptDiv vh-3">
+            <tbody> 
+                <tr *ngFor="let item of indentorList |  sort:'Email':1 | searchFilter:searchindentors; let i=index" class="row-middle">
+                    <td class="width-30">{{i+1}}</td>
+                    <td class="width-30">
+                        <div *ngIf="item?.Email" (click)="addSupplierListIndentor(item)">
+                            <label *ngIf="item?.IsSelected"><input type="checkbox" value="" checked="checked"></label>
+                            <label *ngIf="!item?.IsSelected"><input type="checkbox" value=""></label>
+                        </div>
+                    </td>
+
+                    <td class='width-450 left link' [class.less-important] = "item.noEmail" (click)="setReferenceModule('', item?.SupplierID)">
+                            <span [class.less-important] = "item.noEmail" class="hoverlink">{{item?.SupplierName}}</span>                           
+                            <br>
+                            <small *ngIf="item?.SupplierID">ID: {{item?.SupplierID}}</small>
+                            <br>
+                            <small *ngIf="item?.Address">Address: {{item?.Address}}</small>
+                    </td>
+                    <td class='width-200 left' [class.less-important] = "item.noEmail">{{item?.SupplierType}}</td>
+                    <td class='width-300 left' [class.less-important] = "item.noEmail">
+                        {{item?.ContactPerson | ShortName}}
+                        <br/>
+                        <small *ngIf="item?.Phone">Phone: {{item?.Phone}}</small>
+                        <br/>
+                        <small *ngIf="item?.Email">Email: {{item?.Email}}</small>
+                    </td>
+                </tr>
+            </tbody>
+            </div>
+        </table>
+
+    </div>
+
+
+    <!-- Purchase History -->  
+    <NoDataFound *ngIf="purchaseHistory?.length == 0" [Message]="'No Purchase History Found'"></NoDataFound>
+    
+    <div *ngIf="purchaseHistory?.length > 0" style="width: 1000px; margin-top:30px;">
+        <table class="searchable table table-left table-font-md table-bordered table-centered">
+            <div class="rptDiv">
+
+            <thead>
+                <tr class="v-middle header-md">
+                    <td colspan="5" class="upperText-md text-center">Purchase History</td>
+                </tr>
+                <tr class="header-sm">
+                    <th class='width-100'>GRN Date</th>
+                    <th class='width-100'>Quantity</th>
+                    <th class='width-80'>Rate</th>
+                    <th class='width-80'>FC Rate</th>
+                    <th class='width-350'>Supplier Name</th>
+                </tr>
+            </thead>
+            </div>
+            <div class="rptDiv vh-3">
+            <tbody>
+                <tr *ngFor="let item of purchaseHistory;let i=index">
+    
+                    <td class='width-100 text-center'>{{item?.GRNDate | date: 'dd MMM yyyy'}}</td>
+                    <td class='width-100 text-right'>{{item?.ReceiveQty | number:'1.0-4'}}</td>
+    
+                    <td class='width-80 text-right'>{{item?.Rate | number:'1.0-4'}}</td>
+                    <td class='width-80 text-right'>{{item?.FCRate | number:'1.0-4'}}</td>
+    
+                    <td class='width-350 left link'  (click)="getSupplierProfile(item?.SupplierID)">{{item?.SupplierName}}</td>                   
+                </tr>
+            </tbody>
+            </div>
+        </table>
+    </div>
+
+    <!-- <div *ngIf="supplierList?.length == 0" class="inlineMessage im-danger im-lg" style="width: 1000px;  margin-left: 10px; "> No supplier details found. </div>  -->
+    
+    
+    <!-- terms and conditions -->
+    <div style="width: 730px; margin-top:30px;">
+    
+    <label for="termsandconditions">Remarks:</label>
+    <textarea style="margin-top: -7px" class="form-control form-control-sm" rows="3" id="invitationremarks" [(ngModel)]="InvitationRemarks"></textarea>
+    
+    </div>
+    
+    
+    <InlineMessage *ngIf="supplierList?.length == 0" [Message]="'No Supplier Found'" [MessageType]="'danger'"></InlineMessage>
+
+
+</div>
+
+
+<div *ngIf="supplierList?.length > 0" class="rightPanel-footer">
+    <button class="btn btn-success btn-sm pull-left ml-4" (click)="sendQuotationInvitationEmail()" [disabled]="IsEmailSent">
+        Send Invitation Email
+        <i class="fa fa-envelope font-size-16 ml-2"></i>
+    </button>
+</div>
+
+</div>
+
+<!-- END of RIGHT PANEL -->
+
+
+
+
+
+
+
+
+
+<!-- RIGHT PANEL Invited Emails -->
+
+<div *ngIf="invitationDetails" class="rightPanel fullScreenTable">
+
+<div class="rightPanel-head">
+    <i class="fa fa-times-circle  fa-close" aria-hidden="true" (click)="closePanel()" title="Close this panel"></i>
+    <i class='fa fa-print pull-right' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblinvitationDetails', 'Quotation Invitation')"></i>
+
+</div>
+
+<div id="tblinvitationDetails" class="rightPanel-content">
+
+
+
+
+    <table class="searchable table table-left table-font-md table-bordered table-centered" style="margin: 20px; width:auto">
+        <!-- <div  class='rptDiv'> -->
+        <thead>
+            <tr>
+                <th class='width-150'>Quotation Code</th>
+                <th class='width-250 left'>Supplier Name</th>
+                <!-- <th class='width-100'>RequisitionID</th> -->
+                <th class='width-100'>Code</th>
+                <th class='width-350 left'>Material Name</th>
+                <th class='width-80'>Qty</th>
+                <th class='width-100'>Supplier ID</th>
+            </tr>
+        </thead>
+        <!-- </div>
+            <div  class='rptDiv' style='max-height:78vh; overflow: auto;'> -->
+        <tbody>
+            <ng-container *ngFor="let item of invitationDetails;let i=index">
+
+                <tr [class.groupRow]="item?.QuotationCode?.length>0">
+                    <td class='width-150'>{{item?.QuotationCode}}</td>
+                    <td class='width-250 left link' (click)="setReferenceModule('', item?.SupplierCode)">{{item?.SupplierName}}</td>
+                    <!-- <td class='width-100'>{{item?.RequisitionID}}</td> -->
+                    <td class='width-100'>{{item?.MaterialCode}}</td>
+                    <td class='width-350 left'>{{item?.MaterialName}} <small *ngIf="item?.VersionNo" class="ml-2 text-success">| v. {{item?.VersionNo}}</small></td>
+                    <td class='width-80 text-right'>{{item?.Qty | number:'1.0-4'}}</td>
+                    <td class='width-100'>{{item?.SupplierID}}</td>
+                </tr>
+
+            </ng-container>
+
+        </tbody>
+        <!-- </div> -->
+
+    </table>
+
+
+</div>
+</div>
+
+
+<!-- END of RIGHT PANEL -->
+
+
+
+
+
+
+
+
+
+
+<!-- Right panel -->
+
+<!-- Quotation Details -->
+
+<div *ngIf="QuotationDetails?.length>0" class="rightPanel fullScreenTable" style="min-width:1100px; max-width: 90%; overflow: auto;">
+
+<div class="rightPanel-head" style="text-align: center">
+<i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="QuotationDetails=[]" title="Close this panel"></i>
+<strong class='title'>Quotation Details : {{selectedQuotation?.QuotationCode}}
+    <i class='fa fa-print pull-right' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divQuotationDetails', 'Quotation Details')"></i>
+</strong>
+</div>
+
+<div  id="divQuotationDetails"  class="rightPanel-content">
+
+<!-- <div class="text-center subOpen" style="margin: 20px">
+    <h1 style="font-size: 11pt; font-weight: bold;">Labaid Pharmaceuticals Limited</h1>
+    <h1 style="font-size: 10pt">House#13/A, Road#35, Gulshan-2, Dhaka-1212</h1>
+    <br>
+    <h1 style="font-size: 10pt; font-weight: bold;">Quotation Code: {{selectedQuotation?.QuotationCode}}</h1>
+</div> -->
+
+    <div style="width: 800px">
+        <PrintHeader [Token]="'PrintHeader'" [Title]="'Quotation Code : ' + selectedQuotation?.QuotationCode"></PrintHeader>
+    </div>
+
+
+<div style="width:96%; margin:10px auto;">    
+
+    <table class="table table-left table-font-md  table-centered mt-2" style="width:auto">
+        <div  class='rptDiv'>
+        <thead>
+            <tr class="v-middle header-sm">
+                <th class='width-40'>SN</th>
+                <th class='width-120'>R. Code</th>            
+                <th class='width-120'>M. Code</th>
+                <th class='width-400'>Material Name</th>
+                <th class='width-100'>Version</th>
+            </tr>
+        </thead>
+        </div>
+        <div  class='rptDiv vh-Max' style='overflow: auto;'>
+        <tbody>
+            <ng-container *ngFor="let item of QuotationMaterials;let i=index">
+                <tr (click)="filterbyMaterial(item);"  [class.less-important]="item.IsReceived==1">
+                    <td class='width-40'>{{i+1}}</td>
+                    <td class='width-120 link'  (click)="setReferenceModule('',item?.RequisitionCode)">{{item?.RequisitionCode}}</td>               
+                    <td class='width-120 left link'>{{item?.MaterialCode}}</td>
+                    <td class='width-400 left'>{{item?.MaterialName}}
+                        <small *ngIf="item?.VersionNo" class="ml-2 text-success">| Ver: {{item?.VersionNo}}</small>
+                    </td>
+                    <td class='width-100'>{{item?.VersionNo}}</td>
+                </tr>
+            </ng-container>
+        </tbody>
+        </div>
+
+    </table>
+            
+
+
+
+    <div [class.mt-5]="QuotationMaterials?.length<5">
+
+        <div *ngIf="QuotationDetails?.length == 0" >
+            <h5>No Quotation Details Found</h5>
+        </div>
+
+
+        <table *ngIf="QuotationDetails?.length > 0" class="searchable table table-left table-font-md table-bordered table-centered">
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th rowspan="2" colspan="1" class="width-30">SN</th>
+                    <th rowspan="2" colspan="1" class='width-250'>Supplier</th>
+                    <th rowspan="2" colspan="1" class='width-150' title="Received Quantity">Quantity</th>
+                    <th rowspan="2" colspan="1" class='width-100' title="Received Price">Rate</th>
+                    <th rowspan="2" colspan="1" class="width-50">UOM</th>
+                    <th rowspan="1" colspan="3">Previous Purchase History</th>
+                    <th rowspan="2" colspan="1" class='width-80'>R. Code</th>                    
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th class='width-150' title="Previous Purchased Quantity">Quantity</th>
+                    <th class='width-100' title="Previous Purchased Price">Rate</th>
+                    <th class='width-100' title="Last Purchased On">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let item of QuotationDetails | sort:LastPurchaseQuantity:0; let i=index">
+                    <tr class="v-middle">
+                        <td class="width-30">{{i+1}}</td>
+                        <td class='width-250 left link' (click)="setReferenceModule('', item?.SupplierCode)">{{item?.SupplierName}}</td>
+                        <td class='width-150 text-right'>{{item.Qty}}</td>
+                        <td class='width-100'>{{item.ReceivedPrice}}</td>
+                        <td class="width-50">{{item?.UOM}}</td>                            
+                        <td class='width-150 text-right'>{{item.LastPurchaseQuantity | number:'1.0-2'}}</td>
+                        <td class='width-100'>{{item.LastPurchaseRate}}</td>
+                        <td class='width-100'>{{item.LastPurchasedOn | date:'dd MMM yyyy'}}</td>
+                        <td class='width-80 less-important'>{{item?.RequisitionCode}}</td>                            
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+    </div>
+
+
+    <!-- <div style="margin-top:50px;">
+        <button style="margin: auto 0px;" class="btn btn-sm btn-danger" (click)="deleteQuotation(selectedQuotation?.QuotationID)">
+            <i class="fa fa-trash" style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true"></i>
+            Delete Quotation
+        </button>
+    </div> -->
+
+
+
+</div>
+
+
+
+
+</div>
+
+<div class="rightPanel-footer">
+    <button class="btn btn-sm btn-danger pull-left ml-4" (click)="deleteQuotation(selectedQuotation?.QuotationID)">
+        <i class="fa fa-trash" style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true"></i>
+        Delete Quotation
+    </button>
+</div>
+
+</div>
+
+

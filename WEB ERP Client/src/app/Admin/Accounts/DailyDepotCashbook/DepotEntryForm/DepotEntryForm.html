@@ -1,0 +1,284 @@
+<div class="row col-lg-12 col-md-12 col-sm-12" style="margin-left: -30px;">
+
+
+<!-- // EXPENSE HEADS -->
+<div class="col-lg-3 col-md-3 col-sm-3">
+
+<table class="table table-sm table-font-md table-bordered table-centered">
+    <div class="rptDiv">
+        <thead>
+            <tr class="v-middle upperText-md">
+                <th colspan="3" class="width-270 text-center">Add Expense Items [{{ExpenseHeads?.length}}]</th>
+            </tr>
+            <tr class="v-middle">
+                <th colspan="3" class="width-270 text-center">
+                    <input type="text" class="form-control form-control-sm text-left" [(ngModel)]="searchHead" placeholder="Search here">
+                </th>
+            </tr>
+        </thead>
+    </div>
+    <div class="rptDiv vh-6">
+        <tbody>
+            <ng-container
+                *ngFor="let item of ExpenseHeads | sort: 'HeadName' | searchFilter: searchHead; let i = index">
+                <tr class="v-middle" (click)="addItem(item)">
+                    <td class="width-30">{{i+1}}</td>
+                    <td class="width-30"><i class="tick fa fa-check font-size-12" [class.tick-success]="item?.IsSelected"></i></td>
+                    <td class="width-200 pl-4 left">{{item?.HeadName}}</td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </div>
+</table>
+
+</div>
+
+
+<!-- // EXPENSE DETAILS -->
+<div class="col-lg-9 col-md-9 col-sm-9" style="margin-left: -30px">
+
+    <div class="form-inline">
+
+        <div class="input-group input-group-sm">
+
+            <div class="input-group-prepend">
+                <div class="input-group-text">Date</div>
+            </div>
+
+            <input class="dateInput form-control form-control-sm" type="date" data-date="" data-date-format="DD-MM-YYYY" [(ngModel)]="expenseDate" [ngModelOptions]="{standalone: true}">
+
+        </div>
+
+        <div class="form-group ml-2">
+            <button type="submit" class="btn btn-sm btn-outline-secondary" 
+                (click)="loadExpenseHistory(2)">
+                <i class="fa fa-refresh" aria-hidden="true"></i> Load
+            </button>
+
+            <button *ngIf="!hasEntryPermission" type="submit" class="btn btn-sm btn-outline-secondary ml-2"
+                (click)="getDepotNewExpenseEntryData()">
+                New Expense Entry
+            </button>
+
+            <button *ngIf="hasEntryPermission" type="submit" class="btn btn-sm btn-success ml-2"
+                (click)="saveDepotExpensedetails()">
+                <i class="fa fa-floppy-o" aria-hidden="true"></i> Save
+            </button>
+        </div>
+
+    </div>
+
+    <div class="mt-2" id="divDailyDepotCashbook">
+
+        <div style="display: inline-flex">
+
+            <div id="divDiCEntryForm" class="report">
+
+                <table
+                    class="printTable table table-sm table-font-md table-bordered table-centered table-striped mt-2">
+                    <thead>
+                        <tr class="v-middle header-md">
+                            <th class="width-150"></th>
+                            <th class="width-80">Cash</th>
+                            <th class="width-80">Instrument</th>
+                            <th class="width-80">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="v-middle">
+                            <td>Opening balance</td>
+                            <td class="text-right" [class.text-danger]="CashInHand < 0">
+                                {{CashInHand | LeoxCurrency}}</td>
+                            <td class="text-right"></td>
+                            <td class="text-right"> <strong [class.text-danger]="CashInHand < 0">{{CashInHand | LeoxCurrency}}</strong> </td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Expense return</td>
+                            <td class="text-right">{{ExpenseReturn | LeoxCurrency}}</td>
+                            <td class="text-right"></td>
+                            <td class="text-right">
+                                <input *ngIf="hasEntryPermission; else showOnly2" type="number"
+                                    class="form-control form-control-sm text-right" [(ngModel)]="ExpenseReturn"
+                                    (keyup)="calculateTotal()" style="width: 115px; height: 30px" />
+                                <ng-template #showOnly2> <strong>{{ExpenseReturn | LeoxCurrency}}</strong>
+                                </ng-template>
+                            </td>
+                        </tr>
+
+                        <tr class="v-middle">
+                            <td>Collection</td>
+                            <td class="text-right">{{CashCollectionAmount | LeoxCurrency}}</td>
+                            <td class="text-right">{{InstrumentCollectionAmount | LeoxCurrency}}</td>
+                            <td class="text-right">{{CollectionAmount | LeoxCurrency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Available cash</td>
+                            <td class="text-right">{{AvailableCash | LeoxCurrency}}</td>
+                            <td class="text-right"></td>
+                            <td class="text-right">{{AvailableCash | LeoxCurrency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Deposit</td>
+                            <td class="text-right">{{CashDepositAmount | LeoxCurrency}}</td>
+                            <td class="text-right">{{InstrumentDepositAmount | LeoxCurrency}}</td>
+                            <td class="text-right">{{BankDepositAmount | LeoxCurrency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Expense</td>
+                            <td class="text-right">{{totalExpenseAmount | LeoxCurrency}}</td>
+                            <td class="text-right"></td>
+                            <td class="text-right">{{totalExpenseAmount | LeoxCurrency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Cash to head office</td>
+                            <td class="text-right">{{CashToHeadOffice | LeoxCurrency}}</td>
+                            <td class="text-right"></td>
+                            <td class="text-right">
+                                <input *ngIf="hasEntryPermission; else showOnly4" type="number"
+                                    class="form-control form-control-sm text-right" [(ngModel)]="CashToHeadOffice"
+                                    (keyup)="calculateTotal()" style="width: 115px; height: 30px" />
+                                <ng-template #showOnly4> <strong>{{CashToHeadOffice | LeoxCurrency}}</strong>
+                                </ng-template>
+                            </td>
+                        </tr>
+
+                        <tr class="v-middle">
+                            <td>Disbursement</td>
+                            <td class="text-right">{{Expenses | LeoxCurrency}}</td>
+                            <td class="text-right"></td>
+                            <td class="text-right">{{Expenses | LeoxCurrency}}</td>
+                        </tr>
+                        <tr class="v-middle">
+                            <td>Closing balance</td>
+                            <td class="text-right" [class.text-danger]="ClosingBalance < 0">
+                                {{ClosingBalance | LeoxCurrency}}</td>
+                            <td class="text-right"></td>
+                            <td class="text-right font-weight-bold font-size-14"
+                                [class.text-danger]="ClosingBalance < 0">{{ClosingBalance | LeoxCurrency}}</td>
+                        </tr>
+
+                        <tr class="v-middle">
+                            <td title="Expense Return Cause">
+                                <span>Expense return</span> <br> <small>Remarks</small>
+                            </td>
+                            <td colspan="3" class="text-left">
+                                <input *ngIf="hasEntryPermission; else showOnly3" type="text"
+                                    class="form-control form-control-sm text-left"
+                                    [(ngModel)]="ExpenseReturnCause" />
+                                <ng-template #showOnly3> {{ExpenseReturnCause}} </ng-template>
+                            </td>
+                        </tr>
+
+                        <tr class="v-middle">
+                            <td title="Cash to Head Office Cause">
+                                <span>Cash to head office</span> <br> <small>Remarks</small>
+                            </td>
+                            <td colspan="3" class="text-left">
+                                <input *ngIf="hasEntryPermission; else showOnly5" type="text"
+                                    class="form-control form-control-sm text-left" [(ngModel)]="CashToHeadCause" />
+                                <ng-template #showOnly5> {{CashToHeadCause}} </ng-template>
+                            </td>
+                        </tr>
+
+                        <tr class="v-middle">
+                            <td title="Closing Balance Cause">
+                                <span>Closing balance</span> <br> <small>Remarks</small>
+                            </td>
+                            <td colspan="3" class="text-left">
+                                <input *ngIf="hasEntryPermission; else showOnly6" type="text"
+                                    class="form-control form-control-sm text-left"
+                                    [(ngModel)]="ClosingBalanceCause" />
+                                <ng-template #showOnly6> {{ClosingBalanceCause}} </ng-template>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div>
+                <div class="card card-body" style="width: 500px; margin: 10px 0px 0px 10px;">
+                    <span>Available Cash = <small> Opening Balance + Collection + Expense Return</small></span>
+                    <span>Disbursement = <small>Bank Deposit + Expense Amount + Cash to Head Office</small></span>
+                    <span>Closing Balance = <small>Available Cash - Disbursement</small></span>
+                </div>
+            </div>
+            
+
+        </div>
+
+
+        <NoDataFound *ngIf="ExpenseDetails?.length == 0" [Message]="'No expense list found'"></NoDataFound>
+
+        <table *ngIf="ExpenseDetails?.length > 0"
+            class="printTable searchable table table-sm table-font-md table-bordered table-centered">
+
+            <div class="rptDiv">
+                <thead>
+                    <tr class="v-middle upperText-md">
+                        <th [attr.colspan]="hasEntryPermission ? '6' : '5'"> Details of Expenses </th>
+                    </tr>
+                    <tr class="v-middle header-md">
+                        <th *ngIf="hasEntryPermission" class="width-30" (click)="removeItem('', 0, true)"
+                            style='cursor:pointer;'> <i class="fa fa-ban text-danger font-size-14"></i> </th>
+                        <th class="width-30">SN</th>
+                        <th class="width-200">HeadName</th>
+                        <th class="width-200">Purpose</th>
+                        <th class="width-100">Amount</th>
+                        <th class="width-250">Remarks</th>
+                    </tr>
+                </thead>
+            </div>
+
+            <div class="rptDiv vh-6">
+                <tbody>
+                    <ng-container *ngFor="let item of ExpenseDetails | sort: 'HeadName'; let i = index">
+                        <tr class="v-middle">
+                            <th *ngIf="hasEntryPermission" class="width-30" (click)="removeItem(item, i, false)"
+                                style='cursor:pointer;'> <i class="fa fa-ban text-danger font-size-14"></i> </th>
+                            <td class="width-30"> {{i+1}} </td>
+
+                            <td class="width-200 left">{{item?.HeadName}}</td>
+                            <td class="width-200 left">
+                                <input *ngIf="hasEntryPermission" type="text"
+                                    class="nonPrintContent form-control form-control-sm text-left"
+                                    style="height: 30px" [(ngModel)]="item.Purpose">
+                                <span *ngIf="!hasEntryPermission" [class.showInPrint]="hasEntryPermission"
+                                    class="showInPrint text-left">{{item.Purpose}}</span>
+                            </td>
+                            <td class="width-100 text-right">
+                                <input *ngIf="hasEntryPermission" type="number"
+                                    class="nonPrintContent form-control form-control-sm text-right"
+                                    style="height: 30px" [(ngModel)]="item.Amount" (keyup)="calculateTotal()">
+                                <span *ngIf="!hasEntryPermission" [class.showInPrint]="hasEntryPermission"
+                                    class="showInPrint text-right">{{item.Amount | LeoxCurrency}}</span>
+                            </td>
+                            <td class="width-250 left">
+                                <input *ngIf="hasEntryPermission" type="text"
+                                    class="nonPrintContent form-control form-control-sm text-left"
+                                    style="height: 30px" [(ngModel)]="item.Remarks">
+                                <span *ngIf="!hasEntryPermission" [class.showInPrint]="hasEntryPermission"
+                                    class="showInPrint text-left">{{item.Remarks}}</span>
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+                <tfoot>
+                    <tr class="v-middle">
+                        <th [attr.colspan]="hasEntryPermission ? '4' : '3'" class="text-right">Total = </th>
+                        <th class="width-100 text-right">{{totalExpenseAmount | LeoxCurrency}}</th>
+                        <th class="width-250"></th>
+                    </tr>
+                </tfoot>
+            </div>
+
+        </table>
+
+    </div>
+
+
+</div>
+
+
+</div>

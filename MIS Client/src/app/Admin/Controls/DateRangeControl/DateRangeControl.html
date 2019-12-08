@@ -1,0 +1,42 @@
+<div class="form-inline">         
+
+
+    <div class="btn-group btn-selection" role="group" aria-label="Date Range Group">
+        
+        <button *ngIf="DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='lastYear'"  (click)="setReportDateRangeType('lastYear')">{{lastYear}}</button>
+        <button *ngIf="DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='thisYear'"  (click)="setReportDateRangeType('thisYear')">{{thisYear}}</button>
+        <button *ngIf="DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='year'"      (click)="setReportDateRangeType('year')">1 Year</button>
+        <button *ngIf="DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='sixMonths'" (click)="setReportDateRangeType('sixMonths')">6 Months</button>
+        
+        <button *ngIf="DateRangeType == 'short' || DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='threeMonths'"  (click)="setReportDateRangeType('threeMonths')">3 Months</button>
+        <button *ngIf="DateRangeType == 'short' || DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='lastMonth'"    (click)="setReportDateRangeType('lastMonth')">{{lastMonth}}</button>
+        <button *ngIf="DateRangeType == 'short' || DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='oneweek'"      (click)="setReportDateRangeType('oneweek')">1 Week</button>
+        <button *ngIf="DateRangeType == 'short' || DateRangeType == 'long'" class="btn btn-sm" [class.active]="ReportDateRangeType=='currentMonth'" (click)="setReportDateRangeType('currentMonth')">{{currentMonth}}</button>   
+    
+    </div>
+        
+
+    <div class="row ml-1" [class.ml-2]="DateRangeType == 'short' || DateRangeType == 'long'">
+
+    <div class="input-group input-group-sm">
+        <div class="input-group-prepend">
+            <span class="input-group-text" id="inputGroup-sizing-sm">From</span>
+        </div>
+        <input id="datepicker3" class="form-control form-control-sm width-90" style="font-size: 12px" (keydown)="loadReportByDate()">
+    </div>
+
+    <div class="input-group input-group-sm ml-1">
+        <div class="input-group-prepend">
+            <span class="input-group-text" id="inputGroup-sizing-sm">To</span>
+        </div>
+        <input id="datepicker4" class="form-control form-control-sm width-90" style="font-size: 12px">
+    </div>
+
+
+    <button class="btn btn-outline-secondary btn-sm ml-1" (click)="loadReportByDate()">Load</button>
+
+    </div>
+    
+
+    
+</div>

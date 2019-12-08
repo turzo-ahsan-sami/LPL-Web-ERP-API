@@ -1,0 +1,97 @@
+<nav aria-label="breadcrumb" role="navigation">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">Human Resources Management</li>
+        <li class="breadcrumb-item">Report</li>
+        <li class="breadcrumb-item active">Orgranizational Chart</li>
+        <li class="collapsed ml-auto">                
+
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReport('Employees Signature')"></i>                                                          
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcel('PrintContent', 'Employees Signature')"></i>                                                          
+    
+            <i class="fa fa-font large " aria-hidden="true"></i>
+            <i class='fa fa-thumb-tack' style='cursor:pointer;font-size:15px;' aria-hidden='true' onclick="setFixedContent()"></i>
+            <i class="fa fa-search btn-filter pull-right" style="cursor:pointer;font-size:16px;" aria-hidden="true"></i>
+            
+            
+        </li>
+
+    </ol>
+
+</nav>
+
+
+<div class="PrintContent">
+
+
+
+<div class="row">
+<div class="col-md-12">
+
+<ng-container *ngFor="let emp of employees;let i=index">
+
+    <div class="card employeeCard pull-left mr-3 mt-3" (click)="loadSub(emp)">
+
+        <div class="card-body">
+
+        <div class="employeeCard-image">
+            <img class="card-img-top profileImage" src="https://www.lplmis.com/lplmis/attachment/profileimage/{{emp?.ProfileImagename}}" alt="">
+            <img class="card-img-top signature" src="https://www.lplmis.com/lplmis/attachment/signature/{{emp?.SignatureFilename}}" alt="">        
+        </div>
+
+        <div class="employeeCard-content">
+
+            <div style="height:150px;" class="card-text no-margin">
+                <h6> {{emp?.EmployeeName}}</h6>
+                <small> {{emp?.Designation}}</small><br/>
+                <small>DOJ: {{emp?.JoinningDate | date: 'dd MMM yyyy'}}</small><br/>
+                <small>ID: {{emp?.EmployeeID}}, {{emp?.Mobile}}</small><br/>
+                <strong *ngIf="emp?.LocationCode"> {{emp?.LocationCode}}</strong>, <small>{{emp?.LocationName}}</small>
+            </div>
+
+
+            <table class="table table-font-sm no-bg mt-2">
+                <tr *ngFor="let sale of emp.Sales">
+                    <td>{{getMonthTitle(sale.YearNo, sale.MonthNo)}}</td>
+                    <td class="text-right">{{sale.TotalSales | LeoxCurrency}}</td>
+                </tr>
+            </table>
+
+    
+        </div>
+        </div>
+    </div>
+
+</ng-container>
+
+</div>    
+</div>
+<hr>
+
+<div class="text-center">
+    <div class="subOpen"> <small> Operation Area:</small> <strong>{{ParentLocationName}}</strong></div>
+</div>   
+
+<div *ngIf="showSubReport">
+
+    <SubLocationView [ParentLocationID]="ParentLocationID" [LocationOrderNo]="1"></SubLocationView>
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- Error Message -->
+<div class="alert alert-danger" *ngIf="errors">
+    {{errors}}
+    <a style="margin-left:10px" class="close" (click)="errors=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="message">
+    {{message}}
+    <a style="margin-left:10px" class="close" (click)="message=''" aria-label="close">&times;</a>
+</div>
+    
+    

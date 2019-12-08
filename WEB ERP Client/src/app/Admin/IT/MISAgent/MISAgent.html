@@ -1,0 +1,17 @@
+<nav  aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Home</li>
+    <li  class="breadcrumb-item">IT</li>
+    <li  class="breadcrumb-item active">MIS Agent</li>
+
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+        
+
+
+<button class="btn btn-sm mt-5" [class.btn-success]="isAgentActive" [class.btn-dark]="!isAgentActive"  (click)="toggleMISAgent()">
+    <span *ngIf="!isAgentActive">Activate MIS Agent</span>
+    <span *ngIf="isAgentActive">Deactivate MIS Agent</span>
+</button>

@@ -1,0 +1,284 @@
+<nav  aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Home</li>
+    <li  class="breadcrumb-item">Inventory Management</li>
+    <li  class="breadcrumb-item">Operation</li>
+    <li  class="breadcrumb-item active">Challan Approval Request</li>
+    <li class="ml-auto">
+
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+            <i class="fa fa-search"></i>
+        </div>
+
+        <i *ngIf="tab == 'Pending'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divPending', 'Challan Approval')"></i>                                                          
+        <i *ngIf="tab == 'Pending'" class='ml-2 fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divPending', 'Challan Approval Request - Pending Challan List')"></i>                                                          
+        
+        <i *ngIf="tab == 'Requested'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divRequested', 'Challan Approval')"></i>                                                          
+        <i *ngIf="tab == 'Requested'" class='ml-2 fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divRequested', 'Challan Approval Request - Requested Challan List')"></i>                                                          
+        
+        <i *ngIf="tab == 'Approved'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divApproved', 'Challan Approval')"></i>                                                          
+        <i *ngIf="tab == 'Approved'" class='ml-2 fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divApproved', 'Challan Approval Request - Approved Challan List')"></i>                                                          
+        
+    </li>
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+
+
+
+
+<div class="row">
+<div class="col-md-12">                    
+<div style="margin-left:20px;margin-top:0px;">
+        
+    
+    <!-- Nav tabs -->
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item"><a class="nav-link active" href="#divPending" aria-controls="home" role="tab" data-toggle="tab" (click)="loadPendingChallans()"> Pending Challans  <span *ngIf="challansPending.length > 0"   class="badge badge-secondary">{{challansPending.length}}</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="#divRequested" aria-controls="profile" role="tab" data-toggle="tab" (click)="loadRequestedChallans()"> Requested Challans <span *ngIf="challansRequested.length > 0" class="badge badge-secondary">{{challansRequested.length}}</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="#divApproved" aria-controls="profile" role="tab" data-toggle="tab" (click)="loadApprovedChallans()"> Approved Challans   <span *ngIf="challansApproved.length  > 0" class="badge badge-secondary">{{challansApproved.length }}</span></a></li>
+    </ul>
+    
+    <!-- Tab panes -->
+    <div class="tab-content divPrintContent">
+    
+
+
+    <!-- Pending Challans -->
+    <div role="tabpanel" class="tab-pane active" id="divPending">       
+    
+        <table class="table table-hover table-bordered table-striped table-font-md table-centered searchable">
+            <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-md showInPrint">
+                    <th colspan="9">
+                        Pending Challan List
+                    </th>
+                </tr>
+                <tr class="v-middle header-md">
+                    <th class="width-30">SL</th>
+                    <th class="width-150 sortable" (click)="sortChallansPending('ChallanID')">Challan ID</th>
+                    <th class="width-80 sortable"  (click)="sortChallansPending('ChallanDate')">Date</th>
+                    <th class="width-200 sortable" (click)="sortChallansPending('IssueTo')">Issue To</th>
+                    <th class="width-200 sortable" (click)="sortChallansPending('IssueFrom')">Issue From</th>
+                    <th class="width-200 sortable" (click)="sortChallansPending('IssueType')">Issue Type</th>
+                    <th class="width-200 sortable" (click)="sortChallansPending('IssueCause')">Issue Cause</th>
+                    <th class="width-150">Remarks</th>
+                    <th class="width-100 sortable" (click)="sortChallansPending('DateAdded')">Upload on</th>
+                </tr>        
+            </thead>
+            </div>
+            <div class="rptDiv vh-60" style="overflow: auto">
+            <tbody>
+                <tr *ngFor="let item of challansPending; let i=index">
+                    <td class="width-30">{{i+1}}</td>
+                    <td class="width-150 text-left link" (click)="openChallanDetails(item)">{{item?.ChallanID}} <img class="pull-right newItem" *ngIf="IsNewData(item?.ChallanDate)" src="assets/img/new.png"/></td>
+                    <td class="width-80  text-left" >{{item?.ChallanDate | date:'dd MMM, yy'}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueTo}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueFrom}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueType}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueCause}}</td>
+                    <td class="width-150 text-left" >{{item?.Remarks}}</td>
+                    <td class="width-100 text-left" >{{item?.DateAdded | date:'dd MMM hh:mm'}}</td>
+                </tr>
+            </tbody>
+            </div>            
+        </table>
+        
+    </div>
+    
+    <!-- End of Pending Challans -->
+    
+    
+    
+    <!-- Requested Challans -->
+    <div role="tabpanel" class="tab-pane" id="divRequested">
+          
+        <table class="table table-hover table-bordered table-striped table-font-md table-centered searchable">
+            <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-md showInPrint">
+                    <th colspan="11">
+                        Requested Challan List
+                    </th>
+                </tr>
+                <tr class="v-middle header-md">
+                    <th class="width-30">SL</th>
+                    <th class="width-150 sortable" (click)="sortChallansRequested('ChallanID')">Challan ID</th>
+                    <th class="width-80 sortable"  (click)="sortChallansRequested('ChallanDate')">Date</th>
+                    <th class="width-200 sortable" (click)="sortChallansRequested('IssueTo')">Issue To</th>
+                    <th class="width-200 sortable" (click)="sortChallansRequested('IssueFrom')">Issue From</th>
+                    <th class="width-200 sortable" (click)="sortChallansRequested('RequestedBy')">Requested By</th>
+                    <th class="width-200 sortable" (click)="sortChallansRequested('RequisitionFor')">Requisition For</th>
+                    <th class="width-200 sortable" (click)="sortChallansRequested('IssueType')">Issue Type</th>
+                    <th class="width-150">Reason</th>
+                    <th class="width-100 sortable" (click)="sortChallansRequested('RequestedOn')">Requested On</th>
+                    <th class="width-150">Remarks</th>
+                </tr>        
+            </thead>
+            </div>
+            <div class="rptDiv vh-60" style="overflow: auto">
+            <tbody>
+                <tr *ngFor="let item of challansRequested; let i=index">
+                    <td class="width-30">{{i+1}}</td>
+                    <td class="width-150 text-left link" (click)="openChallanDetails(item)">{{item?.ChallanID}} <img class="pull-right newItem" *ngIf="IsNewData(item?.ChallanDate)" src="assets/img/new.png"/></td>
+                    <td class="width-80  text-left" >{{item?.ChallanDate | date:'dd MMM, yy'}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueTo}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueFrom}}</td>
+                    <td class="width-200 text-left" >{{item?.RequestedBy}}</td>
+                    <td class="width-200 text-left" >{{item?.RequisitionFor}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueType}}</td>
+                    <td class="width-150 text-left" >{{item?.Reason}}</td>
+                    <td class="width-100 text-left">{{item?.RequestedOn | date:'dd MMM hh:mm'}}</td>
+                    <td class="width-150 text-left" >{{item?.Remarks}}</td>                    
+                </tr>
+            </tbody>
+            </div>            
+        </table>
+        
+    </div>
+    <!-- End of Requested Challans -->
+    
+    
+    
+    <!-- Approved Challans -->
+    <div role="tabpanel" class="tab-pane" id="divApproved">
+    
+        <table class="table table-hover table-bordered table-striped table-font-md table-centered searchable">
+            <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-md">
+                    <th colspan="10">
+                        Approved Challan List
+                    </th>
+                </tr>
+                <tr class="v-middle header-md">
+                    <th class="width-30">SL</th>
+                    <th class="width-150 sortable" (click)="sortChallansApproved('ChallanID')">Challan ID</th>
+                    <th class="width-80 sortable"  (click)="sortChallansApproved('ChallanDate')">Date</th>
+                    <th class="width-200 sortable" (click)="sortChallansApproved('IssueTo')">Issue To</th>
+                    <th class="width-200 sortable" (click)="sortChallansApproved('IssueFrom')">Issue From</th>
+                    <th class="width-200 sortable" (click)="sortChallansApproved('IssueType')">Issue Type</th>
+                    <th class="width-200 sortable" (click)="sortChallansApproved('IssueCause')">Issue Cause</th>
+                    <th class="width-150">Remarks</th>
+                    <th class="width-100 sortable" (click)="sortChallansApproved('ApprovedOn')">Approved on</th>
+                    <th class="width-150">Approval Remarks</th>
+                </tr>        
+            </thead>
+            </div>
+            <div class="rptDiv vh-60" style="overflow: auto">
+            <tbody>
+                <tr *ngFor="let item of challansApproved; let i=index">
+                    <td class="width-30">{{i+1}}</td>
+                    <td class="width-150 text-left link" (click)="openChallanDetails(item)">{{item?.ChallanID}} <img class="pull-right newItem" *ngIf="IsNewData(item?.ChallanDate)" src="assets/img/new.png"/></td>
+                    <td class="width-80  text-left" >{{item?.ChallanDate | date:'dd MMM, yy'}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueTo}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueFrom}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueType}}</td>
+                    <td class="width-200 text-left" >{{item?.IssueCause}}</td>
+                    <td class="width-150 text-left" >{{item?.Remarks}}</td>
+                    <td class="width-100 text-left">{{item?.ApprovedOn | date:'dd MMM hh:mm'}}</td>
+                    <td class="width-150 text-left">{{item?.ApprovalRemarks}}</td>
+                </tr>
+            </tbody>
+            </div>            
+        </table>
+    
+    </div>
+    <!-- End of Approved Challans -->
+    
+    
+    
+    
+    
+    </div>
+    <!-- End of Tab panes -->
+    
+    
+    
+
+
+
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<div *ngIf="isRequestedChallans" class="rightPanel fullScreenTable" style="min-width:700px; max-width: 90%; overflow: auto;">
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="isRequestedChallans = false" title="Close this panel"></i>
+    <small class='title'>Challan ID : <strong>{{selectedChallan.ChallanID}} </strong></small>
+    <small class='ml-2 title'>Issue To : <strong>{{selectedChallan.IssueTo}} </strong></small>
+    <small class='ml-2 title'>From : <strong>{{selectedChallan.IssueFrom}} </strong></small>
+</div>
+        
+<div class="rightPanel-content" style="max-height: 85vh; overflow: auto;">                   
+<div style="width:96%;margin:10px auto;">  
+    
+    <table class="table table-left table-font-md table-centered mt-2">
+        <div class='rptDiv'>
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th class="width-50">SN</th>
+                    <th class="width-200">Product</th>
+                    <th class="width-100">Batch ID</th>
+                    <th class="width-80">Batch No</th>
+                    <th class="width-120">No of Outer</th>
+                    <th class="width-80">Pack Size</th>
+                    <th class="width-80">Issue Quantity</th>
+                </tr>
+            </thead>
+        </div>
+        <div class='rptDiv vh-60' style='overflow: auto;'>
+            <tbody>
+                <ng-container *ngFor="let item of selectedChallanDetails;let i=index">
+                    <tr>
+                        <td class="width-50">{{i+1}}</td>
+                        <td class="width-200 text-left">{{item?.ProductName}}</td>
+                        <td class="width-100">{{item?.BatchID}}</td>
+                        <td class="width-80">{{item?.BatchNo}}</td>
+                        <td class="width-120 text-left">{{item?.NoofOuter}}</td>
+                        <td class="width-80">{{item?.PackSize}}</td>
+                        <td class="width-80">{{item?.IssueQty}}</td>
+                    </tr>
+                </ng-container>
+            </tbody>
+            <tfoot *ngIf="tab == 'Pending'">
+                <tr>
+                    <td colspan="7"> 
+                        <textarea style="height:100px" class="form-control form-control-sm" placeholder="Reason for Request" [(ngModel)]="challanRequestReason"></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="7"> 
+                        <button class="btn btn-sm btn-success pull-left" (click)="requestChallans()">Request</button>
+                    </td>
+                </tr>
+            </tfoot>
+        </div>
+    </table>
+        
+</div>  
+</div>
+</div>
+
+
+
+

@@ -1,0 +1,311 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">Sales & Distribution</li>
+        <li class="breadcrumb-item">Report</li>
+        <li class="breadcrumb-item active">National Stock with Depot Details</li>
+
+        <li class="collapsed ml-auto">
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divNationalStockDepotDetails','National Stock with Depot Details')"></i>
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divNationalStockDepotDetails', 'National Stock with Depot Details')"></i>
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<div class="mainContent">
+
+
+
+<!-- // product priority -->
+<div class="form-inline input-group input-group-sm" >
+<div class="btn-group btn-selection" role="group" aria-label="Basic example">
+        <button class="btn btn-sm"  [class.active]="productPriority == ''" (click)="setProductPriority('')">All <span class="badge badge-info ml-2">{{ProductListFilter?.length}}</span> </button>
+    <ng-container *ngFor="let item of productPriorityList">
+        <button title="Product Priority: {{item.ProductPriorityCode}}" class="btn btn-sm"  [class.active]="item.ProductPriorityCode == productPriority" (click)="setProductPriority(item.ProductPriorityCode)">{{item.ProductPriorityCode}} <span class="badge badge-info ml-2">{{item.totalProducts}}</span> </button>
+    </ng-container>
+</div>
+</div>
+
+
+<div id="divNationalStockDepotDetails" class="report mt-2">
+
+    <table class="searchable table table-sm table-font-md table-bordered table-centered">
+        <div class='rptDiv'>
+            <thead>            
+                <tr class="v-middle header-md">
+                    <th rowspan="2" colspan="1" class="width-40">SN.</th>
+                    <th rowspan="2" colspan="1" class='sortable width-300' (click)="sortData(ProductList, 'ProductName')">Product</th>
+                    <th rowspan="2" colspan="1" class='sortable width-30' (click)="sortData(ProductList, 'ProductPriorityCode')">PP</th>   
+
+                    <th rowspan="1" colspan="2" class="group">Sales Quantity</th>    
+                                
+                    <th rowspan="1" colspan="4" class="group">Current Stock</th>   
+                    <th rowspan="1" colspan="2" class="group">Upcoming Stock</th>   
+                    <th rowspan="1" colspan="2" class="group width-180"> <small>{{currentMonthUpto}} Sales Upto </small></th>   
+                    
+                    <th rowspan="2" colspan="1" class='sortable width-60' (click)="sortData(ProductList, 'DayCoverSales')">Day Cover</th>    
+
+                    <th rowspan="2" colspan="1" style="min-width: 20px; max-width: 20px; border: none; background: none"></th>                    
+                </tr>     
+                <tr class="v-middle header-sm">
+                    <th class='sortable width-70' title="{{Last3Month}}" (click)="sortData(ProductList, 'Last3MonthsAVGSalesQuantity')">3M AVG.</th>                
+                    <th class='sortable width-90 group' (click)="sortData(ProductList, 'LastMonthSalesQuantity')">{{LastMonth}}</th> 
+
+                    <th class='sortable width-70' (click)="sortData(ProductList, 'CWHStock')">CWH</th>
+                    <th class='sortable width-70' (click)="sortData(ProductList, 'AllDepoStock')">Depot</th>
+                    <th class='sortable width-70' (click)="sortData(ProductList, 'TransitStock')">Transit</th>
+                    <th class='sortable width-80 group back1' title="CWH + All Depots" (click)="sortData(ProductList, '')">TOTAL</th>                    
+
+                    <th class='sortable width-90' (click)="sortData(ProductList, 'TotalBatchOutputInProgress')">In Progress</th>
+                    <th class='sortable width-90 group' (click)="sortData(ProductList, 'TotalBatchOutputInRelease')">In Release</th>
+
+                    <th class='sortable width-80' (click)="sortData(ProductList, 'SalesQuantityUpto')">Quantity</th>
+                    <th class='sortable width-100 group' (click)="sortData(ProductList, 'SalesValueUpto')">Value</th>
+
+                </tr>       
+            </thead>
+        </div>
+        <div class='rptDiv vh-7'>
+            <tbody>
+                <ng-container *ngFor="let item of ProductList;let i=index">
+
+                    <tr>                   
+                        <td class="width-40">{{i+1}}</td>
+                        <td class='width-300 text-left link' [class.subOpen]="item.IsSelected" (click)="getProductSalesAllDepo(item, i)" [class.text-danger]="item?.DayCoverSales && item?.DayCoverSales < 15" title="{{ (item?.DayCoverSales && item?.DayCoverSales < 15) ? 'Day cover < 15' : '' }}">
+                            {{item?.ProductName}}
+                            <span class="pull-right less-important">{{item?.PackSize}}</span>
+                        </td>
+                        <td class='width-30 text-center'>{{item?.ProductPriorityCode}}</td>  
+
+                        <td class='width-70 text-right'>{{item?.Last3MonthsAVGSalesQuantity | LeoxCurrency}}</td>                    
+                        <td class='width-90 text-right group'>{{item?.LastMonthSalesQuantity | LeoxCurrency}}
+                            <i class="fa ml-2" [class.fa-caret-down]="item?.Last3MonthsAVGSalesQuantity > item?.LastMonthSalesQuantity" [class.text-danger]="item?.Last3MonthsAVGSalesQuantity > item?.LastMonthSalesQuantity" [class.fa-caret-up]="item?.Last3MonthsAVGSalesQuantity < item?.LastMonthSalesQuantity" [class.text-success]="item?.Last3MonthsAVGSalesQuantity < item?.LastMonthSalesQuantity"></i>
+                        </td>                    
+                        
+                        <td class='width-70 text-right'>{{item?.CWHStock | LeoxCurrency | RemoveZero}}</td>                    
+                        <td class='width-70 text-right'>{{item?.AllDepoStock | LeoxCurrency | RemoveZero}}</td>                    
+                        <td class='width-70 text-right'>{{item?.TransitStock | LeoxCurrency | RemoveZero}}</td>                    
+                        <td class='width-80 text-right group back1' [class.font-weight-bold]="item.IsSelected" [class.font-size-16]="item.IsSelected">{{item?.TotalStock | LeoxCurrency | RemoveZero}}</td> 
+
+                        <td class='width-90 text-right link' (click)="getBatchStockDetails(item, 'Progress')">{{item?.TotalBatchOutputInProgress | LeoxCurrency | RemoveZero}}</td>                    
+                        <td class='width-90 text-right group link' (click)="getBatchStockDetails(item, 'Release')">{{item?.TotalBatchOutputInRelease | LeoxCurrency | RemoveZero}}</td>                    
+
+                        <td class='width-80 text-right' [class.text-success]="item?.SalesQuantityUpto > item?.LastMonthSalesQuantity">{{item?.SalesQuantityUpto | LeoxCurrency | RemoveZero}}</td>                    
+                        <td class='width-100 text-right group'>{{item?.SalesValueUpto | LeoxCurrency | RemoveZero}}</td>                    
+
+                        <td class='width-60 text-right' [class.text-danger]="item?.DayCoverSales < 15" [class.font-weight-bold]="item?.DayCoverSales < 15" title="{{ (item?.DayCoverSales && item?.DayCoverSales < 15) ? 'Day cover: < 15' : '' }}">
+                            <span class="mr-3"> {{item?.DayCoverSales | LeoxCurrency }}</span>
+                        </td>                         
+                    </tr>
+
+                    <tr *ngIf="item?.IsSelected">
+                        <td colspan="15" class="">
+                            <div id="divAllDepotSalesProduct{{i}}" class="content table-responsive">
+
+                                <table class="table table-hover table-striped  table-bordered subReportBG" style="margin:30px; padding:0px;margin-left:100px;">
+                                    <div class="rptDiv">
+                                        <thead>
+                                            <tr class="v-middle header-md">
+                                                <th colspan="10" class="text-center">
+                                                    Product: <strong>{{item?.ProductName}}</strong>
+                                                    <i class='fa fa-print ml-2' style='cursor:pointer;font-size: 15px;' aria-hidden='true' (click)="printData(i)"></i>
+                                                </th>
+                                            </tr>
+                                            <tr class="v-middle header-sm">                                                
+                                                <th class='width-30'>SN</th>
+                                                <th (click)="sortData(item.AllDepotSalesProduct, 'LocationName')" class='sortable width-150'>Location</th>
+                                                <th (click)="sortData(item.AllDepotSalesProduct, 'Last3MonthsAVGSalesQuantity')" class='sortable width-80' title="{{Last3Month}}">3M AVG.</th>                
+                                                <th (click)="sortData(item.AllDepotSalesProduct, 'LastMonthSalesQuantity')" class='sortable width-80'>{{LastMonth}}</th>
+                                                <th (click)="sortData(item.AllDepotSalesProduct, 'SalesQuantityUpto')" class='sortable width-70  group'>Upto</th>
+                                                <th (click)="sortData(item.AllDepotSalesProduct, 'Stock')" class='sortable width-80'>Stock</th>
+                                                <th (click)="sortData(item.AllDepotSalesProduct, 'TransitStock')" class='sortable width-80'>Transit</th>
+                                                <th (click)="sortData(item.AllDepotSalesProduct, 'TotalStock')" class='sortable width-80 back1'>Total</th>
+                                                <th (click)="sortData(item.AllDepotSalesProduct, 'DayCoverSales')" class='sortable width-100'>Day Cover</th>
+                                            </tr>
+                                        </thead>
+                                    </div>
+                                    <div class="rptDiv vh-4">
+                                        <tbody> 
+                                            <ng-container *ngFor="let sale of item?.AllDepotSalesProduct; let j = index">                                      
+                                                <tr [class.text-danger]="sale?.DayCoverSales < 15">                                                
+                                                    <td class='width-30'>{{j+1}}</td>
+                                                    <td class='width-150 left'>{{sale?.LocationName}}</td>
+                                                    <td class='width-80 text-right'>{{sale?.Last3MonthsAVGSalesQuantity | LeoxCurrency | RemoveZero}}</td>                
+                                                    <td class='width-80 text-right'>{{sale?.LastMonthSalesQuantity | LeoxCurrency | RemoveZero}}</td>
+                                                    <td class='width-70 text-right group' >
+                                                        {{sale?.SalesQuantityUpto | LeoxCurrency | RemoveZero}}
+                                                        <i class="fa ml-2 font-size-12 text-success" [class.fa-caret-up]="sale?.SalesQuantityUpto > sale?.LastMonthSalesQuantity"></i>
+                                                    </td>
+                                                    <td class='width-80 text-right'>{{sale?.Stock | LeoxCurrency | RemoveZero}}</td>
+                                                    <td class='width-80 text-right'>{{sale?.TransitStock | LeoxCurrency | RemoveZero}}</td>
+                                                    <td class='width-80 text-right back1'>{{sale?.TotalStock | LeoxCurrency | RemoveZero}}</td>
+                                                    <td class='width-100 right'>
+                                                        <span class="mr-3"> 
+                                                            {{sale?.DayCoverSales | LeoxCurrency | RemoveZero}}
+                                                                <i *ngIf="sale?.DayCoverSales > 30" class="fa fa-exclamation text-danger ml-1"></i>
+                                                        </span>                                                        
+                                                    </td>
+                                                </tr>     
+                                            </ng-container>                                                                 
+                                        </tbody>
+                                    </div>
+                                    <div class="rptDiv">
+                                        <tfoot>                                                
+                                            <td class='width-180 text-right'>Total = </td>
+                                            
+                                            <td class='width-80 text-right'>{{item?.totalLast3MonthsAVGSalesQuantity | LeoxCurrency | RemoveZero}}</td>                
+                                            <td class='width-80 text-right '>{{item?.totalLastMonthSalesQuantity | LeoxCurrency | RemoveZero}}</td>
+                                            <td class='width-70 text-right group'>{{item?.totalUpto | LeoxCurrency }}</td>
+
+                                            <td class='width-80 text-right'>{{item?.totalStock | LeoxCurrency | RemoveZero}}</td>
+                                            <td class='width-80 text-right'>{{item?.transitStock | LeoxCurrency | RemoveZero}}</td>
+                                            <td class='width-80 text-right back1'>{{item?.AllDepoStock | LeoxCurrency | RemoveZero}}</td>
+                                            <td class='width-100'></td>
+                                        </tfoot>
+                                    </div>
+                                </table>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                </ng-container>
+            </tbody>
+        </div>    
+    </table>
+        
+</div>
+
+</div>
+
+
+
+
+
+
+<!-- // Batch Details -->
+<div *ngIf="selectedProduct" class="rightPanel fullScreenTable" style="max-width: 1100px; width:80%;">
+        
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="selectedProduct = null" title="Close this panel"></i>
+    <h5 class='title'>In {{stockStatus}} Batch Details</h5>
+</div>
+    
+<div class="rightPanel-content">
+
+    <div style="text-align: center">
+        <span>Product: <strong>{{selectedProduct?.ProductName}}</strong></span>
+    </div>
+
+    <div *ngIf="stockStatus == 'Progress'" style="width:900px; margin-top: 30px;">
+        <table class="table table-sm table-font-md table-bordered table-centered">
+            <div  class='rptDiv'>
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th class='width-250'>Product</th>
+                    <th class='width-80'>Schedule</th>
+                    <th class='width-90'>Start Date</th>
+                    <th class='width-80'>Expiry Date</th>                    
+                    <th class='width-70'>Batch No</th>
+                    <th class='width-90'>Batch Size</th>                    
+                    <th class='width-90'>Batch Status</th>
+                    <th class='width-100'>Batch Type</th>
+                    <th class='width-60'>Batch ID</th>
+                </tr>
+            </thead>
+            </div>
+            <div class='rptDiv vh-3'>
+            <tbody>
+                <tr *ngFor="let product of productBatchDetails; let i=index">
+                    <td class='width-250 left'>{{product?.ProductName}}</td>
+                    <td class='width-80'>{{product?.ScheduleCode}}</td>
+                    <td class='width-90'>{{product?.StartDate | date: 'dd MMM yyyy'}}</td>
+                    <td class='width-80'>{{product?.ExpiryDate}}</td>
+                    <td class='width-70'>{{product?.BatchNo}}</td>
+                    <td class='width-90'>{{product?.BatchSize}}</td>
+                    <td class='width-90'>{{product?.BatchStatus}}</td>
+                    <td class='width-100 left'>{{product?.BatchType}}</td>
+                    <td class='width-60'>{{product?.BatchID}}</td>
+                </tr>
+            </tbody>
+            </div>
+        </table>        
+    </div>
+    
+    <div *ngIf="stockStatus == 'Release'" style="width:900px; margin-top: 30px;">
+        <table class="table table-sm table-font-md table-bordered table-centered">
+            <div  class='rptDiv'>
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th class='width-200'>Product</th>
+                    <th class='width-100'>Batch ID</th>
+                    <th class='width-100'>Batch No</th>
+                    <th class='width-100'>Batch Size</th>
+                    <th class='width-100'>Expiry Date</th>
+                    <th class='width-100'>Transfer Note ID</th>                
+                    <th class='width-100'>Transfer Note No</th>
+                    <th class='width-100'>Transfer Date</th>
+                    <th class='width-100'>Quantity</th>                    
+                </tr>
+            </thead>
+            </div>
+            <div class='rptDiv vh-3'>
+            <tbody>
+                <tr *ngFor="let product of productBatchDetails; let i=index">
+                    <td class='width-200'>{{product?.ProductName}}</td>
+                    <td class='width-100'>{{product?.BatchID}}</td>
+                    <td class='width-100'>{{product?.BatchNo}}</td>
+                    <td class='width-100'>{{product?.BatchSize}}</td>
+                    <td class='width-100'>{{product?.ExpiryDate | date: 'dd MMM yyyy'}}</td>
+                    <td class='width-100'>{{product?.TransferNoteID}}</td>
+                    <td class='width-100'>{{product?.TransferNoteNo}}</td>
+                    <td class='width-100'>{{product?.TransferDate | date: 'dd MMM yyyy'}}</td>
+                    <td class='width-100'>{{product?.TransferQty}}</td>
+                </tr>
+            </tbody>
+            </div>
+        </table>        
+    </div>
+
+    <div *ngIf="productQuantityDetails?.length > 0" style="width:900px; margin-top: 30px;">
+        <table class="table table-sm table-font-md table-bordered table-centered">
+            <div  class='rptDiv'>
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th class='width-80 sortable' (click)="sortData(productQuantityDetails, 'MaterialCode')">Material</th>
+                    <th class='width-300 sortable' (click)="sortData(productQuantityDetails, 'MaterialName')">Material Name</th>
+                    <th class='width-80 sortable' (click)="sortData(productQuantityDetails, 'StdQty')">Std. Qty</th>
+                    <th class='width-80 sortable' (click)="sortData(productQuantityDetails, 'IssueQty')">Issue Qty</th>
+                    <th class='width-80 sortable' (click)="sortData(productQuantityDetails, 'BookingQty')">Booking Qty</th>
+                    <th class='width-100 sortable' (click)="sortData(productQuantityDetails, 'IssueID')">Issue ID</th>
+                    <th class='width-100 sortable' (click)="sortData(productQuantityDetails, 'GRNID')">GRN ID</th>
+                    <th class='width-100 sortable' (click)="sortData(productQuantityDetails, 'LabRefID')">Lab Ref. ID</th>
+                    <th class='width-60 sortable' (click)="sortData(productQuantityDetails, 'BatchID')">Batch ID</th>
+                    <th style="width: 30px"></th>
+                </tr>
+            </thead>
+            </div>
+            <div  class='rptDiv vh-5'>
+            <tbody>
+                <tr *ngFor="let booking of productQuantityDetails;let i=index">
+                    <td class="width-80 link left" (click)="setReferenceModule('', booking?.MaterialCode)">{{booking?.MaterialCode}}</td>
+                    <td class="width-300 left">{{booking?.MaterialName}}</td>
+                    <td class="width-80">{{booking?.StdQty}}</td>
+                    <td class="width-80">{{booking?.IssueQty}}</td>
+                    <td class="width-80 calculatable">{{booking?.BookingQty}}</td>
+                    <td class="width-100">{{booking?.IssueID}}</td>
+                    <td class="width-100">{{booking?.GRNID}}</td>
+                    <td class="width-100">{{booking?.LabRefID}}</td>
+                    <td class="width-60">{{booking?.BatchID}}</td>
+                    <td style="width: 30px"></td>
+                </tr>
+            </tbody>
+            </div>            
+        </table>
+    </div>
+        
+</div>     
+
+</div>

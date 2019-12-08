@@ -1,0 +1,562 @@
+<nav aria-label="breadcrumb" class="hidden-sm-down">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <i class="fa fa-home" aria-hidden="true"></i>
+        </li>
+        <li class="breadcrumb-item">Home</li>
+        <li class="breadcrumb-item">Inventory Management</li>
+        <li class="breadcrumb-item active">Material Shortage Report</li>
+        <li class="ml-auto">
+
+
+            <button type="button" class="btn btn-outline-dark btn-sm" style="margin-right: 5px;line-height: 1.2;" (click)="showFilterPanel()">
+                <span>Filter</span>   
+            </button>
+
+            <i class="fa fa-question-circle pull-right" style="font-size:25px; cursor:pointer;" onclick="$('#divModalInfo').fadeIn();" ></i>
+
+
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search Here" id="txtTopSearch" [(ngModel)]="searchByMaterialCode">
+            </div>
+
+            
+                <i class="fa fa-font large " aria-hidden="true"></i>
+            
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblMaterialShortage', 'Material Shortage Report')"></i>                                                          
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblMaterialShortage', 'Material Shortage Report')"></i>                                                          
+
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+<!-- Main Content -->
+
+
+
+
+<!-- REPORT CONTENT -->
+
+<div *ngIf="shortageMaterials?.length==0" class="loading">MATERIAL SHORTAGE REPORT</div>
+<div *ngIf="shortageMaterials?.length>0">
+
+<!-- // product priority -->
+<div class="form-inline input-group input-group-sm ml-2 vh-1" >
+    <div class="btn-group btn-selection">
+        <ng-container *ngFor="let item of productPriorityList; let i = index">
+            <button title="Product Priority" class="btn btn-sm"  [class.active]="item.ProductPriorityCode == productPriority" (click)="setProductPriority(item.ProductPriorityCode)">
+                {{item.ProductPriorityCode}} 
+                <span class="ml-2"> <i class="fa fa-minus" [class.text-cyan]="i==0" [class.text-warning]="i==1" [class.text-indigo]="i==2" ></i> </span> 
+            </button>
+        </ng-container>
+    </div>
+</div>
+
+<div class="content" style="margin-left: 10px; margin-top: 8px;">    
+    <div class="report table-full-width" id="tblMaterialShortage">
+
+        <div class="showInPrint">
+            <h5>Material Shortage</h5>
+        </div>
+
+        <!-- Table  -->
+        <table class="searchable table table-left table-font-md table-bordered table-centered">
+            <div class="rptDiv">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th class="width-120 sortable" (click)="sortArray('MaterialCode')">Code</th>
+                        <th class="width-300 group sortable" (click)="sortArray('MaterialName')">Material Name [{{shortageMaterials.length}}] </th>
+
+                        <!-- <th class="width-40 sortable" title="Product Priority" (click)="sortArray('ProductPriorityCode')">P.P</th>
+                        <th class="width-40 sortable" title="Source Type"  (click)="sortArray('SourceType')">S</th>
+                        <th class="width-40 sortable" title="Lead Time in days"  (click)="sortArray('LeadTime')">L.T.</th> -->
+                    
+                        <th class="width-70 group sortable" title="Minimum Order Quantity"  (click)="sortArray('MOQ')">MOQ</th>
+
+                        <th class="width-90 sortable back1 " (click)="sortArray('CurrentFreeStock')"> <strong>Current Stock</strong></th>
+
+                        <!-- <th class="width-120">Purchase Status</th> -->
+
+                        <!-- <th class="width-90 sortable" (click)="sortArray('ProductionFloorStock')"> <strong>PF Stock</strong></th> -->
+                        <th class="width-90" (click)="sortArray('RequisitionQuantity')" title="Requisition Quantity">Req. Qty.</th>
+                        <!-- <th class="width-50" (click)="sortArray('Age')" title="Requisition Age">Req. Age</th> -->
+                        <th class="width-90" (click)="sortArray('POQuantity')" title="PO Quantity">PO Qty.</th>
+                        <th class="width-90" (click)="sortArray('BookingQuantity')" title="Booking Quantity">Bo. Qty.</th>
+                        <th class="width-90" (click)="sortArray('QuarantineQuantity')" title="Quarantine Quantity">Qu. Qty.</th>
+
+                        <th rowspan="2" class="width-90  sortable" title="Retest Quantity" (click)="sortArray('RetestQuantity')">Retest Qty</th>
+
+                        <th class="width-100 group"  title="Actual Free Stock">Actual Stock</th>
+
+                        <th class="width-100 upperText-md link hover-link back1" style="font-size:20px;" (click)="loadNegativeSummary('Month1Stock')"> <strong> {{month1  | date:"MMM yy"}} </strong></th> 
+                        <th class="width-100 upperText-md link hover-link" style="font-size:20px;" (click)="loadNegativeSummary('Month2Stock')"> <strong> {{month2  | date:"MMM yy"}} </strong></th>                         
+                        <th class="width-100 upperText-md link hover-link" style="font-size:20px;" (click)="loadNegativeSummary('Month3Stock')"> <strong> {{month3  | date:"MMM yy"}} </strong></th>                         
+                        <th class="width-100 upperText-md link hover-link" style="font-size:20px;" (click)="loadNegativeSummary('Month4Stock')"> <strong> {{month4  | date:"MMM yy"}} </strong></th>                         
+                        <th class="width-100 upperText-md link hover-link" style="font-size:20px;" (click)="loadNegativeSummary('Month5Stock')"> <strong> {{month5  | date:"MMM yy"}} </strong></th>                         
+                        <th class="width-100 upperText-md link hover-link" style="font-size:20px;" (click)="loadNegativeSummary('Month6Stock')"> <strong> {{month6  | date:"MMM yy"}} </strong></th>
+                        
+                    </tr>                            
+                </thead>
+            </div>
+            <div class="rptDiv vh-7" >
+                <tbody>
+                    <tr *ngFor="let item of shortageMaterials | sort:'MaterialCode'; let i=index">
+                        <td [class.text-cyan]="item?.ProductPriorityCode == 'A'" class="width-120" [class.subOpen]="item.IsSelected" >
+                            <span class="pull-left link" [class.link]="item?.IsIntermediateMaterial" [class.font-weight-bold]="item?.IsIntermediateMaterial" title="{{ item?.IsIntermediateMaterial ? 'Intermediate Material' : ''}}" (click)="showMaterialDetails(item, i, 2,0)">{{item?.MaterialCode}}</span>
+                            <i *ngIf="item?.IsIntermediateMaterial" class="fa fa-bars pull-right" aria-hidden="true"  (click)="item?.IsIntermediateMaterial && getIntermediateMaterialDetails(item)"></i>
+                        </td>
+                        <!-- <td class="width-300 left group">{{item?.MaterialName}}</td> -->
+
+                        <td class="width-300 left group" (click)="setReferenceModule('', item?.MaterialCode)">
+                            <span class="">{{item?.MaterialName}}</span>
+                            <br>
+                            <span class="font-size-11 less-important" *ngIf="item?.ProductPriorityCode">PP: {{item?.ProductPriorityCode}} &nbsp;&nbsp;|&nbsp;&nbsp; </span>
+                            <span class="font-size-11 less-important" *ngIf="item?.SourceType">Src: {{item?.SourceType}} &nbsp;&nbsp;|&nbsp;&nbsp; </span>
+                            <span class="font-size-11 less-important" *ngIf="item?.LeadTime">L.T.: {{item?.LeadTime | RemoveZero}} </span>
+                        </td>
+
+                        <!-- <td class="width-40">{{item?.ProductPriorityCode}}</td>
+                        <td class="width-40" title="{{item?.SourceType}}">{{getShortForm(item?.SourceType)}}</td>
+                        <td class="width-40">{{item?.LeadTime | RemoveZero}}</td> -->
+                        
+                        <td class="width-70 digit group">{{item?.MOQ | RemoveZero}}</td>
+                                                        
+                        <td class="width-90 link digit back1" [class.text-danger]="item.CurrentFreeStock < 0"  (click)="setReferenceModule('MP',item?.MaterialCode)">{{item?.CurrentFreeStock | number : '1.2-4'}}</td>
+                       
+                        <!-- <td class="width-120 left">{{item?.PurchaseStatus}}</td> -->
+                       
+                        <!-- <td class="width-90 link digit"  (click)="setReferenceModule('MP',item?.MaterialCode)">{{item?.ProductionFloorStock | number : '1.2-4'}}</td> -->
+                        
+                        <td class="width-90 link digit" [class.text-danger]="item.RequisitionQuantity < 0" (click)="setReferenceModule('MP', item?.MaterialCode)">{{item?.RequisitionQuantity | number : '1.2-4'}}</td>
+      
+                        <!-- <td class="width-50" [class.text-danger]="item?.Age > 90" title="Requisition Date: {{item?.RequisitionDate | date: 'dd MMM yy'}}">{{item?.Age | RemoveZero}}</td> -->
+
+                        <td class="width-90 link digit" [class.text-danger]="item.POQuantity < 0" (click)="setReferenceModule('RD', item?.MaterialCode)">{{item?.POQuantity | number : '1.2-4'}}</td>
+                            
+                        <td class="width-90 link digit" [class.text-danger]="item.BookingQuantity < 0" (click)="setReferenceModule('BD', item?.MaterialCode)">{{item?.BookingQuantity | number : '1.2-4'}}</td>
+                            
+                        <td class="width-90 link digit" [class.text-danger]="item.QuarantineQuantity < 0" (click)="setReferenceModule('QD', item?.MaterialCode)">{{item?.QuarantineQuantity | number : '1.2-4'}}</td>
+                        
+                        <td class="width-90  digit text-right hoverlink" (click)="setReferenceModule('RetQty',item?.MaterialCode)" >{{item?.RetestQuantity | number : '1.2-4' | RemoveZero}}</td>
+
+                        <td class="width-100 group digit" [class.text-danger]="getActualFreeStock(item)  < 0">{{getActualFreeStock(item)  | number : '1.2-4'}}</td>
+                            
+                        <td class="width-100 digit back1" [class.text-danger]="item.Month1Stock < 0" > {{item?.Month1Stock | number : '1.2-4'}} </td>                      
+                        
+                        <td class="width-100 digit" [class.text-danger]="item.Month2Stock < 0" > {{item?.Month2Stock | number : '1.2-4'}} </td>                      
+                        
+                        <td class="width-100 digit" [class.text-danger]="item.Month3Stock < 0" > {{item?.Month3Stock | number : '1.2-4'}} </td>                      
+                        
+                        <td class="width-100 digit" [class.text-danger]="item.Month4Stock < 0" > {{item?.Month4Stock | number : '1.2-4'}} </td>                      
+                        
+                        <td class="width-100 digit" [class.text-danger]="item.Month5Stock < 0" > {{item?.Month5Stock | number : '1.2-4'}} </td>                     
+                        
+                        <td class="width-100 digit" [class.text-danger]="item.Month6Stock < 0" > {{item?.Month6Stock | number : '1.2-4'}} </td>                     
+                    
+                    </tr>
+                </tbody>    
+            </div>
+        </table>
+        <!-- End of Table -->
+    
+    </div>
+</div>
+
+
+</div>
+
+
+<!--END of  Right Content -->
+
+
+
+
+<!-- PRODUCT REPORT -->
+
+<div *ngIf="showProductReport">
+
+    <div class="btn-group mr-2" role="group" aria-label="First group">
+        <button type="button" class="btn btn-sm btn-secondary">{{month0 | date:"MMM yy"}}</button>
+        <button type="button" class="btn btn-sm btn-secondary">{{month1 | date:"MMM yy"}}</button>
+        <button type="button" class="btn btn-sm btn-secondary">{{month2 | date:"MMM yy"}}</button>
+        <button type="button" class="btn btn-sm btn-secondary">{{month3 | date:"MMM yy"}}</button>
+        <button type="button" class="btn btn-sm btn-secondary">{{month4 | date:"MMM yy"}}</button>
+        <button type="button" class="btn btn-sm btn-secondary">{{month5 | date:"MMM yy"}}</button>
+    </div>
+
+</div>
+
+
+
+
+<!-- END OF MAIN CONTENT -->
+
+
+
+
+
+
+
+
+<!-- FILTER -->
+<div *ngIf="showFilter" class="rightPanel" style="width:400px;">
+
+<div class="rightPanel-head text-center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="showFilter=false" title="Close this panel"></i>
+    Filter
+
+    <button type="button" class="btn btn-outline-dark btn-sm pull-right" style="margin-right: 5px;line-height: 1.2;">
+        <span (click)="clearSelection()">Clear Selection</span>   
+    </button>
+
+</div>
+<div class="rightPanel-content" style="max-height: 88vh; overflow: auto">
+
+
+
+    <div style="width:320px;margin:5px auto">
+        <div class="btn-group mr-2" role="group" aria-label="First group">
+            <button type="button" class="btn btn-sm btn-outline-primary" (click)="setFilter(0,0)">None</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" [class.btn-outline-primary]="filterSourceType != 1" [class.btn-primary]="filterSourceType==1"
+                (click)="setFilter(0,1)">Local</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" [class.btn-outline-primary]="filterSourceType != 2" [class.btn-primary]="filterSourceType==2"
+                (click)="setFilter(0,2)">Import</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" [class.btn-outline-primary]="filterSourceType != 3" [class.btn-primary]="filterSourceType==3"
+                (click)="setFilter(0,3)">Local/Import</button>
+        </div>
+    </div>
+
+    <p class="text-center font-weight-bold mt-2" >Material Type</p>
+
+    <!-- Material Type -->
+    <div class="content mt-2">
+        <ul class="list-group list-xs" >
+            <li class="list-group-item less-important" value="" [class.active]="'' == filterMaterialType" (click)="setFilter(1,'')">All Materials</li>
+            <li *ngFor="let item of materialTypes | sort:'MaterialName' ; let i = index" class="list-group-item" [class.active]="item.MaterialTypeName == filterMaterialType" (click)="setFilter(1,item.MaterialTypeName)"> {{item?.MaterialTypeName}} </li>
+        </ul>
+    </div>
+    <!--End of Material Type -->
+    
+    <!-- Category Type -->
+
+    <p class="text-center font-weight-bold mt-3" >Category</p>
+
+    <div class="content" style="margin-top: 5px">
+        <ul class="list-group list-xs" >
+            <li class="list-group-item less-important" value="" [class.active]="'' == filterCategoryName" (click)="setFilter(2,'')">All Categories</li>
+            <li *ngFor="let item of materialCategories | sort:'CategoryName'; let i = index" class="list-group-item" [class.active]="item.CategoryName == filterCategoryName" (click)="setFilter(2,item.CategoryName)" > {{item?.CategoryName}} </li>
+        </ul>
+    </div>
+    <!--End of Category Type -->
+
+
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Bottom Panel -->
+<!-- Material Details -->
+
+<div *ngIf="isMaterialDetailsPanel" class="bottomPanel fullScreenTable" style="min-height: 600px; max-height: 600px; left: 50px ; overflow: auto">
+    
+    <div class="bottomPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="isMaterialDetailsPanel=false" title="Close this panel"></i>
+        <h5 class='title'>Material Details : {{MaterialCode}} <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblMaterialDetails', 'Material Free Stock')"></i> </h5>                                                         
+    </div>
+    
+    <!-- Bottom Panel Content -->
+    <div id="tblMaterialDetails" class="bottomPanel-content" style="padding: 10px;">
+    
+        <div style="text-align: center">
+            <h5 *ngIf="materialDetails.length == 0">No Product Found</h5>
+        </div>
+        
+        <div *ngIf="materialDetails.length > 0" class="showInPrint" style="text-align: center">
+
+            <table class="table table-centered table-font-md table-bordered" style="max-width: 500px; margin:10px auto;"> 
+                <tbody>
+                    <tr>
+                        <td class="text-left"  style="max-width: 120px;">Material Code</td>
+                        <td class="text-center"  style="max-width: 200px;">{{MaterialCode}}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-left"  style="max-width: 120px;">Material</td>
+                        <td class="text-center"  style="max-width: 200px;">{{MaterialName}}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-left"  style="max-width: 120px;">Free Stock </td>
+                        <td class="text-center"  style="max-width: 200px;">{{FreeStock}}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-left"  style="max-width: 120px;">Quarantine Quantity </td> 
+                        <td class="text-center"  style="max-width: 200px;"> {{QuarantineQuantity}}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-left"  style="max-width: 120px;">Booking Quantity </td> 
+                        <td class="text-center"  style="max-width: 200px;"> {{BookingQuantity}}</td>
+                    </tr>
+                    <tr> 
+                        <td class="text-left"  style="max-width: 120px;">Requisition Quantity </td> 
+                        <td class="text-center"  style="max-width: 200px;"> {{RequisitionQuantity}}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-left"  style="max-width: 120px;">Actual Free Stock </td> 
+                        <td class="text-center"  style="max-width: 200px;"> {{ActualFreeStock}}</td>
+                    </tr>
+                </tbody>    
+            </table>            
+        </div>
+            
+        <table *ngIf="materialDetails.length > 0" class="table table-centered table-font-md table-bordered" style="width: auto;margin:10px auto;">
+            <div  class='rptDiv'>
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th rowspan="2" class="width-250">Product <small class="less-important pull-right">[{{materialDetails.length}}]</small></th>
+                        <th rowspan="2" class="width-60 group" title="Standard Quantity">Std. Qty.</th>
+
+                        <th colspan="2" class="width-140 group">{{month1  | date:"MMM yy"}}</th> 
+                        <th colspan="2" class="width-140 group">{{month2  | date:"MMM yy"}}</th>                         
+                        <th colspan="2" class="width-140 group">{{month3  | date:"MMM yy"}}</th>                         
+                        <th colspan="2" class="width-140 group">{{month4  | date:"MMM yy"}}</th>                         
+                        <th colspan="2" class="width-140 group">{{month5  | date:"MMM yy"}}</th>                         
+                        <th colspan="2" class="width-140 group">{{month6  | date:"MMM yy"}}</th>
+
+                        <th colspan="2" class="width-180 back1">Total</th>
+                    </tr>
+                    <tr class="v-middle header-sm">
+                        <th class="width-60">Batch</th>
+                        <th class="width-80 group" title="Quantity">Qty.</th>                    
+                        <th class="width-60">Batch</th>
+                        <th class="width-80 group" title="Quantity">Qty.</th>                    
+                        <th class="width-60">Batch</th>
+                        <th class="width-80 group" title="Quantity">Qty.</th>                    
+                        <th class="width-60">Batch</th>
+                        <th class="width-80 group" title="Quantity">Qty.</th>                    
+                        <th class="width-60">Batch</th>
+                        <th class="width-80 group" title="Quantity">Qty.</th>                    
+                        <th class="width-60">Batch</th>
+                        <th class="width-80 group" title="Quantity">Qty.</th>
+                        
+                        <th class="width-80 back1">Batch</th>
+                        <th class="width-100 back1" title="Quantity">Qty.</th>
+                    </tr>
+                </thead>
+            </div>
+            <div  class='rptDiv' style='max-height: 500px!important; overflow: auto;'>
+                <tbody>
+                    <tr *ngFor="let item of materialDetails">
+                        <td class="width-250 left"> {{item?.ProductName}} <small class="pull-right less-important">{{item?.ProductCode}}</small> </td>
+                        <td class="width-60 group"> {{item?.StandardQuantity}}</td>
+
+                        <td class="width-60 less-important"> {{item?.Month1BatchQuantity}}</td>
+                        <td class="width-80 group"> {{item?.Month1Total | number : '1.2-4'}}</td>                    
+                        <td class="width-60 less-important"> {{item?.Month2BatchQuantity}}</td>
+                        <td class="width-80 group"> {{item?.Month2Total | number : '1.2-4'}}</td>
+                        <td class="width-60 less-important"> {{item?.Month3BatchQuantity}}</td>
+                        <td class="width-80 group"> {{item?.Month3Total | number : '1.2-4'}}</td>
+                        <td class="width-60 less-important"> {{item?.Month4BatchQuantity}}</td>
+                        <td class="width-80 group"> {{item?.Month4Total | number : '1.2-4'}}</td>
+                        <td class="width-60 less-important"> {{item?.Month5BatchQuantity}}</td>
+                        <td class="width-80 group"> {{item?.Month5Total | number : '1.2-4'}}</td>
+                        <td class="width-60 less-important"> {{item?.Month6BatchQuantity}}</td>
+                        <td class="width-80 group"> {{item?.Month6Total | number : '1.2-4'}}</td>
+
+                        <td class="width-80 less-important back1"> {{item?.batchTotal}}</td>
+                        <td class="width-100 back1"> {{item?.productTotal | number : '1.2-4'}}</td>
+                    </tr>                
+                </tbody>        
+            </div>
+            <div>
+                <tfoot>
+                    <tr>
+                        <td class="width-250 left"></td>
+                        <td class="width-60 group right">Total = </td>    
+
+                        <td class="width-60 less-important">{{productTotalMonth1}} </td>
+                        <td class="width-80 group">{{productbatchQtyMonth1 | number : '1.2-4'}} </td>                        
+                        <td class="width-60 less-important">{{productTotalMonth2}} </td>
+                        <td class="width-80 group">{{productbatchQtyMonth2 | number : '1.2-4'}} </td>    
+                        <td class="width-60 less-important">{{productTotalMonth3}} </td>
+                        <td class="width-80 group">{{productbatchQtyMonth3 | number : '1.2-4'}} </td>    
+                        <td class="width-60 less-important">{{productTotalMonth4}} </td>
+                        <td class="width-80 group">{{productbatchQtyMonth4 | number : '1.2-4'}} </td>    
+                        <td class="width-60 less-important">{{productTotalMonth5}} </td>
+                        <td class="width-80 group">{{productbatchQtyMonth5 | number : '1.2-4'}} </td>    
+                        <td class="width-60 less-important">{{productTotalMonth6}} </td>
+                        <td class="width-80 group">{{productbatchQtyMonth6 | number : '1.2-4'}} </td>
+
+                        <td class="width-80 back1">{{productMonthBatchTotal}}</td>
+                        <td class="width-100 back1">
+                            <span>{{productMonthGrandTotal1 | number : '1.2-4'}}</span>
+                            <span *ngIf="productMonthGrandTotal1 != productMonthGrandTotal2"><small class="text-danger">{{productMonthGrandTotal2 | number : '1.2-4'}}</small></span>
+                        </td>
+                    </tr>
+                </tfoot>
+            </div>    
+        </table>  
+  
+    </div>
+    <!-- End of Bottom Panel Content -->
+
+</div>
+
+<!--End of Material Details -->
+<!--End of Bottom Panel -->
+
+
+
+
+
+
+
+<!-- NEW MENU POPUP -->
+
+<div id='divModalInfo' class="fixedContent panel" role='dialog' style="display:none;width:99%;  background-color:white;padding:10px;margin-left:10px;">
+
+    <div class="control">
+        <i class="fa fa-window-close pull-right" style="cursor:pointer;" aria-hidden="true" onclick="$('#divModalInfo').fadeOut();"></i><br>
+    </div>
+
+    <!-- TAB     -->
+
+    <div style="max-height:800px;overflow:auto">
+        <!-- Nav tabs -->
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item"><a class="nav-link active" href="#mainReport" aria-controls="home" role="tab"
+                    data-toggle="tab">Main Report</a></li>
+            <li class="nav-item"><a class="nav-link" href="#subReport" aria-controls="settings" role="tab" data-toggle="tab">Sub
+                    Report</a></li>
+        </ul>
+
+        <!-- Tab panes -->
+        <div class="tab-content">
+
+            <!-- TAB 1 -->
+            <div role="tabpanel" class="tab-pane active" id="mainReport">
+
+                <ul class="list-group mt-3">
+                    <li class="list-group-item"> <strong>Free Stock</strong> = Total Depo Closing Stock + Transit
+                        Quantity + Center Warehouse Quantity</li>
+                    <li class="list-group-item"> <strong>Day Cover Sale</strong> = Total Free Stock / (Last Month Sales
+                        Quantity / Working Days(30))</li>
+                    <li class="list-group-item"> <strong>Day Cover Forecast</strong> = (Total Free Stock / Forecast
+                        Commercial Quantity) * Working Days(30) </li>
+                    <li class="list-group-item"> <strong>Sample Quantity</strong> = SUM(Sample Quantity * PackSize) /
+                        Commercial Pack Size </li>
+                    <li class="list-group-item"> <strong>Total Day Cover Sale</strong> = ( Total Free Stock + In
+                        Progress Quantity + Est. Batch Output ) / Per Day Sales Quantity </li>
+                    <li class="list-group-item"> <strong>Total Day Cover Forecast</strong> = (( Total Free Stock + In
+                        Progress Quantity + Est. Batch Output ) / Total Forecast Quantity) * Working Days(30) </li>
+                    <li class="list-group-item"> <strong>Required Quantity</strong> = ( (Total Free Stock + Quarantine
+                        Quantity) - Booking Quantity ) - Total Batch Quantity </li>
+                    <li class="list-group-item"> <strong>No of Batch Required</strong> = ( (Total Forecast Qty - Total
+                        Free Stock) ) / Batch Unit Qty) + 1 </li>
+                    <li class="list-group-item"> <strong>Required Batch Output</strong> = No of Batch Required * Batch
+                        Unit Qty </li>
+                </ul>
+
+            </div>
+
+            <div role="tabpanel" class="tab-pane" id="subReport">
+
+
+                <ul class="list-group mt-3">
+                    <li class="list-group-item"> <strong>Actual Free Stock</strong> = (Free Stock + Quarantine Qty) -
+                        Booking Qty</li>
+                    <li class="list-group-item"> <strong>Available Quantity</strong> = Actual Free Stock - Batch
+                        Required Qty</li>
+                </ul>
+
+            </div>
+
+
+        </div>
+    </div>
+
+
+
+    <!-- End of Tab -->
+
+</div>
+    
+
+<!-- // Intermediate Material Details -->
+<div *ngIf="IntermediateMaterialDetails?.length > 0" class="rightPanel fullScreenTable" style="min-width: 1100px; max-width: 1200px; height: 95%; overflow: auto">
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="IntermediateMaterialDetails=[]" title="Close this panel"
+            style="float:left"></i>
+        <strong class='title'>Intermediate Material Details : {{SelectedMaterial.MaterialCode}}
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblIntermediateMaterials', 'Intermediate Materials')"></i>
+        </strong>
+    </div>
+
+    <div id="tblIntermediateMaterials" class="rightPanel-content" style="padding: 10px; overflow: auto;">
+
+        <table class="table table-centered table-font-md table-bordered" style="width: auto; margin:20px auto;">
+            <div class='rptDiv'>
+                <thead>
+                    <tr class="v-middle header-sm">
+                        <th class='width-30'>SL. No.</th>
+                        <th class='width-80'>Material Code</th>
+                        <th class='width-200'>Material Name</th>
+                        <th class='width-40'>UOM</th>
+                        <th class='width-150'>GRN ID</th>
+                        <th class='width-90'>GRN Date</th>
+                        <th class='width-150'>Lab Ref ID</th>
+                        <th class='width-80'>Available Qty.</th>
+                        <th class='width-90'>Expiry Date</th>
+                        <th class='width-90'>Max Retest Date</th>
+                        <th class='width-30' title="Version No.">Ver. No.</th>
+                    </tr>
+                </thead>
+            </div>
+            <div class='rptDiv vh-Max' style='overflow: auto;'>
+                <tbody>
+                    <tr *ngFor="let item of IntermediateMaterialDetails;let i=index">
+                        <td class='width-30'>{{i+1}}</td>
+                        <td class='width-80 link' (click)="setReferenceModule('MP',item?.MaterialCode)">{{item?.MaterialCode}}</td>
+                        <td class='width-200 text-left'>{{item?.MaterialName}}</td>
+                        <td class='width-40'>{{item?.UOM}}</td>
+                        <td class='width-150 text-left'>{{item?.GRNID}}</td>
+                        <td class='width-90'>{{item?.GRNDate | date: 'dd MMM yyyy'}}</td>
+                        <td class='width-150 text-left'>{{item?.LabRefID}}</td>
+                        <td class='width-80  text-right'>{{item?.AvailableQty}}</td>
+                        <td class='width-90'>{{item?.ExpiryDate | date: 'dd MMM yyyy'}}</td>
+                        <td class='width-90'>{{item?.MaxRetestDate | date: 'dd MMM yyyy'}}</td>
+                        <td class='width-30'>{{item?.VersionNo}}</td>
+                    </tr>
+                </tbody>
+            </div>
+        </table>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+

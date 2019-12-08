@@ -1,0 +1,201 @@
+<nav  aria-label="breadcrumb">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Sales & Distribution</li>
+    <li  class="breadcrumb-item">Report</li>
+    <li  class="breadcrumb-item active">Brand Wise Sales Analysis</li>
+    <li class="collapsed ml-auto">                
+        
+        <div class="d-inline">
+            <i  class="fa fa-refresh" aria-hidden="true" (click)="syncReport()"></i>
+            <small class="ml-1">{{syncInfo?.SyncedBy}}, on:  {{syncInfo?.SyncedOn | date: 'MMM dd, hh:mm'}}</small>    
+        </div>
+        
+        <i class="fa fa-font large " aria-hidden="true"></i>
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        <i class='fa fa-desktop' aria-hidden='true' onclick="setProjection()"></i>                         
+                         
+    </li>
+
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+<!-- MAIN CONTENT -->
+
+<div class="mainContent" style="margin-top:10px;" >
+
+
+
+
+<div id="tblBrand" class="fullScreenTable" style="max-width:100%;">
+
+<table  class="table table-left table-font-md table-bordered table-centered table-value-report" style="max-width:100%; width:100%;">    
+<div  class="rptDiv">
+
+    <thead>
+        <tr>
+            <th class="width-6 left v-middle group" rowspan="2">Brand <span class="badge badge-secondary ml-1">{{sales?.length}}</span> <i class="fa fa-arrows-alt pull-right text-success mr-3" title="Fullscreen view" style="font-size:18px;cursor:pointer;" onclick='setFullScreen()' aria-hidden="true"></i></th>
+            <th class="" colspan="3">Value <small>(Yearly)</small></th>
+            <th class="group">Monthly</th>
+            <th class="group" colspan="4">Up to <small id='dateUpto'>[ {{monthStartDate | date: 'MMM dd'}} - {{syncInfo?.SyncedOn | date: 'MMM dd'}} ] </small> </th>
+            <th class="group" colspan="3">Daily Sales</th>
+            <th class="group text-success" colspan="2">Growth</th>
+            <th class="group text-info" colspan="2">Rank</th>
+            <th colspan="2"  class=" text-primary">Contribution</th>
+        </tr>
+        <tr>
+                        
+			<th class="width-100">2016</th>
+			<th class="width-100">2017</th>
+            <th class="width-120">2018</th>
+            <th class="group width-100 back1">{{PrvMonth}}</th>
+            
+			<th class="width-100">2016</th>
+			<th class="width-100">2017</th>
+			<th class="width-100">{{PrvMonth}}</th>
+            <th class="width-100 group back1">{{currentMonthName}}, 18 </th>
+                        
+            <th class="width-80" style="font-weight:normal;">{{lastYearYesterday | date: 'EEE, dd MMM, yy'}}</th>
+            <th class="width-90" style="font-weight:normal;">{{lastMonthYesterday | date: 'EEE, dd MMM, yy'}}</th>
+            <th class="width-90 group" style="font-weight:normal;">{{yesterday | date: 'EEE, dd MMM, yy'}}</th>
+            
+			<th class="width-1">2017</th>
+            <th class="width-1 group">2018</th>
+            
+			<th class="width-1">2017</th>
+            <th class="width-1 group">2018</th>
+            
+			<th class="width-1">2017</th>
+            <th class="width-1">2018</th>
+		</tr>
+    </thead>
+</div>
+    
+<div class="rptDiv vh-Max" style="max-height:48vh;overflow:auto">
+
+
+    <tbody>
+        <tr *ngFor="let sale of sales;let i=index">
+            
+            <td class="width-6 left group link"  id="{{sale?.BrandId}}" onclick="expandTable(this)"> <a>{{sale?.BrandName}}</a> </td>
+            
+            <td class="width-100" title="{{sale?.Value1 | LeoxCurrency}}">{{sale?.Value1 | LeoxCurrency}}</td>
+			<td class="width-100">{{sale?.Value2 | LeoxCurrency}}</td>
+			<td class="width-120">{{sale?.Value3 | LeoxCurrency}}</td>
+            <td class="width-100 group impVal-no impVal-1 back1">{{sale?.ValueLastMonth | LeoxCurrency}}</td>
+            
+            <!-- UPTO -->
+			<td class="width-100">{{sale?.ValueUp1 | LeoxCurrency}}</td>
+			<td class="width-100">{{sale?.ValueUp2 | LeoxCurrency}}</td>
+            <td class="width-100">{{sale?.ValueUpPrvMonth | LeoxCurrency}}</td>
+            <td class="group width-100 back1 impVal-no impVal-2">{{sale?.ValueUp3 | LeoxCurrency}}</td>
+            
+            
+            <td class="width-80">{{sale?.DailySalesLastYear | LeoxCurrency}}</td>
+            <td class="width-90">{{sale?.DailySalesLastMonth | LeoxCurrency}}</td>
+            <td class="width-90 group">{{sale?.DailySalesYesterday | LeoxCurrency}}</td>
+
+
+			<td class="width-50" *ngIf="sale?.Growth1>=0">{{sale?.Growth1 | PercentCheck}}</td>
+            <td class="width-50" *ngIf="sale?.Growth1<0" ><span class="badge badge-danger">{{sale?.Growth1 | PercentCheck}}</span></td>
+            
+            <td class="width-50 group" *ngIf="sale?.Growth2>=0">{{sale?.Growth2 | PercentCheck}}</td>
+            <td class="width-50 group" *ngIf="sale?.Growth2<0"><span class="badge badge-danger">{{sale?.Growth2 | PercentCheck}}</span></td>
+
+
+			<td class="width-50">{{sale?.Rank1 | LeoxCurrency}}</td>
+            <td class="width-50 group ">
+                {{sale?.Rank2 | LeoxCurrency}}
+                <i *ngIf="sale.RankChange==-1" class="fa fa-caret-down val-down " aria-hidden="true"></i>
+                <i *ngIf="sale.RankChange==1" class="fa fa-caret-up val-up" aria-hidden="true"></i>
+                <i *ngIf="sale.RankChange==0" class="fa" style="width:10px;" aria-hidden="true"></i>
+            </td>
+            
+			<td class="width-50">{{sale?.Contribution1 | LeoxCurrency}}</td>
+			<td class="width-50">
+                {{sale?.Contribution2 | LeoxCurrency}}
+                <i *ngIf="sale.ContributionChange==-1" class="fa fa-caret-down val-down " aria-hidden="true"></i>
+                <i *ngIf="sale.ContributionChange==1" class="fa fa-caret-up val-up" aria-hidden="true"></i>
+                <i *ngIf="sale.ContributionChange==0" class="fa" style="width:10px;" aria-hidden="true"></i>
+            </td>
+
+
+        </tr>
+    </tbody>
+</div>
+<div   class="rptDiv" >
+
+    <tfoot>
+        <tr>
+
+            <td class="width-6 group" style="text-align:right">Total TP </td>
+
+            <td class="width-100">{{reportTotal?.Value1 | LeoxCurrency}}</td>
+            <td class="width-100">{{reportTotal?.Value2 | LeoxCurrency}}</td>
+            <td class="width-120">{{reportTotal?.Value3 | LeoxCurrency}}</td>
+            <td class="width-100 group back1">{{LastMonthTotalSales?.TotalTP | LeoxCurrency}}</td>
+            
+            <!-- UP -->
+            <td class="width-100">{{reportTotal?.ValueUp1 | LeoxCurrency}}</td>
+            <td class="width-100">{{reportTotal?.ValueUp2 | LeoxCurrency}}</td>
+            <td class="width-100">{{reportTotal?.ValueUpPrvMonth | LeoxCurrency}}</td>
+            <td class="width-100 group back1">{{reportTotal?.ValueUp3 | LeoxCurrency}}</td>
+
+    
+            <td class="width-80">{{totalDailySales1 | LeoxCurrency}}</td>
+            <td class="width-90">{{totalDailySales2 | LeoxCurrency}}</td>
+            <td class="width-90">{{totalDailySales3 | LeoxCurrency}}</td>
+
+
+        </tr>
+
+        <tr *ngIf="salesWithVAT" class="padding-sm">
+            <td class="width-6 group" style="text-align:right">Sales With VAT </td>
+
+            <td class="width-100" >{{salesWithVAT[0]?.SalesWithVAT | LeoxCurrency}}</td>
+            <td class="width-100" >{{salesWithVAT[1]?.SalesWithVAT | LeoxCurrency}}</td>
+            <td class="width-120" >{{salesWithVAT[2]?.SalesWithVAT | LeoxCurrency}}</td>
+            <td class="width-100 back1 group" >{{LastMonthTotalSales?.SalesWithVAT | LeoxCurrency}}</td>
+
+            <td class="width-80">{{netSales[0]?.SalesWithVAT | LeoxCurrency}}</td>
+            <td class="width-80">{{netSales[1]?.SalesWithVAT | LeoxCurrency}}</td>
+            <td class="width-100">{{netSales[2]?.SalesWithVAT | LeoxCurrency}}</td>
+            <td class="width-100 back1 group">{{netSales[3]?.SalesWithVAT | LeoxCurrency}}</td>
+
+            <td colspan="6"></td>
+        </tr>
+        <tr *ngIf="salesWithVAT" >
+            <td class="width-6 group" style="text-align:right"> Net Sales </td>
+
+            <td class="width-100">{{salesWithVAT[0]?.NetSales | LeoxCurrency}}</td>
+            <td class="width-100">{{salesWithVAT[1]?.NetSales | LeoxCurrency}}</td>
+            <td class="width-120 group">{{salesWithVAT[2]?.NetSales | LeoxCurrency}}</td>
+            <td class="width-100 back1 group">{{LastMonthTotalSales?.NetSales | LeoxCurrency}}</td>
+            
+            <td class="width-4">{{netSales[0]?.NetSales | LeoxCurrency}}</td>
+            <td class="width-4">{{netSales[1]?.NetSales | LeoxCurrency}}</td>
+            <td class="width-4">{{netSales[2]?.NetSales | LeoxCurrency}}</td>
+            <td class="width-100 back1 group">{{netSales[3]?.NetSales | LeoxCurrency}}</td>
+
+            <td colspan="6"></td>
+        </tr>
+
+    </tfoot>
+</div>
+
+</table>
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+    

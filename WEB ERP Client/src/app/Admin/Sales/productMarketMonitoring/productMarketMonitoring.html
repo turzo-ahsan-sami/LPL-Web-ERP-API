@@ -1,0 +1,150 @@
+<nav  aria-label="breadcrumb">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li  class="breadcrumb-item">Sales & Distribution</li>
+        <li  class="breadcrumb-item">Report</li>
+        <li  class="breadcrumb-item active">Product Market Monitoring</li>
+
+    <li class="collapsed ml-auto"> 
+                       
+        <i class="fa fa-font large " aria-hidden="true"></i>
+        <i class='fa fa-desktop' aria-hidden='true' onclick="setProjection()"></i>                                                          
+        <i class='fa fa-print' aria-hidden='true' onclick="printContent('divPrint')"></i> 
+        <i class='fa fa-file-excel-o' aria-hidden='true' onclick="tableToExcel('PrintContent', 'Employee wise sales')"></i>                                                          
+
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+            <i class="fa fa-search"></i>
+        </div>
+    </li>
+</ol>        
+</nav>
+<!-- BREADCRUMB END -->
+    
+    
+    
+<!-- MAIN CONTENT -->
+
+<div class="mainContent" style="margin-top:-10px;" >
+
+
+<div id="divPrvMonth" style="display:none">{{prevMonth}}</div> 
+<div id="divCurrMonth" style="display:none">{{currMonth}}</div> 
+
+    
+
+
+<div id="divPrint" class="PrintContent mt-1">
+
+
+       
+<table id="tblProductMonitoring" class="table table-sm table-font-md table-bordered table-centered searchable mt-2">
+<div class="rptDiv">
+    <thead>
+        <tr class="v-middle header-sm">
+            <th colspan="1" rowspan="2" class="width-30">SN</th>
+            <th colspan="1" rowspan="2" class="width-300" (click)="sortData(productSales, 'ProductName')">Product [{{productSales?.length}}]</th>
+            <th colspan="1" rowspan="2" class="width-50"  (click)="sortData(productSales, 'SalesCode')" title="Sales code">S. Code</th>
+            <th colspan="1" rowspan="2" class="width-50"  (click)="sortData(productSales, 'TP')">TP</th>
+            <th colspan="1" rowspan="2" class="width-40"  (click)="sortData(productSales, 'Vat')">VAT</th>
+            
+            <th class="width-50">Target</th>
+            <th class="width-50 group">Total Qty</th>
+            
+            <th colspan="2" rowspan="1" class="group">Day Sales Qty.</th>
+            <th colspan="2" rowspan="1" class="group">Sales upto (Qty)</th>
+            <th colspan="2" rowspan="1" class="group">Sales upto (Value)</th>
+            
+            <th colspan="1" rowspan="2" class="width-70" (click)="sortData(productSales, 'Ach')">Ach(%)</th>
+            <th colspan="1" rowspan="2" class="width-80" (click)="sortData(productSales, 'Growth')">Growth</th>            
+        </tr>
+        <tr class="v-middle header-sm">
+            <th class="width-80" (click)="sortData(productSales, 'TargetQty')">{{currMonth | date: 'MMM, yyyy'}}</th>            
+            <th class="width-80 back1 group" (click)="sortData(productSales, 'SalesPrevMonth')">{{prevMonth | date: 'MMM, yyyy'}}</th>
+            
+            <th class="width-70" (click)="sortData(productSales, 'TodaysSalesPrevMonth')">{{currMonthYesterday | date: 'dd MMM yy'}}</th>
+            <th class="width-70 group" (click)="sortData(productSales, 'TodaysSales')">{{prevMonthPreviousDay | date: 'dd MMM yy'}}</th>   
+
+            <th class="width-80 back1" (click)="sortData(productSales, 'SalesUpToPrevMonth')">{{prevMonth | date: 'MMM, yyyy'}}</th>
+            <th class="width-80 back1 group" (click)="sortData(productSales, 'SalesUpTo')">{{currMonth | date: 'MMM, yyyy'}}</th>
+            
+            <th class="width-100" (click)="sortData(productSales, 'SalesUpToValuePrevMonth')">{{prevMonth | date: 'MMM, yyyy'}}</th>
+            <th class="width-100 group" (click)="sortData(productSales, 'SalesUptoValue')">{{currMonth | date: 'MMM, yyyy'}}</th>
+
+        </tr>   
+    </thead>
+</div>
+
+<div class="rptDiv vh-7">
+    <tbody>
+        <tr *ngFor="let product of productSales;let i=index" [class.less-important]="product?.TargetQty<=0" >
+
+            <td class="width-30">{{i+1}}</td>
+            <td class='width-300 left'  [class.text-success]="product?.Ach>=100">              
+                <span *ngIf="product?.Growth>=0">{{product?.ProductName}}</span>
+                <span *ngIf="product?.Growth<0" class="text-danger" title="'Negative growth [{{product.Growth | LeoxCurrency}} %]" >{{product?.ProductName}}</span>
+                <span class="pull-right less-important">{{product?.PackSize}}</span>
+            </td>
+            <td class="width-50">{{product?.SalesCode}}</td>
+            <td class="width-50">{{product?.TP | LeoxCurrency}}</td>
+            <td class="width-40">{{product?.Vat | LeoxCurrency}}</td>
+            
+            <td class="width-80 calculatable text-right">{{product?.TargetQty | LeoxCurrency}}</td>
+            <td class="width-80 back1 calculatable text-right group">{{product?.SalesPrevMonth | LeoxCurrency}}</td>
+            
+            <!-- Day Sales -->
+            <td class="width-70 calculatable text-right">{{product?.TodaysSalesPrevMonth | LeoxCurrency}}</td>
+            <td class="width-70 calculatable text-right group">{{product?.TodaysSales | LeoxCurrency}}</td>
+
+            <td class="width-80 back1 calculatable text-right">{{product?.SalesUpToPrevMonth | LeoxCurrency}}</td>
+            <td class="width-80 back1 calculatable text-right group">{{product?.SalesUpTo | LeoxCurrency}}</td>
+
+            <!-- VALUES -->
+            <td class="width-100 calculatable text-right">{{product?.SalesUpToValuePrevMonth | LeoxCurrency}}</td>
+            <td class="width-100 calculatable text-right group">{{product?.SalesUptoValue | LeoxCurrency}}</td>
+
+
+            <!-- ACHIEVEMENT -->
+            <td [class.text-success]="product?.Ach>=100" class="width-70 text-right">{{product?.Ach | LeoxCurrency}}</td>
+
+            <!-- GROWTH -->
+            <td class="width-80 text-right"><span *ngIf="product?.Growth" class="badge" [class.badge-success]="product?.Growth >= 0" [class.badge-danger]="product?.Growth < 0">{{product?.Growth | FormatPercentage}} % </span></td>
+
+        </tr>
+    </tbody>
+</div>
+
+<div class="rptDiv" >
+    <tfoot>
+        <td style="min-width: 470px; max-width: 470px; text-align: right">Total = </td>
+        
+        <td class="width-80 calculatable"></td>
+        <td class="width-80 calculatable back1 text-right group"></td>
+        
+        <td class="width-70 calculatable text-right"></td>
+        <td class="width-70 calculatable text-right group"></td>
+
+        <td class="width-80 calculatable back1 text-right"></td>
+        <td class="width-80 calculatable back1 text-right group"></td>
+
+        <td class="width-100 calculatable text-right"></td>
+        <td class="width-100 calculatable text-right group"></td>
+
+
+        <td class="width-70"></td>
+        <td class="width-80 "></td>
+    </tfoot>
+</div>
+
+</table>
+
+       
+
+
+</div>
+
+</div>
+
+
+
+           

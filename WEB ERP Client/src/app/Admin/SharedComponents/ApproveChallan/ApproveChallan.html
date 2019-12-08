@@ -1,0 +1,60 @@
+
+<div *ngIf="ChallanDetails?.length > 0" class="rightPanel" style="max-width: 90%; overflow: auto;">
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle" aria-hidden="true" (click)="ChallanDetails = []" title="Close this panel"
+            style="float:left"></i>
+        <small class='title'>Challan ID : <strong>{{Challan.ChallanID}} </strong></small>
+        <small class='ml-2 title'>Issue To : <strong>{{Challan.IssueTo}} </strong></small>
+        <small class='ml-2 title'>From : <strong>{{Challan.IssueFrom}} </strong></small>
+    </div>
+
+<div class="rightPanel-content" style="max-height: 85vh; overflow: auto;">
+    <div style="width:96%;margin:10px auto;">
+
+        <table class="table table-left table-font-md table-centered mt-2">
+            <div class='rptDiv'>
+                <thead>
+                    <tr class="v-middle header-sm">
+                        <th class="width-50">SN</th>
+                        <th class="width-200">Product</th>
+                        <th class="width-100">Batch ID</th>
+                        <th class="width-80">Batch No</th>
+                        <th class="width-120">No of Outer</th>
+                        <th class="width-80">Pack Size</th>
+                        <th class="width-80">Issue Quantity</th>
+                    </tr>
+                </thead>
+            </div>
+            <div class='rptDiv vh-60' style='overflow: auto;'>
+                <tbody>
+                    <ng-container *ngFor="let item of ChallanDetails;let i=index">
+                        <tr>
+                            <td class="width-50">{{i+1}}</td>
+                            <td class="width-200 text-left">{{item?.ProductName}}</td>
+                            <td class="width-100">{{item?.BatchID}}</td>
+                            <td class="width-80">{{item?.BatchNo}}</td>
+                            <td class="width-120 text-left">{{item?.NoofOuter}}</td>
+                            <td class="width-80">{{item?.PackSize}}</td>
+                            <td class="width-80">{{item?.IssueQty}}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+                <tfoot *ngIf="ShowApproval">
+                    <tr>
+                        <td colspan="7">
+                            <div class="mt-3">
+
+                                <button class="btn btn-sm btn-success pull-left" (click)="approveChallans()">Approve</button>
+                                <button class="btn btn-sm btn-dark pull-left ml-2" (click)="ChallanDetails = []">Close</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tfoot>
+            </div>
+        </table>
+
+    </div>
+</div>
+</div>
+        

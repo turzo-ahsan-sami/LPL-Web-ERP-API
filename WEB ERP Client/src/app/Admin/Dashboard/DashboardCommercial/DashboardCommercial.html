@@ -1,0 +1,114 @@
+<nav aria-label="breadcrumb" role="navigation">
+<ol class="breadcrumb" >
+<li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+<li class="breadcrumb-item">Commercial Dashboard</li>
+<li class="ml-auto">
+    <div class="topSearch">
+        <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+        <i class="fa fa-search"></i>
+    </div>
+
+    <i class="fa fa-arrows-alt" aria-hidden="true" onclick='setFullWidth()' style='cursor:pointer;font-size:15px;'></i>
+    <i class='fa fa-print'  aria-hidden='true' onclick="printReportByID('divPOQCReport','PO QC Report')"></i>                                                          
+    <i class='fa fa-file-excel-o'  aria-hidden='true' onclick="tableToExcelById('divPOQCReport', 'PO QC Report')"></i>                                                          
+
+    <i class="fa fa-font large " aria-hidden="true"></i>
+    <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+</li>
+</ol>
+</nav>
+
+<!-- BREADCRUMB END -->
+
+
+
+
+
+
+<div class="mainContent">
+
+<div class="col-md-12 form-inline">
+    <div class="form-group">                    
+        <div class="bd-callout bd-callout-sm bd-callout-info">                    
+            Total PO <strong>{{TotalPO}}</strong>
+        </div>                    
+        <div class="bd-callout bd-callout-sm bd-callout-success ml-2">                    
+            Closable PO <strong>{{TotalPOClosable}}</strong>
+        </div>                                                      
+    </div>
+</div> 
+
+
+<div *ngIf="purchaseorderQCreport?.length > 0" class="col-md-12 content table-responsive table-full-width">
+
+    <table class="table table-left table-font-md table-bordered table-centered" style="width:auto;">
+        <div class='rptDiv'>
+            <thead>
+                <tr class="v-middle header-sm">
+                    <th class="width-500">Supplier</th>
+                    <th class="width-100">Total PO</th>
+                    <th class="width-100">Closable PO</th>
+                    <th class="width-450"></th>
+                </tr>
+            </thead>
+        </div>
+        <div class='rptDiv vh-6' style='overflow: auto;'>
+            <tbody>
+                <ng-container *ngFor="let supplier of purchaseorderQCreport | sort: 'SupplierName'; let i=index">
+                    <tr class="v-middle">
+                        <td class="width-500 text-left link" (click)="setReferenceModule('',item?.SupplierCode)"> 
+                            <span style="font-size: 16px">{{supplier?.SupplierName}}</span>
+                        </td>
+                        <td class='width-100'>{{supplier?.TotalPO}}</td>
+                        <td class='width-100'>{{supplier?.TotalPOClosable}}</td>
+                        <td class='width-450'></td>
+                    </tr>
+
+                    <tr class="back1">
+                        <td colspan="12" class="back2 subReportBG">
+                            <table class="table table-bordered table-center subReportBG" style="margin:30px 10px;">
+                                <div class='rptDiv'>
+                                    <thead>
+                                        <tr class="v-middle header-sm">
+                                            <th class="width-30">SN</th>
+                                            <th class="width-100">PO</th>
+                                            <th class="width-500">Material</th>
+                                            <th class='width-120'>PO Quantity</th>
+                                            <th class='width-120'>QC Quantity</th>
+                                            <th class='width-120'>Pending Quantity</th>
+                                        </tr>
+                                    </thead>
+                                </div>
+                                <div class='rptDiv vh-4' style='overflow: auto;'>
+                                    <tbody>
+                                        <ng-container *ngFor="let item of supplier.POList; let j = index">
+                                            <tr class="v-middle" [class.text-success]="item?.PendingQuantity <= 0">
+                                                <td class="width-30">{{j+1}}</td>                                           
+                                                <td class='width-100 link' (click)="setReferenceModule('',item?.POID)">{{item?.POID}}</td>
+                                                <td class="width-500 text-left link" (click)="setReferenceModule('',item?.MaterialCode)"> 
+                                                    {{item?.MaterialName}}
+                                                    <small *ngIf="item?.VersionNo" class="pull-right">| ver. {{item?.VersionNo}}</small>
+                                                </td>
+                                                <td class='width-120 text-right'>{{item?.POQuantity | LeoxCurrency}}</td>
+                                                <td class='width-120 text-right'>{{item?.QCPassedQuantity | LeoxCurrency}}</td>
+                                                <td class='width-120 text-right'>{{item?.PendingQuantity | LeoxCurrency}}</td>
+                                            </tr>
+                                        </ng-container>                                   
+                                    </tbody>
+                                </div>
+                            </table>
+                        </td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </div>
+
+    </table>
+
+
+</div>
+
+
+
+
+</div>

@@ -1,0 +1,508 @@
+<!-- MAIN CONTENT -->
+
+<div class="mainContent">
+
+
+<!-- // controls  -->
+
+<div class="col-sm-12 col-md-12 col-lg-12">
+
+<div class="form-group form-inline"> 
+    
+    <!-- // year, month, cycle  -->
+    <div class="input-group input-group-sm">   
+    
+        <div class="input-group-prepend">
+            <span class="input-group-text font-size-11">For the month of</span>   
+        </div>
+
+        <!-- // Year  -->
+        <select class="form-control form-control-sm font-size-11 width-70" [(ngModel)]="selectedYear" #selectedyear (change)="selectYear(selectedyear.value)">
+            <ng-container *ngFor="let item of years">
+                <option value="{{item}}">{{item}}</option>
+            </ng-container>
+        </select>
+
+        <!-- // Month  -->
+        <select class="form-control form-control-sm font-size-11 width-100" [(ngModel)]="selectedMonth" #selectedmonth (change)="selectMonth(selectedmonth.value)">
+            <ng-container *ngFor="let item of months">
+                <option value="{{item.MonthNo}}">{{item.MonthName}}</option>
+            </ng-container>
+        </select>
+                
+        <!-- // Cycle  -->
+        <select class="form-control form-control-sm font-size-11 width-80" [(ngModel)]="selectedCycle" #selectedcycle (change)="selectCycle(selectedcycle.value)">
+            <ng-container *ngFor="let item of cycles">
+                <option value="{{item.CycleID}}">{{item.CycleName}}</option>
+            </ng-container>
+        </select>
+
+
+        <!-- <table class="table table-sm table-font-md table-bordered">
+            <thead>
+                <tr class="v-middle">
+                    <th class="width-100 font-size-10">Year</th>
+                    <th class="width-100 font-size-10">Month</th>
+                    <th class="width-100 font-size-10">Cycle</th>                    
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="v-middle">
+
+                    <td class="width-100">
+                        <select class="form-control form-control-sm font-size-11 width-90" [(ngModel)]="selectedYear" #selectedyear (change)="selectYear(selectedyear.value)">
+                            <ng-container *ngFor="let item of years">
+                                <option value="{{item}}">{{item}}</option>
+                            </ng-container>
+                        </select> 
+                    </td>
+
+                    <td class="width-100">
+                        <select class="form-control form-control-sm font-size-11 width-90" [(ngModel)]="selectedMonth" #selectedmonth (change)="selectMonth(selectedmonth.value)">
+                            <ng-container *ngFor="let item of months">
+                                <option value="{{item.MonthNo}}">{{item.MonthName}}</option>
+                            </ng-container>
+                        </select> 
+                    </td>
+
+                    <td class="width-100">
+                        <select class="form-control form-control-sm font-size-11 width-90" [(ngModel)]="selectedCycle" #selectedcycle (change)="selectCycle(selectedcycle.value)">
+                            <ng-container *ngFor="let item of cycles">
+                                <option value="{{item.CycleID}}">{{item.CycleName}}</option>
+                            </ng-container>
+                        </select> 
+                    </td>
+
+                   
+
+                </tr>
+            </tbody>
+
+        </table> -->
+    
+
+
+
+    </div>
+
+    <!-- // territory  -->
+    <div class="input-group input-group-sm ml-2">   
+
+        
+
+        <!-- <table class="table table-sm table-font-md table-bordered">
+            <thead>
+                <tr class="v-middle">
+                    <th class="width-100 font-size-10">Territory</th>
+                    <th class="width-300 font-size-10">Territory Name</th>
+                    <th class="width-100 font-size-10">Territory Unit</th>
+                    <th class="width-100 font-size-10">Base Unit</th>
+                    <th class="width-150 font-size-10">Territory Value</th>
+                    <th class="width-150 font-size-10">Base Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="v-middle">
+
+                    <td class="width-100">
+                            <ng-select class="text-left font-size-10 width-90 custom-ng-select" [items]="territoryList" bindLabel="TerritoryID" bindValue="TerritoryID"
+                            dropdownPosition="bottom" [(ngModel)]="selectedTerritory" (change)="getFourPDoctorWiseShare()" [searchFn]="customSearchFn">
+                            <ng-template ng-option-tmp let-item="item"> {{item.TerritoryID}} </ng-template>
+                        </ng-select> 
+                    </td>
+
+                    <td class="width-300">
+                            <ng-select class="text-left font-size-10 width-290 custom-ng-select" [items]="territoryList" bindLabel="TerritoryName" bindValue="TerritoryID"
+                            dropdownPosition="bottom" [(ngModel)]="selectedTerritory" (change)="getFourPDoctorWiseShare()" [searchFn]="customSearchFn">
+                            <ng-template ng-option-tmp let-item="item"> {{item.TerritoryName}} </ng-template>
+                        </ng-select> 
+                    </td>
+
+                    <td class="width-100">
+                            <ng-select class="text-right font-size-10 width-90 custom-ng-select" [items]="territoryList" bindLabel="TerritoryUnit" bindValue="TerritoryID"
+                            dropdownPosition="bottom" [(ngModel)]="selectedTerritory" (change)="getFourPDoctorWiseShare()" [searchFn]="customSearchFn">
+                            <ng-template ng-option-tmp let-item="item"> {{item.TerritoryUnit}} </ng-template>
+                        </ng-select> 
+                    </td>
+                    
+                    <td class="width-100">
+                            <ng-select class="text-right font-size-10 width-90 custom-ng-select" [items]="territoryList" bindLabel="BaseUnit" bindValue="TerritoryID"
+                            dropdownPosition="bottom" [(ngModel)]="selectedTerritory" (change)="getFourPDoctorWiseShare()" [searchFn]="customSearchFn">
+                            <ng-template ng-option-tmp let-item="item"> {{item.BaseUnit}} </ng-template>
+                        </ng-select> 
+                    </td>
+        
+                    <td class="width-150">
+                            <ng-select class="text-right font-size-10 width-140 custom-ng-select" [items]="territoryList" bindLabel="TerritoryValue" bindValue="TerritoryID"
+                            dropdownPosition="bottom" [(ngModel)]="selectedTerritory" (change)="getFourPDoctorWiseShare()" [searchFn]="customSearchFn">
+                            <ng-template ng-option-tmp let-item="item"> {{item.TerritoryValue}} </ng-template>
+                        </ng-select> 
+                    </td>
+                    
+                    <td class="width-150">
+                            <ng-select class="text-right font-size-10 width-140 custom-ng-select" [items]="territoryList" bindLabel="BaseValue" bindValue="TerritoryID"
+                            dropdownPosition="bottom" [(ngModel)]="selectedTerritory" (change)="getFourPDoctorWiseShare()" [searchFn]="customSearchFn">
+                            <ng-template ng-option-tmp let-item="item"> {{item.BaseValue}} </ng-template>
+                        </ng-select> 
+                    </td>
+        
+                </tr>
+            </tbody>
+        
+        </table> -->
+
+        
+
+
+            <!-- <ng-select class="text-left font-size-10" [items]="territoryList" bindLabel="TerritoryName" bindValue="TerritoryID"
+                dropdownPosition="bottom" [(ngModel)]="selectedTerritory" (change)="getFourPDoctorWiseShare()" [searchFn]="customSearchFn">
+                <ng-template ng-option-tmp let-item="item"> {{item.TerritoryName}} </ng-template>
+            </ng-select> -->
+
+        <div class="input-group-prepend">
+            <span class="input-group-text font-size-11">Territory</span>   
+        </div>
+        <ng-select class="text-left font-size-11 width-800" 
+            [items]="territoryList" 
+            bindLabel = "TerritoryName"
+            bindValue = "TerritoryID"
+            
+            [virtualScroll] = true
+            dropdownPosition = "bottom"
+            notFoundText = "No items found"
+            
+            [(ngModel)]="selectedTerritory"
+            (change)="getFourPDoctorWiseShare()"
+            
+            [searchFn]="customSearchFn"
+            autofocus>
+
+        <ng-template ng-option-tmp let-item="item">            
+            <table class="table table-sm table-font-md table-bordered">
+                <tr class="v-middle">
+                    <td class="left font-size-10 width-50">{{item.TerritoryID}}</td>
+                    <td class="left font-size-10" style="min-width: 300px;">{{item.TerritoryName}}</td>
+                    <td class="left font-size-10 width-70" title="Territory Unit">T. Unit: {{item.TerritoryUnit}}</td>
+                    <td class="left font-size-10 width-70" title="Base Unit">B. Unit: {{item.BaseUnit}}</td>
+                    <td class="left font-size-10 width-110" title="Territory Value">T. Value: {{item.TerritoryValue}}</td>
+                    <td class="left font-size-10 width-110" title="Base Unit">B. Value: {{item.BaseValue}}</td>
+                </tr>
+            </table>
+        </ng-template>
+
+        </ng-select>
+
+    </div>
+                
+</div>
+
+
+
+<div class="input-group input-group-sm" style="margin-top: -10px;"> 
+
+<!-- // RSM  -->
+<div class="bd-callout bd-callout-sm bd-callout-warningLight" style="padding: 3px 7px !important;">                    
+    <strong class="font-size-10">Region: {{selectedTerritoryData?.RegionID}} - {{selectedTerritoryData?.RegionName}}</strong>       
+    &nbsp;
+    <span class="font-size-10">RSM: {{selectedTerritoryData?.RSMName | ShortName}}</span>
+    &nbsp;
+    <span class="font-size-10" title="Mobile">Mo.: {{selectedTerritoryData?.RSMMobile}}</span>
+</div>
+
+<!-- // ASM  -->
+<div class="bd-callout bd-callout-sm bd-callout-infoLight ml-3" style="padding: 3px 7px !important;">                    
+    <strong class="font-size-10">Area: {{selectedTerritoryData?.AreaID}} - {{selectedTerritoryData?.AreaName}}</strong>       
+    &nbsp;
+    <span class="font-size-10">ASM: {{selectedTerritoryData?.ASMName | ShortName}}</span>
+    &nbsp;
+    <span class="font-size-10" title="Mobile">Mo.: {{selectedTerritoryData?.ASMMobile}}</span>
+</div>
+
+</div>
+
+<div class="form-inline" style="margin-top: -10px;">
+
+    <!-- // MPO  -->
+    <div class="input-group input-group-sm" > 
+    <div class="bd-callout bd-callout-sm bd-callout-dangerLight" style="padding: 3px 7px !important;">                    
+        <strong class="font-size-10">Territory: {{selectedTerritoryData?.TerritoryID}} - {{selectedTerritoryData?.TerritoryName}}</strong>       
+        &nbsp;
+        <span class="font-size-10">MPO: {{selectedTerritoryData?.MIOName | ShortName}}</span>
+        &nbsp;
+        <span class="font-size-10" title="Mobile">Mo.: {{selectedTerritoryData?.MIOMobile}}</span>
+    </div>   
+
+    <div class="bd-callout bd-callout-sm bd-callout-success ml-5" style="padding: 3px 7px !important;">                    
+        <span class="font-size-10">LPL Value Share: <strong>{{selectedTerritoryData?.LPLValueShare | number:'1.2-2'}} %</strong> </span>
+    </div>
+
+    <div class="bd-callout bd-callout-sm bd-callout-success ml-2" style="padding: 3px 7px !important;">                    
+        <span class="font-size-10">LPL Unit Share: <strong>{{selectedTerritoryData?.LPLUnitShare | number:'1.2-2'}} %</strong> </span>
+    </div>
+    </div>
+
+    <div class="input-group input-group-sm ml-2">          
+    <div class="btn-group btn-selection">
+        <button class="btn btn-sm font-size-11" [class.active]="!isLabaid" (click)="isLabaid = false; filterData()">All</button>
+        <button class="btn btn-sm font-size-11" [class.active]="isLabaid" (click)="isLabaid = true; filterData()">Labaid</button>
+    </div>                
+    </div>
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- // Report  -->
+
+<div class="col-sm-12 col-md-12 col-lg-12 row">
+
+
+<div class="content col-sm-8 col-md-8 col-lg-8">
+
+    <div style="margin-top: 200px;" *ngIf="doctorWiseShareData?.length == 0" class="width-400">
+        <InlineMessage [Message]="'No doctor prescription found'"></InlineMessage>
+    </div>
+
+    <table *ngIf="doctorWiseShareData?.length > 0" class="printTable searchable table table-left table-font-md table-bordered " id="tblRegionWiseShare"> 
+
+        <div class="rptDiv">
+            <thead>      
+
+                <tr class="v-middle header-sm">
+                    <th rowspan="3" colspan="1" class="width-30">SN</th>    
+                    <th rowspan="1" colspan="3" class="width-370 upperText-md font-weight-bold group">
+                        <strong>Doctor</strong>
+                    </th>            
+
+                    <th rowspan="1" colspan="4" class="width-210 group">Value</th>
+                    <th rowspan="1" colspan="4" class="width-210 group">Unit</th>
+                </tr>
+
+                <tr class="v-middle header-sm">
+                    <th class="width-150" rowspan="1" colspan="1" (click)="SortData(doctorWiseShareData, 'DoctorName')">
+                        Name                       
+                    </th>
+                    <th class="width-120" rowspan="1" colspan="1" (click)="SortData(doctorWiseShareData, 'DegreeName')">
+                        Degree                        
+                    </th>
+                    <th class="width-100 group" rowspan="1" colspan="1" (click)="SortData(doctorWiseShareData, 'SpecializationName')">
+                        Specialization                        
+                    </th>
+                          
+                    <th rowspan="2" colspan="1" class="width-50" (click)="SortData(doctorWiseShareData, 'PValue')" title="Prescription Value">P Val.</th>            
+                    <th rowspan="2" colspan="1" class="width-60" (click)="SortData(doctorWiseShareData, 'ValueSharePercentage')" title="Value Share Percentage">Share <small>%</small></th>            
+                    <th rowspan="2" colspan="1" class="width-50" (click)="SortData(doctorWiseShareData, 'LPLValueShare')" title="LPL Value Share">LPL</th>            
+                    <th rowspan="2" colspan="1" class="width-50 group" (click)="SortData(doctorWiseShareData, 'LPLValuePercentage')" title="LPL Value Percentage">LPL <small>%</small></th>            
+                               
+                    <th rowspan="2" colspan="1" class="width-50" (click)="SortData(doctorWiseShareData, 'PresUnit')" title="Prescription Unit">P. Unit</th>            
+                    <th rowspan="2" colspan="1" class="width-60" (click)="SortData(doctorWiseShareData, 'UnitSharePercentage')" title="Unit Share Percentage">Share <small>%</small></th>            
+                    <th rowspan="2" colspan="1" class="width-50" (click)="SortData(doctorWiseShareData, 'LPLUnitShare')" title="LPL Unit Share">LPL</th>            
+                    <th rowspan="2" colspan="1" class="width-50 group" (click)="SortData(doctorWiseShareData, 'LPLUnitPercentage')" title="LPL Unit Percentage">LPL <small>%</small></th>            
+                </tr>
+
+                <tr class="v-middle header-sm">
+                    <th class="width-150">
+                        <input type="text" class="form-control form-control-xs" [(ngModel)]="searchtextDoctor" placeholder="Search here" (keyup.enter)="searchDoctor()">
+                    </th>
+                    <th class="width-120">
+                        <input type="text" class="form-control form-control-xs" [(ngModel)]="searchtextDegree" placeholder="Search here" (keyup.enter)="searchDoctor()">
+                    </th>
+                    <th class="width-100 group">
+                        <input type="text" class="form-control form-control-xs" [(ngModel)]="searchtextSpecialization" placeholder="Search here" (keyup.enter)="searchDoctor()">
+                    </th>                    
+                </tr>
+
+            </thead>
+        </div>
+
+        <div class="rptDiv vh-5"> 
+            <tbody>     
+                <ng-container *ngFor="let item of doctorWiseShareData; let i = index">
+                    <tr class="v-middle">                                 
+                        <td [class.td-danger]="selectedDoctor?.DoctorID == item?.DoctorID" [class.td-warning]="item?.IsLabaid" class="width-30 right font-size-11">{{i+1}}</td>                
+                        
+                        <td [class.td-danger]="selectedDoctor?.DoctorID == item?.DoctorID" [class.td-warning]="item?.IsLabaid" class="width-150 left textWrap font-size-11 link" (click)="getFourPDoctorProduct(item)">{{item?.DoctorName | titlecase}}</td>                
+                        <td [class.td-danger]="selectedDoctor?.DoctorID == item?.DoctorID" [class.td-warning]="item?.IsLabaid" class="width-120 left textWrap font-size-11">{{item?.DegreeName}}</td>                
+                        <td [class.td-danger]="selectedDoctor?.DoctorID == item?.DoctorID" [class.td-warning]="item?.IsLabaid" class="width-100 left textWrap font-size-11 group">{{item?.SpecializationName | titlecase}}</td>    
+                        
+                        <td class="td-primary width-50 right font-size-11">{{item?.PValue | LeoxCurrency}}</td>
+                        <td class="td-primary width-60 right font-size-11">{{item?.ValueSharePercentage | number: '1.2-2'}}</td>
+                        <td [class.td-warning]="item?.IsLabaid" class="td-success width-50 right font-size-11">{{item?.LPLValueShare | LeoxCurrency}}</td>
+                        <td [class.td-warning]="item?.IsLabaid" class="td-success width-50 right font-size-11 group">{{item?.LPLValuePercentage | number: '1.2-2'}}</td>
+
+                        <td class="td-info width-50 right font-size-11">{{item?.PresUnit | LeoxCurrency}}</td>
+                        <td class="td-info width-60 right font-size-11">{{item?.UnitSharePercentage | number: '1.2-2'}}</td>
+                        <td [class.td-warning]="item?.IsLabaid" class="td-success width-50 right font-size-11">{{item?.LPLUnitShare | LeoxCurrency}}</td>
+                        <td [class.td-warning]="item?.IsLabaid" class="td-success width-50 right font-size-11 group">{{item?.LPLUnitPercentage | number: '1.2-2'}}</td>
+                    </tr>
+                </ng-container>           
+            </tbody> 
+        </div>
+
+        <div class="rptDiv">
+            <tfoot>                    
+                <tr>
+                    <td class="width-30 right font-size-10">{{doctorWiseShareData?.length}}</td>               
+                    <td class="width-150 left font-size-10"></td>                
+                    <td class="width-120 left font-size-10"></td>                
+                    <td class="width-100 right font-size-10 group">Total</td>    
+                    
+                    <td class="width-50 right font-size-10">{{doctorWiseShareTotal.totalPValue | LeoxCurrency}}</td>
+                    <td class="width-60 right font-size-10">{{doctorWiseShareTotal.totalValueSharePercentage | number: '1.2-2'}}</td>
+                    <td class="width-50 right font-size-10">{{doctorWiseShareTotal.totalLPLValueShare | LeoxCurrency}}</td>
+                    <td class="width-50 right font-size-10 group">{{doctorWiseShareTotal.totalLPLValuePercentage | number: '1.2-2'}}</td>
+
+                    <td class="width-50 right font-size-10">{{doctorWiseShareTotal.totalPresUnit |LeoxCurrency}}</td>
+                    <td class="width-60 right font-size-10">{{doctorWiseShareTotal.totalUnitSharePercentage | number: '1.2-2'}}</td>       
+                    <td class="width-50 right font-size-10">{{doctorWiseShareTotal.totalLPLUnitShare | LeoxCurrency}}</td>       
+                    <td class="width-50 right font-size-10 group">{{doctorWiseShareTotal.totalLPLUnitPercentage | number: '1.2-2'}}</td>       
+                </tr>         
+            </tfoot>      
+        </div>
+
+    </table> 
+
+
+    <!-- Doctor Details  -->
+    <div *ngIf="doctorProductData?.length > 0" style="margin-bottom: 5px;">
+
+        <div class="input-group input-group-sm"> 
+
+            <!-- // Name  -->
+            <div class="bd-callout bd-callout-sm bd-callout-dangerLight" style="padding: 3px 7px !important;">                    
+                <span class="font-size-10">Doctor: {{selectedDoctor?.DoctorName | titlecase}}</span>,
+                &nbsp;
+                <span class="font-size-10">ID: {{doctorProductData[0]?.DoctorFourPID}}</span>
+            </div>
+
+            <!-- // Address  -->
+            <div class="bd-callout bd-callout-sm bd-callout-dangerLight ml-2" style="padding: 3px 7px !important;">                    
+                <span class="font-size-10">Chamber: {{doctorProductData[0]?.ChamberAddress | titlecase}}</span>
+            </div>            
+
+        </div>
+
+        <div class="input-group input-group-sm"> 
+
+            <!-- // NoOfGeneric  -->
+            <div class="bd-callout bd-callout-sm bd-callout-infoLight" style="padding: 3px 7px !important;">                    
+                <span class="font-size-10">No. of Generic: {{DoctorProductCount?.NoOfGeneric}}</span>
+            </div>
+
+            <!-- // NoOfProduct  -->
+            <div class="bd-callout bd-callout-sm bd-callout-infoLight ml-2" style="padding: 3px 7px !important;">                    
+                <span class="font-size-10">No. of Product: {{DoctorProductCount?.NoOfProduct}}</span>
+            </div>
+            
+            <!-- // NoOfUnit  -->
+            <div class="bd-callout bd-callout-sm bd-callout-infoLight ml-2" style="padding: 3px 7px !important;">                    
+                <span class="font-size-10">No. of Unit: {{DoctorProductCount?.NoOfUnit}}</span>
+            </div>
+
+            <!-- // NoOfLPLUnit  -->
+            <div class="bd-callout bd-callout-sm bd-callout-successLight ml-2" style="padding: 3px 7px !important;">                    
+                <span class="font-size-10">LPL Unit: {{DoctorProductCount?.NoOfLPLUnit}}</span>
+            </div>
+
+            <!-- // Total  -->
+            <div class="bd-callout bd-callout-sm bd-callout-infoLight ml-2" style="padding: 3px 7px !important;">                    
+                <span class="font-size-10">Total: {{DoctorProductCount?.Total}}</span>
+            </div>
+
+            <!-- // LPLValue  -->
+            <div class="bd-callout bd-callout-sm bd-callout-successLight ml-2" style="padding: 3px 7px !important;">                    
+                <span class="font-size-10">LPL Value: {{DoctorProductCount?.LPLValue}}</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<div class="content col-sm-4 col-md-4 col-lg-4" style="padding-left: 0px">
+
+    <div style="margin-top: 200px;" *ngIf="doctorProductData?.length == 0" class="width-400">
+        <InlineMessage [Message]="'No doctor product found'"></InlineMessage>
+    </div>
+
+    <table *ngIf="doctorProductData?.length > 0" class="printTable searchable table table-left table-font-md table-bordered " id="tblDoctorProduct"> 
+
+        <div class="rptDiv">
+            <thead>                  
+                <tr class="v-middle header-sm">
+                    <th colspan="6" class="left"> 
+                        <strong>Prescribed Product</strong> 
+                        <span class="pull-right">Doctor: {{selectedDoctor?.DoctorName | titlecase}}</span> 
+                    </th>
+                </tr>
+                <tr class="v-middle header-sm">
+                    <th class="width-100" (click)="SortData(doctorProductData, 'GenericName')">Generic</th>
+                    <th class="width-150" (click)="SortData(doctorProductData, 'ProductName')">Product</th>
+                    <th class="width-40" (click)="SortData(doctorProductData, 'CompanyPrefix')" title="Company">Com.</th>             
+                    
+                    <th class="width-40" (click)="SortData(doctorProductData, 'PValue')" title="Prescription Value">Value</th>             
+                    <th class="width-30" (click)="SortData(doctorProductData, 'PresUnit')" title="Prescription Unit">Unit</th>                  
+                    <th class="width-80" (click)="SortData(doctorProductData, 'LPLBrand')">LPL Brand</th>
+                </tr>
+            </thead>
+        </div>
+
+        <div class="rptDiv vh-5"> 
+            <tbody>     
+                <ng-container *ngFor="let item of doctorProductData; let i = index">
+                    <tr class="v-middle">                                                    
+                        <td [class.td-warning]="item?.IsLabaid" class="width-100 left textWrap font-size-11">{{item?.GenericName | titlecase}}</td>                
+                        <td [class.td-warning]="item?.IsLabaid" class="width-150 left textWrap font-size-11">{{item?.ProductName | titlecase}}</td>                
+                        <td [class.td-warning]="item?.IsLabaid" class="width-40 left textWrap font-size-11">{{item?.CompanyPrefix}}</td>    
+                        
+                        <td [class.td-warning]="item?.IsLabaid" class="td-primary width-40 right font-size-11 calculatable">{{item?.PValue | LeoxCurrency}}</td>
+                        <td [class.td-warning]="item?.IsLabaid" class="td-info width-30 right font-size-11 calculatable">{{item?.PresUnit | LeoxCurrency}}</td>
+                        <td [class.td-warning]="item?.IsLabaid" class="td-warning width-80 left textWrap font-size-11">{{item?.LPLBrand | titlecase}}</td>                
+                    </tr>
+                </ng-container>           
+            </tbody> 
+        </div>
+
+        <div class="rptDiv">
+            <tfoot>                    
+                <tr>               
+                    <td class="width-290 right textWrap font-size-10">Total</td>   
+                    
+                    <td class="width-40 right font-size-10 calculatable"></td>
+                    <td class="width-30 right font-size-10 calculatable"></td>       
+                    <td class="width-80 left textWrap font-size-10"></td>                
+                </tr>         
+            </tfoot>      
+        </div>
+
+    </table> 
+
+    
+</div>
+
+
+
+
+
+</div>
+
+
+
+</div>
+<!-- END of MAIN CONTENT -->
+
+

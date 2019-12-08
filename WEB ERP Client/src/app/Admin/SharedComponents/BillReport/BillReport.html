@@ -1,0 +1,534 @@
+<div *ngIf="BillCode?.length>0 && !DisplayContentOnly" class="rightPanel fullScreenTable" style="width:85%; max-width: 1300px; overflow: auto;">
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="closePanel()" title="Close this panel"></i>
+    <strong class='title'>
+        Bill Report: {{BillCode}}
+
+        <i *ngIf="selectedTabCode == 'Bill'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divBill', 'Bill Details')"></i>
+        <i *ngIf="selectedTabCode == 'PO'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divPurchaseOrder', 'Purchase Order Details')"></i>
+        <i *ngIf="selectedTabCode == 'GRN'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divGRN', 'GRN Details')"></i>
+        <i *ngIf="selectedTabCode == 'JV'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divJournalVoucher', 'Journal Voucher')"></i>
+    
+    </strong>
+</div>
+
+<div id="divBilldetails" class="rightPanel-content" style="padding: 10px;">
+
+    
+<!-- Nav tabs -->
+<ul class="nav nav-tabs" role="tablist">
+        
+<li class="nav-item" (click)="selectedTabCode = 'Bill'; DisplayContentOnly = false; loadBillDetails()">
+    <a class="nav-link active" href="#divBill" role="tab" data-toggle="tab" onclick="return false;">Bill Report</a>
+</li>
+
+
+<li class="nav-item" (click)="selectedTabCode = 'PO'; DisplayContentOnly = false; loadPOReport()">
+    <a class="nav-link" href="#divPO" role="tab" data-toggle="tab" onclick="return false;">PO Report</a>
+</li>
+
+
+<li class="nav-item" (click)="selectedTabCode = 'GRN'; DisplayContentOnly = false;">
+    <a class="nav-link" href="#divGRN" role="tab" data-toggle="tab" onclick="return false;">GRN Report</a>
+</li>
+
+
+<li class="nav-item" (click)="selectedTabCode = 'JV'; DisplayContentOnly = false; loadJournalVoucher()">
+    <a class="nav-link" href="#divJV" role="tab" data-toggle="tab" onclick="return false;">Journal Voucher</a>
+</li>
+
+
+    
+</ul>
+<!--End of Nav tabs -->
+
+
+   
+<!-- TAB PANES -->
+<div class="tab-content mt-2">
+
+<!-- TAB - Bill -->
+<div id="divBill" role="tabpanel" class="tab-pane active">
+
+
+<div style="width: 800px">
+    <PrintHeader [Token]="'PrintHeader'" [Title2]="'Bill Submit Info for: ' + BillCode"></PrintHeader>
+</div>
+
+
+<!-- // Send for Correction Bill  -->
+<div class="nonPrintContent" *ngIf="isRequestForCorrection" style="width: 800px; margin: 20px auto; border: 2px dashed rgba(255, 0, 0, .3);">    
+
+    <div style="margin: 20px">
+
+        <form class="form-horizontal">
+            <div class="form-group">
+                <label class="control-label">Reason for correction</label>
+                <textarea class="form-control" rows="3" [(ngModel)]="requestForCorrectionEntry.Remarks" [ngModelOptions]="{standalone: true}"></textarea>
+            </div>
+        </form>
+
+        <div>
+            <button class="btn btn-sm btn-success" (click)="RequestForCorrection()" style="color: #eee">Send</button>
+            <button class="btn btn-sm btn-secondary ml-2" (click)="isRequestForCorrection = false; requestForCorrectionEntry.Code = ''; requestForCorrectionEntry.Remarks = ''">Close</button>
+        </div>
+
+    </div>
+
+</div>
+<!-- //  -->
+
+
+
+<div style="width:1100px; max-width:950px;">
+
+<!-- BILL INFO -->
+<div style="height: 300px; border: 1px solid white">
+    <table class="printTable table table-left table-sm table-font-md" style="width:450px; float: left; margin-left: 20px;">
+        <tr>
+            <td class="left width-120">Bill ID</td>
+            <td class="left width-200 pl-4">{{Bill?.BillID}}</td>
+        </tr>
+        <tr>
+            <td class="left ">Bill Date</td>
+            <td class="left pl-4">{{Bill?.BillDate | date: 'dd MMM, yyyy'}}</td>
+        </tr>
+        <tr>
+            <td class="left ">Bill Group</td>
+            <td class="left pl-4">{{Bill?.BillGroup}}</td>
+        </tr>
+        <tr>
+            <td class="left ">Submitted By</td>
+            <td class="left pl-4">{{Bill?.SubmittedBy | ShortName}}</td>
+        </tr>
+        <tr>
+            <td class="left ">Bill Description</td>
+            <td class="left pl-4">{{Bill?.BillDescription}}</td>
+        </tr>                    
+        <tr>
+            <td class="left ">Remarks</td>
+            <td class="left pl-4">{{Bill?.Remarks}}</td>
+        </tr>                    
+    </table> 
+
+    <table class="printTable table table-left table-sm table-font-md"  style="width:450px; float: right; margin-right: 20px">
+        <tr>
+            <td class="left width-150">Supplier ID</td>
+            <td class="left pl-4">{{Supplier?.SupplierID}}</td>
+        </tr>
+        <tr>
+            <td class="left ">Supplier Bill No.</td>
+            <td class="left pl-4">{{Bill?.SupplierBillNo}}</td>
+        </tr>
+        <tr>
+            <td class="left ">Supplier Name</td>
+            <td class="left pl-4">{{Supplier?.SupplierName}}</td>
+        </tr>
+        <tr>
+            <td class="left ">Supplier Bill Date</td>
+            <td class="left pl-4">{{Bill?.SupplierBillDate | date:'dd MMM, yyyy'}}</td>
+        </tr>
+        <tr>
+            <td class="left ">Accounts Received</td>
+            <td class="left pl-4"><i *ngIf="Bill?.AccountsReceived" class="fa fa-check text-success"></i>
+            </td>
+        </tr>                    
+        <tr>
+            <td class="left ">Accounts Receive Date</td>
+            <td class="left pl-4">{{Bill?.AccountsReceiveDate | date:'dd MMM, yyyy'}}</td>
+        </tr>                    
+        <tr>
+            <td class="left ">Accounts Receive By</td>
+            <td class="left pl-4">{{Bill?.AccountsReceiveBy | ShortName}}</td>
+        </tr>                    
+        <tr>
+            <td class="left ">Accounts Remarks</td>
+            <td class="left pl-4">{{Bill?.AccountsRemarks}}</td>
+        </tr>                    
+    </table>
+</div>
+
+<!-- BILL DETAILS -->
+<div style="height: 100px; border: 1px solid white;">
+    <table class="printTable table table-left table-sm table-font-md table-bordered" style="width: 900px; float: left; margin-left: 20px; margin-top: 20px">
+        <thead>
+            <tr class="v-middle header-sm">
+                <th class="">Challan</th>
+                <th class="">SN</th>
+                <th class="width-100">PO ID</th>
+                <th class="width-100">GRN ID</th>
+                <th class="width-80">Item ID</th>
+                <th class="width-150">Item Name</th>
+                <th class="">UOM</th>
+        
+                <th class="">Quantity</th>
+                <th class="">Rate</th>
+                <th class="">Amount</th>
+                <th class="">VAT</th>
+                <th class="">Disc</th>
+            </tr>
+        </thead>  
+        <tbody>
+            <tr *ngFor="let item of BillDetails; let i = index">
+                <td style="font-size: 10px" class="">  {{item?.ChallanID}} </td>
+                <td style="font-size: 10px" class="">  {{item?.SLNo}} </td>
+                <td style="font-size: 10px" class=""> {{item?.POID}} </td>
+                <td style="font-size: 10px" class=""> {{item?.GRNID}} </td>
+                <td style="font-size: 10px" class="width-80">  {{item?.ItemID}} </td>
+                <td style="font-size: 10px" class="left"> {{item?.ItemName}} </td>
+                <td style="font-size: 10px" class="">  {{item?.UOM}} </td>
+    
+                <td style="font-size: 10px" class="text-right"> {{item?.BillQty | number:'1.0-4'}} </td>
+                <td style="font-size: 10px" class="text-right"> {{item?.Rate | number:'1.0-4'}} </td>
+                <td style="font-size: 10px" class="text-right"> {{item?.BillAmount | LeoxCurrency}} </td>
+                <td style="font-size: 10px" class="text-right"> {{item?.VatAmt | LeoxCurrency}} </td>
+                <td style="font-size: 10px" class="text-right">  </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Bill Total -->
+<div style="height: 400px; border: 1px solid white;">
+    <table class="printTable table table-sm table-font-md"  style="width: 300px; float: right; margin-right: 20px; margin-top: 20px">
+        <tr>
+            <td class="width-150 left">Total Bill Amount</td>
+            <td class="width-150 text-right">{{billcalculation?.totalBillAmount | LeoxCurrency}}</td>
+        </tr>
+        <tr>
+            <td class="left">Total VAT Amount</td>
+            <td class="text-right">{{billcalculation?.totalVATAmount | LeoxCurrency}}</td>
+        </tr>
+        <tr>
+            <td class="left">Discount</td>
+            <td class="text-right">{{billcalculation?.totalDiscount | LeoxCurrency}}</td>
+        </tr>
+        <tr>
+            <td class="left">Total</td>
+            <td class="text-right">{{billcalculation?.Total | LeoxCurrency}}</td>
+        </tr>
+        <tr>
+            <td class="left">Carrying Charge</td>
+            <td class="text-right">{{Bill?.CarryingCharge | LeoxCurrency}}</td>
+        </tr>
+        <tr>
+            <td class="left">Loading Charge</td>
+            <td class="text-right">{{Bill?.LoadingCharge | LeoxCurrency}}</td>
+        </tr>
+        <tr>
+            <td class="left">Other Charge</td>
+            <td class="text-right">{{Bill?.OtherCharge | LeoxCurrency}}</td>
+        </tr>
+        <tr>
+            <td class="left">Grand Total</td>
+            <td class="text-right">{{billcalculation?.GrandTotal | LeoxCurrency}}</td>
+        </tr>
+        <tr>
+            <td class="left">Advance Paid</td>
+            <td class="text-right">{{Bill?.AdvancePaid | LeoxCurrency}}</td>
+        </tr>
+        <tr>
+            <td class="left">Net Total</td>
+            <td class="text-right">{{billcalculation?.NetTotal | LeoxCurrency}}</td>
+        </tr>
+    </table>
+</div>
+
+<!-- Submitted By and Updated By -->
+<div style="height: 100px; border: 1px solid white;">
+
+    <table class="printTable no-border" style="width: 200px; float: left; margin-left: 20px;">
+        <tr>
+            <td class="width-120 text-center">_______________</td>
+        </tr>                         
+        <tr>
+            <td class="width-120 text-center">Submitted by</td>
+        </tr>                         
+        <tr>
+            <td class="width-150 text-center">{{Bill?.BillDate | date:'dd MMM, yyyy'}}</td>
+        </tr>                            
+        <tr>
+            <td class="width-150 text-center">{{Bill?.SubmittedBy | ShortName}}</td>
+        </tr>
+    </table> 
+
+    <table class="printTable no-border"  style="width: 200px; float: right; margin-right: 20px">
+        <tr>
+            <td class="width-120 text-center">_______________</td>
+        </tr>
+        <tr>
+            <td class="width-150 text-center">Received by</td>
+        </tr>                            
+        <tr>
+            <td class="width-150 text-center">{{Bill?.AccountsReceiveDate | date:'dd MMM, yyyy'}}</td>
+        </tr>                            
+        <tr>
+            <td class="width-150 text-center">{{Bill?.AccountsReceiveBy | ShortName}}</td>
+        </tr>                            
+    </table>
+
+</div>
+
+
+</div>
+
+</div>
+<!-- // End of tab BILL -->
+
+
+
+<!-- TAB - PO -->
+<div id="divPO" role="tabpanel" class="tab-pane">
+
+    <div class="report" *ngIf="selectedTabCode=='PO'" id="divPurchaseOrder">
+
+        <PODetails [POCode]="selectedPOCode" [DisplayContentOnly]="true"></PODetails>
+    
+    </div>
+
+</div>
+<!-- // END -->
+
+
+<!-- TAB - GRN -->
+<div id="divGRN" role="tabpanel" class="tab-pane">
+<div class="report">
+    <!-- <h1>GRN</h1> -->
+</div>  
+</div>
+<!-- // END -->
+
+
+<!-- TAB - Journal Voucher -->
+<div id="divJV" role="tabpanel" class="tab-pane">
+
+    <div class="report" *ngIf="selectedTabCode=='JV'" id="divJournalVoucher">
+
+        <JournalVoucher [VoucherID]="selectedJournalVoucherCode" [DisplayContentOnly]="true"></JournalVoucher>
+    
+    </div>
+    
+</div>
+<!-- // END -->
+
+
+
+
+</div>
+<!-- // End of tab panes -->
+
+
+
+</div>
+<!-- // rightPanel-content END -->
+
+<div class="rightPanel-footer" >
+
+    <div class="pull-left mt-1" *ngIf="isAccountsManager">
+        <button *ngIf="selectedTabCode=='Bill'"  class="btn btn-sm btn-primary ml-4" (click)="loadRequestForCorrectionPanel()">Request for correction</button>
+    </div>
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+
+
+<div *ngIf="DisplayContentOnly" style="width:1100px; max-width:950px; margin-top: 50px">
+
+<!-- BILL INFO -->
+<div style="height: 300px; border: 1px solid white">
+<table class="printTable table table-left table-sm table-font-md" style="width:450px; float: left; margin-left: 20px;">
+    <tr>
+        <td class="left width-120">Bill ID</td>
+        <td class="left width-200 pl-4">{{Bill?.BillID}}</td>
+    </tr>
+    <tr>
+        <td class="left ">Bill Date</td>
+        <td class="left pl-4">{{Bill?.BillDate | date: 'dd MMM, yyyy'}}</td>
+    </tr>
+    <tr>
+        <td class="left ">Bill Group</td>
+        <td class="left pl-4">{{Bill?.BillGroup}}</td>
+    </tr>
+    <tr>
+        <td class="left ">Submitted By</td>
+        <td class="left pl-4">{{Bill?.SubmittedBy | ShortName}}</td>
+    </tr>
+    <tr>
+        <td class="left ">Bill Description</td>
+        <td class="left pl-4">{{Bill?.BillDescription}}</td>
+    </tr>                    
+    <tr>
+        <td class="left ">Remarks</td>
+        <td class="left pl-4">{{Bill?.Remarks}}</td>
+    </tr>                    
+</table> 
+
+<table class="printTable table table-left table-sm table-font-md"  style="width:450px; float: right; margin-right: 20px">
+    <tr>
+        <td class="left width-150">Supplier ID</td>
+        <td class="left pl-4">{{Supplier?.SupplierID}}</td>
+    </tr>
+    <tr>
+        <td class="left ">Supplier Bill No.</td>
+        <td class="left pl-4">{{Bill?.SupplierBillNo}}</td>
+    </tr>
+    <tr>
+        <td class="left ">Supplier Name</td>
+        <td class="left pl-4">{{Supplier?.SupplierName}}</td>
+    </tr>
+    <tr>
+        <td class="left ">Supplier Bill Date</td>
+        <td class="left pl-4">{{Bill?.SupplierBillDate | date:'dd MMM, yyyy'}}</td>
+    </tr>
+    <tr>
+        <td class="left ">Accounts Received</td>
+        <td class="left pl-4"><i *ngIf="Bill?.AccountsReceived" class="fa fa-check text-success"></i>
+        </td>
+    </tr>                    
+    <tr>
+        <td class="left ">Accounts Receive Date</td>
+        <td class="left pl-4">{{Bill?.AccountsReceiveDate | date:'dd MMM, yyyy'}}</td>
+    </tr>                    
+    <tr>
+        <td class="left ">Accounts Receive By</td>
+        <td class="left pl-4">{{Bill?.AccountsReceiveBy | ShortName}}</td>
+    </tr>                    
+    <tr>
+        <td class="left ">Accounts Remarks</td>
+        <td class="left pl-4">{{Bill?.AccountsRemarks}}</td>
+    </tr>                    
+</table>
+</div>
+
+<!-- BILL DETAILS -->
+<div style="height: 100px; border: 1px solid white;">
+<table class="printTable table table-left table-sm table-font-md table-bordered" style="width: 900px; float: left; margin-left: 20px; margin-top: 20px">
+    <thead>
+        <tr class="v-middle header-sm">
+            <th class="">Challan</th>
+            <th class="">SN</th>
+            <th class="width-100">PO ID</th>
+            <th class="width-100">GRN ID</th>
+            <th class="width-80">Item ID</th>
+            <th class="width-150">Item Name</th>
+            <th class="">UOM</th>
+    
+            <th class="">Quantity</th>
+            <th class="">Rate</th>
+            <th class="">Amount</th>
+            <th class="">VAT</th>
+            <th class="">Disc</th>
+        </tr>
+    </thead>  
+    <tbody>
+        <tr *ngFor="let item of BillDetails; let i = index">
+            <td style="font-size: 10px" class="">  {{item?.ChallanID}} </td>
+            <td style="font-size: 10px" class="">  {{item?.SLNo}} </td>
+            <td style="font-size: 10px" class=""> {{item?.POID}} </td>
+            <td style="font-size: 10px" class=""> {{item?.GRNID}} </td>
+            <td style="font-size: 10px" class="width-80">  {{item?.ItemID}} </td>
+            <td style="font-size: 10px" class="left"> {{item?.ItemName}} </td>
+            <td style="font-size: 10px" class="">  {{item?.UOM}} </td>
+
+            <td style="font-size: 10px" class="text-right"> {{item?.BillQty | number:'1.0-4'}} </td>
+            <td style="font-size: 10px" class="text-right"> {{item?.Rate | number:'1.0-4'}} </td>
+            <td style="font-size: 10px" class="text-right"> {{item?.BillAmount | LeoxCurrency}} </td>
+            <td style="font-size: 10px" class="text-right"> {{item?.VatAmt | LeoxCurrency}} </td>
+            <td style="font-size: 10px" class="text-right">  </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<!-- Bill Total -->
+<div style="height: 400px; border: 1px solid white;">
+<table class="printTable table table-sm table-font-md"  style="width: 300px; float: right; margin-right: 20px; margin-top: 20px">
+    <tr>
+        <td class="width-150 left">Total Bill Amount</td>
+        <td class="width-150 text-right">{{billcalculation?.totalBillAmount | LeoxCurrency}}</td>
+    </tr>
+    <tr>
+        <td class="left">Total VAT Amount</td>
+        <td class="text-right">{{billcalculation?.totalVATAmount | LeoxCurrency}}</td>
+    </tr>
+    <tr>
+        <td class="left">Discount</td>
+        <td class="text-right">{{billcalculation?.totalDiscount | LeoxCurrency}}</td>
+    </tr>
+    <tr>
+        <td class="left">Total</td>
+        <td class="text-right">{{billcalculation?.Total | LeoxCurrency}}</td>
+    </tr>
+    <tr>
+        <td class="left">Carrying Charge</td>
+        <td class="text-right">{{Bill?.CarryingCharge | LeoxCurrency}}</td>
+    </tr>
+    <tr>
+        <td class="left">Loading Charge</td>
+        <td class="text-right">{{Bill?.LoadingCharge | LeoxCurrency}}</td>
+    </tr>
+    <tr>
+        <td class="left">Other Charge</td>
+        <td class="text-right">{{Bill?.OtherCharge | LeoxCurrency}}</td>
+    </tr>
+    <tr>
+        <td class="left">Grand Total</td>
+        <td class="text-right">{{billcalculation?.GrandTotal | LeoxCurrency}}</td>
+    </tr>
+    <tr>
+        <td class="left">Advance Paid</td>
+        <td class="text-right">{{Bill?.AdvancePaid | LeoxCurrency}}</td>
+    </tr>
+    <tr>
+        <td class="left">Net Total</td>
+        <td class="text-right">{{billcalculation?.NetTotal | LeoxCurrency}}</td>
+    </tr>
+</table>
+</div>
+
+<!-- Submitted By and Updated By -->
+<div style="height: 100px; border: 1px solid white;">
+
+<table class="printTable no-border" style="width: 200px; float: left; margin-left: 20px;">
+    <tr>
+        <td class="width-120 text-center">_______________</td>
+    </tr>                         
+    <tr>
+        <td class="width-120 text-center">Submitted by</td>
+    </tr>                         
+    <tr>
+        <td class="width-150 text-center">{{Bill?.BillDate | date:'dd MMM, yyyy'}}</td>
+    </tr>                            
+    <tr>
+        <td class="width-150 text-center">{{Bill?.SubmittedBy | ShortName}}</td>
+    </tr>
+</table> 
+
+<table class="printTable no-border"  style="width: 200px; float: right; margin-right: 20px">
+    <tr>
+        <td class="width-120 text-center">_______________</td>
+    </tr>
+    <tr>
+        <td class="width-150 text-center">Received by</td>
+    </tr>                            
+    <tr>
+        <td class="width-150 text-center">{{Bill?.AccountsReceiveDate | date:'dd MMM, yyyy'}}</td>
+    </tr>                            
+    <tr>
+        <td class="width-150 text-center">{{Bill?.AccountsReceiveBy | ShortName}}</td>
+    </tr>                            
+</table>
+
+</div>
+
+
+</div>

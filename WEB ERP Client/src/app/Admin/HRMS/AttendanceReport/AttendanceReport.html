@@ -1,0 +1,304 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <i class="fa fa-home" aria-hidden="true"></i>
+        </li>
+        <li class="breadcrumb-item">HRMS</li>
+        <li class="breadcrumb-item">Report</li>
+        <li class="breadcrumb-item active">Attendance Report</li>
+        <li class="collapsed ml-auto">
+            
+                <div class="topSearch">
+                    <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                    <i class="fa fa-search"></i>
+                </div>
+
+            <i class="fa fa-arrows-alt" aria-hidden="true" onclick='setFullWidth()' style='cursor:pointer;font-size:15px;'></i>
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReport('Attendance Report')"></i>                                                          
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcel('PrintContent', 'Attendance Report')"></i>                                                          
+    
+            <i class="fa fa-font large " aria-hidden="true"></i>
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+                        
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+
+
+<!-- DATE SELECTION -->
+<div class="row">
+<div class="col-md-12">                        
+<div style="margin-left:20px;margin-top:0px;">
+            
+    <form action="" class="form-inline">
+        <div class="form-group contentTop" style="position:relative;top:0px;left:0px;">
+            <div class="input-group input-group-sm">
+                <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="form-control form-control-sm dateInput" [(ngModel)]="date" [ngModelOptions]="{standalone: true}" style="font-size: 12px">
+            </div>           
+            <div class="form-group ml-1">
+                <button class="btn btn-outline-secondary btn-sm" (click)="loadAttendanceReport()">Load</button>
+            </div>
+        </div>                         
+    </form>
+
+</div>
+</div>
+</div>
+<!-- DATE SELECTION -->
+
+
+
+<div class="row">
+<div class="col-md-12">
+<div style="margin-left:20px;margin-top:10px;">
+
+    <!-- Nav tabs -->
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link active" href="#divPresent" aria-controls="home" role="tab" data-toggle="tab" (click)="loadAttendanceReport()">Attendance List
+                <span class="pull-right badge badge-success" style="margin: 3px 10px;">{{totalPresent}}</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#divAbsent" aria-controls="profile" role="tab" data-toggle="tab" (click)="loadAttendanceReport()">Absent
+                <span class="pull-right badge badge-danger" style="margin: 3px 10px;">{{totalAbsent}}</span>
+            </a>
+        </li>        
+    </ul>
+    <!-- End of nav tabs -->
+</div>
+</div>
+</div>
+
+
+
+
+
+<!-- start of main content -->
+<div class="row">
+<div class="col-md-12">                        
+<div style="margin-left:20px;margin-top:0px;">
+
+
+<!-- Tab panes -->
+<div class="tab-content">
+
+
+<!-- TAB 1 -->
+<div role="tabpanel" class="tab-pane active" id="divPresent">
+
+<div class="content table-responsive table-full-width PrintContent">
+<table class="searchable table table-left table-font-md table-bordered table-centered mt-3"> 
+    <div class="rptDiv">
+    <thead>
+        <tr class="v-middle header-normal">
+            <th colspan="10">Total Employees: [{{totalEmployees}}] &nbsp; Date: {{date | date:'dd MMM, yy'}}</th>
+        </tr>
+        <tr class="v-middle header-sm">
+            <th class="width-30">SN</th>
+            <th class="width-180">Department</th>                        
+            <th class="width-240">Employee</th>                        
+            <th class='width-90'>Log In </th>
+            <th class='width-90'>Log Out</th>
+            <th class='width-80'>Duration</th>
+            <th class='width-80 text-left'>LPL ID</th>                     
+            <th class='width-240 text-left'>Designation</th>                        
+            <th class='width-80 font-size-10'>Machine ID</th>
+            <th class='width-80 font-size-10'>Badge</th>
+        </tr>
+    </thead>
+    </div>            
+    <div style="max-height:69vh; display: block; overflow-y: auto; overflow-x: hidden !important;">
+    <tbody>
+        <ng-container *ngFor="let item of attendances; let i=index">
+            <tr [class.groupRow]="item?.Department?.length > 0">                    
+                <td class="width-30">{{i+1}}</td>
+                <td class='width-180 text-left'><span>{{item?.Department}}</span></td>
+                <td class='width-240 text-left hoverlink' (click)="getEmployeeAttendanceDetails(item)"><span>{{item?.EmployeeName | ShortName}}</span></td>               
+                <td class='width-90'>{{item?.LogIn | date: 'hh:mm a'}}</td>
+                <td class='width-90'>{{item?.LogOut | date: 'hh:mm a'}}</td>
+                <td class='width-80'>{{item?.Duration}}</td>                    
+                <td class='width-80 text-left'><span class="less-important">{{item?.EmployeeID}}</span></td>                     
+                <td class='width-240 text-left'><span class="less-important">{{item?.Designation}}</span></td>
+                <td class='width-80 less-important'>{{item?.MachineUserID}}</td>
+                <td class='width-80 less-important'>{{item?.BadgeNumber}}</td>
+            </tr>
+        </ng-container>
+    </tbody>
+    </div>                
+</table>                
+</div>
+
+</div>
+<!-- END of TAB 1 -->
+        
+    
+<!-- TAB 2 -->
+<div role="tabpanel" class="tab-pane" id="divAbsent">
+<div class="content table-responsive table-full-width PrintContent">
+    <table class="searchable table table-left table-font-md table-bordered table-centered mt-3"> 
+        <div class="rptDiv">
+        <thead>
+            <tr class="v-middle header-normal">
+                <th colspan="5">Total Employees: [{{totalEmployees}}] &nbsp; Date: {{date | date:'dd MMM, yy'}}</th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class="width-30">SN</th>
+                <th class="width-180">Department</th>                        
+                <th class="width-240">Employee</th>                                                  
+                <th class='width-80 text-left'>LPL ID</th>                     
+                <th class='width-240 text-left'>Designation</th>                           
+            </tr>
+        </thead>
+        </div>            
+        <div style="max-height:69vh; display: block; overflow-y: auto; overflow-x: hidden !important;">
+        <tbody>
+            <ng-container *ngFor="let item of absentEmployees; let i=index">
+                <tr [class.groupRow]="item?.Department?.length > 0">                    
+                    <td class="width-30">{{i+1}}</td>
+                    <td class='width-180 text-left'><span>{{item?.Department}}</span></td>
+                    <td class='width-240 text-left hoverlink' (click)="getEmployeeAttendanceDetails(item)"><span>{{item?.EmployeeName | ShortName}}</span></td>                                 
+                    <td class='width-80 text-left'><span class="less-important">{{item?.EmployeeID}}</span></td>                     
+                    <td class='width-240 text-left'><span class="less-important">{{item?.Designation}}</span></td>                                
+                </tr>
+            </ng-container>
+        </tbody>
+        </div>                
+    </table>                
+</div>
+</div>
+<!-- END of TAB 2 -->
+
+</div>
+<!-- END of TAB Content -->
+
+</div>
+</div>
+</div>
+<!-- END of main content -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- right panel | Block List Ledger -->
+<div *ngIf="selectedEmployee" class="rightPanel fullScreenTable" style="min-width:40%; max-width: 600px; overflow: auto !important;" >
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" title="Close this panel" (click)="selectedEmployee = null"></i>
+    <strong>Attendance Details</strong>      
+    <i class="fa fa-print ml-2" onclick="printReportById('divPrint', 'Attendance Details')"></i>                        
+</div>
+
+
+<div class="rightPanel-content">
+    
+    <div class="ml-3">
+    <form class="form-inline">
+        <div class="input-group input-group-sm">
+            <div class="input-group-prepend">
+                <div class="input-group-text">From</div>
+            </div>
+            <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="dateInput form-control form-control-sm font-size-12" [(ngModel)]="fromDate" [ngModelOptions]="{standalone: true}">
+        </div>
+        <div class="input-group input-group-sm ml-1">
+            <div class="input-group-prepend">
+                <div class="input-group-text">To</div>
+            </div>
+            <input type="date" data-date="" data-date-format="DD-MM-YYYY" class="dateInput form-control form-control-sm font-size-12" [(ngModel)]="toDate" [ngModelOptions]="{standalone: true}">
+        </div>
+        <div class="form-group ml-1">
+            <button type="submit" class="btn btn-sm btn-outline-secondary font-size-12" (click)="getEmployeeAttendanceDetails(selectedEmployee)">
+                <i class="fa fa-refresh font-size-12" aria-hidden="true"></i> Load
+            </button>
+        </div>
+    </form>
+    </div>
+
+
+    <div id="divPrint" class="report" style="text-align: center">
+
+    <table class="printTable table table-sm table-font-md table-info mt-2 ml-3">
+        <tr class="v-middle">
+            <td class="pl-4 left"><span class="font-size-16">{{selectedEmployee?.EmployeeName | ShortName}}</span> ({{selectedEmployee?.EmployeeID}})</td>
+            <td class="pl-4 left" style="padding-top: 7px !important;">{{selectedEmployee?.Designation}}, {{selectedEmployee?.Department}}</td>
+        </tr>               
+    </table>
+    
+
+
+    <table class="printTable table table-sm table-font-md table-bordered mt-2 ml-3">
+        <div class='rptDiv'>
+        <thead>
+            <tr class="v-middle header-sm">
+                <th class='width-150'>Date</th>
+                <th class='width-100'>Log In</th>
+                <th class='width-100'>Log Out</th>
+                <th class='width-100'>Duration</th>
+            </tr>
+        </thead>
+        </div>
+        <div class='rptDiv vh-3'>
+        <tbody>
+            <tr *ngFor="let item of EmployeeAttendanceDetails; let i = index">
+                <td class='width-150'>{{item?.ATTDate | date: 'E, dd MMM yyyy'}}</td>
+                <td class='width-100'>{{item?.INTIME | date: 'hh:mm a'}}</td>
+                <td class='width-100'>{{item?.OUTTIME | date: 'hh:mm a'}}</td>
+                <td class='width-100'>{{item?.DTime}}</td>
+            </tr>
+        </tbody>
+        </div>
+    </table>
+
+
+
+    <table class="printTable table table-sm table-font-md table-bordered mt-2 ml-3">
+        <div class='rptDiv'>
+        <thead>                
+            <tr class="v-middle header-sm">
+                <th class='width-150'>Date</th>
+                <th class='width-100'>Log In Time</th>
+                <th class='width-100'>Log Out Time</th>
+                <th class='width-100'>Duration</th>
+            </tr>
+        </thead>
+        </div>
+        <div class='rptDiv vh-3'>
+        <tbody>
+            <tr *ngFor="let item of employeeMonthlyAttendanceReport; let i=index">
+                <td class='width-150'>{{item?.LogDate | date: 'E, dd MMM yyyy'}}</td>
+                <td class='width-100'>{{item?.LogInTime | date: 'hh:mm a'}}</td>
+                <td class='width-100'>{{item?.LogOutTime | date: 'hh:mm a'}}</td>
+                <td class='width-100'>{{item?.Duration}}</td>                                            
+            </tr>
+        </tbody>
+        </div>
+    </table>
+
+
+    </div>
+
+</div>
+
+</div>
+<!-- end of right panel  -->

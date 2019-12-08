@@ -1,0 +1,302 @@
+<nav  aria-label="breadcrumb">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Sales & Distribution</li>
+    <li  class="breadcrumb-item">Report</li>
+    <li  class="breadcrumb-item active">Top Brand Wise Performance</li>
+    <li class="collapsed ml-auto">                
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search Here" id="txtTopSearch">
+        </div>
+        
+            <i class="fa fa-font large " aria-hidden="true"></i>
+   
+        <i class='fa fa-thumb-tack' style='cursor:pointer;font-size:15px;' aria-hidden='true' onclick="setFixedContent()"></i>
+        
+        <i *ngIf="isZoneWise" class='fa fa-print'  aria-hidden='true' onclick="printReportById('tblZoneWisePerformance', 'Top Brand Zone Wise Performance')"></i>                                                          
+        <i *ngIf="isZoneWise" class='fa fa-file-excel-o'  aria-hidden='true' onclick="tableToExcelByID('tblZoneWisePerformance', 'Top Brand Zone Wise Performance')"></i>                      
+        
+        <i *ngIf="isEmployeeWise" class='fa fa-print' aria-hidden='true' onclick="printReportById('divEmployeeWise', 'Top Brand Employee Wise Performance')"></i>                                                          
+        <i *ngIf="isEmployeeWise" class='fa fa-file-excel-o'  aria-hidden='true' onclick="tableToExcelByID('divEmployeeWise', 'Top Brand Employee Wise Performance')"></i>                      
+    </li>
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+<!-- //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+
+
+
+
+<!-- Main Report -->
+
+
+<div class="mainContent">
+
+
+
+
+<div class="row col-md-12" style="margin-top:20px;">
+
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item"><a  class="nav-link active" href="#tblZoneWisePerformance" aria-controls="home" role="tab" data-toggle="tab" (click)="getTopBrandWiseZonalPerformance()">Zone Wise Performance </a></li>
+    <li class="nav-item"><a class="nav-link" href="#divEmployeeWise" aria-controls="profile" role="tab" data-toggle="tab" (click)="getEmployeeWisePerformance()">MPO Wise Performance</a></li>        
+</ul>
+<!-- End of nav tabs -->
+    
+
+
+
+<!-- Tab panes -->
+<div class="tab-content" >    
+
+
+<!-- TAB 1 | ZONAL PERFORMANCE -->
+<div *ngIf="isZoneWise" role="tabpanel" class="tab-pane active" aria-labelledby="tab1" class="content table-responsive table-full-width" id="tblZoneWisePerformance" style="width: 100%; margin-top: 10px; ">
+    <div class="showInPrint">Top Brand Wise Zonal Performance</div>
+    <table class="table table-left table-font-md-2 table-bordered table-centered searchable">
+        <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-md">
+                    <th rowspan="2" class="width-40">Brand Rank</th>
+                    <th rowspan="2" class="width-60">Brand</th>
+                    <th rowspan="2" class="width-80 back1 group link sortable" (click)="sortTopBrandWiseGrowthReport('CurrentMonthSales')">{{currentMonth | date: 'MMM, yyyy'}} Sales Upto</th>                    
+                    <th rowspan="2" class="width-150">Location</th>
+                    <th rowspan="2" class="width-250">Employee</th>
+                    <th rowspan="2" class="width-50">Rank</th>
+                    <th rowspan="2" class="width-50" title="Brand Rank Average">Brand Rank Avg.</th>
+                    <th rowspan="2" class="width-50" title="Overall Rank Average">Overall Rank Avg.</th>
+                    <th rowspan="2" class="width-50" title="Overall Achievement Average">Overall Ach. Avg.</th>
+                    <th rowspan="2" class="width-50 group" title="Overall Growth Average">Overall Gth. Avg.</th>
+                    <th rowspan="1" colspan="3" class="group link sortable" (click)="sortTopBrandWiseGrowthReport('CurrentMonthSales')">{{currentMonth | date: 'MMM, yyyy'}}</th>
+                    <th rowspan="1" colspan="3" class="group link sortable" (click)="sortTopBrandWiseGrowthReport('PreviousMonth1Sales')">{{previousMonth1 | date: 'MMM, yyyy'}}</th>
+                    <th rowspan="1" colspan="3" class="group link sortable" (click)="sortTopBrandWiseGrowthReport('PreviousMonth2Sales')">{{previousMonth2 | date: 'MMM, yyyy'}}</th>
+                    <th rowspan="1" colspan="3" class="group link sortable" (click)="sortTopBrandWiseGrowthReport('PreviousMonth3Sales')">{{previousMonth3 | date: 'MMM, yyyy'}}</th>
+                    <th rowspan="1" colspan="3" class="group link sortable" (click)="sortTopBrandWiseGrowthReport('PreviousMonth4Sales')">{{previousMonth4 | date: 'MMM, yyyy'}}</th>
+                    <th rowspan="1" colspan="2" class="group link sortable" (click)="sortTopBrandWiseGrowthReport('PreviousMonth5Sales')">{{previousMonth5 | date: 'MMM, yyyy'}}</th>
+                </tr>
+                <tr class="v-middle header-sm">                    
+                    <th class="width-80">Sales</th>
+                    <th class="width-40" title="Achievement (%)">Ach (%)</th>                    
+                    <th class="back1 width-40 group" title="Growth (%)">Gth. (%)</th>                    
+                    
+                    <th class="width-80">Sales</th>
+                    <th class="width-40" title="Achievement (%)">Ach (%)</th>                    
+                    <th class="back1 width-40 group" title="Growth (%)">Gth. (%)</th>                    
+                    
+                    <th class="width-80">Sales</th>
+                    <th class="width-40" title="Achievement (%)">Ach (%)</th>                    
+                    <th class="back1 width-40 group" title="Growth (%)">Gth. (%)</th>                    
+                    
+                    <th class="width-80">Sales</th>
+                    <th class="width-40" title="Achievement (%)">Ach (%)</th>                    
+                    <th class="back1 width-40 group" title="Growth (%)">Gth. (%)</th>                    
+                    
+                    <th class="width-80">Sales</th>
+                    <th class="width-40" title="Achievement (%)">Ach (%)</th>                    
+                    <th class="back1 width-40 group" title="Growth (%)">Gth. (%)</th>                    
+                    
+                    <th class="width-80">Sales</th>
+                    <th class="width-40 group">Ach (%)</th>                    
+                </tr>
+            </thead>
+        </div>
+        <div class="rptDiv vh-70" style="overflow: auto">
+            <tbody>
+                <tr *ngFor="let brand of topBrandSalesZoneWise; let i = index">
+                    <td class="width-40" style="vertical-align: middle;">{{brand?.Rank}}</td>
+                    <td class="width-60 text-left" style="vertical-align: middle;">{{brand?.BrandName}}</td>
+                    <td class="width-80 back1 text-right text-info group" style="vertical-align: middle;">{{brand?.CurrentMonthSales | LeoxCurrency}}</td>
+
+                    <ng-container *ngFor="let item of brand.ZonalDetails; let j = index">
+                        <tr [class.groupRow-2]="item.IsSelected">
+                            <td class="width-150 text-left"> {{item?.LocationName}} <small class="pull-right less-important">{{item?.LocationCode}}</small> </td>
+                            <td class="width-250 text-left" style="padding-left: 10px !important" (click)="highlightEmployeeName(item?.LocationCode)">{{item?.EmployeeName | ShortName}}</td>
+                            <td class="width-50 less-important">{{item?.Rank}}</td>
+                            <td class="width-50">{{item?.RankAVG | number:'1.1-1'}}</td>
+                            <td class="width-50">{{item?.OverallRankAVG/10.0 | number:'1.1-1'}}</td>
+                            <td class="width-50">{{item?.OverallAchAVG/10.0 | number:'1.1-1'}}</td>
+                            <td class="width-50 group">{{item?.OverallGrowthAVG/10.0 | number:'1.1-1'}}</td>
+
+                            <td title="Target: {{item.BrandTarget1 | LeoxCurrency}}" class="width-80 text-right" [class.text-danger]="item?.CurrentMonthSales < item?.PreviousMonth1Sales">{{item?.CurrentMonthSales | LeoxCurrency}}</td>
+                            <td class="width-40" [class.text-success]="item?.CurrentMonthAch > 60">{{item?.CurrentMonthAch | LeoxCurrency}}</td>
+                            <td class="back1 width-40 group" [class.text-danger]="item?.CurrentMonthGrowth < 0">{{item?.CurrentMonthGrowth | LeoxCurrency}}</td>
+
+                            <td title="Target: {{item.BrandTarget2 | LeoxCurrency}}" class="width-80 text-right" [class.text-danger]="item?.PreviousMonth1Sales < item?.PreviousMonth2Sales">{{item?.PreviousMonth1Sales | LeoxCurrency}}</td>
+                            <td class="width-40" [class.text-success]="item?.PreviousMonth1Ach > 60">{{item?.PreviousMonth1Ach | LeoxCurrency}}</td>
+                            <td class="back1 width-40 group" [class.text-danger]="item?.PreviousMonth1Growth < 0">{{item?.PreviousMonth1Growth | LeoxCurrency}}</td>
+                            
+                            <td title="Target: {{item.BrandTarget3 | LeoxCurrency}}" class="width-80 text-right" [class.text-danger]="item?.PreviousMonth2Sales < item?.PreviousMonth3Sales">{{item?.PreviousMonth2Sales | LeoxCurrency}}</td>
+                            <td class="width-40" [class.text-success]="item?.PreviousMonth2Ach > 60">{{item?.PreviousMonth2Ach | LeoxCurrency}}</td>
+                            <td class="back1 width-40 group" [class.text-danger]="item?.PreviousMonth2Growth < 0">{{item?.PreviousMonth2Growth | LeoxCurrency}}</td>
+                            
+                            <td title="Target: {{item.BrandTarget4 | LeoxCurrency}}" class="width-80 text-right" [class.text-danger]="item?.PreviousMonth3Sales < item?.PreviousMonth4Sales">{{item?.PreviousMonth3Sales | LeoxCurrency}}</td>
+                            <td class="width-40" [class.text-success]="item?.PreviousMonth3Ach > 60">{{item?.PreviousMonth3Ach | LeoxCurrency}}</td>
+                            <td class="back1 width-40 group" [class.text-danger]="item?.PreviousMonth3Growth < 0">{{item?.PreviousMonth3Growth | LeoxCurrency}}</td>
+                            
+                            <td title="Target: {{item.BrandTarget5 | LeoxCurrency}}" class="width-80 text-right" [class.text-danger]="item?.PreviousMonth4Sales < item?.PreviousMonth5Sales">{{item?.PreviousMonth4Sales | LeoxCurrency}}</td>
+                            <td class="width-40" [class.text-success]="item?.PreviousMonth4Ach > 60">{{item?.PreviousMonth4Ach | LeoxCurrency}}</td>
+                            <td class="back1 width-40 group" [class.text-danger]="item?.PreviousMonth4Growth < 0">{{item?.PreviousMonth4Growth | LeoxCurrency}}</td>
+                            
+                            <td title="Target: {{item.BrandTarget6 | LeoxCurrency}}" class="width-80 text-right">{{item?.PreviousMonth5Sales}}</td>
+                            <td class="width-40 group" [class.text-success]="item?.PreviousMonth5Ach > 60">{{item?.PreviousMonth5Ach | LeoxCurrency}}</td>
+
+                            <!-- <td>{{item?.AchAvg | number:'1.1-1'}}</td>
+                            <td>{{item?.GrowthAVG | number:'1.1-1'}}</td> -->
+                        </tr>
+                    </ng-container>
+                </tr>
+            </tbody>
+        </div>
+        <div class="rptDiv">
+            <tfoot>
+                    <th class="width-40"></th>
+                    <th class="width-60">Total = </th>
+                    <th class="width-80 back1 text-info group text-right">{{currentMonthSalesTotal | ValueInShort}}</th>                    
+                    <th class="width-150"></th>
+                    <th class="width-250"></th>
+                    <th class="width-50"></th>
+                    <th class="width-50"></th>
+                    <th class="width-50"></th>
+                    <th class="width-50"></th>
+                    <th class="width-50 group"></th>
+                    
+                    <th class="width-80 text-info text-right">{{currentMonthSalesSub | ValueInShort}}</th>
+                    <th class="width-40"></th>                    
+                    <th class="width-40 group"></th>                    
+                    
+                    <th class="width-80 text-info text-right">{{previousMonth1SalesSub | ValueInShort}}</th>
+                    <th class="width-40"></th>
+                    <th class="width-40 group"></th>
+                    
+                    <th class="width-80 text-info text-right">{{previousMonth2SalesSub | ValueInShort}}</th>
+                    <th class="width-40"></th>
+                    <th class="width-40 group"></th>
+                    
+                    <th class="width-80 text-info text-right">{{previousMonth3SalesSub | ValueInShort}}</th>
+                    <th class="width-40"></th>
+                    <th class="width-40 group"></th>
+                    
+                    <th class="width-80 text-info text-right">{{previousMonth4SalesSub | ValueInShort}}</th>
+                    <th class="width-40"></th>
+                    <th class="width-40 group"></th>
+                    
+                    <th class="width-80 text-info text-right">{{previousMonth5SalesSub | ValueInShort}}</th> 
+                    <th class="width-40 group"></th>
+            </tfoot>
+        </div>
+    </table>
+
+
+    <div class="card card-body" style="width:600px; margin: 30px 0px;">
+        <span> Rank = <small>Lowest Is Better</small></span>
+        <span> Brand Rank Average = <small>Specific Brand Last 6 Month Rank Average</small></span>
+        <span> Overall Rank Average = <small>Top 10 Brands Last 6 Month Rank Average</small></span>
+        <span> Overall Achievement Average = <small>Top 10 Brands Last 6 Month Achievement Average</small></span>
+        <span> Overall Growth Average = <small>Top 10 Brands Last 6 Month Growth Average</small></span>
+    </div>
+
+</div>
+<!-- END of TAB 1 -->
+
+
+
+
+
+
+
+
+
+
+
+<!-- TAB 2 | Employee PERFORMANCE -->
+<div *ngIf="isEmployeeWise && brandSales.length > 0" role="tabpanel" class="tab-pane" aria-labelledby="tab2" class="content table-responsive table-full-width" id="divEmployeeWise" style="width: 100%; margin-top: 10px; ">
+        <div class="showInPrint">Top Brand Wise Employee Performance</div>
+        <table class="table table-left table-font-md-2 table-bordered table-centered searchable">
+            <div class="rptDiv">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th style="min-width: 440px; max-width: 440px" rowspan="2" colspan="3" class="group">Location</th>
+                        <!-- <th rowspan="2" class="width-200">Area</th>
+                        <th rowspan="2" class="width-250 group">Territory ({{employeeWiseBrandDetails.length}})</th> -->
+
+                        <ng-container *ngFor="let brand of brandSales">
+                            <th rowspan="1" colspan="3" class="group"> <span class="font-weight-bold"> {{brand?.BrandName}} </span>  </th>
+                        </ng-container>                       
+                    </tr>
+                    <tr class="v-middle header-sm">                    
+                        <ng-container *ngFor="let brand of brandSales">
+                            <th class="width-60">{{presentMonth}}</th>
+                            <th class="width-60">{{previousMonth}}</th>
+                            <!-- <th class="width-100" title="Average">Avg.</th>                     -->
+                            <!-- <th class="width-50" title="Achievement (%)">Ach (%)</th>                     -->
+                            <th class="width-50 group" title="Growth (%)">Gth. (%)</th>
+                        </ng-container>      
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv vh-60" style="overflow: auto">
+                <tbody>
+                    <ng-container *ngFor="let sale of employeeWiseBrandDetails; let i = index;">
+                    <tr [class.groupRow]="sale?.RegionCode.length>0">
+                        <td class="width-120 text-left"         style="font-size: 10px; border-right: none" >{{sale?.RegionName}} <span class="ml-1 less-important">{{sale?.RegionCode}}</span></td>
+                        <td class="width-120 text-left"         style="font-size: 10px; border-left: none; border-right: none" >{{sale?.ParentLocationName}} <span class="ml-1 less-important">{{sale?.ParentLocationCode}}</span></td>
+                        <td class="width-200 text-left group"   style="font-size: 10px; border-left: none" >{{sale?.LocationName}} <span class="pull-right less-important">{{sale?.LocationCode}}</span></td>
+    
+                        <ng-container *ngFor="let item of sale.BrandDetails; let j = index">
+                           <td class="width-60 text-right">{{item?.CurrentMonthSales | number:'1.0-0'}}</td>
+                           <td class="width-60 text-right">{{item?.LastMonthSales | number:'1.0-0'}}</td>
+                           <!-- <td class="width-100 text-right">{{getAverage(item?.CurrentMonthSales, sale?.STPercent) | number:'1.0-2'}}</td> -->
+                           <!-- <td class="width-50">{{getAchievement(item?.TotalSales, item?.SalesTarget) | number:'1.0-2'}}</td> -->
+                           <td class="width-50 group" [class.text-danger]="getGrowth(item?.CurrentMonthSales, item?.LastMonthSales) < 0">{{getGrowth(item?.CurrentMonthSales, item?.LastMonthSales) | number:'1.0-1' | RemoveZero}}</td>
+                        </ng-container>
+                    </tr>
+                    
+                    </ng-container>
+                </tbody>
+            </div>
+            <div class="rptDiv">
+                <tfoot>
+                    <tr>
+                        <td style="min-width: 440px; max-width: 440px;" class="text-right group">Total = </td>
+                        <ng-container *ngFor="let brand of brandSales">
+                            <td class="width-60 text-info text-right" style="font-size: 10px">{{brand?.CurrentMonthSales | ValueInShort}}</td>
+                            <td class="width-60 text-info text-right" style="font-size: 10px">{{brand?.LastMonthSales | ValueInShort}}</td>
+                            <!-- <td class="width-100"></td> -->
+                            <!-- <td class="width-50"></td> -->
+                            <td class="width-50 group"></td>
+                        </ng-container>
+                    </tr>
+                </tfoot>
+            </div>
+        </table>
+</div>
+<!-- END of TAB 2 -->
+
+
+
+</div>
+<!-- END of Tab panes -->
+
+</div>
+<!-- END of row col-md-12 -->
+
+
+
+<!-- <div class="card card-body" style="width:600px; margin: 30px 0px;">
+    <span> Rank = <small>Lowest Is Better</small></span>
+    <span> Brand Rank Average = <small>Specific Brand Last 6 Month Rank Average</small></span>
+    <span> Overall Rank Average = <small>Top 10 Brands Last 6 Month Rank Average</small></span>
+    <span> Overall Achievement Average = <small>Top 10 Brands Last 6 Month Achievement Average</small></span>
+    <span> Overall Growth Average = <small>Top 10 Brands Last 6 Month Growth Average</small></span>
+</div> -->
+
+
+
+
+</div>
+<!-- END of mainContent -->
+
+
+

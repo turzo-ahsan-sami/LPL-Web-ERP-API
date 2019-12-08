@@ -1,0 +1,91 @@
+<nav  aria-label="breadcrumb">
+
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li class="breadcrumb-item">Human Resource</li>
+    <li class="breadcrumb-item">IT</li>
+    <li  class="breadcrumb-item active">Depo Server Status</li>
+</ol>
+</nav>
+
+<!-- BREADCRUMB END -->
+
+
+
+
+<div style="width:99%; text-align:right">
+        
+<!-- TOTAL ORDER -->
+<div class="[ form-group ]" style="margin-bottom:0px;">
+    <div class="[ btn-group ]">
+        <label for="fancy-checkbox-success" class="[ btn btn-danger ]">
+            <span> {{offlineTotal}} </span>
+        </label>
+        <label for="fancy-checkbox-success" class="[ btn btn-outline-secondary active]">
+            Offline
+        </label>
+    </div>
+
+    <div class="[ btn-group ]">
+        <label for="fancy-checkbox-success" class="[ btn btn-success ]">
+            <span> {{onlineTotal}} </span>
+        </label>
+        <label for="fancy-checkbox-success" class="[ btn btn-outline-secondary ]">
+            Online
+        </label>
+    </div>        
+</div>
+    
+</div>
+    
+<div id="divAutoLoad" class="autoLoad" style="display:none" (click)="autoLoadData()"></div>
+
+
+
+<div style="max-width:450px;margin:10px auto">
+
+ <table class="table table-striped table-font-md table-font-change">
+    <thead>
+      <tr>
+        <th style="width:300px">
+            Workstation
+
+            
+                <i class="fa fa-font large " aria-hidden="true"></i>
+                <i class="fa fa-font small" aria-hidden="true"></i>
+            
+        
+        </th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let workstation of workstations;let i=index;">
+          <td style="width:300px;">
+            {{workstation?.WorkstationName}}
+            <small style="color:#BBBBBB">{{workstation?.IPAddress}}</small>
+          </td>
+          <td>
+              <span *ngIf="workstation?.IsAvailable" class="badge badge-success">Online</span>
+              <span *ngIf="!workstation?.IsAvailable" class="badge badge-danger">Offline</span>
+              <small style="color:#BBBBBB">{{workstation?.CheckedOn | date:'shortTime'}}</small>
+            </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+
+
+
+<!-- Error Message -->
+<div class="alert alert-danger" *ngIf="errors">
+    {{errors}}
+    <a style="margin-left:10px" class="close" (click)="errors=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="message">
+    {{message}}
+    <a style="margin-left:10px" class="close" (click)="message=''" aria-label="close">&times;</a>
+</div>
+        

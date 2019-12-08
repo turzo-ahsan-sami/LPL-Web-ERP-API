@@ -1,0 +1,183 @@
+<div style="width: 601px; margin:10px auto">
+
+<div style="display: inline">
+    
+<div style="float:left">
+    <DateRangeControl [DateRangeType]="''" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl>
+</div>
+
+<div *ngIf="hasAuth" style="float: right; margin-left: -10px">
+    <button class="btn btn-sm btn-secondary pull-right" (click)="generateLeaveApplication()">Leave Form</button>
+</div>
+    
+</div>
+
+<div class="tab-content PrintContent" id="attendanceReport">
+
+
+
+    <div role="tabpanel" class="tab-pane active" id="divPending">
+
+
+
+        <div class="filterable content table-full-width">
+            <div class="content table-responsive table-full-width">
+
+                <!-- ============================= Monthly Attendance Report  =============================== -->
+
+                <table class="table table-left table-font-md table-bordered table-centered mt-2">
+                    <div class='rptDiv'>
+                        <thead>
+                            <tr class="v-middle header-md">
+                                <th colspan="5"> 
+                                    <strong> Monthly Attendance Report : {{employeeID}} </strong>                                    
+                                </th>
+                            </tr>
+                            <tr class="v-middle header-sm">
+                                <th class='width-150'>Date</th>
+                                <th class='width-150'>Log In Time</th>
+                                <th class='width-150'>Log Out Time</th>
+                                <th class='width-150'>Duration</th>
+                            </tr>
+                        </thead>
+                    </div>
+                    <div class='rptDiv' style='max-height:68vh; overflow: auto;'>
+                        <tbody>
+                            <tr *ngFor="let item of employeeMonthlyAttendanceReport; let i=index">
+                                <td class='width-150'>{{item?.LogDate | date: 'E, dd MMM yyyy'}}</td>
+                                <td class='width-150'>{{item?.LogInTime | date: 'hh:mm a'}}</td>
+                                <td class='width-150'>{{item?.LogOutTime | date: 'hh:mm a'}}</td>
+                                <td class='width-150'>{{item?.Duration}}</td>                                            
+                            </tr>
+                        </tbody>
+                    </div>
+                </table>
+
+
+
+
+                <!-- ============================= JOB CARD =============================== -->
+
+                <table class="table table-left table-font-md table-bordered table-centered mt-2">
+                    <div class='rptDiv'>
+                        <thead>
+                            <tr class="v-middle header-normal">
+                                <th colspan="5"> <strong>JOB CARD</strong> </th>
+                            </tr>
+                            <tr class="v-middle header-sm">
+                                <th class='width-150'>Date</th>
+                                <th class='width-100'>In Time</th>
+                                <th class='width-100'>Out Time</th>
+                                <th class='width-100'>Duty Hours</th>
+                                <th class='width-150'>Remark</th>
+                            </tr>
+                        </thead>
+                    </div>
+                    <div class='rptDiv' style='max-height:68vh; overflow: auto;'>
+                        <tbody>
+                            <tr *ngFor="let item of attendances; let i=index">
+                                <td class='width-150'>{{item?.ATTDate | date: 'E, dd MMM yyyy'}}</td>
+                                <td class='width-100'>{{item?.INTIME | date: 'hh:mm a'}}</td>
+                                <td class='width-100'>{{item?.OUTTIME | date: 'hh:mm a'}}</td>
+                                <td class='width-100'>{{item?.DTime}}</td>
+                                <td class='width-150' *ngIf="item?.AttStatus != 'A'">
+                                    <span class="text-dark">{{item?.Remark}}</span>
+                                </td>
+                                <td class='width-150' *ngIf="item?.AttStatus === 'A'">
+                                    <span class="text-danger">{{item?.Remark}}</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </div>
+                </table>
+
+
+                <!-- GRAND TOTAL -->
+
+                <table class="table table-font-md table-bordered table-centered mt-2">                    
+                    <div class='rptDiv'>
+                        <tbody>
+                            <tr>
+                                <th colspan="3">GRAND TOTAL</th>
+                            </tr>
+                            <tr>
+                                <th class='width-200'>Present</th>
+                                <th class='width-200'>Absent</th>
+                                <th class='width-200'>Late Days</th>
+                            </tr>
+                            <tr>
+                                <td class='width-200 text-center'>{{totalPresent}}</td>
+                                <td class='width-200 text-center'>{{totalAbsent}}</td>
+                                <td class='width-200 text-center'>{{totalLate}}</td>
+                            </tr>
+                            <tr>
+                                <th class='width-200'>Late Present Days</th>
+                                <th class='width-200'>Leave Days</th>
+                                <th class='width-200'>Out of Office</th>
+                            </tr>
+                            <tr>
+                                <td class='width-200 text-center'>{{totalLatePresent}}</td>
+                                <td class='width-200 text-center'>{{totalLeave}}</td>
+                                <td class='width-200 text-center'>{{totalOffDay}}</td>
+                            </tr>
+                        </tbody>
+                    </div>
+                </table>
+
+
+
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- End of Tab Content -->
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Error Message -->
+<div class="alert alert-danger" *ngIf="errors">
+    {{errors}}
+    <a style="margin-left:10px" class="close" (click)="errors=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="message">
+    {{message}}
+    <a style="margin-left:10px" class="close" (click)="message=''" aria-label="close">&times;</a>
+</div>

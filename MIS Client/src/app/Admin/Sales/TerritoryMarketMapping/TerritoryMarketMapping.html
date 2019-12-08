@@ -1,0 +1,681 @@
+
+<nav  aria-label="breadcrumb">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li  class="breadcrumb-item">Sales & Distribution</li>
+        <li  class="breadcrumb-item">Operation</li>
+        <li  class="breadcrumb-item active">Territory Market Map</li>
+    </ol>        
+</nav>
+<!-- BREADCRUMB END -->
+    
+
+
+
+<!-- MAIN CONTENT -->
+
+<div class="mainContent">
+    
+    
+<!-- OPERATION AREA -->
+<div *ngIf="allData == 1" id="divOASales{{openedOAId}}" class="content PrintContent " style="margin-top:10px;">
+
+<table id="tblOA"  class="table table-left table-font-md table-bordered table-centered table-nav " style="margin-top:20px; max-width:100%; width:auto;">    
+    
+<thead>
+    
+    <tr class="v-middle header-normal">
+        <th class="width-200 left">Location</th>
+        <th class="width-250 left group">Employee</th>
+        <th class="width-100">Approved Markets</th>
+        <th class="width-100">Waiting to approve</th>
+    </tr>
+    
+</thead>
+
+<tbody>
+    <tr *ngFor="let sale of OASales; let i=index" class="v-middle">
+        <td class="width-200 left font-size-11" (click)="getZoneSales(sale)"> 
+            <!-- <span class="link">{{sale?.LocationName}}</span> 
+            <span class="pull-right">{{sale?.LocationCode}}</span> -->
+            <span class="less-important">{{sale?.LocationCode}}</span>
+            <br>
+            <span class="link">{{sale?.LocationName}}</span> 
+        </td>
+        <td class="width-250 left group">
+        <div class="clearfix">
+
+            <div class="profile pull-left">
+                <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{sale?.ProfileImageName}}" alt="">
+            </div>
+
+            <div class="profile-content pull-left">
+                {{sale?.EmployeeName | ShortName}} <br/> <small>{{sale?.Designation}}</small> 
+            </div>                    
+        </div>                    
+        </td>
+        <td class="width-100 text-center font-weight-bold link calculatable" (click)="getEmployeeWiseMarketList(sale, 'OA')">{{sale?.TotalMarket}}</td>
+        <td class="width-100 text-center font-weight-bold link calculatable text-danger" (click)="getEmployeeWiseMarketList(sale, 'OA')">{{sale?.NotApprovedMarketTotal | RemoveZero}}</td>
+    </tr>
+</tbody>
+<tfoot>
+    <tr class="v-middle">
+        <td colspan="2" class="right group">Total</td>
+        <td class="calculatable"></td>
+        <td class="calculatable"></td>
+    </tr>
+</tfoot>
+
+</table>
+
+</div>
+<!-- END of OPERSTION AREA -->
+
+
+<!-- ZONE DETAILS -->
+<div *ngIf="openedOAId>0" id="divZoneSales{{openedOAId}}" class="content PrintContent" style="margin-top:50px;">
+<table id="tblZoneDetails{{selectedOA?.LocationCode}}" class="table table-left table-font-md table-bordered table-centered  table-nav" style="margin-top:20px; max-width:100%; width:auto;">
+            
+<thead>
+    <tr class="v-middle header-normal">
+
+        <th class="width-200 left">Zone</th>
+        <th class="width-250 left group">Employee</th>
+        <th class="width-100">Approved Markets</th>
+        <th class="width-100">Waiting to approve</th> 
+    </tr>
+</thead>
+     
+<tbody>
+    <tr *ngFor="let sale of zoneSales; let i=index" class="v-middle">
+        <td class="width-200 left font-size-11" (click)="getRegionSales(sale)" [class.text-danger]="sale?.Average < nationalTotal && sale?.Growth < 0 ">
+                <!-- <span class="link">{{sale?.LocationName}}</span> 
+                <span class="float-right">{{sale?.LocationCode}}</span> -->
+            <span class="less-important">{{sale?.LocationCode}}</span>
+            <br>
+            <span class="link">{{sale?.LocationName}}</span> 
+        </td>
+        <td class="width-250 left group">
+        <div class="clearfix">
+            
+            <div class="profile pull-left">
+                <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{sale?.ProfileImageName}}" alt="">
+            </div>
+
+            <div class="profile-content pull-left" [class.text-danger]="sale?.Average < nationalTotal && sale?.Growth < 0 ">
+                {{sale?.EmployeeName | ShortName}} <br/>
+                <span class="less-important">{{sale?.Mobile}}
+                    <a class="pull-left" href="tel:+{{sale?.Mobile}}"><i *ngIf="sale?.Mobile" class="fa fa-phone-square" style="font-size:20px;margin-right: 10px;color:#7F7F7F;" aria-hidden="true"></i></a>
+                </span>
+            </div>                    
+        </div>                    
+        </td>
+        <td class="width-100 text-center font-weight-bold link" (click)="getEmployeeWiseMarketList(sale, 'ZM')">{{sale?.TotalMarket}}</td>
+        <td class="width-100 text-center font-weight-bold link text-danger" (click)="getEmployeeWiseMarketList(sale, 'ZM')">{{sale?.NotApprovedMarketTotal | RemoveZero}}</td>
+    </tr>
+</tbody>
+ 
+
+</table> 
+</div>
+<!-- End of Zone Details -->
+
+
+<!-- Region SALES -->
+<div *ngIf="openedZoneId>0" id="divRegionSales{{openedZoneId}}" class="content PrintContent" style="margin-top:50px;">
+
+<table id="tblRegionDetails{{selectedZone?.LocationCode}}" class="table table-left table-font-md table-bordered table-centered table-nav" style="margin-top:50px;width: auto;">            
+
+<thead>
+    <tr class="v-middle header-normal">
+
+        <th class="width-200 left">Region</th>
+        <th class="width-250 left group">Employee</th>
+        <th class="width-100">Approved Markets</th>
+        <th class="width-100">Waiting to approve</th>    
+    </tr>
+</thead>
+
+<tbody>
+    <tr *ngFor="let sale of regionSales; let i=index" class="v-middle">
+        <td class="width-200 left font-size-11" (click)="getAreaSales(sale)" [class.text-danger]="sale?.Average < nationalTotal && sale?.Growth < 0 ">
+                <!-- <span class="link float-left">{{sale?.LocationName}}</span> 
+                <span class="float-right">{{sale?.LocationCode}}</span> -->
+            <span class="less-important">{{sale?.LocationCode}}</span>
+            <br>
+            <span class="link">{{sale?.LocationName}}</span> 
+        </td>
+        <td class="width-250 left group">
+        <div class="clearfix">
+            <div class="profile pull-left">
+                <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{sale?.ProfileImageName}}" alt="">
+            </div>
+
+            <div class="profile-content pull-left" [class.text-danger]="sale?.Average < nationalTotal && sale?.Growth < 0 ">
+                {{sale?.EmployeeName | ShortName}} <br/>
+                <span class="less-important">{{sale?.Mobile}}
+                    <a class="pull-left" href="tel:+{{sale?.Mobile}}"><i *ngIf="sale?.Mobile" class="fa fa-phone-square" style="font-size:20px;margin-right: 10px;color:#7F7F7F;" aria-hidden="true"></i></a>
+                </span>
+            </div>                    
+        </div>                    
+        </td>
+        <td class="width-100 text-center font-weight-bold link" (click)="getEmployeeWiseMarketList(sale, 'RM')">{{sale?.TotalMarket}}</td>
+        <td class="width-100 text-center font-weight-bold link text-danger" (click)="getEmployeeWiseMarketList(sale, 'RM')">{{sale?.NotApprovedMarketTotal | RemoveZero}}</td>
+    </tr>
+</tbody>
+
+</table>
+                    
+</div>
+<!--END OF Region SALES -->
+
+
+<!-- Area SALES -->
+<div *ngIf="openedRegionId>0" id="divAreaSales{{openedRegionId}}" class="content PrintContent" style="margin-top:50px;">
+
+<table id="tblAreaDetails{{selectedRegion?.LocationCode}}" class="table table-left table-font-md table-bordered table-centered table-nav" style="margin-top:50px;width: auto;">
+       
+            
+<thead>
+    <tr class="v-middle header-normal">
+
+        <th class="width-200 left">Area</th>
+        <th class="width-250 left group">Employee</th>        
+        <th class="width-100">Approved Markets</th>
+        <th class="width-100">Waiting to approve</th>
+    </tr>
+</thead>
+    
+<tbody>
+    <tr *ngFor="let sale of areaSales; let i=index" class="v-middle">
+        <td class="width-200 left font-size-11" (click)="getTerritorySales(sale)" [class.text-danger]="sale?.Average < nationalTotal && sale?.Growth < 0 ">
+                <!-- <span class="link">{{sale?.LocationName}}</span> 
+                <span class="float-right">{{sale?.LocationCode}}</span> -->
+            <span class="less-important">{{sale?.LocationCode}}</span>
+            <br>
+            <span class="link">{{sale?.LocationName}}</span> 
+        </td>
+        <td class="width-250 left group">
+        <div class="clearfix">
+            
+            <div class="profile pull-left">
+                <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{sale?.ProfileImageName}}" alt="">
+            </div>
+
+            <div class="profile-content pull-left" [class.text-danger]="sale?.Average < nationalTotal && sale?.Growth < 0 ">
+                {{sale?.EmployeeName | ShortName}} <br/>
+                <span class="less-important">{{sale?.Mobile}}
+                    <a class="pull-left" href="tel:+{{sale?.Mobile}}"><i *ngIf="sale?.Mobile" class="fa fa-phone-square" style="font-size:20px;margin-right: 10px;color:#7F7F7F;" aria-hidden="true"></i></a>
+                </span>
+            </div>                    
+        </div>                    
+        </td>
+        <td class="width-100 text-center font-weight-bold link" (click)="getEmployeeWiseMarketList(sale, 'AM')">{{sale?.TotalMarket}}</td>
+        <td class="width-100 text-center font-weight-bold link text-danger" (click)="getEmployeeWiseMarketList(sale, 'AM')">{{sale?.NotApprovedMarketTotal | RemoveZero}}</td>
+    </tr>
+</tbody>
+
+</table>
+                        
+</div>
+<!--END OF Area SALES -->
+
+
+<!-- Territory SALES -->
+<div *ngIf="openedAreaId>0" id="divTerritorySales{{openedAreaId}}" class="content PrintContent" style="margin-top:50px; margin-bottom:50px;">
+
+<table id="tblTerritoryDetails{{selectedArea?.LocationCode}}" class="table table-left table-font-md table-bordered table-centered table-nav" style="margin-top:50px; width: auto; border-collapse: collapse;">
+            
+<thead>
+    <tr class="v-middle header-normal">
+        <th class="width-250 left" >Territory</th>
+        <th class="width-30 group" style="border-left: 0 !important"></th>        
+        <th class="width-250 left">Employee</th>
+        <th class="width-100">Approved Markets</th>
+        <th class="width-100">Waiting to approve</th>
+    </tr>
+</thead>
+    
+<tbody>
+    <tr *ngFor="let sale of territorySales; let i=index" class="v-middle" (click)="loadMarketList(sale)" >
+        <td class="width-250 left font-size-11" [class.text-danger]="sale?.Average < nationalTotal && sale?.Growth < 0" >
+                <!-- <span class="">{{sale?.LocationName}}</span> 
+                <span class="pull-right">{{sale?.LocationCode}}</span> -->
+            <span class="less-important">{{sale?.LocationCode}}</span>
+            <br>
+            <span class="link">{{sale?.LocationName}}</span> 
+        </td> 
+        <td class="width-30 text-center group" (click)="loadMarketList(sale)" style="border-left: 0 !important"><i class="fa fa-plus font-size-14 text-success"></i></td>        
+        <td class="width-250 left">
+        <div class="clearfix">
+            <div class="profile pull-left">
+                <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{sale?.ProfileImageName}}" alt="">
+            </div>
+            
+            <div class="profile-content pull-left" [class.text-danger]="sale?.Average < nationalTotal && sale?.Growth < 0" style="border-right: none">
+                {{sale?.EmployeeName | ShortName}} <br/>
+                <span class="less-important">{{sale?.Mobile}}
+                    <a class="pull-left" href="tel:+{{sale?.Mobile}}"><i *ngIf="sale?.Mobile" class="fa fa-phone-square" style="font-size:20px;margin-right: 10px;color:#7F7F7F;" aria-hidden="true"></i></a>
+                </span>                
+            </div>                    
+        </div>                    
+        </td>
+        <td class="width-100 text-center font-weight-bold link" (click)="loadMarketList(sale)">{{sale?.TotalMarket}}</td>
+        <td class="width-100 text-center font-weight-bold link text-danger" (click)="loadMarketList(sale)">{{sale?.NotApprovedMarketTotal | RemoveZero}}</td>
+    </tr>
+</tbody>
+
+
+</table>
+                        
+</div>
+<!--END OF Territory SALES -->
+
+
+
+
+</div>
+<!-- END of MAIN CONTENT -->
+
+
+               
+
+
+<!-- Right Panel | Market Details -->
+
+<div *ngIf="selectedLocation" class="rightPanel fullScreenTable" style="width:90%; max-width: 1200px; overflow: auto">
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="closeRightPanel()" title="Close this panel"></i>
+    <span>
+        <strong>Market List</strong>
+        <span *ngIf="salesLocationMarketList?.length" class="badge badge-secondary font-size-12 ml-2">{{salesLocationMarketList?.length}}</span>
+        <i class='fa fa-print font-size-16 pull-right' style='cursor:pointer; padding: 5px 0px' aria-hidden='true' onclick="printReportById('tblMarketList', 'selectedLocation?.LocationName')"></i>
+        <i class='fa fa-file-excel-o font-size-16 pull-right' style='cursor:pointer; padding: 5px 0px' aria-hidden='true' onclick="tableToExcelByID('tblMarketList', 'selectedLocation?.LocationName')"></i>
+    </span>
+</div>
+
+
+<div class="rightPanel-content">
+
+    <div style="text-align: left" class="mb-2">
+        <strong>{{selectedLocation?.LocationCode}} - {{selectedLocation?.LocationName}}</strong>
+    </div>
+
+    <!-- <div *ngIf="salesLocationMarketList?.length == 0">
+        <InlineMessage [Message]="'No market found.'" [MessageType]="'info'"></InlineMessage>
+    </div>
+
+    <div *ngIf="salesLocationMarketList?.length > 0">
+        
+        <div style="width: 100%; max-width: 600px;" class="display-inline">
+
+            <div *ngIf="salesLocationMarketList?.length > 0" style="width: 130px; float: left">
+                <button *ngIf="user?.locationlevel == 'RM'" class="btn btn-sm btn-success" (click)="approveAllSalesMarket()" title="Approve all markets for this region">Approve All</button>
+            </div>
+
+            <div style="width: 80%; float: left">
+                <input type="text" [(ngModel)]="searchMarket" class="form-control form-control-sm" placeholder="Search here">   
+            </div>
+
+            <div style="clear: both"></div> 
+    </div> -->
+
+
+
+        <div>
+
+            <form class="form-inline">
+    
+                <div *ngIf="salesLocationMarketList?.length > 0" class="form-group">
+                    <div class="btn-group btn-selection">
+                        <button class="btn btn-sm mt-2" [class.active]="isApproved" (click)="isApproved = true">Approved</button>
+                        <button class="btn btn-sm mt-2" [class.active]="!isApproved" (click)="isApproved = false">Not Approved</button>
+                    </div>
+                </div>
+
+                <div *ngIf="salesLocationMarketList?.length > 0" class="form-group pl-2">
+                    <button *ngIf="user?.locationlevel == 'RM'" class="btn btn-sm btn-success mt-2" (click)="approveAllSalesMarket()" title="Approve all markets for this region">Approve All</button>
+                </div>
+    
+                <div *ngIf="salesLocationMarketList?.length > 0" class="form-group pl-2">
+                    <input type="text" [(ngModel)]="searchMarket" class="form-control form-control-sm mt-2" placeholder="Search here" [ngModelOptions]="{standalone: true}">               
+                </div>
+                
+                <div *ngIf="salesLocationMarketList?.length == 0" class="form-group">
+                    <InlineMessage [Message]="'No market found.'" [MessageType]="'info'"></InlineMessage>     
+                </div>
+            </form>
+            
+        </div>
+
+
+        
+        <div class="content table-responsive table-full-width PrintContent mt-2 mb-5" id="tblMarketList">
+
+            <table class="printTable searchable table table-left table-font-md table-bordered table-striped"> 
+                <div class="rptDiv">
+                    <thead>            
+                        <tr class="v-middle header-sm">
+                            <th class="width-30"></th>
+                            <th class="width-50"></th>
+                            <th class="width-120" (click)="sortData(salesLocationMarketList, 'ZoneCode')">Zone</th>                
+                            <th class="width-120" (click)="sortData(salesLocationMarketList, 'RegionCode')">Region</th>                
+                            <th class="width-200" (click)="sortData(salesLocationMarketList, 'AreaCode')">Area</th>                
+                            <th class="width-280" (click)="sortData(salesLocationMarketList, 'TerritoryCode')">Territory</th>                
+                            <th class="width-280" (click)="sortData(salesLocationMarketList, 'MarketName')">Market</th>                
+                        </tr>
+                    </thead>
+                </div>
+                <div class="rptDiv vh-6" style="min-height: 20vh !important">
+                    <tbody>                
+                        <tr *ngFor="let item of salesLocationMarketList | searchFilter : searchMarket; let i=index" class="v-middle"> 
+
+                            <td class="width-30 text-center">
+                                <div class="btn-group btn-group-sm" role="group">
+                                   
+                                    <i class="fa fa-cog actionControl" aria-hidden="true" id="btnGroupDrop2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></i>
+                                 
+                                    <div class="dropdown-menu" aria-labelledby="btnGroupDrop2">
+                                        <a [class.disabled]="item.IsApproved" class="dropdown-item font-size-14" (click)="ID = item.MarketID; approveSalesMarket()" href="#" onclick="return false;" >
+                                            <i class="fa fa-check text-success font-size-14 mr-2" aria-hidden="true"></i>
+                                            Approve market
+                                        </a>
+                                        <a class="dropdown-item font-size-14" (click)="ID = item.MarketID; deleteMarketInTerritory(selectedLocationLevel)" href="#" onclick="return false;" >
+                                            <i class="fa fa-ban text-danger font-size-14 mr-2" aria-hidden="true"></i>
+                                            Remove Market
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td class="width-50 text-right">{{i+1}}</td>
+
+
+                            <td class="width-120 left font-size-11 textWrap">
+                                <span class="less-important">{{item?.ZoneCode}}</span>
+                                <br>
+                                <span class="">{{item?.ZoneName}}</span> 
+                            </td>                
+                            <td class="width-120 left font-size-11 textWrap">
+                                <span class="less-important">{{item?.RegionCode}}</span>
+                                <br>
+                                <span class="">{{item?.RegionName}}</span> 
+                            </td>                
+                            <td class="width-200 left font-size-11 textWrap">
+                                <span class="less-important">{{item?.AreaCode}}</span>
+                                <br>
+                                <span class="">{{item?.AreaName}}</span> 
+                            </td>                
+                            <td class="width-280 left font-size-11 textWrap">
+                                <span class="less-important">{{item?.TerritoryCode}}</span>
+                                <br>
+                                <span class="">{{item?.TerritoryName}}</span> 
+                            </td>                
+                            <td class="width-280 left font-size-11 textWrap" title="Approved by: {{item.ApprovedBy | ShortName}}, {{item?.ApprovedOn | date:'dd MMM yy'}}">
+                                {{item?.MarketName}}, {{item?.UpazilaName}}
+                                <i *ngIf="item.IsApproved"  class="fa fa-check text-success font-size-14 pull-right" title="Approved market"></i>
+                            </td>             
+                        </tr>
+                    </tbody>        
+                </div>
+            </table>  
+
+        </div>
+
+    <!-- </div> -->
+        
+
+</div>
+
+</div>
+
+
+
+
+
+
+<!-- Right Panel | Market Entry-->
+
+<div *ngIf="selectedTerritory" class="rightPanel fullScreenTable" style="width:90%; max-width: 1100px; overflow: auto">
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="closeRightPanel()" title="Close this panel"></i>
+    <span>
+        <strong>Market List</strong> 
+        <span *ngIf="marketList?.length" class="badge badge-secondary font-size-12 ml-2">{{marketList?.length}}</span>
+        <i class='fa fa-print font-size-16 pull-right' style='cursor:pointer; padding: 5px 0px' aria-hidden='true' onclick="printReportById('tblTerritoryMarkets', 'selectedTerritory?.LocationName')"></i>
+        <i class='fa fa-file-excel-o font-size-16 pull-right' style='cursor:pointer; padding: 5px 0px' aria-hidden='true' onclick="tableToExcelByID('tblTerritoryMarkets', 'selectedTerritory?.LocationName')"></i>
+    </span>
+</div>
+
+
+<div class="rightPanel-content">
+
+    <div style="text-align: left" class="mb-2">
+        Territory: <strong>{{selectedTerritory?.LocationCode}} - {{selectedTerritory?.LocationName}}</strong>
+    </div>
+
+    
+    <div>
+
+        <form class="form-inline">
+
+            <div *ngIf="!isNewmarket" class="form-group">
+                <!-- <button class="btn btn-sm btn-success mt-2" (click)="ID = '0'; isNewmarket = true; newMarketName = ''; getDistrictList(); isNewThanaEntry = false" title="Create new market for this territory">Add Market</button> -->
+                <button class="btn btn-sm btn-success mt-2" (click)="AddOrEditMarket('0', '', '0','0','0')" title="Create new market for this territory">Add Market</button>
+            </div>
+
+            <div *ngIf="marketList?.length > 0" class="form-group" [class.pl-1]="!isNewmarket && marketList?.length > 0">
+                <input type="text" [(ngModel)]="searchMarket" class="form-control form-control-sm mt-2" placeholder="Search here" [ngModelOptions]="{standalone: true}">               
+            </div>
+            
+            <div *ngIf="marketList?.length == 0" class="form-group" [class.pl-1]="!isNewmarket && marketList?.length == 0">
+                <InlineMessage [Message]="'No market found for this territory, please add market.'" [MessageType]="'info'"></InlineMessage>        
+            </div>
+        </form>
+        
+    </div>
+
+
+    <!-- New Market Entry Form -->
+
+    <!-- // New entry system  -->
+    <div *ngIf="isNewmarket" class="card mt-3 mb-5" >
+    <div class="card-body">  
+
+        <form>
+
+            <!-- District -->
+            <div class="form-group">
+                <label class="control-label">District</label>
+                <div class="input-group input-group-sm" style="width: 90%; max-width: 275px">                   
+                    <select id="district" class="form-control form-control-sm" [(ngModel)]="selectedDistrict" #district (change)="selectedDistrict = district.value; getUpazilaList(); getThanaList()" [ngModelOptions]="{standalone: true}">
+                        <ng-container *ngFor="let item of DistrictList | sort: 'DistrictName'">
+                            <option value="{{item.ID}}">{{item.DistrictName}}</option>
+                        </ng-container>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Upazila -->
+            <div class="form-group">
+                <label class="control-label">Upazila</label>
+                <div class="input-group input-group-sm" style="width: 100%; max-width: 300px">                   
+                    <select id="district" class="form-control form-control-sm" [(ngModel)]="selectedUpazila" #upazila (change)="selectedUpazila = upazila.value;" [ngModelOptions]="{standalone: true}">
+                        <ng-container *ngFor="let item of UpazilaList | sort: 'UpazilaName'">
+                            <option value="{{item.ID}}">{{item.UpazilaName}}</option>
+                        </ng-container>
+                    </select>
+                    <i *ngIf="!selectedDistrict" class="fa fa-plus text-secondary font-size-16 pl-2 pt-2" (click)="''" title="Please select district first"></i>
+                    <i *ngIf="selectedDistrict" class="fa fa-plus text-success font-size-16 pl-2 pt-2" (click)="newUpazilaName = ''; isNewUpazilaEntry = true; selectedUpazila = ''" title="Please enter new upazila name"></i>
+                </div>
+            </div>
+
+            <div *ngIf="isNewUpazilaEntry" class="form-group">
+                <label class="control-label">New upazila name</label>
+                <input autoFocus type="text" class="form-control form-control-sm font-size-14" [(ngModel)]="newUpazilaName" style="width: 90%; max-width: 275px" [ngModelOptions]="{standalone: true}">
+            </div>
+            
+            <!-- Thana -->
+            <div class="form-group">
+                <label class="control-label">Thana</label>
+                <div class="input-group input-group-sm" style="width: 100%; max-width: 300px">                   
+                    <select id="district" class="form-control form-control-sm" [(ngModel)]="selectedThana" #thana (change)="selectedThana = thana.value;" [ngModelOptions]="{standalone: true}">
+                        <ng-container *ngFor="let item of ThanaList | sort: 'ThanaName'">
+                            <option value="{{item.ID}}">{{item.ThanaName}}</option>
+                        </ng-container>
+                    </select>
+                    <i *ngIf="!selectedDistrict" class="fa fa-plus text-secondary font-size-16 pl-2 pt-2" (click)="''" title="Please select district first"></i>
+                    <i *ngIf="selectedDistrict" class="fa fa-plus text-success font-size-16 pl-2 pt-2" (click)="newThanaName = ''; isNewThanaEntry = true; selectedThana = ''" title="Please enter new thana name"></i>
+                </div>
+            </div>
+            
+            <div *ngIf="isNewThanaEntry" class="form-group">
+                <label class="control-label">New thana name</label>
+                <input autoFocus type="text" class="form-control form-control-sm font-size-14" [(ngModel)]="newThanaName" style="width: 90%; max-width: 275px" [ngModelOptions]="{standalone: true}">
+            </div>
+
+            <!-- Market  -->
+            <div class="form-group">
+                <label class="control-label">Market name</label>
+                <textarea *ngIf="!isNewThanaEntry && !isNewUpazilaEntry" autoFocus type="text" class="form-control form-control-sm font-size-14" [(ngModel)]="newMarketName" style="width: 90%; max-width: 275px" rows="2" [ngModelOptions]="{standalone: true}"></textarea>
+                <textarea *ngIf="isNewThanaEntry || isNewUpazilaEntry" type="text" class="form-control form-control-sm font-size-14" [(ngModel)]="newMarketName" style="width: 90%; max-width: 275px" rows="2" [ngModelOptions]="{standalone: true}"></textarea>
+            </div>
+
+            <div  class="form-group">
+                <button class="btn btn-sm btn-success" (click)="saveSalesMarket()" [class.disabled]="!isMarketSaved" title="save market name">Save</button>
+                <!-- <button class="btn btn-sm btn-success" (click)="saveSalesMarketInTerritory()" [class.disabled]="!isMarketSaved" title="save market name">Save</button> -->
+                <button class="btn btn-sm btn-secondary ml-2" (click)="loadMarketList(selectedTerritory)" title="cancel">Close</button>
+            </div>
+
+            <div class="form-group">
+                <span><i>Please enter one market at a time.</i></span>
+            </div>
+            <!-- <div class="form-group">
+                <span>Please enter multiple markets using semicolon (;)</span>
+                <span><i>Example:</i> </span><strong>Rajdhani Clinic; Kuizbari Bajar; Enayetpur Bajar</strong>           
+            </div> -->
+
+        </form>         
+
+    </div>
+    </div>
+   
+   <!-- // Old entry system -->
+    <!-- <div *ngIf="isNewmarket" class="card mt-3 mb-5" >
+    <div class="card-body">  
+
+        <form>
+            
+            <div class="form-group">
+                <label class="control-label">New market name</label>
+                <textarea autoFocus class="form-control font-size-14" rows="4" [(ngModel)]="newMarketName" [ngModelOptions]="{standalone: true}"></textarea>
+            </div>
+
+            <div  class="form-group">
+                <button class="btn btn-sm btn-success" (click)="saveSalesMarketInTerritory()" [class.disabled]="!isMarketSaved" title="save market name">Save</button>
+                <button class="btn btn-sm btn-secondary ml-2" (click)="isNewmarket = false; newMarketName = ''" title="cancel">Close</button>
+            </div>
+
+            <div class="form-group">
+                <span>Please enter multiple markets using semicolon (;)</span>
+                <span><i>Example:</i> </span><strong>Rajdhani Clinic; Kuizbari Bajar; Enayetpur Bajar</strong>           
+            </div>
+
+        </form>         
+
+    </div>
+    </div> -->
+
+    <!--  -->
+
+
+    <!-- Market List  -->
+    
+    <div *ngIf="marketList?.length > 0">
+        
+        <div class="content table-responsive table-full-width PrintContent mt-2 mb-5" id="tblTerritoryMarkets">
+        
+            <table class="printTable searchable table table-left table-font-md table-bordered table-striped"> 
+                <div class="rptDiv">
+                    <thead>            
+                        <tr class="v-middle header-sm">
+                            <th class="width-60"></th>
+                            <th class="width-30"></th>
+                            <th class="width-380" (click)="sortData(marketList, 'MarketName')">Market</th>                
+                            <th class="width-200" (click)="sortData(marketList, 'MarketCode')">Created by</th>
+                            <th class="width-200">Approved by</th>
+                        </tr>
+                    </thead>
+                </div>
+                <div class="rptDiv" [class.vh-7]="!isNewmarket" [class.vh-4]="isNewmarket" style="min-height: 20vh"> 
+                    <tbody>                
+                        <tr *ngFor="let item of marketList | searchFilter : searchMarket; let i=index" class="v-middle"> 
+                                           
+                            <td class="width-60 text-center">
+
+                                <div class="btn-group btn-group-sm" role="group">
+
+                                    <i class="fa fa-cog actionControl" aria-hidden="true" id="btnGroupDrop2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></i>
+
+                                    <div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+                                        <!-- <a class="dropdown-item font-size-14" (click)="item.editMarketName = true; newMarketName = item?.MarketName" href="#" onclick="return false;" > -->
+                                        <!-- <a class="dropdown-item font-size-14" (click)="ID = item.ID; isNewmarket = true; newMarketName = item?.MarketName; getDistrictList(); isNewThanaEntry = false" href="#" onclick="return false;" > -->
+                                        <a class="dropdown-item font-size-14" (click)="AddOrEditMarket(item.ID, item.MarketName, item.DistrictID, item.UpazilaID, item.ThanaID)" href="#" onclick="return false;" >
+                                            <i class="fa fa-pencil font-size-14 mr-2" aria-hidden="true"></i>
+                                            Edit market
+                                        </a>
+                                        <a class="dropdown-item font-size-14" (click)="ID = item.ID; deleteMarketInTerritory()" href="#" onclick="return false;" >
+                                            <i class="fa fa-ban text-danger font-size-14 mr-2" aria-hidden="true"></i>
+                                            Remove Market
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </td>
+
+                            <td class="width-30">{{i+1}}</td>       
+
+                            <td class="width-380 left textWrap">      
+                                <span *ngIf="!item.editMarketName">
+                                    <strong>{{item?.MarketName}}</strong>
+                                    <br>
+                                    <span *ngIf="item?.DistrictName" title="District">D: {{item?.DistrictName}}</span>
+                                    <span *ngIf="item?.UpazilaName" class="pl-2" title="Upazila">U: {{item?.UpazilaName}}</span>
+                                    <span *ngIf="item?.ThanaName" class="pl-2" title="Thana">T: {{item?.ThanaName}}</span>
+                                </span>
+                                    
+                                <div *ngIf="item.editMarketName"  class="display-inline nonPrintContent">
+                                    <i style="padding: 3px; margin: 5px auto; border: 1px solid rgb(187, 187, 187);" class="fa fa-floppy-o text-success font-size-13" (click)="saveSalesMarket()" title="save market"></i>
+                                    <!-- <i style="padding: 3px; margin: 5px auto; border: 1px solid rgb(187, 187, 187);" class="fa fa-floppy-o text-success font-size-13" (click)="saveSalesMarketInTerritory()" title="save market"></i> -->
+                                    <i style="padding: 1px; margin: 5px auto; margin-left: 2px; border: 1px solid rgb(187, 187, 187);" class="fa fa-times text-danger font-size-16" (click)="item.editMarketName = false" title="cancel edit"></i>
+                                    <input autoFocus type="text" class="form-control form-control-sm text-left ml-1 width-290" [(ngModel)]="newMarketName" [ngModelOptions]="{standalone: true}">
+                                </div>
+                            </td>    
+                            
+                            
+                            <td class="width-200 left">
+                                <DF [Type]="'global'" [TopContent]="item?.CreatedBy | ShortName" [BottomContent]="item?.CreatedOn | date: 'dd MMM yy'"></DF>
+                            </td>
+                            <td class="width-200 left">                                
+                                <DF [Type]="'global'" [TopContent]="item?.ApprovedBy | ShortName" [BottomContent]="item?.ApprovedOn | date:'dd MMM yy'"></DF>
+                            </td>
+                        </tr>
+                    </tbody>        
+                </div>
+            </table>  
+
+        </div>
+
+    </div>
+    
+    <!--  -->
+
+</div>
+
+</div>
+            
+            
+            
+            

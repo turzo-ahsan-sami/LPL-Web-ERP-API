@@ -1,0 +1,319 @@
+
+<nav aria-label="breadcrumb" role="navigation">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">User Profile</li>
+        <li class="collapsed ml-auto">                
+            
+            <i class="fa fa-font large" aria-hidden="true"></i>            
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>                         
+            
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+<div class="row">
+
+
+<!-- // Profile Info Update -->
+<div class="col-md-4 col-lg-4">
+
+    <div style="margin:0 auto; border: 1px ridge; padding-bottom: 20px;">
+    
+
+        <div >
+
+            <div class="row">
+                <img style="height:200px; width:200px; margin:10px auto; border-radius: 180px;" 
+                src="https://www.lplmis.com/lplmis/attachment/profileimage/{{user?.employeeid}}.png" alt="" /> 
+            </div>
+                
+            <div class="row">
+                <img style="height:60px;width:200px; margin:10px auto;" 
+                src="https://www.lplmis.com/lplmis/attachment/signature/{{user?.employeeid}}.jpg" alt="Signature"/>
+            </div>
+
+            <div class="row">
+            <div class="btn-group btn-selection" style="margin:10px auto;">
+                <!-- <button class="btn btn-sm" data-toggle="modal" data-target="#divProfilePic" (click)="uploadImage(1)">Change Image</button> -->
+                <!-- <button class="btn btn-sm" data-toggle="modal" data-target="#divProfilePic" (click)="uploadImage(2)">Upload Signature</button> -->
+                <button class="btn btn-sm" (click)="EditProfileImage()" title="Change/Upload New Profile Image">Profile Image</button>
+                <button class="btn btn-sm" (click)="EditSignature()" title="Change/Upload New Signature">Signature</button>
+                <button class="btn btn-sm" (click)="EditPassword()">Edit Password</button>
+            </div>
+            </div>
+
+            <div class="row">
+                <strong class="upperText-md" style="margin:10px auto;"> {{employeeInfo?.EmployeeName}}</strong>
+            </div>
+
+        </div>
+        
+            
+        <div style="width: 99%">                                
+            
+            
+            <table class="table table-sm mt-1" style="margin: 0 auto">
+                <tbody> 
+                    <tr>
+                        <td class="width-120 text-left back1" >ID</td>
+                        <td class="width-180 text-left">: {{employeeInfo?.EmployeeID}}</td>
+                    </tr>                                                               
+                    <tr>
+                        <td class="text-left back1" >Department</td>
+                        <td class="text-left">: {{employeeInfo?.Department}}</td>
+                    </tr>                                                               
+                    <tr>
+                        <td class="text-left back1" >Designation</td>
+                        <td class="text-left">: {{employeeInfo?.Designation}}</td>
+                    </tr>                                                               
+                    <tr>
+                        <td class="text-left back1" >Mobile</td>
+                        <td class="text-left">: {{employeeInfo?.Mobile}}</td>
+                    </tr>                                                               
+                    <tr>
+                        <td class="text-left back1" >Email</td>
+                        <td class="text-left">: {{employeeInfo?.Email}}</td>
+                    </tr>                                                               
+                    <tr *ngIf="user['depotcode']">
+                        <td class="text-left back1" >Depot</td>
+                        <td class="text-left">: {{user['depotcode']}}</td>
+                    </tr>                                                               
+                    <tr *ngIf="user['locationcode']">
+                        <td class="text-left back1" >Location</td>
+                        <td class="text-left">: {{user['locationcode']}}</td>
+                    </tr>                                                               
+                    <tr *ngIf="user['locationname']">
+                        <td class="text-left back1" >Location Name</td>
+                        <td class="text-left">: {{user['locationname']}}</td>
+                    </tr>                                                              
+                    <tr>
+                        <td class="text-left back1" >Joining Date</td>
+                        <td class="text-left">: {{employeeInfo?.JoinningDate | date:'dd MMM yy'}}</td>
+                    </tr>                                                              
+                    <tr>
+                        <td class="text-left back1" >Date of Birth</td>
+                        <td class="text-left">: {{user['dob'] | date:'dd MMM yy'}}</td>
+                    </tr>                                                              
+                </tbody>
+            </table>                        
+
+
+            <table class="table table-sm mt-3"  style="margin: 0 auto" *ngIf="editPassword" id="divEditPassword">
+                <tbody>                         
+                    <tr>
+                        <td class="width-150 text-left back1" style="font-size:13px"><span class="text-danger">&#42;</span>Current Password</td>
+                        <td class="text-center pl-3"><input type="password" class="pull-right width-120 form-control form-control-sm text-center" placeholder="*******" [(ngModel)]="userPassword.currentPassword" [ngModelOptions]="{standalone: true}"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left back1" style="font-size:13px">New Password <meter *ngIf="userPassword.newPassword != ''" style="width: 50px" min="0" low="2" optimum="4" high="3" max="5" value="{{userPassword.newPasswordStrength}}"></meter></td>
+                        <td class="text-center pl-3"><input type="password" class="pull-right width-120 form-control form-control-sm text-center" placeholder="*******" [(ngModel)]="userPassword.newPassword" [ngModelOptions]="{standalone: true}" (keyup)="checkPasswordStrength()"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left back1" style="font-size:13px"> <span class="text-danger">&#42;</span>Confirm Password <span><i class="pull-right" class="fa" [class.fa-times]="userPassword.newPassword != '' && userPassword.newPassword != userPassword.retypePassword" [class.text-danger]="userPassword.newPassword != '' && userPassword.newPassword != userPassword.retypePassword" [class.fa-check]="userPassword.newPassword != '' && userPassword.newPassword == userPassword.retypePassword" [class.text-success]="userPassword.newPassword != '' && userPassword.newPassword == userPassword.retypePassword"></i></span></td>
+                        <td class="text-center pl-3"><input type="password" class="pull-right width-120 form-control form-control-sm text-center" placeholder="*******" [(ngModel)]="userPassword.retypePassword" [ngModelOptions]="{standalone: true}"></td>
+                    </tr>
+                                
+                    <tr>
+                        <td ></td>
+                        <td class="pl-4 text-right">
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-success" [disabled]="userPassword.currentPassword == '' && userPassword.newPassword == '' && userPassword.newPasswordStrength > 1 && userPassword.newPassword != userPassword.retypePassword" (click)="changePassword()"><i class="fa fa-floppy-o" aria-hidden="true"></i> Update</button>
+                                <button class="btn btn-sm btn-dark" (click)="editPassword = false"><i class="fa fa-times" aria-hidden="true"></i> Close</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>    
+                    
+            
+            
+            <table class="table table-sm mt-3"  style="margin: 0 auto" *ngIf="editSignature" id="divEditSignature">
+                <tbody>                          
+                    <tr>
+                        <td class="width-120 text-left back1" > Signature</td>
+                        <td class="text-center pl-3">
+                            <input style="width: 190px" class="form-control form-control-sm" type="file" id="u_file" placeholder="" (change)="fileChange($event)" #adSignature>
+                        </td>
+                    </tr>
+                                
+                    <tr>
+                        <td ></td>
+                        <td class="pl-4 text-right">
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-success" (click)="saveEmployeeProfileImage()"><i class="fa fa-floppy-o" aria-hidden="true"></i> Upload</button>
+                                <button class="btn btn-sm btn-dark" (click)="editSignature = false"><i class="fa fa-times" aria-hidden="true"></i> Close</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            
+
+            <table class="table table-sm mt-3"  style="margin: 0 auto" *ngIf="editProfileImage" id="divEditProfileImage">
+                <tbody>                          
+                    <tr>
+                        <td class="width-120 text-left back1" > Profile Image</td>
+                        <td class="text-center pl-3">
+                            <input style="width: 190px" class="form-control form-control-sm" type="file" id="u_file" placeholder="" (change)="fileChange($event)" #adProfileImage>
+                        </td>
+                    </tr>
+                                
+                    <tr>
+                        <td ></td>
+                        <td class="pl-4 text-right">
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-success" (click)="saveEmployeeProfileImage()"><i class="fa fa-floppy-o" aria-hidden="true"></i> Upload</button>
+                                <button class="btn btn-sm btn-dark" (click)="editProfileImage = false"><i class="fa fa-times" aria-hidden="true"></i> Close</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+                        
+    
+        </div>
+
+    
+    </div>
+
+</div>
+<!-- -- End of Profile Update -->
+
+
+<!-- // Accordions -->
+<div class="col-md-8 col-lg-8">
+
+
+    <div class="accordian" style="border: 1px ridge;">
+
+        <!-- // Attendance Report -->
+        <div class="accordian-title" data-target='#divMyAttendanceReport' data-toggle="collapse">Attendance Report</div>
+        <div id="divMyAttendanceReport" class="accordian-body" style="max-height: 70vh; overflow: auto">
+
+            <MyAttendanceReport></MyAttendanceReport>
+
+        </div>
+
+
+        <!-- // leave History -->
+        <div class="accordian-title" data-target='#divMyLeaveHistory' data-toggle="collapse">Leave History</div>
+        <div id="divMyLeaveHistory" class="accordian-body collapse" style="max-height: 70vh; overflow: auto">
+
+        </div>
+        
+        
+        
+        <!-- // Password Registry -->
+        <div class="accordian-title" data-target='#divPasswordRegistry' data-toggle="collapse">Password Registry</div>
+        <div id="divPasswordRegistry" class="accordian-body collapse" style="max-height: 70vh; overflow: auto">
+
+            <form class="form-horizontal" [formGroup]="passwordRegistryForm" (ngSubmit)='savePasswordRegistry(passwordRegistryForm.value)'>
+            
+                <div style="max-width:300px;margin:10px auto;">
+            
+                    <div class="form-group form-inline">
+                        <label class="control-label">Email Password <span class="text-danger ml-1">*</span></label>
+                        <input *ngIf="!showPass" type="password" class="form-control form-control-sm" placeholder="" formControlName="EmailPassword">
+                        <input *ngIf="showPass" type="text" class="form-control form-control-sm" placeholder="" formControlName="EmailPassword">
+                        <!-- <span *ngIf="showPass">{{passwordRegistryForm.controls['EmailPassword'].value}}</span> -->
+
+                        <!-- <div class="custom-control custom-switch" style="margin: auto 10px" (click)="showPass = !showPass;">
+                            <input type="checkbox" class="custom-control-input" id="showPhotoSwitch">
+                            <label class="custom-control-label" for="showPhotoSwitch"></label>
+                        </div> -->
+                    </div>
+                    <div class="errors" *ngIf="passwordRegistryForm.controls['EmailPassword'].invalid && passwordRegistryForm.controls['EmailPassword'].touched">Email
+                        password is required</div>
+            
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-sm btn-success"> Update</button>
+                        <button type="button" class="btn btn-sm btn-dark" (click)="showPass = !showPass;"> Show Password</button>
+                    </div>
+                </div>
+            
+            </form>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+<!-- -- End of Accordions -->
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- Popup - Profile Pic -->
+<!-- <div id='divProfilePic' class='modal fade' role='dialog'>
+    <div class='modal-dialog' style="max-width:440px;">
+        <div class='modal-content'>
+
+
+
+            <div class='modal-header'>
+                <h4 *ngIf="whichModal == 1" class='title'>Change Profile Pictures</h4>
+                <h4 *ngIf="whichModal == 2" class='title'>Change Signature</h4>
+            </div>
+
+            <div class='modal-body'>
+
+
+                <form *ngIf="employeeInfo" class="form-horizontal" [formGroup]="employeeForm" (ngSubmit)='saveEmployeeProfileImage()'>
+
+
+                    <div class="form-group">
+                        <label class="control-label">
+                            <span *ngIf="whichModal == 1">Profile Image</span>
+                            <span *ngIf="whichModal == 2">Signature</span>
+                        </label>
+
+                        <input class="form-control" type="file" id="u_file" placeholder="" (change)="fileChange($event)"
+                            #adAttachment>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-sm btn-success" (click)="saveEmployeeProfileImage()"> Save</button>
+                        <button class='btn btn-sm btn-dark' data-dismiss='modal'>Close</button>
+
+                    </div>
+
+                </form>
+
+
+
+
+
+
+            </div>
+
+
+        </div>
+    </div>
+</div> -->
+
+
+
+
+
+
+

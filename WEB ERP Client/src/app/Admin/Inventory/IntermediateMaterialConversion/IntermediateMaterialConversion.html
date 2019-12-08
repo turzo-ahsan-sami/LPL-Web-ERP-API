@@ -1,0 +1,132 @@
+<nav aria-label="breadcrumb" role="navigation">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i></li>
+        <li class="breadcrumb-item">IT</li>
+        <li class="breadcrumb-item active">Intermediate Material Conversion</li>
+        <li class="collapsed ml-auto">
+            <div class="topSearch" style="display: inline-block;">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search"></i>
+            </div>
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+<div class="row">
+<div class="col-md-12">    
+<div class="mainContent">
+     
+    
+        
+    <div style="width: 100%; margin-top: 0px;">
+        <h4 *ngIf="MaterialConversionList?.length == 0">There Is No Intermediate Material Conversion List</h4>
+        <button class="btn btn-sm btn-secondary" (click)="createNewMaterialConversion()">Create New</button>
+    </div>
+
+    <div *ngIf="MaterialConversionList?.length > 0" class="content table-responsive table-full-width" id="tblProductionStatusforWIP" style="width: 100%; margin-top: 10px;">
+        <table class="table table-left table-font-md-2 table-bordered table-centered searchable">
+            <div class="rptDiv">
+                <thead>                                
+                    <tr class="v-middle header-md">
+                        <th rowspan="2" colspan="1" class='width-30 '>SL</th>
+                        <th rowspan="2" colspan="1" class='width-80 '>Production Location</th>
+
+                        <th rowspan="1" colspan="2" class="group">Material From</th>
+                        <th rowspan="1" colspan="2" class="group">Material To</th>
+
+                        <th rowspan="2" colspan="1" class='width-30 '></th>
+                    </tr>
+
+                    <tr class="v-middle header-sm">
+                        <th class='width-300'>Name</th>
+                        <th class='width-80 group'>Code</th>
+
+                        <th class='width-300'>Name</th>
+                        <th class='width-80 group'>Code</th>
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv vh-70" style="overflow: auto">
+                <tbody>
+                    <ng-container *ngFor="let item of MaterialConversionList; let i = index">
+                        <tr class="v-middle header-md" [class.groupRow]="item?.LocationName.length > 0">
+                            <td class='width-30 '>{{i+1}}</td>
+                            <td class='width-80  left'>{{item?.LocationName}}</td>
+
+                            <td class='width-300  left'>{{item?.MaterialNameFrom}}</td>
+                            <td class='width-80 left group'>{{item?.MaterialCodeFrom}}</td>
+
+                            <td class='width-300  left'>{{item?.MaterialNameTo}}</td>
+                            <td class='width-80 left group'>{{item?.MaterialCodeTo}}</td>
+
+                            <td class="width-30" (click)="deleteConvertedMaterials(item)"> <i class="fa fa-ban text-danger" aria-hidden="true"></i> </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+        </table>
+    </div>
+        
+         
+    
+</div>    
+</div>
+</div>
+        
+
+
+<div *ngIf="MaterialFrom?.length > 0" class="rightPanel" style="min-width: 600px; max-width: 800px; height: 99%; overflow: auto">
+
+    <div class="rightPanel-head text-center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="clearSelection()" title="Close this panel"></i>
+        Create Intermediate Material Conversion
+    
+        <button (click)="saveNewMaterialConversion()" class="btn btn-success btn-sm pull-right" style="margin: 0px 5px; line-height: 1;"> Save  </button>    
+    </div>
+    
+    <div class="rightPanel-content">
+    
+    
+    
+        <div style="margin: 5px 5px">
+            <div class="btn-group btn-selection mr-2" role="group" aria-label="First group">
+                <button class="btn btn-sm"  [class.active]="ProductionLocationID == 2"  (click)="setProductionLocation('General')">General</button>
+                <button class="btn btn-sm"  [class.active]="ProductionLocationID == 1"  (click)="setProductionLocation('Cepha')">Cepha</button>
+            </div>
+        </div>
+    
+        <p class="text-center font-weight-bold mt-1" >Materials From</p>
+    
+        <div style="margin: 0px 5px">
+            <input style="width: 300px" placeholder="Type Material Name" class="form-control form-control-sm" [(ngModel)]="searchMaterialFrom"/>
+        </div>
+        <div class="content mt-2" style="max-height: 30vh; overflow: auto">
+            <ul class="list-group list-xs" >
+                <li style="font-size: 12px" *ngFor="let item of MaterialFrom | sort:'MaterialCode' | searchFilter : searchMaterialFrom; let i = index" class="list-group-item" [class.active]="item.IsSelected == true" (click)="selectMaterialsFrom(item);"> 
+                    {{item?.MaterialCode}} <span class="ml-2"> {{item?.MaterialName}}</span>
+                </li>
+            </ul>
+        </div>
+        
+    
+        <p class="text-center font-weight-bold mt-3" >Materials To</p>
+        
+        <div style="margin: 0px 5px">
+            <input style="width: 300px" placeholder="Type Material Name" class="form-control form-control-sm" [(ngModel)]="searchMaterialTo"/>
+        </div>
+        <div class="content mt-2" style="max-height: 30vh; overflow: auto">
+            <ul class="list-group list-xs" >
+                <li style="font-size: 12px" *ngFor="let item of MaterialTo | sort:'MaterialCode' | searchFilter : searchMaterialTo; let i = index" class="list-group-item" [class.active]="item.IsSelected == true" (click)="selectMaterialsTo(item);"> 
+                    {{item?.MaterialCode}} <span class="ml-2"> {{item?.MaterialName}}</span>
+                </li>    
+            </ul>
+        </div>
+    
+    
+    </div>
+    
+</div>
+

@@ -1,0 +1,123 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <i class="fa fa-home" aria-hidden="true"></i>
+        </li>
+        <li class="breadcrumb-item">HRMS</li>
+        <li class="breadcrumb-item">Operation</li>
+        <li class="breadcrumb-item active">Leave Application</li>        
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<!-- Main Content -->
+
+<div class="mainContent">
+
+    <div class="col-lg-12 col-md-12 col-sm-12 pull-left" style="border: 1px solid rgb(205, 205, 205); padding: 5px 2px;">
+
+        <div *ngIf="!isDIC" [class.col-md-3]="!isDIC" [class.col-sm-3]="!isDIC" [class.pull-left]="!isDIC" style="overflow: auto;">
+            <ul class="list-group list-sm">
+                <li *ngFor="let location of officeLocations | sort:'LocationName'; let i=index" (click)="getOfficeEmployees(location.LocationID, i);"
+                    [class.active]="location.IsSelected == true" class="list-group-item" style="font-size:12px">{{location?.LocationName}}</li>
+            </ul>
+        </div>
+
+        <div [class.col-md-12]="isDIC" [class.col-md-9]="!isDIC" [class.col-sm-12]="isDIC" [class.col-sm-9]="!isDIC" [class.pull-right]="!isDIC" style="overflow: auto;">
+            <table *ngIf="employeeList.length>0" class="table table-hover table-striped table-font-md searchable">
+                <div class="rptDiv">
+                <thead>
+                    <tr class="header-md v-middle">
+                        <th colspan="5">
+
+                            <button [disabled]="url.length == 0" class="pull-right mr-2 btn btn-sm" [class.btn-success]="url.length > 0"
+                                (click)="onNavigate()">
+                                Print
+                                <i class="fa fa-download" aria-hidden="true" style="padding: 2px"></i>
+                            </button>
+
+                            <button [disabled]="selectedEmployeeID.length == 0" class="pull-right mr-2 btn btn-sm"
+                                [class.btn-info]="selectedEmployeeID.length > 0" (click)="generateLeaveApplication()">
+                                Generate
+                                <i class="fa fa-cogs" aria-hidden="true" style="padding: 2px"></i>
+                            </button>
+
+                        </th>
+                    </tr>
+                    <tr class="header-sm v-middle">
+                        <th class="width-300 sortable" (click)="sortEmployees(EmployeeName)">Employee</th>
+                        <th class="width-100 sortable" (click)="sortEmployees(EmployeeID)">Employee ID</th>
+                        <th class="width-200 sortable" (click)="sortEmployees(Designation)">Designation</th>
+                        <th class="width-200 sortable" (click)="sortEmployees(Department)">Department</th>
+                        <th class="width-100 sortable" (click)="sortEmployees(JoinningDate)" title="Joining Date">D.O.J</th>
+                    </tr>
+                </thead>
+                </div>
+                <div class="rptDiv vh-8">
+                <tbody>
+                    <tr *ngFor="let employee of employeeList | sort:'Department'; let i=index" (click)="getAttendanceDetails(employee, i)"
+                        [class.selectedTd]="employee.IsSelected" [class.marked]="employee.IsSelected">
+                        <td class="width-300 left">
+                            <div class="profile ">
+                                <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{employee?.ProfileImagename}}"
+                                    alt="">
+                            </div>
+                            <div class="pl-4 profile-content link">
+                                {{employee?.EmployeeName | ShortName}}
+                            </div>
+                        </td>
+                        <td class="width-100" style="font-size:12px">{{employee?.EmployeeID}}</td>
+                        <td class="width-200 left" style="font-size:12px">{{employee?.Designation}}</td>
+                        <td class="width-200" style="font-size:12px">{{employee?.Department}}</td>
+                        <td class="width-100" style="font-size:12px">{{employee?.JoinningDate | date : 'dd MMM yy'}}</td>
+                    </tr>
+                </tbody>
+            </div>
+            </table>
+        </div>
+
+    </div>
+
+
+
+
+</div>
+
+<!-- End of main Content -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Error Message -->
+<div class="alert alert-danger" *ngIf="errors">
+    {{errors}}
+    <a style="margin-left:10px" class="close" (click)="errors=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="message">
+    {{message}}
+    <a style="margin-left:10px" class="close" (click)="message=''" aria-label="close">&times;</a>
+</div>

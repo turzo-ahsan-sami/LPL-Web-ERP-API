@@ -1,0 +1,57 @@
+
+
+<div id="divTransitAllocationDetails" class="content table-responsive" style="width:98%;margin:30px auto;">
+
+    <div class="text-center mb-3">
+        Allocation ID: <strong>{{AllocationID}}</strong>
+    </div>
+
+        <table class="table table-hover table-striped  table-bordered subReportBG-2" style="padding:0px;">
+    
+            <div class="rptDiv">
+            <thead>
+                <tr>
+                    <th class="width-150">
+                        Invoice ID
+                        <i style='font-size:20px;' class='fa fa-print pull-right' aria-hidden='true' onclick="printTableContent('divTransitAllocationDetails')"></i>
+                    </th>
+                    <th class="width-100">Invoice Date</th>
+                    <th class="width-100">Return Date</th>
+                    <th class="width-100">Chemist ID</th>
+                    <th class="width-250">Chemist Name</th>
+                    <th class="width-300">Address</th>
+                    <th class="width-80">Amount</th>
+                    <th class="width-80">Invoice Type</th>
+                </tr>
+            </thead>
+        </div>
+            <div class="rptDiv vh-Max" style="max-height:68vh;overflow:none">
+    
+            <tbody>
+                <tr  *ngFor="let territoryTransit of allocationDetails;let i=index">
+                    <td class="width-150" >{{territoryTransit?.InvoiceID}}</td>
+                    <td class="width-100">{{territoryTransit?.InvoiceDate | date:'dd MMM yyyy'}}</td>
+                    <td class="width-100">{{territoryTransit?.ReturnDate | date:'dd MMM yyyy'}}</td>
+                    <td class="width-100">{{territoryTransit?.ChemistID}}</td>
+                    <td class="width-250 text-left">{{territoryTransit?.ChemistName}}</td>
+                    <td class="width-300 text-left">{{territoryTransit?.Address}}</td>
+                    <td class="width-80 text-right">{{territoryTransit?.InvoiceAmount | LeoxCurrency}}</td>
+                    <td class="width-80">{{territoryTransit?.InvoiceType}}</td>
+                </tr>
+                
+            </tbody>
+
+            <tfoot>
+                <td colspan='6' style="text-align:right">Total = </td>
+                <td class="text-right">{{totalAmount | LeoxCurrency}}</td>
+                <td ></td>
+            </tfoot>
+    
+            </div>
+        
+        </table>
+        
+    </div>
+        
+    
+    

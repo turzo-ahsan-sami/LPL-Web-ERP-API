@@ -1,0 +1,1208 @@
+<nav aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb">
+<li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+<li class="breadcrumb-item">Home</li>
+<li class="breadcrumb-item">Inventory Management</li>
+<li class="breadcrumb-item active">Account Bill Receive</li>
+<li class="ml-auto">
+
+<div class="topSearch">
+    <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+    <i class="fa fa-search"></i>
+</div>
+
+<i *ngIf="selectedTABCode=='PB'"  class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divPending', 'Pending Bills')"></i>                                                          
+<i *ngIf="selectedTABCode=='RT'"  class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divReceivedToday', 'Bills Received Today')"></i>                                                          
+<i *ngIf="selectedTABCode=='BR'"  class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divReceived', 'Received But Not Settled Bills')"></i>                                                          
+<i *ngIf="selectedTABCode=='ASB'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divAutoSettled', 'Auto Settled Bills')"></i>                                                          
+<i *ngIf="selectedTABCode=='SB'"  class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divSettled', 'Settled Bills')"></i>                                                          
+
+
+<i *ngIf="selectedTABCode=='PB'"  class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divPending', 'Pending Bills')"></i>                                                          
+<i *ngIf="selectedTABCode=='RT'"  class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divReceivedToday', 'Bills Received Today')"></i>                                                          
+<i *ngIf="selectedTABCode=='BR'"  class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divReceived', 'Received But Not Settled Bills')"></i>                                                          
+<i *ngIf="selectedTABCode=='ASB'" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divAutoSettled', 'Auto Settled Bills')"></i>                                                          
+<i *ngIf="selectedTABCode=='SB'"  class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divSettled', 'Settled Bills')"></i>                                                          
+
+
+</li>
+</ol>
+</nav>
+<!-- BREADCRUMB END -->
+        
+        
+
+        
+<!-- MAIN REPORT -->        
+<div class="mainContent">       
+        
+        
+     
+
+
+<div class="display-inline">
+
+    <div>
+
+        <DateRangeControl [ReportDateRangeType]="'year'" [DateRangeType]="'long'" (fromdate)="getDatePickerValues($event, 1)" (todate)="getDatePickerValues($event, 2)"></DateRangeControl>
+    
+    </div>
+
+    <div class="ml-4">
+
+        <select *ngIf="userPermission.HasFullAccess" style="width: 200px" id="sel2" [(ngModel)]="selectedTABCode" class="form-control form-control-sm" #billtype (change)="setBillReportOnSelection(billtype.value)">
+            <option value="PB">Pending Bills</option>            
+            <option value="RT">Bills Received Today</option>            
+            <option value="BR">Received But Not Settled Bills</option>            
+            <option value="ASB">Auto Settled Bills</option>            
+            <option value="SB">Settled Bills</option>            
+            <option value="SPB">Supplier Pending Bills</option>            
+        </select>
+
+    </div>
+
+    <div class="ml-2">
+
+        <select *ngIf="selectedTABCode!='PB'" style="width: 300px" id="sel1" [(ngModel)]="selectedSupplierCode" class="form-control form-control-sm" #selectElem (change)="setBillReport(selectElem.value)">
+            <!-- <option value="0">Select a supplier</option> -->
+            <option value="0">All Suppliers</option>
+            <option *ngFor="let item of BillSuppliers; let i=index" [value]="item.SupplierID" class="font-size-12">
+                {{item?.SupplierName}}
+            </option>
+        </select>
+
+        <select *ngIf="selectedTABCode=='PB'" style="width: 300px" id="sel1" [(ngModel)]="selectedSupplierCode" class="form-control form-control-sm" #selectElem (change)="setBillReport(selectElem.value)">
+            <!-- <option value="">Select a supplier</option> -->
+            <option value="0">All Suppliers</option>
+            <option *ngFor="let item of BillPendingSuppliers; let i=index" [value]="item.SupplierID" class="font-size-12">
+                {{item?.SupplierName}}
+            </option>
+        </select>
+            
+    </div>
+    
+
+</div>
+
+
+
+
+<!-- Tab panes -->
+<div class="mt-2">
+
+
+
+<!-- Pending Bills -->
+<div *ngIf="selectedTABCode=='PB'" id="divPending">
+
+<div *ngIf="BillPendingList?.length > 0" id="tblPendingBills">
+
+<div class="text-center showInPrint" style="max-height: 100px;">
+    <h6>Account Bills Pending List : <small class="pull-right">{{printDate}}</small></h6>
+</div>
+
+<table class="table table-hover table-bordered table-striped table-font-md table-centered searchable">
+    <div class="rptDiv" style="max-height: 100px;margin:0px;">
+        <thead>
+            <tr class="v-middle header-md"><th colspan="11">Pending Bills</th></tr>
+            <tr class="v-middle header-md">
+
+                <th class="width-30">SN</th>
+                <th class="width-250" (click)="sortPendingBillList('SupplierName')">Supplier</th>   
+
+                <th class="sortable width-150" (click)="sortPendingBillList('BillID')">Bill</th>
+
+                <th class="sortable width-80" (click)="sortPendingBillList('AdvancePaid')">Advance</th>
+                <th class="sortable width-100 group back1" (click)="sortPendingBillList('TotalBillAmount')">Amount</th>
+
+                <th class="sortable width-80" (click)="sortPendingBillList('BillDate')">Bill Date</th>
+
+                <!-- <th class="width-200" (click)="sortPendingBillList('SupplierBillNo')">SupplierBill No.</th> -->
+                <!-- <th class="sortable width-50" (click)="sortPendingBillList('BillAge')">Age (Days)</th> -->
+                <th class="width-200" (click)="sortPendingBillList('SubmittedBy')">Submitted By</th>
+                <!-- <th class="sortable width-150" (click)="sortPendingBillList('BillGroup')">BillGroup</th> -->
+
+                <th class="width-200">Bill Description</th>
+                <th class="width-60">Carrying Charge</th>
+                <th class="width-60">Loading Charge</th>
+                <th class="width-60">Other Charge</th>
+                <!-- <th class="width-300">Remarks</th> -->
+            </tr>
+        </thead>
+    </div>
+    <div class="rptDiv vh-6">
+        <tbody>
+            <tr *ngFor="let billmaster of BillPendingList; let i=index" class="v-middle">
+                <td class="width-30">{{i+1}}</td>
+
+                <td class="width-250 text-left" (click)="setReferenceModule('',billmaster?.SupplierID)">
+                    {{billmaster?.SupplierName}}
+                    <br>
+                    <small class="less-important">Group: {{billmaster?.BillGroup}}</small>
+                </td>        
+                <td class="width-150 left" (click)="loadIssueDetails(billmaster, 1)">
+                    <span class="link">{{billmaster?.BillID}}</span>
+                    <img class="pull-right newItem" *ngIf="IsNewData(billmaster?.BillDate)" src="assets/img/new.png"/>
+                    <br>
+                    <small class="less-important" title="Supplier Bill Number">S.Bill: {{billmaster?.SupplierBillNo}}</small>
+                </td>
+
+                <td class="width-80 text-right">{{billmaster?.AdvancePaid  | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-100 text-right group back1 ">{{billmaster?.TotalBillAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-80">
+                    {{billmaster?.BillDate | date:'dd MMM, yy'}}
+                    <br>
+                    <small class="less-important">Age: {{billmaster.BillAge}}</small>
+                </td>
+                <!-- <td class="width-200 text-left">{{billmaster?.SupplierBillNo}}</td> -->
+
+                <!-- <td class="width-50">{{billmaster.BillAge}}</td> -->
+                <td class="width-200 text-left">
+                    {{billmaster?.SubmittedBy | ShortName}}
+                    <br>
+                    <small  class="less-important">Remarks: {{billmaster?.Remarks}}</small>
+                </td>
+                <!-- <td class="width-150 text-left">{{billmaster?.BillGroup}}</td> -->
+                <td class="width-200 text-left font-size-10">{{billmaster?.BillDescription}}</td>
+
+                <td class="width-60 text-right">{{billmaster?.CarryingCharge | LeoxCurrency}}</td>
+                <td class="width-60 text-right">{{billmaster?.LoadingCharge | LeoxCurrency}}</td>
+                <td class="width-60 text-right">{{billmaster?.OtherCharge | LeoxCurrency}}</td>
+                <!-- <td class="width-300 text-left">{{billmaster?.Remarks}}</td> -->
+            </tr>
+        </tbody>
+    </div>
+    <div class="rptDiv">
+        <tfoot>
+            <td style="width: 430px" class="text-right">TOTAL = </td>
+            <td class="font-size-11 width-80 text-right">{{advanceBillAmount | LeoxCurrency | RemoveZero}}</td>
+            <td class="font-size-11 width-100 text-right group back1">{{pendingBillAmount | LeoxCurrency | RemoveZero}}</td>
+        </tfoot>
+    </div>
+</table>
+
+</div>
+
+<div *ngIf="BillPendingList?.length == 0" class="text-center">
+    <NoDataFound [Message]=" 'No Pending Bills Found' "></NoDataFound> 
+</div>
+
+</div>
+<!-- End of Pending Bills -->
+
+
+
+<!-- Bills received Today -->
+<div *ngIf="selectedTABCode=='RT'" id="divReceivedToday">
+
+<div *ngIf="BillReceivedTodayList?.length > 0" id="tblReceivedToday">
+
+<div class="text-center showInPrint" style="max-height: 100px;">
+    <h6>Account Bills Received Today : <small class="pull-right">{{printDate}}</small></h6>
+</div>
+
+<table class="table table-hover table-bordered table-striped table-font-md table-centered searchable">
+    <div class="rptDiv" style="max-height: 100px;margin:0px;">
+        <thead>
+            <tr class="v-middle header-md"><th colspan="11">Bills received today</th></tr>
+            <tr class="v-middle header-md">
+                <!-- <th class="width-30">SN</th>
+                <th class="width-120 sortable" (click)="sortReceivedTodayBillList('BillID')">BillID</th>
+                <th class="width-80  sortable" (click)="sortReceivedTodayBillList('BillDate')">BillDate</th>
+                <th class="width-150 sortable" (click)="sortReceivedTodayBillList('TotalBillAmount')">SubmittedBy</th>
+                <th class="width-100 sortable" (click)="sortReceivedTodayBillList('AdvancePaid')">Advance Paid</th>
+                <th class="width-120 sortable back1 group" (click)="sortReceivedTodayBillList('TotalBillAmount')">Amount</th>
+                <th class="width-120 sortable" (click)="sortReceivedBillList('TotalDue')">Due</th>
+                <th class="width-120 sortable group" (click)="sortReceivedBillList('TotalPaid')">Paid</th>
+                <th class="width-300">Remarks</th>
+                <th class="width-120 sortable" (click)="sortReceivedTodayBillList('BillGroup')">BillGroup</th>
+                <th class="width-300 sortable" (click)="sortReceivedTodayBillList('SupplierName')">Supplier</th>
+                <th class="width-200 sortable group" (click)="sortReceivedTodayBillList('SupplierName')">Supplier Bill No.</th>
+                <th class="width-120 sortable" (click)="sortReceivedTodayBillList('AccountsReceiveBy')">Received By</th>
+                <th class="width-80  sortable" (click)="sortReceivedTodayBillList('AccountsReceiveDate')">Received On</th>
+                <th class="width-70  sortable" (click)="sortReceivedTodayBillList('billage')">Age (Days)</th>
+                <th class="width-300 group">Receive Remarks</th>
+                <th class="width-250">Bill Description</th>
+                <th class="width-60">Carrying Charge</th>
+                <th class="width-60">Loading Charge</th>
+                <th class="width-60group">Other Charge</th> -->
+
+                <th class="width-30">SN</th>
+                <th class="width-120 sortable" (click)="sortReceivedTodayBillList('BillID')">Bill</th>
+                <th class="width-80  sortable" (click)="sortReceivedTodayBillList('BillDate')">Bill Date</th>
+                <th class="width-180 sortable" (click)="sortReceivedTodayBillList('TotalBillAmount')">Submitted By</th>
+
+                <th class="width-90 sortable" (click)="sortReceivedTodayBillList('AdvancePaid')">Advance</th>
+                <th class="width-90 sortable back1 group" (click)="sortReceivedTodayBillList('TotalBillAmount')">Amount</th>
+                <th class="width-90 sortable" (click)="sortReceivedTodayBillList('TotalDue')">Due</th>
+                <th class="width-90 sortable group" (click)="sortReceivedTodayBillList('TotalPaid')">Paid</th>
+                <!-- <th class="width-300">Remarks</th> -->
+
+                <!-- <th class="width-120 sortable" (click)="sortReceivedBillList('BillGroup')">BillGroup</th> -->
+                <th class="width-220 sortable" (click)="sortReceivedTodayBillList('SupplierName')">Supplier</th>
+                <!-- <th class="width-200 sortable group" (click)="sortReceivedBillList('SupplierName')">Supplier Bill No.</th> -->
+                <th class="width-100 sortable" (click)="sortReceivedTodayBillList('AccountsReceiveBy')">Received By</th>
+                <!-- <th class="width-80  sortable" (click)="sortReceivedBillList('AccountsReceiveDate')">Received On</th> -->
+                <!-- <th class="width-70  sortable" (click)="sortReceivedBillList('billage')">Age (Days)</th> -->
+                <!-- <th class="width-300 group">Receive Remarks</th> -->
+                <th class="width-180">Bill Description</th>
+                <!-- <th class="width-60">Carrying Charge</th>
+                <th class="width-60">Loading Charge</th>
+                <th class="width-60group">Other Charge</th> -->
+            </tr>
+        </thead>
+    </div>
+    <div class="rptDiv vh-6" style="overflow: auto">
+        <tbody>
+            <tr *ngFor="let billmaster of BillReceivedTodayList; let i=index" class="v-middle">
+                <!-- <td class="width-30">{{i+1}}</td>
+                <td class="width-120 link" (click)="loadIssueDetails(billmaster, 2)">{{billmaster?.BillID}}</td>
+                <td class="width-80">{{billmaster?.BillDate | date:'dd MMM, yy'}}</td>
+                <td class="width-150 text-left">{{billmaster?.SubmittedBy | ShortName}}</td>
+                <td class="width-100 text-right ">{{billmaster?.AdvancePaid | RemoveZero | LeoxCurrency}}</td>
+                <td class="width-120 text-right back1 group ">{{billmaster?.TotalBillAmount | LeoxCurrency}}</td>
+                <td class="width-120 text-right ">{{billmaster?.TotalDue | LeoxCurrency}}</td>
+                <td class="width-120 text-right group ">{{billmaster?.TotalPaid | LeoxCurrency}}</td>
+                <td class="width-300 text-left">{{billmaster?.Remarks}}</td>
+                <td class="width-120 text-left">{{billmaster?.BillGroup}}</td>
+                <td class="width-300 text-left link" (click)="setReferenceModule('',item.SupplierID)">{{billmaster?.SupplierName}}</td>    
+                <td class="width-200 group">{{billmaster?.SupplierBillNo}}</td>
+                <td class="width-120 text-left">{{billmaster?.AccountsReceiveBy | ShortName}}</td>
+                <td class="width-80">{{billmaster?.AccountsReceiveDate | date:'dd MMM, yy'}}</td>
+                <td class="width-70">{{billmaster?.BillAge}}</td>
+                <td class="width-300 text-left group">{{billmaster?.AccountsRemarks}}</td>
+                <td class="width-250 text-left">{{billmaster?.BillDescription}}</td>
+                <td class="width-60 text-right">{{billmaster?.CarryingCharge}}</td>
+                <td class="width-60 text-right">{{billmaster?.LoadingCharge}}</td>
+                <td class="width-60 text-right group">{{billmaster?.OtherCharge}}</td> -->
+
+                <td class="width-30">{{i+1}}</td>
+                <td class="width-120 left" (click)="loadIssueDetails(billmaster, 2)">
+                    <span class="link">{{billmaster?.BillID}}</span>
+                    <img class="pull-right newItem" *ngIf="IsNewData(billmaster?.BillDate)" src="assets/img/new.png"/>
+                    <br> <small class="less-important" title="Supplier Bill Number">S.Bill: {{billmaster?.SupplierBillNo}}</small>
+                </td>
+
+                <td class="width-80">{{billmaster?.BillDate | date:'dd MMM, yy'}} <br> <small class="less-important">Age: {{billmaster?.BillAge}}</small></td>
+                <td class="width-180 text-left">{{billmaster?.SubmittedBy | ShortName}} <br> <small class="less-important">{{billmaster?.Remarks}}</small></td>
+
+                <td class="width-90 text-right ">{{billmaster?.AdvancePaid |  LeoxCurrency | RemoveZero}}</td>
+                <td class="width-90 text-right back1 group ">{{billmaster?.TotalBillAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-90 text-right ">{{billmaster?.TotalDue | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-90 text-right group ">{{billmaster?.TotalPaid | LeoxCurrency | RemoveZero}}</td>
+
+                <!-- <td class="width-300 text-left">{{billmaster?.Remarks}}</td> -->
+                <!-- <td class="width-120 text-left">{{billmaster?.BillGroup}}</td> -->
+                <td class="width-220 text-left" (click)="setReferenceModule('',billmaster.SupplierID)">
+                    {{billmaster?.SupplierName}}
+                    <br> <small class="less-important">{{billmaster?.BillGroup}}</small>
+                </td>    
+                <!-- <td class="width-200 group">{{billmaster?.SupplierBillNo}}</td> -->
+                <td class="width-100 text-left">{{billmaster?.AccountsReceiveBy | ShortName}}  <br> <small class="less-important">{{billmaster?.AccountsReceiveDate | date:'dd MMM, yy'}}</small></td>
+                <!-- <td class="width-80">{{billmaster?.AccountsReceiveDate | date:'dd MMM, yy'}}</td> -->
+                <!-- <td class="width-70">{{billmaster?.BillAge}}</td> -->
+                <!-- <td class="width-300 text-left group">{{billmaster?.AccountsRemarks}}</td> -->
+                <td class="width-180 text-left font-size-11">{{billmaster?.BillDescription}} 
+                    <!-- <br> <small class="less-important">Acc. Remarks: {{billmaster?.AccountsRemarks}} </small> -->
+                </td>
+                <!-- <td class="width-60 text-right">{{billmaster?.CarryingCharge |  LeoxCurrency | RemoveZero}}</td>
+                <td class="width-60 text-right">{{billmaster?.LoadingCharge |  LeoxCurrency | RemoveZero}}</td>
+                <td class="width-60 text-right group">{{billmaster?.OtherCharge |  LeoxCurrency | RemoveZero}}</td> -->
+            </tr>
+        </tbody>
+    </div>
+    <div class="rptDiv">
+        <tfoot>
+            <td style="width: 500px" class="text-right">TOTAL = </td>
+            <td class="width-90 font-size-11 text-right group back1 ">{{totalBillAmount| LeoxCurrency}}</td>
+            <td class="width-90 font-size-11 text-right ">{{totalDueAmount | LeoxCurrency}}</td>
+            <td class="width-90 font-size-11 text-right group ">{{totalPaidAmount | LeoxCurrency}}</td>
+        </tfoot>
+    </div>
+</table>
+
+</div>
+
+<div *ngIf="BillReceivedTodayList?.length == 0" class="text-center">
+    <div class="subOpen mt-3">No Bills Received On {{todayDate}}</div>
+</div>
+
+</div>
+<!-- End of Bills received Today -->
+
+
+
+
+
+<!-- Received But Not Settled Bills -->
+<div *ngIf="selectedTABCode=='BR'" id="divReceived">
+
+<div *ngIf="BillReceivedList?.length > 0" id="tblReceivedButNotSettled">
+
+<div class="text-center showInPrint" style="max-height: 100px;">
+    <h6>Account Bills Received But Not Settled List : <small class="pull-right">{{printDate}}</small></h6>
+</div>
+
+<table class="table table-hover table-bordered table-striped table-font-md table-centered searchable">
+<div class="rptDiv" style="max-height: 100px;margin:0px;">
+    <thead>
+        <tr class="v-middle header-md"><th colspan="11">Received But Not Settled Bills</th></tr>
+        <tr class="v-middle header-md">
+            <th class="width-30">SN</th>
+            <th class="width-120 sortable" (click)="sortReceivedBillList('BillID')">Bill</th>
+            <th class="width-80  sortable" (click)="sortReceivedBillList('BillDate')">Bill Date</th>
+            <th class="width-180 sortable" (click)="sortReceivedBillList('TotalBillAmount')">Submitted By</th>
+
+            <th class="width-90 sortable" (click)="sortReceivedBillList('AdvancePaid')">Advance</th>
+            <th class="width-90 sortable back1 group" (click)="sortReceivedBillList('TotalBillAmount')">Amount</th>
+            <th class="width-90 sortable" (click)="sortReceivedBillList('TotalDue')">Due</th>
+            <th class="width-90 sortable group" (click)="sortReceivedBillList('TotalPaid')">Paid</th>
+            <!-- <th class="width-300">Remarks</th> -->
+
+            <!-- <th class="width-120 sortable" (click)="sortReceivedBillList('BillGroup')">BillGroup</th> -->
+            <th class="width-220 sortable" (click)="sortReceivedBillList('SupplierName')">Supplier</th>
+            <!-- <th class="width-200 sortable group" (click)="sortReceivedBillList('SupplierName')">Supplier Bill No.</th> -->
+            <th class="width-100 sortable" (click)="sortReceivedBillList('AccountsReceiveBy')">Received By</th>
+            <!-- <th class="width-80  sortable" (click)="sortReceivedBillList('AccountsReceiveDate')">Received On</th> -->
+            <!-- <th class="width-70  sortable" (click)="sortReceivedBillList('billage')">Age (Days)</th> -->
+            <!-- <th class="width-300 group">Receive Remarks</th> -->
+            <th class="width-180">Bill Description</th>
+            <!-- <th class="width-60">Carrying Charge</th>
+            <th class="width-60">Loading Charge</th>
+            <th class="width-60group">Other Charge</th> -->
+        </tr>
+    </thead>
+</div>
+<div class="rptDiv vh-6">
+    <tbody>
+        <ng-container *ngFor="let billmaster of BillReceivedList; let i=index">
+            <tr class="v-middle">
+                <td class="width-30">{{i+1}}</td>
+                <td class="width-120 left" (click)="loadIssueDetails(billmaster, 2)">
+                    <span class="link">{{billmaster?.BillID}}</span>
+                    <img class="pull-right newItem" *ngIf="IsNewData(billmaster?.BillDate)" src="assets/img/new.png"/>
+                    <br> <small class="less-important" title="Supplier Bill Number">S.Bill: {{billmaster?.SupplierBillNo}}</small>
+                </td>
+
+                <td class="width-80">{{billmaster?.BillDate | date:'dd MMM, yy'}} <br> <small class="less-important">Age: {{billmaster?.BillAge}}</small></td>
+                <td class="width-180 text-left">{{billmaster?.SubmittedBy | ShortName}} <br> <small class="less-important">{{billmaster?.Remarks}}</small></td>
+
+                <td class="width-90 text-right ">{{billmaster?.AdvancePaid |  LeoxCurrency | RemoveZero}}</td>
+                <td class="width-90 text-right back1 group ">{{billmaster?.TotalBillAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-90 text-right ">{{billmaster?.TotalDue | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-90 text-right group ">{{billmaster?.TotalPaid | LeoxCurrency | RemoveZero}}</td>
+
+                <!-- <td class="width-300 text-left">{{billmaster?.Remarks}}</td> -->
+                <!-- <td class="width-120 text-left">{{billmaster?.BillGroup}}</td> -->
+                <td class="width-220 text-left" (click)="setReferenceModule('',billmaster.SupplierID)">
+                    {{billmaster?.SupplierName}}
+                    <br> <small class="less-important">{{billmaster?.BillGroup}}</small>
+                </td>    
+                <!-- <td class="width-200 group">{{billmaster?.SupplierBillNo}}</td> -->
+                <td class="width-100 text-left">{{billmaster?.AccountsReceiveBy | ShortName}}  <br> <small class="less-important">{{billmaster?.AccountsReceiveDate | date:'dd MMM, yy'}}</small></td>
+                <!-- <td class="width-80">{{billmaster?.AccountsReceiveDate | date:'dd MMM, yy'}}</td> -->
+                <!-- <td class="width-70">{{billmaster?.BillAge}}</td> -->
+                <!-- <td class="width-300 text-left group">{{billmaster?.AccountsRemarks}}</td> -->
+                <td class="width-180 text-left font-size-11">{{billmaster?.BillDescription}} 
+                    <!-- <br> <small class="less-important">Acc. Remarks: {{billmaster?.AccountsRemarks}} </small> -->
+                </td>
+                <!-- <td class="width-60 text-right">{{billmaster?.CarryingCharge |  LeoxCurrency | RemoveZero}}</td>
+                <td class="width-60 text-right">{{billmaster?.LoadingCharge |  LeoxCurrency | RemoveZero}}</td>
+                <td class="width-60 text-right group">{{billmaster?.OtherCharge |  LeoxCurrency | RemoveZero}}</td> -->
+            </tr>
+        </ng-container>
+    </tbody>
+</div>
+<div class="rptDiv">
+    <tfoot>
+        <tr>
+            <td style="width: 500px" class="text-right">TOTAL = </td>
+            <td class="width-90 font-size-11 text-right group back1 ">{{totalBillAmount | LeoxCurrency | RemoveZero}}</td>
+            <td class="width-90 font-size-11 text-right  ">{{totalDueAmount | LeoxCurrency | RemoveZero}}</td>
+            <td class="width-90 font-size-11 text-right group ">{{totalPaidAmount | LeoxCurrency | RemoveZero}}</td>
+        </tr>
+    </tfoot>
+</div>
+</table>
+
+</div>
+
+<div *ngIf="BillReceivedList?.length == 0" class="text-center">
+    <NoDataFound [Message]=" 'No Received Bills Found' "></NoDataFound> 
+</div>
+
+</div>
+<!-- End of Received But Not Settled Bills -->
+
+
+
+
+<!-- Auto Settled Bills -->
+<div *ngIf="selectedTABCode=='ASB'" id="divAutoSettled">
+
+<div *ngIf="BillAutoSettlesList?.length > 0" id="tbldivAutoSettled">
+
+<div class="text-center showInPrint" style="max-height: 100px;">
+    <h6>Auto Settled Bills : <small class="pull-right">{{printDate}}</small></h6>
+</div>
+
+<table class="table table-hover table-bordered table-striped table-font-md table-centered searchable">
+    <div class="rptDiv" style="max-height: 100px;margin:0px;">
+        <thead>
+            <tr class="v-middle header-md"><th colspan="11">Auto Settled Bills</th></tr>
+            <tr class="v-middle header-md">
+                <!-- <th class="width-30">SN</th>
+                <th class="width-120 sortable" (click)="sortAutoSettledBillList('BillID')">Bill ID</th>
+                <th class="width-80  sortable" (click)="sortAutoSettledBillList('BillDate')">Bill Date</th>
+                <th class="width-150 sortable" (click)="sortAutoSettledBillList('TotalBillAmount')">Submitted By</th>
+                <th class="width-100 sortable" (click)="sortAutoSettledBillList('AdvancePaid')">Advance Paid</th>
+                <th class="width-120 sortable back1 group" (click)="sortAutoSettledBillList('TotalBillAmount')">Amount</th>
+                <th class="width-120 sortable" (click)="sortAutoSettledBillList('TotalDue')">Due</th>
+                <th class="width-120 sortable group" (click)="sortAutoSettledBillList('TotalPaid')">Paid</th>
+                <th class="width-300">Remarks</th>
+                <th class="width-120 sortable" (click)="sortAutoSettledBillList('BillGroup')">Bill Group</th>
+                <th class="width-300 sortable" (click)="sortAutoSettledBillList('SupplierName')">Supplier</th>    
+                <th class="width-200 sortable group" (click)="sortAutoSettledBillList('SupplierName')">Supplier Bill No.</th>
+                <th class="width-120 sortable" (click)="sortAutoSettledBillList('AccountsReceiveBy')">Received By</th>
+                <th class="width-80 sortable" (click)="sortAutoSettledBillList('AccountsReceiveDate')">Received On</th>
+                <th class="width-70 sortable" (click)="sortAutoSettledBillList('billage')">Age (Days)</th>
+                <th  class="width-300 group">Receive Remarks</th>
+                <th  class="width-250">Bill Description</th>
+                <th class="width-60">Carrying Charge</th>
+                <th class="width-60">Loading Charge</th>
+                <th class="width-60 group">Other Charge</th> -->
+
+                <th class="width-30">SN</th>
+                <th class="width-120 sortable" (click)="sortAutoSettledBillList('BillID')">Bill</th>
+                <th class="width-80  sortable" (click)="sortAutoSettledBillList('BillDate')">Bill Date</th>
+                <th class="width-180 sortable" (click)="sortAutoSettledBillList('TotalBillAmount')">Submitted By</th>
+    
+                <th class="width-90 sortable" (click)="sortAutoSettledBillList('AdvancePaid')">Advance</th>
+                <th class="width-90 sortable back1 group" (click)="sortAutoSettledBillList('TotalBillAmount')">Amount</th>
+                <th class="width-90 sortable" (click)="sortAutoSettledBillList('TotalDue')">Due</th>
+                <th class="width-90 sortable group" (click)="sortAutoSettledBillList('TotalPaid')">Paid</th>
+                <!-- <th class="width-300">Remarks</th> -->
+    
+                <!-- <th class="width-120 sortable" (click)="sortReceivedBillList('BillGroup')">BillGroup</th> -->
+                <th class="width-220 sortable" (click)="sortAutoSettledBillList('SupplierName')">Supplier</th>
+                <!-- <th class="width-200 sortable group" (click)="sortReceivedBillList('SupplierName')">Supplier Bill No.</th> -->
+                <th class="width-100 sortable" (click)="sortAutoSettledBillList('AccountsReceiveBy')">Received By</th>
+                <!-- <th class="width-80  sortable" (click)="sortReceivedBillList('AccountsReceiveDate')">Received On</th> -->
+                <!-- <th class="width-70  sortable" (click)="sortReceivedBillList('billage')">Age (Days)</th> -->
+                <!-- <th class="width-300 group">Receive Remarks</th> -->
+                <th class="width-180">Bill Description</th>
+                <!-- <th class="width-60">Carrying Charge</th>
+                <th class="width-60">Loading Charge</th>
+                <th class="width-60group">Other Charge</th> -->
+            </tr>
+        </thead>
+    </div>
+    <div class="rptDiv vh-6" style="overflow: auto">
+        <tbody>
+            <ng-container *ngFor="let billmaster of BillAutoSettlesList; let i=index">
+                <tr class="v-middle">
+                    <!-- <td class="width-30">{{i+1}}</td>
+                    <td class="width-120 left link"  (click)="setReferenceModule('',billmaster?.BillID)">
+                        {{billmaster?.BillID}}
+                        <img class="pull-right newItem" *ngIf="IsNewData(billmaster?.BillDate)" src="assets/img/new.png"/>
+                    </td>
+                    <td class="width-80">{{billmaster?.BillDate | date:'dd MMM, yy'}}</td>
+                    <td class="width-150 text-left">{{billmaster?.SubmittedBy | ShortName}}</td>
+                    <td class="width-100 text-right">{{billmaster?.AdvancePaid | RemoveZero | LeoxCurrency}}</td>
+                    <td class="width-120 text-right back1 group ">{{billmaster?.TotalBillAmount | LeoxCurrency}}</td>
+                    <td class="width-120 text-right ">{{billmaster?.TotalDue | LeoxCurrency}}</td>
+                    <td class="width-120 text-right group ">{{billmaster?.TotalPaid | LeoxCurrency}}</td>
+                    <td class="width-300 text-left">{{billmaster?.Remarks}}</td>
+                    <td class="width-120 text-left">{{billmaster?.BillGroup}}</td>
+                    <td class="width-300 text-left link" (click)="setReferenceModule('',item.SupplierID)">{{billmaster?.SupplierName}}</td>
+                    <td class="width-200 group">{{billmaster?.SupplierBillNo}}</td>
+                    <td class="width-120 text-left">{{billmaster?.AccountsReceiveBy | ShortName}}</td>
+                    <td class="width-80">{{billmaster?.AccountsReceiveDate | date:'dd MMM, yy'}}</td>
+                    <td class="width-70">{{billmaster?.BillAge}}</td>
+                    <td class="width-300 text-left group">{{billmaster?.AccountsRemarks}}</td>
+                    <td class="width-250 text-left">{{billmaster?.BillDescription}}</td>
+                    <td class="width-60 text-right">{{billmaster?.CarryingCharge}}</td>
+                    <td class="width-60 text-right">{{billmaster?.LoadingCharge}}</td>
+                    <td class="width-60 text-right group">{{billmaster?.OtherCharge}}</td> -->
+
+                    <td class="width-30">{{i+1}}</td>
+                    <td class="width-120 left" (click)="setReferenceModule('',billmaster?.BillID)">
+                        <span class="link">{{billmaster?.BillID}}</span>
+                        <img class="pull-right newItem" *ngIf="IsNewData(billmaster?.BillDate)" src="assets/img/new.png"/>
+                        <br> <small class="less-important" title="Supplier Bill Number">S.Bill: {{billmaster?.SupplierBillNo}}</small>
+                    </td>
+
+                    <td class="width-80">{{billmaster?.BillDate | date:'dd MMM, yy'}} <br> <small class="less-important">Age: {{billmaster?.BillAge}}</small></td>
+                    <td class="width-180 text-left">{{billmaster?.SubmittedBy | ShortName}} <br> <small class="less-important">{{billmaster?.Remarks}}</small></td>
+
+                    <td class="width-90 text-right ">{{billmaster?.AdvancePaid |  LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-90 text-right back1 group ">{{billmaster?.TotalBillAmount | LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-90 text-right ">{{billmaster?.TotalDue | LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-90 text-right group ">{{billmaster?.TotalPaid | LeoxCurrency | RemoveZero}}</td>
+
+                    <!-- <td class="width-300 text-left">{{billmaster?.Remarks}}</td> -->
+                    <!-- <td class="width-120 text-left">{{billmaster?.BillGroup}}</td> -->
+                    <td class="width-220 text-left" (click)="setReferenceModule('',billmaster.SupplierID)">
+                        {{billmaster?.SupplierName}}
+                        <br> <small class="less-important">{{billmaster?.BillGroup}}</small>
+                    </td>    
+                    <!-- <td class="width-200 group">{{billmaster?.SupplierBillNo}}</td> -->
+                    <td class="width-100 text-left">{{billmaster?.AccountsReceiveBy | ShortName}}  <br> <small class="less-important">{{billmaster?.AccountsReceiveDate | date:'dd MMM, yy'}}</small></td>
+                    <!-- <td class="width-80">{{billmaster?.AccountsReceiveDate | date:'dd MMM, yy'}}</td> -->
+                    <!-- <td class="width-70">{{billmaster?.BillAge}}</td> -->
+                    <!-- <td class="width-300 text-left group">{{billmaster?.AccountsRemarks}}</td> -->
+                    <td class="width-180 text-left font-size-11">{{billmaster?.BillDescription}} 
+                        <!-- <br> <small class="less-important">Acc. Remarks: {{billmaster?.AccountsRemarks}} </small> -->
+                    </td>
+                    <!-- <td class="width-60 text-right">{{billmaster?.CarryingCharge |  LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-60 text-right">{{billmaster?.LoadingCharge |  LeoxCurrency | RemoveZero}}</td>
+                    <td class="width-60 text-right group">{{billmaster?.OtherCharge |  LeoxCurrency | RemoveZero}}</td> -->
+                </tr>
+            </ng-container>
+        </tbody>
+    </div>
+    <div class="rptDiv">
+        <tfoot>
+            <tfoot>
+                <td style="width: 500px" class="text-right">TOTAL = </td>
+                <td class="width-90 font-size-11 text-right group back1 ">{{totalBillAmount| LeoxCurrency | RemoveZero}}</td>
+                <td class="width-90 font-size-11 text-right  ">{{totalDueAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-90 font-size-11 text-right group ">{{totalPaidAmount | LeoxCurrency | RemoveZero}}</td>
+            </tfoot>
+        </tfoot>
+    </div>
+</table>
+
+</div>
+
+<div *ngIf="BillAutoSettlesList?.length == 0" class="text-center">
+    <NoDataFound [Message]=" 'No Auto Settled Bills Found' "></NoDataFound> 
+</div>
+
+</div>
+<!-- End of Auto Settled Bills -->
+
+
+
+
+<!-- Settled Bills -->
+<div *ngIf="selectedTABCode=='SB'" id="divSettled">
+
+<div *ngIf="BillSettledList?.length > 0" id="tblSettledBills">
+
+<div class="text-center showInPrint" style="max-height: 100px;">
+    <h6>Account Bills Settled List : <small class="pull-right">{{printDate}}</small></h6>
+</div>
+
+<table class="table table-hover table-bordered table-striped table-font-md table-centered searchable">
+    <div class="rptDiv">
+        <thead>
+            <tr class="v-middle header-md"><th colspan="11">Settled Bills</th></tr>
+            <tr class="v-middle header-md">
+                <!-- <th class="width-30">SN</th>
+                <th class="sortable width-120" (click)="sortSettledBillList('BillID')">Bill ID</th>
+                <th class="sortable width-80" (click)="sortSettledBillList('BillDate')">Bill Date</th>
+                <th class="sortable width-60" (click)="sortSettledBillList('BillAge')">Age (Days)</th>
+                <th class="sprtable width-150" (click)="sortSettledBillList('SubmittedBy')">Submitted By</th>
+                <th class="sortable width-100" (click)="sortSettledBillList('AdvancePaid')">Advance Paid</th>
+                <th class="sortable width-120 back1" (click)="sortSettledBillList('TotalBillAmount')">Amount</th>
+                <th class="sortable width-120 " (click)="sortSettledBillList('TotalBillAmount')">Due</th>
+                <th class="sortable width-120 group" (click)="sortSettledBillList('TotalBillAmount')">Paid</th>
+                <th class="sortable width-150" (click)="sortSettledBillList('BillGroup')">Bill Group</th>
+                <th class="width-200" (click)="sortSettledBillList('SupplierName')">Supplier</th>    
+                <th class="width-200" (click)="sortSettledBillList('SupplierBillNo')">Supplier Bill No.</th>
+                <th class="width-250">Bill Description</th>
+                <th class="width-300 group">Remarks</th>
+                <th class="sortable width-120" (click)="sortSettledBillList('BillSettledOn')">Settled By</th>
+                <th class="sortable width-80" (click)="sortSettledBillList('BillSettledOn')">Settled On</th>
+                <th class="width-300 group">Settlement Remarks</th> -->
+
+                <th class="width-30">SN</th>
+                <th class="width-120 sortable" (click)="sortSettledBillList('BillID')">Bill</th>
+                <th class="width-80  sortable" (click)="sortSettledBillList('BillDate')">Bill Date</th>
+                <th class="width-180 sortable" (click)="sortSettledBillList('TotalBillAmount')">Submitted By</th>
+
+                <th class="width-70 sortable" (click)="sortSettledBillList('AdvancePaid')">Advance</th>
+                <th class="width-90 sortable back1 group" (click)="sortSettledBillList('TotalBillAmount')">Amount</th>
+                <th class="width-90 sortable" (click)="sortSettledBillList('TotalDue')">Due</th>
+                <th class="width-90 sortable group" (click)="sortSettledBillList('TotalPaid')">Paid</th>
+                <!-- <th class="width-300">Remarks</th> -->
+
+                <!-- <th class="width-120 sortable" (click)="sortReceivedBillList('BillGroup')">BillGroup</th> -->
+                <th class="width-200 sortable" (click)="sortSettledBillList('SupplierName')">Supplier</th>
+                <!-- <th class="width-200 sortable group" (click)="sortReceivedBillList('SupplierName')">Supplier Bill No.</th> -->
+                <th class="width-100 sortable" (click)="sortSettledBillList('AccountsReceiveBy')">Received By</th>
+                <!-- <th class="width-80  sortable" (click)="sortReceivedBillList('AccountsReceiveDate')">Received On</th> -->
+                <!-- <th class="width-70  sortable" (click)="sortReceivedBillList('billage')">Age (Days)</th> -->
+                <!-- <th class="width-300 group">Receive Remarks</th> -->
+                <!-- <th class="width-180">Bill Description</th> -->
+                <!-- <th class="width-60">Carrying Charge</th>
+                <th class="width-60">Loading Charge</th>
+                <th class="width-60group">Other Charge</th> -->
+                <th class="sortable width-220" (click)="sortSettledBillList('BillSettledOn')">Settled By</th>
+                <!-- <th class="sortable width-80" (click)="sortSettledBillList('BillSettledOn')">Settled On</th> -->
+                <!-- <th class="width-300 group">Settlement Remarks</th> -->
+
+            </tr>
+        </thead>
+    </div>
+    <div class="rptDiv vh-6" style="overflow-x: hidden">
+        <tbody>
+            <tr *ngFor="let billmaster of BillSettledList; let i=index"  class="v-middle">
+                <!-- <td class="width-30">{{i+1}}</td>
+                <td class="sortable width-120 left" (click)="setReferenceModule('',billmaster?.BillID)">
+                    {{billmaster?.BillID}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(billmaster?.BillDate)" src="assets/img/new.png"/>
+                </td>
+                <td class="sortable width-80">{{billmaster?.BillDate | date:'dd MMM, yy'}}</td>
+                <td class="sortable width-60">{{billmaster.BillAge}}</td>
+                <td class="sprtable width-150 text-left">{{billmaster?.SubmittedBy | ShortName}}</td>
+                <td class="sortable width-100 text-right ">{{billmaster?.AdvancePaid | LeoxCurrency}}</td>
+                <td class="sortable width-120 text-right back1 ">{{billmaster?.TotalBillAmount | LeoxCurrency}}</td>
+                <td class="sortable width-120 text-right  ">{{billmaster?.TotalDue | LeoxCurrency}}</td>
+                <td class="sortable width-120 text-right group ">{{billmaster?.TotalPaid | LeoxCurrency}}</td>
+                <td class="sortable width-150 text-left">{{billmaster?.BillGroup}}</td>
+                <td class="width-200 text-left link" (click)="setReferenceModule('',item.SupplierID)">{{billmaster?.SupplierName}}</td>    
+                <td class="width-200">{{billmaster?.SupplierBillNo}}</td>
+                <td class="width-250 text-left">{{billmaster?.BillDescription}}</td>
+                <td class="width-300 group text-left">{{billmaster?.Remarks}}</td>
+                <td class="sortable width-120">{{billmaster?.BillSettledBy | ShortName}}</td>
+                <td class="sortable width-80">{{billmaster?.BillSettledOn | date:'dd MMM, yy'}}</td>
+                <td class="width-300 group text-left">{{billmaster?.BillSettleRemarks}}</td> -->
+
+                <td class="width-30">{{i+1}}</td>
+                <td class="width-120 left" (click)="setReferenceModule('',billmaster?.BillID)">
+                    <span class="link">{{billmaster?.BillID}}</span>
+                    <img class="pull-right newItem" *ngIf="IsNewData(billmaster?.BillDate)" src="assets/img/new.png"/>
+                    <small *ngIf="billmaster?.SupplierBillNo" class="less-important" title="Supplier Bill Number"> <br> S.Bill: {{billmaster?.SupplierBillNo}}</small>
+                    <!-- <small *ngIf="billmaster?.BillDescription" class="less-important" title="Bill Description"> <br> Des. {{billmaster?.BillDescription}}</small> -->
+                </td>
+
+                <td class="width-80">{{billmaster?.BillDate | date:'dd MMM, yy'}} <br> <small class="less-important">Age: {{billmaster?.BillAge}}</small></td>
+                <td class="width-180 text-left">
+                    {{billmaster?.SubmittedBy | ShortName}} 
+                    <small *ngIf="billmaster?.Remarks" class="less-important" title="Remarks"><br> Rem. {{billmaster?.Remarks}}</small>
+                    <small *ngIf="billmaster?.BillDescription" class="less-important" title="Bill Description"> <br> Des. {{billmaster?.BillDescription}}</small>
+                </td>
+
+                <td class="width-70 text-right ">{{billmaster?.AdvancePaid |  LeoxCurrency | RemoveZero}}</td>
+                <td class="width-90 text-right back1 group ">{{billmaster?.TotalBillAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-90 text-right ">{{billmaster?.TotalDue | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-90 text-right group ">{{billmaster?.TotalPaid | LeoxCurrency | RemoveZero}}</td>
+
+                <!-- <td class="width-300 text-left">{{billmaster?.Remarks}}</td> -->
+                <!-- <td class="width-120 text-left">{{billmaster?.BillGroup}}</td> -->
+                <td class="width-200 text-left" (click)="setReferenceModule('',billmaster.SupplierID)">
+                    {{billmaster?.SupplierName}}
+                    <br> <small class="less-important">{{billmaster?.BillGroup}}</small>
+                </td>    
+                <!-- <td class="width-200 group">{{billmaster?.SupplierBillNo}}</td> -->
+                <td class="width-100 text-left">{{billmaster?.AccountsReceiveBy | ShortName}}  <br> <small class="less-important">{{billmaster?.AccountsReceiveDate | date:'dd MMM, yy'}}</small></td>
+                <!-- <td class="width-80">{{billmaster?.AccountsReceiveDate | date:'dd MMM, yy'}}</td> -->
+                <!-- <td class="width-70">{{billmaster?.BillAge}}</td> -->
+                <!-- <td class="width-300 text-left group">{{billmaster?.AccountsRemarks}}</td> -->
+                <!-- <td class="width-180 text-left font-size-11">{{billmaster?.BillDescription}}  -->
+                    <!-- <br> <small class="less-important">Acc. Remarks: {{billmaster?.AccountsRemarks}} </small> -->
+                <!-- </td> -->
+                <!-- <td class="width-60 text-right">{{billmaster?.CarryingCharge |  LeoxCurrency | RemoveZero}}</td>
+                <td class="width-60 text-right">{{billmaster?.LoadingCharge |  LeoxCurrency | RemoveZero}}</td>
+                <td class="width-60 text-right group">{{billmaster?.OtherCharge |  LeoxCurrency | RemoveZero}}</td> -->
+                
+                <td class="width-220 left">
+                    {{billmaster?.BillSettledBy | ShortName}} 
+                    <small class="ml-2 less-important">{{billmaster?.BillSettledOn | date:'dd MMM, yy'}}</small> 
+                    <small *ngIf="billmaster?.BillSettleRemarks" title="Settlement Remarks" class="less-important"> <br> Rem: {{billmaster?.BillSettleRemarks}}</small>
+                </td>
+                <!-- <td class="sortable width-80">{{billmaster?.BillSettledOn | date:'dd MMM, yy'}}</td> -->
+                <!-- <td class="width-300 group text-left">{{billmaster?.BillSettleRemarks}}</td>  -->
+            </tr>
+        </tbody>
+    </div>
+    <div class="rptDiv">
+        <tfoot>
+            <tr>
+                <td style="width: 480px" class="text-right">TOTAL = </td>
+                <td class="width-90 font-size-11 text-right  back1 group">{{totalBillAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-90 font-size-11 text-right  ">{{totalDueAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-90 font-size-11 text-right  group">{{totalPaidAmount | LeoxCurrency | RemoveZero}}</td>
+            </tr>
+        </tfoot>
+    </div>
+</table>
+
+</div>
+
+<div *ngIf="BillSettledList?.length == 0" class="text-center">
+    <NoDataFound [Message]=" 'No Settled Bills Found' "></NoDataFound> 
+</div>
+
+</div>
+<!-- End of Settled Bills -->
+
+
+
+
+<!-- Supplier Pending Bills -->
+<div *ngIf="selectedTABCode=='SPB'" id="divSupplierPendingBills">
+
+<div *ngIf="SupplierPendingBills?.length > 0" id="tblSupplierPendingBills">
+
+    <div class="text-center showInPrint" style="max-height: 100px;">
+        <h6>Supplier Pending Bills : <small class="pull-right">{{printDate}}</small></h6>
+    </div>   
+    
+
+    <!-- // sub-report view -->
+    <table class="table table-centered table table-sm table-hover table-striped table-font-md table-condensed table-bordered" style="max-width:65%; width:65%;">
+        <div class="rptDiv">
+            <thead>     
+                <tr class="v-middle header-md"><th colspan="5">Supplier Bills</th></tr>                   
+                <tr class="v-middle header-md">
+                    <th class="width-400">
+                        <div class="display-inline">
+                            <div (click)="sortSupplierPendingBillList('SupplierName')">Supplier</div>
+                            <div class="custom-control custom-switch" style="margin: -3px 10px" title="Details View">
+                                <input type="checkbox" class="custom-control-input" id="showPhotoSwitch" (click)="setView()">
+                                <label class="custom-control-label" for="showPhotoSwitch"></label>
+                            </div>
+                        </div>
+                    </th>
+                    <th class="width-100"  (click)="sortSupplierPendingBillList('TotalBillAmount')">Amount</th>
+                    <th class="width-100"  (click)="sortSupplierPendingBillList('TotalPaid')">Paid</th>
+                    <th class="width-100"  (click)="sortSupplierPendingBillList('TotalDue')">Due</th>                            
+                    <th class="width-800"></th>                            
+                </tr>                        
+            </thead>
+        </div>
+        <div class="rptDiv">
+            <tbody>
+                <ng-container *ngFor="let billmaster of SupplierPendingBills; let i = index">
+
+                    <tr class="groupRow" *ngIf="billmaster?.BillDetails?.length>0">
+                        <td class="width-400 text-left text-dark link font-weight-bold" (click)="setReferenceModule('',item.SupplierID)">{{billmaster?.SupplierName}}</td>
+                        <td class="width-100 text-right">{{billmaster?.TotalBillAmount | LeoxCurrency}}</td>
+                        <td class="width-100 text-right">{{billmaster?.TotalPaid | LeoxCurrency}}</td>
+                        <td class="width-100 text-right">{{billmaster?.TotalDue | LeoxCurrency}}</td> 
+                        <td class="width-800"></td>
+                    </tr>
+
+                    <tr *ngIf="billmaster?.BillDetails?.length>0 && billmaster?.IsOpen" class="back1">
+                    <td colspan="11" class="back2">
+
+                        <table class="table table-bordered table-center" style="margin:30px;margin-left:50px;">
+
+                            <thead>
+                                <tr class="v-middle header-sm">
+                                    <th class="width-30">SN</th>
+                                    <th class="width-200" (click)="sortSupplierPendingBillList('SupplierBillNo')">Supplier Bill No</th>
+                                    <th class="width-80" (click)="sortSupplierPendingBillList('BillID')">Bill ID</th>
+                                    <th class="width-90" (click)="sortSupplierPendingBillList('BillDate')">Date</th>
+                                    <th class="width-60" (click)="sortSupplierPendingBillList('BillAge')">Age</th>
+                                    <th class="width-200 group" (click)="sortSupplierPendingBillList('BillGroup')">Group</th>
+
+                                    <th class="width-80"       (click)="sortSupplierPendingBillList('TotalBillAmount')">Amount</th>
+                                    <th class="width-80"       (click)="sortSupplierPendingBillList('TotalPaid')">Paid</th>
+                                    <th class="width-80 group" (click)="sortSupplierPendingBillList('TotalDue')">Due</th>                            
+    
+                                    <th class="width-80" (click)="sortSupplierPendingBillList('CarryingCharge')">Carrying Charge</th>
+                                    <th class="width-80" (click)="sortSupplierPendingBillList('LoadingCharge')">Loading Charge</th>
+                                    <th class="width-80" (click)="sortSupplierPendingBillList('OtherCharge')">Other Charge</th>                                            
+                                </tr>                           
+                            </thead>
+
+                            <tbody>
+
+                                <ng-container *ngFor="let item of billmaster.BillDetails; let j = index">
+                                    <tr>
+                                        <td class="width-30">{{j+1}}</td>
+                                        <td class="width-200 text-left">{{item?.SupplierBillNo}}</td>
+                                        <td class="width-80">{{item?.BillID}}</td>
+                                        <td class="width-90">{{item?.BillDate | date: 'dd MMM yyyy'}}</td>
+                                        <td class="width-60">{{item?.BillAge}}</td>
+                                        <td class="width-200 text-left group">{{item?.BillGroup}}</td>
+
+                                        <td class="width-80 text-right">{{item?.TotalBillAmount | LeoxCurrency}}</td>
+                                        <td class="width-80 text-right">{{item?.TotalPaid | LeoxCurrency}}</td>
+                                        <td class="width-80 text-right group">{{item?.TotalDue | LeoxCurrency}}</td>                 
+
+                                        <td class="width-80 text-right">{{item?.CarryingCharge}}</td>
+                                        <td class="width-80 text-right">{{item?.LoadingCharge}}</td>
+                                        <td class="width-80 text-right">{{item?.OtherCharge}}</td>                                                
+                                    </tr>
+                                </ng-container>
+                            
+                            </tbody>
+
+                            <tfoot>
+                                    <td class="width-30"></td>
+                                    <td colspan="4" class="text-left">{{billmaster?.SupplierName}}</td>                                                
+                                    <td class="width-200 text-right group">Total = </td>
+
+                                    <td class="width-80 text-right">{{billmaster?.totalamt | LeoxCurrency | RemoveZero}}</td>
+                                    <td class="width-80 text-right">{{billmaster?.totalpaid | LeoxCurrency | RemoveZero}}</td>
+                                    <td class="width-80 text-right group">{{billmaster?.totaldue | LeoxCurrency | RemoveZero}}</td>             
+
+                                    <td class="width-80 text-right"></td>
+                                    <td class="width-80 text-right"></td>
+                                    <td class="width-80 text-right"></td>  
+                            </tfoot>
+
+                        </table>
+                    </td>
+                    </tr>
+
+                </ng-container>
+            </tbody>  
+            
+            <tfoot>
+                <td class="width-400 text-right text-dark font-weight-bold">TOTAL = </td>
+                <td class="width-100 text-right">{{SupplierPendingBills?.TotalBillAmount | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-100 text-right">{{SupplierPendingBills?.TotalPaid | LeoxCurrency | RemoveZero}}</td>
+                <td class="width-100 text-right">{{SupplierPendingBills?.TotalDue | LeoxCurrency | RemoveZero}}</td> 
+                <td class="width-800"></td>
+            </tfoot>
+        </div>
+    </table>
+
+</div>
+
+<div *ngIf="SupplierPendingBills?.length == 0" class="text-center">
+    <NoDataFound [Message]=" 'No Supplier Pending Bills Found' "></NoDataFound> 
+</div>
+
+</div>
+<!-- End of Supplier Pending Bills -->
+
+
+
+</div>
+<!-- End of tab Panes -->
+
+
+
+<!-- </div>
+</div> -->
+
+<!-- ================================================================================================== -->
+
+</div> 
+<!-- END OF MAIN REPORT -->     
+
+
+
+
+
+
+
+<!-- RIGHT PANEL | Pending List Details-->
+
+<div id="tblPendingRightPanel" *ngIf="isPendingRightPanel" class="rightPanel fullScreenTable" style="width: 85%">
+    <div class="rightPanel-head">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="isPendingRightPanel = false" title="Close this panel"></i>
+        <span style="margin: auto 40%;"> <strong>Pending Bill Details</strong></span>        
+        <i class='fa fa-print pull-right btn-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblPendingRightPanel','Account Bill Details')"></i>        
+
+    </div>
+    
+    <div class="rightPanel-content">
+
+        <table class="table table-font-md noBorder mt-5">
+            <tr (click)="setReferenceModule('',billID)">
+                <td class="width-100">Bill ID</td>
+                <td class="left hoverlink"><strong>: {{billID}}</strong></td>
+            </tr>
+            <tr>
+                <td>Bill Group</td>
+                <td class="left"><strong>: {{BillGroup}}</strong></td>
+            </tr>
+        </table>
+
+        
+        <div *ngIf="PendingBillDetails.length == 0" class="text-center">
+            No Bill Details To Show
+        </div>
+
+
+        <div id="tblPendingServiceBills" *ngIf="PendingBillDetails.length > 0" >
+
+            <table *ngIf="isServiceBills == 1" class="table table-left table-font-md table-bordered table-centered searchable printTable">
+                <thead>
+                    <tr class="v-middle header-md">
+                        <th class='width-30'> SN </th>
+                        <th class='width-200'> Service Type </th>
+                        <th class='width-150'> Service ID </th>
+                        <th class='width-150'> LC Document No </th>
+                        <th class='width-80'> Invoice No </th>
+                        <th class='width-80'> Loading Point </th>
+                        <th class='width-80'> Document Value </th>
+                        <th class='width-80'> Amount </th>
+                        <th class='width-80'> Discount</th>
+                        <th class='width-80'> Net Payable</th>
+                        <th class='width-80'> Remarks </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of PendingBillDetails;let i=index">
+                        <td class=''> {{item?.SLNo}} </td>
+                        <td class='left'> 
+                            <DF [Type]="'global'" [TopContent]="item?.ServiceType" [BottomContent]="item?.ItemName"></DF>
+                        </td>
+                        <td class='left'> 
+                            <DF [Type]="'global'" [TopContent]="item?.ServiceID" [BottomContent]="item?.ServiceDate | date:'dd MMM, yy'"></DF>
+                        </td>
+                        <td class='left'> {{item?.LCDocumentNo}} </td>
+                        <td class='left'> {{item?.InvoiceNo}} </td>
+                        <td class='left'> {{item?.LoadingPoint}} </td>
+                        <td class='calculatable right'> {{item?.DocumentValue | LeoxCurrency}}</td>
+                        <td class='calculatable right'> {{item?.BillAmount | LeoxCurrency}} </td>
+                        <td class='calculatable right'> {{item?.DiscountAmt | LeoxCurrency}} </td>
+                        <td class='calculatable right'> {{item?.NetPayableAmount | LeoxCurrency}}</td>
+                        <td class='left'> {{item?.OthersInfo}} </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="6" class="right"> Total = </td>
+                        <td class='calculatable right'></td>
+                        <td class='calculatable right'></td>
+                        <td class='calculatable right'></td>
+                        <td class='calculatable right'></td>
+                        <td class=''></td>
+                    </tr>
+                </tfoot>
+           
+            </table>
+
+            <table *ngIf="isServiceBills == 0" class="table table-left table-font-md table-bordered table-centered searchable printTable">
+                <thead>
+                    <tr class="header-md v-middle">
+                        <th class='width-30'>SN</th>
+                        <th class='width-250'>Item Name</th>                       
+                        <th class='width-100'>Qty</th>
+                        <th class='width-60'>Rate</th>
+                        <th class='width-90'>Amount</th>
+                        <th class='width-60'>VAT</th>
+                        <th class='width-50'>AIT</th>
+                        <th class='width-90'>Challan ID</th>
+                        <th class='width-90'>PO ID</th>
+                        <th class='width-90'>GRN ID</th>
+                        <th class='width-120'>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of PendingBillDetails;let i=index">
+                        <td class=''>{{item?.SLNo}}</td>                        
+                        <td class='left'>
+                            <DF [Type]="'global'" [TopContent]="item?.ItemName" [BottomContent]="item?.ItemID"></DF>
+                        </td>                        
+                        <td class='right'>
+                            <DF [Type]="'qty-l'" [Value]="item?.BillQty" [UOM]="item?.UOM"></DF>
+                        </td>
+                        <td class='right'>{{item?.Rate | number:'1.0-2'}}</td>
+                        <td class='right calculatable'>{{item?.BillAmount | LeoxCurrency}}</td>
+                        <td class='right calculatable'>{{item?.VatAmt | LeoxCurrency}}</td>
+                        <td class='right calculatable'>{{item?.AITAmt | LeoxCurrency}}</td>
+                        <td class='left'>{{item?.ChallanID}}</td>
+                        <td class='left'>{{item?.POID}}</td>
+                        <td class='left'>{{item?.GRNID}}</td>
+                        <td class='left'>{{item?.BillRemarks}}</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4" class='text-right'>TOTAL = </td>                        
+                        <td class='right calculatable'></td>
+                        <td class='right calculatable'></td>
+                        <td class='right calculatable'></td>                        
+                        <td colspan="4"></td>
+                    </tr>   
+                </tfoot> 
+            </table>
+
+        </div>
+
+       
+        
+        
+
+        <div *ngIf="userPermission.HasFullAccess" style="margin-top:20px;">
+            <form class="form-horizontal">
+                <div class="form-group">
+                    <label class="control-label">Remarks</label>
+                    <textarea style="width: 1000px" class="form-control" placeholder="" [(ngModel)]="AccountsRemarks" [ngModelOptions]="{standalone: true}"></textarea>
+                </div>
+            </form>
+        </div>
+
+        
+    </div>
+
+
+<div class="rightPanel-footer" *ngIf="userPermission.HasFullAccess">
+    <div class="pull-left ml-4">
+        <button class="btn btn-success btn-sm" (click)="receivePendingBills()">Receive Bill</button>    
+    </div>
+</div>
+        
+        
+</div>
+<!-- END of Pending List Details RIGHT PANEL -->
+    
+    
+    
+    
+    
+<!-- RIGHT PANEL | Received List Details-->
+
+<div id="tblReceivedRightPanel" *ngIf="isReceivedRightPanel" class="rightPanel fullScreenTable" style="width: 85%">
+    
+<div class="rightPanel-head">        
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="isReceivedRightPanel = false" title="Close this panel"></i>
+    <span style="margin: auto 35%;"> <strong>Received But Not Settled Bill Details</strong></span>        
+</div>
+    
+<div class="rightPanel-content">
+
+    <table class="table table-font-md noBorder mt-5">
+        <tr (click)="setReferenceModule('',billID)">
+            <td class="width-100">Bill ID</td>
+            <td class="text-left hoverlink">: <strong>{{billID}}</strong></td>
+        </tr>
+        <tr>
+            <td>Bill Group</td>
+            <td class="left">: <strong>{{BillGroup}}</strong></td>
+        </tr>
+    </table>
+
+    <div *ngIf="ReceivedBillDetails.length == 0" class="text-center">
+        No Bill Details To Show
+    </div>
+
+
+    <div *ngIf="ReceivedBillDetails.length > 0" class="content table-responsive table-full-width mt-3" id="tblReceivedBills">
+
+        <table *ngIf="isServiceBills == 1" class="table table-left table-font-md table-bordered table-centered searchable printTable">
+            <thead>
+                <tr class="v-middle header-md">
+                    <th class='width-30'> SN </th>
+                    <th class='width-200'> Service Type </th>
+                    <th class='width-150'> Service ID </th>
+                    <th class='width-150'> LC Document No </th>
+                    <th class='width-80'> Invoice No </th>
+                    <th class='width-80'> Loading Point </th>
+                    <th class='width-80'> Document Value </th>
+                    <th class='width-80'> Amount </th>
+                    <th class='width-80'> Discount</th>
+                    <th class='width-80'> Net Payable</th>
+                    <th class='width-80'> Remarks </th>
+                </tr>
+            </thead>            
+            <tbody>
+                <tr *ngFor="let item of ReceivedBillDetails;let i=index">
+                    <td class=''> {{item?.SLNo}} </td>
+                    <td class='left'> 
+                        <DF [Type]="'global'" [TopContent]="item?.ServiceType" [BottomContent]="item?.ItemName"></DF>
+                    </td>
+                    <td class='left'> 
+                        <DF [Type]="'global'" [TopContent]="item?.ServiceID" [BottomContent]="item?.ServiceDate | date:'dd MMM, yy'"></DF>
+                    </td>
+                    <td class='left'> {{item?.LCDocumentNo}} </td>
+                    <td class='left'> {{item?.InvoiceNo}} </td>
+                    <td class='left'> {{item?.LoadingPoint}} </td>
+                    <td class='calculatable right'> {{item?.DocumentValue | LeoxCurrency}}</td>
+                    <td class='calculatable right'> {{item?.BillAmount | LeoxCurrency}} </td>
+                    <td class='calculatable right'> {{item?.DiscountAmt | LeoxCurrency}} </td>
+                    <td class='calculatable right'> {{item?.NetPayableAmount | LeoxCurrency}}</td>
+                    <td class='left'> {{item?.OthersInfo}} </td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="6" class="right"> Total = </td>
+                    <td class='calculatable right'></td>
+                    <td class='calculatable right'></td>
+                    <td class='calculatable right'></td>
+                    <td class='calculatable right'></td>
+                    <td class=''></td>
+                </tr>
+            </tfoot>
+        </table>
+        
+        <table *ngIf="isServiceBills == 0" class="table table-left table-font-md table-bordered table-centered searchable printTable">
+                <thead>
+                    <tr class="header-md v-middle">
+                        <th class='width-30'>SN</th>
+                        <th class='width-250'>Item Name</th>                       
+                        <th class='width-100'>Qty</th>
+                        <th class='width-60'>Rate</th>
+                        <th class='width-90'>Amount</th>
+                        <th class='width-60'>VAT</th>
+                        <th class='width-50'>AIT</th>
+                        <th class='width-90'>Challan ID</th>
+                        <th class='width-90'>PO ID</th>
+                        <th class='width-90'>GRN ID</th>
+                        <th class='width-120'>Remarks</th>
+                    </tr>
+                </thead>           
+                <tbody>
+                    <tr *ngFor="let item of ReceivedBillDetails;let i=index">
+                        <td class=''>{{item?.SLNo}}</td>                        
+                        <td class='left'>
+                            <DF [Type]="'global'" [TopContent]="item?.ItemName" [BottomContent]="item?.ItemID"></DF>
+                        </td>                        
+                        <td class='right'>
+                            <DF [Type]="'qty-l'" [Value]="item?.BillQty" [UOM]="item?.UOM"></DF>
+                        </td>
+                        <td class='right'>{{item?.Rate | number:'1.0-2'}}</td>
+                        <td class='right calculatable'>{{item?.BillAmount | LeoxCurrency}}</td>
+                        <td class='right calculatable'>{{item?.VatAmt | LeoxCurrency}}</td>
+                        <td class='right calculatable'>{{item?.AITAmt | LeoxCurrency}}</td>
+                        <td class='left'>{{item?.ChallanID}}</td>
+                        <td class='left'>{{item?.POID}}</td>
+                        <td class='left'>{{item?.GRNID}}</td>
+                        <td class='left'>{{item?.BillRemarks}}</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4" class='text-right'>TOTAL = </td>                        
+                        <td class='right calculatable'></td>
+                        <td class='right calculatable'></td>
+                        <td class='right calculatable'></td>                        
+                        <td colspan="4"></td>
+                    </tr>   
+                </tfoot>
+        </table>
+
+    </div>
+
+
+    <div class="form-group" style="display:flex">                    
+        <div class="bd-callout bd-callout-sm bd-callout-secondary" style="width: 220px">                    
+            <span>Due Amount: <strong>{{dueBill | LeoxCurrency}}</strong> </span>
+        </div>
+        <!-- <div class="ml-3" style="width: 120px; margin: 8px 0px">                    
+            <button class="btn btn-sm btn-outline-secondary" (click)="settleBill()">Settle</button>
+        </div> -->
+    </div>
+
+    <div style="margin-top:10px;" *ngIf="userPermission.HasFullAccess">
+        <form class="form-horizontal">
+            <div class="form-group">
+                <label class="control-label">Remarks</label>
+                <textarea style="width: 1000px" class="form-control" placeholder="" [(ngModel)]="SettlementRemarks" [ngModelOptions]="{standalone: true}"></textarea>
+            </div>
+            <div class="" style="width: 120px; margin: 8px 0px">                    
+                <button class="btn btn-sm btn-success" (click)="settleBill()">Settle</button>
+            </div>                    
+        </form>
+    </div>
+</div>
+
+
+</div>
+<!-- END of Received List Details RIGHT PANEL -->
+
+
+
+

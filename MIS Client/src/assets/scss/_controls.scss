@@ -1,0 +1,45 @@
+.inlineMessage{
+    
+    border: 1px solid lighten($darkBorder, 10%);
+    border-left: 4px solid #6C757D;
+    background-color: lighten($darkBorder, 12%);
+    padding: 2px 10px 2px 10px;
+    margin: 15px 5px 2px 0px;
+}
+
+.im-inline{
+    display: inline-block;
+}
+
+.im-info{
+    color: lighten(black,50%);
+}
+.im-lg{
+    padding: 5px 10px 5px 10px;
+    font-size: 16px;
+}
+
+.im-success{
+    border: 1px solid harden(#EAF9F1, 8%)!important;
+    border-left: 4px solid $bd-success!important;
+    background-color: #EAF9F1!important;
+    color: $bd-success;
+}
+
+.im-warning{
+    border: 1px solid harden(#FFEED9, 5%)!important;
+    border-left: 4px solid $bd-warning!important;
+    background-color: #FFEED9;
+    color: $bd-warning;
+}
+.im-danger{
+    border: 1px solid harden(#FFE0DF, 5%)!important;
+    border-left: 4px solid $bd-danger!important;
+    background-color: #FFE0DF;
+    color: $bd-danger;
+}
+
+.actionControl{
+    font-size:20px !important;
+    color:#6c757d;
+}

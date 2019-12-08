@@ -1,0 +1,248 @@
+<nav aria-label="breadcrumb" role="navigation">
+<ol class="breadcrumb" >
+<li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+<li class="breadcrumb-item">PPIC Dashboard</li>
+<li class="ml-auto">
+    <div class="topSearch">
+        <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+        <i class="fa fa-search"></i>
+    </div>
+
+    <i class="fa fa-arrows-alt" aria-hidden="true" onclick='setFullWidth()' style='cursor:pointer;font-size:15px;'></i>
+    <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportByID('tblCSApproval','PMD Dashboard')"></i>                                                          
+    <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelById('tblCSApproval', 'PMD Dashboard')"></i>                                                          
+
+    <i class="fa fa-font large " aria-hidden="true"></i>
+    <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+</li>
+</ol>
+</nav>
+
+<!-- BREADCRUMB END -->
+
+    
+<div class="container">
+<div class="accordian">
+
+<!-- Production Status for WIP -->
+<div class="accordian-title" data-target='#divAccordian1' data-toggle="collapse">Production Status for WIP</div>
+
+<div id="divAccordian1" class="accordian-body">
+
+    <div class="form-inline pull-left mt-1">            
+        <div class="form-inline input-group input-group-sm" >
+            <div class="btn-group btn-selection" role="group" aria-label="Basic example">
+                <button type="button" class="btn btn-sm btn-outline-secondary"  [class.active]="productionLocation == 'General'"  (click)="setProductionLocation('General')">
+                    <span class="badge badge-light"  style="font-size: 10px" *ngIf="totalGeneral > 0">{{totalGeneral}}</span> 
+                    <span class="ml-1" style="font-size: 11px">General</span>  
+                    <span class="badge badge-info ml-1"  style="font-size: 10px" *ngIf="totalGeneral > 0">{{totalBatchGeneral}}</span> 
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary"  [class.active]="productionLocation == 'Cepha'"    (click)="setProductionLocation('Cepha')">
+                    <span class="badge badge-light"  style="font-size: 10px" *ngIf="totalCepha > 0">{{totalCepha}}</span> 
+                    <span class="ml-1" style="font-size: 11px">Cepha</span>
+                    <span class="badge badge-info ml-1"  style="font-size: 10px" *ngIf="totalCepha > 0">{{totalBatchCepha}}</span> 
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary"  [class.active]="productionLocation == '0'"        (click)="setProductionLocation('0')">
+                    <span class="badge badge-light"  style="font-size: 10px" *ngIf="totalAll > 0">{{totalAll}}</span> 
+                    <span class="ml-1" style="font-size: 11px">All</span>
+                    <span class="badge badge-info ml-1" style="font-size: 10px" *ngIf="totalBatchAll > 0">{{totalBatchAll}}</span> 
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="form-inline pull-left mt-1 ml-2">            
+        <div class="form-inline input-group input-group-sm" >
+            <div class="btn-group" role="group" aria-label="Basic example">
+                <ng-container *ngFor="let dosageform of DosageFormList; let i = index">
+                    <button type="button" class="btn btn-sm btn-outline-secondary"  [class.active]="dosageform.IsSelected"  (click)="filterByDosageForm(dosageform.DosageFormName, i)">
+                        <span class="badge badge-light" style="font-size: 9px" *ngIf="dosageform.Total > 0">{{dosageform.Total}}</span>
+                        <span class="ml-1" style="font-size: 10px">{{dosageform.DosageFormName}}</span>
+                        <span class="badge badge-info ml-1" style="font-size: 9px" *ngIf="dosageform.Total > 0">{{dosageform.batchTotal}}</span>
+                    </button>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+
+    <div class="content table-responsive table-full-width" id="tblProductionStatusforWIP" >
+        <table class="table table-left table-font-md-2 table-bordered table-centered searchable mt-2">
+            <div class="rptDiv">
+                <thead>
+                    <tr class="v-middle upperText-md">
+                        <th colspan="4">Production Status for W.I.P.</th>
+                    </tr>
+                    <tr class="v-middle header-md">
+                        <th class="width-30">SL</th>
+                        <th class="width-300">Product</th>
+                        <th class="width-50">Total Batch</th>
+                        <th style="min-width: 1420px; max-width: 1420px"></th>
+                    </tr>
+                </thead>
+            </div>
+            <div class="rptDiv vh-3" style="overflow: auto">
+                <tbody>
+                    <ng-container *ngFor="let product of productList; let i = index">
+
+                        <tr class="v-middle" *ngIf="product.IsSelected">
+                            <td class="width-30">{{product.SL}}</td>
+                            <td class="width-300 link text-left" (click)="getProductDetails(product, i)" [class.subOpen]="product.IsOpen">{{product?.ProductName}} <small class="pull-right less-important">{{product?.PackSize}}</small> </td>
+                            <td class="width-50">{{product.totalBatch}}</td>
+                            <td style="min-width: 1420px; max-width: 1420px"></td>
+                        </tr>
+
+                        <tr *ngIf="product.IsOpen">
+                            <td colspan="4" class="subReportBG" style="padding: 20px 10px !important;">
+                                <tr class="v-middle table-light header-sm">
+                                    <th class="width-30">SL. No</th>
+                                    <th class="width-70">Batch ID</th>
+                                    <th class="width-70">Batch No.</th>
+                                    <ng-container *ngFor="let process of processList">
+                                        <th class="width-100 group">{{process.ProcessName}}</th>
+                                    </ng-container>
+                                </tr>
+                                <ng-container *ngFor="let item of productDetails; let j = index">
+                                    <tr>
+                                        <td class="width-30">{{j+1}}</td>
+                                        <td class="width-70">{{item?.BatchID}}</td>
+                                        <td class="width-70">{{item?.BatchNo}}</td>
+                                        <ng-container *ngFor="let batch of item.BatchDetails">
+                                            <td class="width-100 group" title="End Time">{{batch?.EndTime | date: 'dd MMM yy'}}</td>
+                                        </ng-container>
+                                    </tr>
+                                </ng-container>
+                            </td>
+                        </tr>
+
+                    </ng-container>
+                </tbody>
+            </div>
+        </table>
+    </div>
+
+</div> 
+<!-- END of Production Status for WIP -->
+
+
+
+<!-- PO QC Report -->
+
+<div class="accordian-title" data-target='#divAccordian2' data-toggle="collapse">PO QC Report</div>
+
+<div id="divAccordian2" class="accordian-body collapse">
+
+<div *ngIf="purchaseorderQCreport?.length > 0" class="content table-responsive table-full-width">
+
+    <div class="form-inline">
+        <div class="form-group">                    
+            <div class="bd-callout bd-callout-sm bd-callout-info">                    
+                Total PO <strong>{{TotalPO}}</strong>
+            </div>                    
+            <div class="bd-callout bd-callout-sm bd-callout-success ml-2">                    
+                Closable PO <strong>{{TotalPOClosable}}</strong>
+            </div>                                                      
+        </div>
+    </div>
+
+    <table class="table table-left table-font-md table-bordered table-centered" style="width:auto;">
+        <div class='rptDiv'>
+            <thead>                
+                <tr class="v-middle header-sm">
+                    <th class="width-500">Supplier</th>
+                    <th class="width-100">Total PO</th>
+                    <th class="width-100">Closable PO</th>
+                    <th class="width-450"></th>
+                </tr>
+            </thead>
+        </div>
+        <div class='rptDiv vh-4' style='overflow: auto;'>
+            <tbody>
+                <ng-container *ngFor="let supplier of purchaseorderQCreport | sort: 'SupplierName'; let i=index">
+                    <tr class="v-middle">
+                        <td class="width-500 text-left link" (click)="setReferenceModule('',item?.SupplierCode)"> 
+                            <span style="font-size: 16px">{{supplier?.SupplierName}}</span>
+                        </td>
+                        <td class='width-100'>{{supplier?.TotalPO}}</td>
+                        <td class='width-100'>{{supplier?.TotalPOClosable}}</td>
+                        <td class='width-450'></td>
+                    </tr>
+
+                    <tr class="back1">
+                        <td colspan="12" class="back2 subReportBG">
+                            <table class="table table-bordered table-center subReportBG" style="margin:30px 10px;">
+                                <div class='rptDiv'>
+                                    <thead>
+                                        <tr class="v-middle header-sm">
+                                            <th class="width-30">SN</th>
+                                            <th class="width-100">PO</th>
+                                            <th class="width-500">Material</th>
+                                            <th class='width-120'>PO Quantity</th>
+                                            <th class='width-120'>QC Quantity</th>
+                                            <th class='width-120'>Pending Quantity</th>
+                                        </tr>
+                                    </thead>
+                                </div>
+                                <div class='rptDiv vh-4' style='overflow: auto;'>
+                                    <tbody>
+                                        <ng-container *ngFor="let item of supplier.POList; let j = index">
+                                            <tr class="v-middle" [class.text-success]="item?.PendingQuantity <= 0">
+                                                <td class="width-30">{{j+1}}</td>                                           
+                                                <td class='width-100 link' (click)="setReferenceModule('',item?.POID)">{{item?.POID}}</td>
+                                                <td class="width-500 text-left link" (click)="setReferenceModule('',item?.MaterialCode)"> 
+                                                    {{item?.MaterialName}}
+                                                    <small *ngIf="item?.VersionNo" class="pull-right">| ver. {{item?.VersionNo}}</small>
+                                                </td>
+                                                <td class='width-120 text-right'>{{item?.POQuantity | LeoxCurrency}}</td>
+                                                <td class='width-120 text-right'>{{item?.QCPassedQuantity | LeoxCurrency}}</td>
+                                                <td class='width-120 text-right'>{{item?.PendingQuantity | LeoxCurrency}}</td>
+                                            </tr>
+                                        </ng-container>                                   
+                                    </tbody>
+                                </div>
+                            </table>
+                        </td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </div>
+
+    </table>
+
+
+</div>
+
+
+</div>
+<!-- End of PO QC Report -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,340 @@
+<div class="rightPanel fullScreenTable sharedComponent" style="height: 98%; min-width: 83%; max-width: 1300px; overflow: auto;">
+    
+<div class="rightPanel-head" style="text-align: center">
+
+
+    <!-- <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="DynamicArrayName = '' " title="Close this panel"></i> -->
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="closePanel()" title="Close this panel"></i>
+    <strong class='title'> {{DynamicArrayName}}
+        <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('tblDataArray', 'DynamicArrayName')"></i>
+    </strong>
+
+
+    <div class="topSearch pull-right">
+        <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+        <i class="fa fa-search"></i>
+    </div>
+
+</div>
+    
+<div id="tblDataArray" class="rightPanel-content" style="padding: 10px; overflow: auto;">
+
+
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs ml-2" role="tablist">
+    <li class="nav-item">
+        <a onclick="return false;" class="nav-link" [class.active]="SearchText == 'QUOTATION'" href="#divLatestQuotation" role="tab" data-toggle="tab">Quotation 
+            <span *ngIf="latestQuotation?.length > 0" class="ml-2"> [{{latestQuotation?.length}}] </span>
+        </a></li>
+    <li class="nav-item">
+        <a onclick="return false;" class="nav-link" [class.active]="SearchText == 'CS'" href="#divLatestCS" role="tab" data-toggle="tab"> Comparative Study 
+            <span *ngIf="latestCS?.length > 0" class="ml-2"> [{{latestCS?.length}}] </span>
+        </a></li>        
+    <li class="nav-item">
+        <a onclick="return false;" class="nav-link" [class.active]="SearchText == 'PO'" href="#divLatestPO" role="tab" data-toggle="tab"> Purchase Order 
+            <span *ngIf="latestPO?.length > 0" class="ml-2"> [{{latestPO?.length}}] </span>
+        </a></li>        
+    <li class="nav-item">
+        <a onclick="return false;" class="nav-link" [class.active]="SearchText == 'LC'" href="#divLatestLC" role="tab" data-toggle="tab"> Letter of Credit 
+            <span *ngIf="latestLC?.length > 0" class="ml-2"> [{{latestLC?.length}}] </span>
+        </a></li>        
+</ul>
+
+
+
+<!-- Tab panes -->
+<div class="tab-content ml-2">
+
+<!-- Tab 1 - Quotation -->
+<div role="tabpanel" class="tab-pane" [class.active]="SearchText == 'QUOTATION'" id="divLatestQuotation">
+
+<NoDataFound *ngIf="latestQuotation?.length == 0" [Message]="'No latest quotation found'" class="mt-2"></NoDataFound>
+
+    
+<div *ngIf="latestQuotation?.length > 0" class="report mt-2" id="divQuotation">
+
+    <table class="table table-left table-font-md table-bordered table-centered printTable searchable width-1000">
+        <div  class='rptDiv'>
+        <thead>
+            <tr class="v-middle upperText-md">
+                <th colspan="6">Quotation
+                    <i class="fa fa-file-excel-o font-size-16 ml-2" onclick="tableToExcelByID('divQuotation', 'Latest Quotation')"></i>
+                </th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-30'>SL</th>
+                <th class='width-150' (click)="sortData(latestQuotation, 'QuotationCode')">Quotation</th>
+                <th class='width-100' (click)="sortData(latestQuotation, 'RequisitionCode')">Requisition</th>
+                <th style="min-width: 570px" (click)="sortData(latestQuotation, 'MaterialName')">Material</th>                        
+                <th class='width-80' (click)="sortData(latestQuotation, 'PurchaseType')">Type</th>
+                <th class='width-100' (click)="sortData(latestQuotation, 'CreatedOn')">Created On</th>
+            </tr>
+        </thead>
+        </div>
+        <div class='rptDiv vh-6'>
+        <tbody>
+            <ng-container *ngFor="let item of latestQuotation ; let i=index" >
+            <tr (click)="selectedRequisitionCode = item?.RequisitionCode" [class.groupRow]="selectedRequisitionCode == item?.RequisitionCode">
+                <td class='width-30'>{{i+1}}</td>
+                <td class='width-150 left hoverlink' (click)="setReferenceModule('', item?.QuotationCode)">{{item?.QuotationCode}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                </td>
+                <td class='width-100 left hoverlink' (click)="setReferenceModule('', item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+                <td class='left' style="min-width: 570px" (click)="setReferenceModule('', item?.MaterialCode)">
+                    <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="item?.MaterialCode"></DF>
+                </td>                                      
+                <td class='width-80 left'>{{item?.PurchaseType}}</td>
+                <td class='width-100'>{{item?.CreatedOn | date: 'dd MMM yy'}}</td>
+            </tr>
+            </ng-container>
+        </tbody>
+        </div>
+    
+    </table>
+    
+</div>
+            
+</div>
+<!-- End of Tab 1 -->
+
+
+
+
+<!-- Tab 2 - CS -->
+<div role="tabpanel" class="tab-pane" [class.active]="SearchText == 'CS'" id="divLatestCS">
+
+<NoDataFound *ngIf="latestCS?.length == 0" [Message]="'No latest CS found'" class="mt-2"></NoDataFound>
+
+          
+<div *ngIf="latestCS?.length > 0" class="report mt-2" id="divCS">
+
+    <table class="table table-left table-font-md table-bordered table-centered printTable searchable width-1000">
+        <div  class='rptDiv'>
+        <thead>
+            <tr class="v-middle upperText-md">
+                <th colspan="8">Comparative Study
+                    <i class="fa fa-file-excel-o font-size-16 ml-2" onclick="tableToExcelByID('divCS', 'Latest CS')"></i>
+                </th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-30'>SL</th>
+                <th class='width-150' (click)="sortData(latestCS, 'CSCode')">CS</th>
+                <th class='width-100' (click)="sortData(latestCS, 'RequisitionCode')">Requisition</th>
+                <th style="min-width: 330px" (click)="sortData(latestCS, 'MaterialName')">Material</th>
+                <th class='width-130' (click)="sortData(latestCS, 'Quantity')">Quantity</th>
+                <th class='width-100' (click)="sortData(latestCS, 'Rate')">Rate</th>
+                <th class='width-80' (click)="sortData(latestCS, 'PurchaseType')">Type</th>
+                <th class='width-100' (click)="sortData(latestCS, 'CreatedOn')">Created On</th>
+            </tr>
+        </thead>
+        </div>
+        <div class='rptDiv vh-6'>
+        <tbody>
+            <ng-container *ngFor="let item of latestCS ; let i=index" >
+            <tr (click)="selectedRequisitionCode = item?.RequisitionCode" [class.groupRow]="selectedRequisitionCode == item?.RequisitionCode">
+                <td class='width-30'>{{i+1}}</td>
+                <td class='width-150 left hoverlink' (click)="setReferenceModule('', item?.CSCode)">{{item?.CSCode}}
+                        <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                </td>
+                <td class='width-100 left hoverlink' (click)="setReferenceModule('', item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+                <td class='left' style="min-width: 330px" (click)="setReferenceModule('', item?.MaterialCode)">
+                    <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="item?.MaterialCode"></DF>
+                </td>
+                <td class='width-130 right'>
+                    <DF [Type]="'qty-l'" [Value]="item?.Quantity" [UOM]="item?.UOM"></DF>
+                </td>
+                <td class='width-100 right'>{{item?.Rate | number:'1.2-2'}}</td>
+                
+                <td class='width-80 left'>{{item?.PurchaseType}}</td>
+                <td class='width-100'>{{item?.CreatedOn | date: 'dd MMM yy'}}</td>
+            </tr>
+            </ng-container>
+        </tbody>
+        </div>
+    
+    </table>
+    
+</div>        
+    
+</div>
+<!-- End of Tab 2 -->
+
+
+
+
+<!-- Tab 3 - PO -->
+<div role="tabpanel" class="tab-pane" [class.active]="SearchText == 'PO'" id="divLatestPO">
+
+<NoDataFound *ngIf="latestPO?.length == 0" [Message]="'No latest PO found'" class="mt-2"></NoDataFound>
+
+    
+<div *ngIf="latestPO?.length > 0" class="report mt-2" id="divPO">
+
+    <table class="table table-left table-font-md table-bordered table-centered printTable searchable width-1000">
+        <div  class='rptDiv'>
+        <thead>
+            <tr class="v-middle upperText-md">
+                <th colspan="8">Purchase Order
+                    <i class="fa fa-file-excel-o font-size-16 ml-2" onclick="tableToExcelByID('divPO', 'Latest PO')"></i>
+                </th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-30'>SL</th>
+                <th class='width-120' (click)="sortData(latestPO, 'POID')">PO</th>
+                <th class='width-100' (click)="sortData(latestPO, 'RequisitionCode')">Requisition</th>
+                <th style="min-width: 350px" (click)="sortData(latestPO, 'MaterialName')">Material</th>
+                <th class='width-120' (click)="sortData(latestPO, 'Quantity')">Quantity</th>
+                <th class='width-80' (click)="sortData(latestPO, 'Rate')">Rate</th>
+                <th class='width-120' (click)="sortData(latestPO, 'CSCode')">CS</th>
+                <th class='width-100' (click)="sortData(latestPO, 'CreatedOn')">Created On</th>
+            </tr>
+        </thead>
+        </div>
+        <div class='rptDiv vh-6'>
+        <tbody>
+            <ng-container *ngFor="let item of latestPO ; let i=index" >
+            <tr (click)="selectedRequisitionCode = item?.RequisitionCode" [class.groupRow]="selectedRequisitionCode == item?.RequisitionCode">
+                <td class='width-30'>{{i+1}}</td>
+                <td class='width-120 left hoverlink' (click)="setReferenceModule('', item?.POID)">{{item?.POID}}
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                </td>
+                <td class='width-100 left hoverlink' (click)="setReferenceModule('', item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+                <td class='left' style="min-width: 350px" (click)="setReferenceModule('', item?.MaterialCode)">
+                    <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="item?.MaterialCode"></DF>
+                </td>
+                <td class='width-120 right'>
+                    <DF [Type]="'qty-l'" [Value]="item?.Quantity" [UOM]="item?.UOM"></DF>
+                </td>
+                <td class='width-80 right'>{{item?.Rate | number:'1.2-2'}}</td>
+                
+                <td class='width-120 left hoverlink' (click)="setReferenceModule('', item?.CSCode)">{{item?.CSCode}}</td>
+                <td class='width-100'>{{item?.CreatedOn | date: 'dd MMM yy'}}</td>
+            </tr>
+            </ng-container>
+        </tbody>
+        </div>
+    
+    </table>
+    
+</div>
+       
+</div>
+<!-- End of Tab 3 -->
+
+
+
+<!-- Tab 4 - LC -->
+<div role="tabpanel" class="tab-pane" [class.active]="SearchText == 'LC'" id="divLatestLC">
+    
+<NoDataFound *ngIf="latestLC?.length == 0" [Message]="'No latest LC found'" class="mt-2"></NoDataFound>
+
+
+<div *ngIf="latestLC?.length > 0" class="report mt-2" id="divLC">
+
+    <table class="table table-left table-font-md table-bordered table-centered printTable searchable width-1000">
+        <div  class='rptDiv'>
+        <thead>
+            <tr class="v-middle upperText-md">
+                <th colspan="8">Letter of Credit
+                    <i class="fa fa-file-excel-o font-size-16 ml-2" onclick="tableToExcelByID('divLC', 'Latest LC')"></i>
+                </th>
+            </tr>
+            <tr class="v-middle header-sm">
+                <th class='width-30'>SL</th>
+                <th class='width-120' (click)="sortData(latestLC, 'LCID')">LC</th>
+                <th class='width-100' (click)="sortData(latestLC, 'RequisitionCode')">Requisition</th>
+                <th style="min-width: 350px" (click)="sortData(latestLC, 'MaterialName')">Material</th>
+                <th class='width-120' (click)="sortData(latestLC, 'Quantity')">Quantity</th>
+                <th class='width-80' (click)="sortData(latestLC, 'Rate')">Rate</th>
+                <th class='width-120' (click)="sortData(latestLC, 'CSCode')">CS</th>
+                <th class='width-100' (click)="sortData(latestLC, 'CreatedOn')">Created On</th>
+            </tr>
+        </thead>
+        </div>
+        <div class='rptDiv vh-6'>
+        <tbody>
+            <ng-container *ngFor="let item of latestLC ; let i=index" >
+            <tr (click)="selectedRequisitionCode = item?.RequisitionCode" [class.groupRow]="selectedRequisitionCode == item?.RequisitionCode">
+                <td class='width-30'>{{i+1}}</td>
+                <td class='width-120 left' (click)="setReferenceModule('', item?.LCID)">
+                    <DF [Type]="'global'" [TopContent]="item?.LCID" [BottomContent]="item?.LCNo"></DF>
+                    <img class="pull-right newItem" *ngIf="IsNewData(item?.CreatedOn)" src="assets/img/new.png"/>
+                </td>
+                <td class='width-100 left hoverlink' (click)="setReferenceModule('', item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+                <td class='left' style="min-width: 350px" (click)="setReferenceModule('', item?.MaterialCode)">
+                    <DF [Type]="'global'" [TopContent]="item?.MaterialName" [BottomContent]="item?.MaterialCode"></DF>
+                </td>
+                <td class='width-120 right'>
+                    <DF [Type]="'qty-l'" [Value]="item?.Quantity" [UOM]="item?.UOM"></DF>
+                </td>
+                <td class='width-80 right'>{{item?.Rate | number:'1.2-2'}}</td>
+                
+                <td class='width-120 left hoverlink' (click)="setReferenceModule('', item?.CSCode)">{{item?.CSCode}}</td>
+                <td class='width-100'>{{item?.CreatedOn | date: 'dd MMM yy'}}</td>
+            </tr>
+            </ng-container>
+        </tbody>
+        </div>
+    
+    </table>
+    
+</div>    
+        
+</div>
+<!-- End of Tab 4 -->
+
+
+
+</div>
+
+
+
+
+  
+
+
+
+
+
+             
+    <!-- <div *ngIf="DataArray?.length > 0" style="margin-left:0px; margin-top:10px;">
+        <div class="content table-full-width" id="tblDataArray">
+            <table id="tblGeneralReport" class="table table-centered table table-sm table-hover table-striped table-font-md table-condensed table-bordered">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle header-md">
+                            <ng-container *ngFor="let item of DataKeys">
+                                <th class="sortable" (click)="sortData(item)">{{getTableHeader(item)}}</th>
+                            </ng-container>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let item of DataArray | searchFilter : searchText; let i = index">
+                            <tr>
+                                <ng-container *ngFor="let key of DataKeys">
+                                    <td [style]="getCellStyle(item[key])"> 
+                                        {{objectType(item[key]) == 'number' ? (item[key] |  number:'1.0-6' | RemoveZero) : (item[key])}} 
+                                    </td>
+                                </ng-container>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+            </table>
+        </div>
+    </div> -->
+    
+    <!-- <div *ngIf="DataArray?.length == 0">
+        <NoDataFound [Message]="'No Data Found'"></NoDataFound>
+    </div> -->
+
+        
+</div>
+
+
+
+
+    
+    
+</div>

@@ -1,0 +1,137 @@
+
+<nav  aria-label="breadcrumb">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li  class="breadcrumb-item">Sales & Distribution</li>
+        <li  class="breadcrumb-item">Report</li>
+        <li  class="breadcrumb-item active">Achievement Wise MPO Sales</li>
+
+    <li class="collapsed ml-auto">
+        <i class="fa fa-font large " aria-hidden="true"></i>
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        <i class='fa fa-desktop' aria-hidden='true' onclick="setProjection()"></i>     
+        <i class='fa fa-print' aria-hidden='true' onclick="printReport('Sales Due Report')"></i>                                                          
+        <i class='fa fa-file-excel-o' aria-hidden='true' onclick="tableToExcel('PrintContent', 'Employee wise sales')"></i>                                                          
+                                                            
+    </li>
+</ol>        
+</nav>
+<!-- BREADCRUMB END -->
+    
+
+
+
+<!-- Controls -->
+<div style="width:400px; margin-top: -20px">
+
+
+    <div class="range" style="width:180px; float:left;">
+        <input id="achstart" type="range" name="range" min="0" max="200" value="0" onchange="range.value=value" [(ngModel)]="achievementStart" (change)="loadReport()">
+        <output id="range">Min: {{achievementStart}}</output>
+        <!-- <output id="range">0</output> -->
+    </div>
+
+    <div class="range range-primary" style="width:180px; float: right">
+        <input id="achend" type="range" name="range" min="0" max="200" value="50" onchange="rangePrimary.value=value" [(ngModel)]="achievementEnd" (change)="loadReport()">
+        <output id="rangePrimary">Max: {{achievementEnd}}</output>
+        <!-- <output id="rangePrimary">50</output> -->
+    </div>
+
+    <div style="clear: both;"></div>
+
+</div>
+                
+ 
+<div style="clear: both;"></div>
+
+<!-- MAIN CONTENT -->
+<div class="mainContent mt-2">
+
+<div class="content table-responsive table-full-width PrintContent report">
+
+<table class="table table-left table-font-md table-bordered table-centered">
+    <div class='rptDiv'>
+        <thead>
+            <tr class="header-normal v-middle">
+                <th rowspan="2" class='width-40'>SN</th>
+
+                <th rowspan="2" class='width-150' (click)="sortArray(mpoSales, 'ZoneCode')">Zone</th>
+                <th rowspan="2" class='width-200' (click)="sortArray(mpoSales, 'RegionCode')">Region</th>
+                <th rowspan="2" class='width-250' (click)="sortArray(mpoSales, 'AreaCode')">Area </th>
+                <th rowspan="2" class='width-300' (click)="sortArray(mpoSales, 'TerritoryCode')">Territory [{{mpoSales?.length}}]</th>
+                
+                <th rowspan="2" class='width-50 sortable' (click)="sortArray(mpoSales, 'AchievementAverage')">Ach. Avg.</th>
+
+                <th colspan="2" class="width-100">{{month1}}</th>
+                <th colspan="2" class="width-100">{{month2}}</th>
+                <th colspan="2" class="width-100">{{month3}}</th>
+                <th colspan="2" class="width-100">{{month4}}</th>
+                <th colspan="2" class="width-100">{{month5}}</th>
+                <th colspan="2" class="width-100">{{month6}}</th>
+
+            </tr>
+            <tr class="header-normal v-middle">
+                <th class='width-70' (click)="sortArray(mpoSales, 'Month1Sales')">Sales</th>
+                <th class='width-30' (click)="sortArray(mpoSales, 'Month1Achievement')">Ach</th>
+                <th class='width-70' (click)="sortArray(mpoSales, 'Month2Sales')">Sales</th>
+                <th class='width-30' (click)="sortArray(mpoSales, 'Month2Achievement')">Ach</th>
+                <th class='width-70' (click)="sortArray(mpoSales, 'Month3Sales')">Sales</th>
+                <th class='width-30' (click)="sortArray(mpoSales, 'Month3Achievement')">Ach</th>
+                <th class='width-70' (click)="sortArray(mpoSales, 'Month4Sales')">Sales</th>
+                <th class='width-30' (click)="sortArray(mpoSales, 'Month4Achievement')">Ach</th>
+                <th class='width-70' (click)="sortArray(mpoSales, 'Month5Sales')">Sales</th>
+                <th class='width-30' (click)="sortArray(mpoSales, 'Month5Achievement')">Ach</th>
+                <th class='width-70' (click)="sortArray(mpoSales, 'Month6Sales')">Sales</th>
+                <th class='width-30' (click)="sortArray(mpoSales, 'Month6Achievement')">Ach</th>
+
+            </tr>
+        </thead>
+    </div>
+    <div class='rptDiv vh-6'>
+        <tbody>
+            <ng-container *ngFor="let item of mpoSales;let i=index">
+                <tr [class.text-danger]="item?.AchievementAverage < 10 ">
+                    <td class='width-40'>{{i+1}}</td>
+
+                    <td class='width-150 left'>{{item?.ZoneCode}} - {{item?.ZoneName}}</td>
+                    <td class='width-200 left'>{{item?.RegionCode}} - {{item?.RegionName}}</td>
+                    <td class='width-250 left'>{{item?.AreaCode}} - {{item?.AreaName}}</td>
+                    <td class='width-300 left'>{{item?.TerritoryCode}} - {{item?.TerritoryName}}</td>
+
+                    <td class='width-50'>{{item?.AchievementAverage | LeoxCurrency}}</td>
+
+                    <td class='width-70'>{{item?.Month1Sales | LeoxCurrency}}</td>
+                    <td class='width-30'>{{item?.Month1Achievement | LeoxCurrency}}</td>
+
+                    <td class='width-70'>{{item?.Month2Sales | LeoxCurrency}}</td>
+                    <td class='width-30'>{{item?.Month2Achievement | LeoxCurrency}}</td>
+
+                    <td class='width-70'>{{item?.Month3Sales | LeoxCurrency}}</td>
+                    <td class='width-30'>{{item?.Month3Achievement | LeoxCurrency}}</td>
+
+                    <td class='width-70'>{{item?.Month4Sales | LeoxCurrency}}</td>
+                    <td class='width-30'>{{item?.Month4Achievement | LeoxCurrency}}</td>
+
+                    <td class='width-70'>{{item?.Month5Sales | LeoxCurrency}}</td>
+                    <td class='width-30'>{{item?.Month5Achievement | LeoxCurrency}}</td>
+
+                    <td class='width-70'>{{item?.Month6Sales | LeoxCurrency}}</td>
+                    <td class='width-30'>{{item?.Month6Achievement | LeoxCurrency}}</td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </div>
+
+</table>
+
+
+
+
+</div>
+
+</div>
+
+
+
+        
+

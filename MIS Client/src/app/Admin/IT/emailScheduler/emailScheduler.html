@@ -1,0 +1,323 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i></li>
+        <li class="breadcrumb-item">IT</li>
+        <li class="breadcrumb-item active">Email Scheduler</li>
+
+        <li class="ml-auto">
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search"></i>
+            </div>
+            
+            <button class="btn btn-sm btn-secondary" (click)="scheduleNewEmail()">New Email Scheduler</button>
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+<div class="mainContent">
+<div class="col-md-12">  
+
+
+    <div *ngIf="ScheduledEmails?.length > 0" style="margin-left:0px; margin-top:10px;">
+        <div class="content table-full-width" id="divScheduledEmails">
+            <table id="tblScheduledEmails" class="table table-centered table table-sm table-hover table-striped table-font-md table-condensed table-bordered">
+                <div class="rptDiv">
+                    <thead>
+                        <tr class="v-middle header-md">
+                            <th class="width-30">SN</th>
+                            <th></th>
+                            <th class="width-200">Schedule Name</th>
+                            <th class="width-200">Subject</th>
+                            <th class="width-300">URL</th>
+                            <th class="width-150">Tag</th>
+                            <th class="width-1000">Content</th>
+                            <th class="width-200">Created On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let item of ScheduledEmails | searchFilter : searchText; let i = index">
+                            <tr>
+                                <td class="width-30">{{i+1}}</td>
+                                <td> <i class="fa fa-ban text-danger" aria-hidden="true" (click)="deleteScheduledEmail(item)"></i> </td>
+                                <td style="word-wrap: break-word;" class="width-200 text-left link" (click)="editScheduledEmail(item)">{{item?.ScheduleName}}</td>
+                                <td style="word-wrap: break-word;" class="width-200 text-left">{{item?.EmailSubject}}</td>
+                                <td style="word-wrap: break-word;" class="width-300 text-left"><a href="{{item?.URL}}" target="_blank">{{item?.URL}}</a></td>
+                                <td class="width-150 text-left">{{item?.TagName}}</td>
+                                <td style="word-wrap: break-word;" class="width-1000 text-left">{{item?.EmailContent}}</td>
+                                <td class="width-200 text-left">
+                                    <span>{{item?.CreatedBy | ShortName}}</span>
+                                    <span class="pull-right less-important">{{item?.CreatedOn | date: 'dd MMM yyyy'}}</span>
+                                </td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </div>
+            </table>
+        </div>
+    </div>
+
+
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+<div *ngIf="isEmailSchedule" class="rightPanel fullScreenTable" style="min-width: 85%; max-width: 1300px; height: 95%; overflow: auto">
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="isEmailSchedule=false" title="Close this panel"></i>
+    <strong *ngIf="ScheduleID > 0" class='title'>Edit Email Scheduler </strong>
+    <strong *ngIf="ScheduleID == 0" class='title'>New Email Scheduler </strong>
+</div>
+
+<div class="rightPanel-content">
+
+    <!-- ACCORDION -->
+    <div class="accordian">
+
+
+
+
+    <!-- TAB 1 : Email Content -->
+
+    <div class="accordian-title" data-target='#divEmailContent' data-toggle="collapse">
+        Email Content
+    </div>
+    <div id="divEmailContent" class="accordian-body">
+
+        <div class="mainContent mt-3">                
+            
+            <div class="row">                
+            <div style="margin: 10px auto; width: 800px">
+
+                <div class="form-group">
+                    <label for="ScheduleName">Schedule Name:</label>
+                    <textarea style="margin-top: -7px" class="form-control form-control-sm" rows="1" id="ScheduleName" [(ngModel)]="ScheduleName"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="Subject">Subject:</label>
+                    <textarea style="margin-top: -7px" class="form-control form-control-sm" rows="1" id="Subject" [(ngModel)]="Subject"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="URL">URL:</label>
+                    <textarea style="margin-top: -7px" class="form-control form-control-sm" rows="1" id="URL" [(ngModel)]="URL"></textarea>
+                </div> 
+                
+                <div class="form-group">
+                    <label for="TagName">TagName:</label>
+                    <textarea style="margin-top: -7px" class="form-control form-control-sm" rows="1" id="TagName" [(ngModel)]="TagName"></textarea>
+                </div> 
+
+                <div class="form-group">
+                    <label for="Content">Content:</label>
+                    <textarea style="margin-top: -7px" class="form-control form-control-sm" rows="10" id="Content" [(ngModel)]="Content"></textarea>
+                </div>   
+
+
+                <div class="form-group">
+                <div class="input-group input-group-sm">
+
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Hour-1</span>
+                    </div>
+                    <select class="form-control form-control-sm width-60" #selectElem (change)="selectHour(selectElem.value, 1)">
+                        <option *ngFor="let hour of hoursOfDay" [value]="hour">{{hour}}</option>
+                    </select>
+                    
+                    <div class="input-group-prepend ml-2">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Hour-2</span>
+                    </div>
+                    <select class="form-control form-control-sm width-60" #selectElem (change)="selectHour(selectElem.value, 2)">
+                        <option *ngFor="let hour of hoursOfDay" [value]="hour">{{hour}}</option>
+                    </select>
+                    
+                    <div class="input-group-prepend ml-2">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Hour-3</span>
+                    </div>
+                    <select class="form-control form-control-sm width-60" #selectElem (change)="selectHour(selectElem.value, 3)">
+                        <option *ngFor="let hour of hoursOfDay" [value]="hour">{{hour}}</option>
+                    </select>
+
+                </div>
+                </div>
+                
+                <div class="form-group">
+                <div class="input-group input-group-sm">
+
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroup-sizing-sm">Schedule</span>
+                    </div>
+                    <div class="btn-group btn-selection" role="group">
+                        <button class="btn btn-sm" [class.active]="ScheduleType == 'Daily'"   (click)="setScheduleType('Daily')">Daily</button>
+                        <button class="btn btn-sm" [class.active]="ScheduleType == 'Weekly'"  (click)="setScheduleType('Weekly')">Weekly</button>
+                        <button class="btn btn-sm" [class.active]="ScheduleType == 'Monthly'" (click)="setScheduleType('Monthly')">Monthly</button>                    
+                    </div>
+
+                </div>
+                </div>
+
+                <div class="form-group">
+                <div class="input-group input-group-sm">
+                        
+                    <ng-container *ngIf="ScheduleType == 'Weekly'" >
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" id="inputGroup-sizing-sm">Days of Week</span>
+                        </div>
+                        <div class="btn-group btn-selection" role="group">
+                            <button *ngFor="let day of daysOfWeek; let i = index" class="btn btn-sm" [class.active]="day.IsSelected" (click)="day.IsSelected = !day.IsSelected">{{day.DayName}}</button>        
+                        </div>
+                    </ng-container>
+                                            
+                    <ng-container *ngIf="ScheduleType == 'Monthly'" >
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" id="inputGroup-sizing-sm">Date</span>
+                        </div>
+                        <input type="date" class="form-control form-control-sm dateInput" [(ngModel)]="monthlyEmailDate" style="font-size: 12px">
+                    </ng-container>
+
+                </div>                        
+                </div>   
+
+
+            </div>
+            </div>
+
+
+        </div>
+
+    </div>
+
+    <!-- End of TAB 1 : Email Content -->
+
+
+
+
+
+    <!-- TAB 2 : Email Recipient -->
+
+    <div class="accordian-title" data-target='#divEmailRecipient' data-toggle="collapse">
+        Email Recipient
+    </div>
+    <div id="divEmailRecipient" class="accordian-body collapse">
+
+
+        <div class="mainContent mt-3">                    
+        <div class="row">
+
+            <div style="display: flex;">
+
+
+                <!-- // select recipients -->
+                <div style="flex: 0 0 50%;">
+
+                    <div class="input-group input-group-sm" style="width:90%; margin: 5px auto;">
+                        <input class="form-control form-control-sm" type="text" placeholder="Type and click search" (keydown)="searchEmployeeOnEnter($event)"
+                            [(ngModel)]="searchText" id="txtTopSearch">
+                        <div class="input-group-prepend " style="cursor: pointer;" (click)="searchEmployee()">
+                            <div class="input-group-text"><span class="fa fa-search" style="font-size: 13px"></span> </div>
+                        </div>
+                    </div>      
+
+                    <div class="input-group input-group-sm" style="width:90%; margin: 5px auto;">
+                        <div class="btn-group btn-selection" role="group" style="text-align: center">
+                            <button class="btn btn-sm" [class.active]="searchText == 'ZSM'" (click)="setSearch('ZSM')">ZSM</button>
+                            <button class="btn btn-sm" [class.active]="searchText == 'RSM'" (click)="setSearch('RSM')">RSM</button>
+                            <button class="btn btn-sm" [class.active]="searchText == 'ASM'" (click)="setSearch('ASM')">ASM</button>
+                            <button class="btn btn-sm" [class.active]="searchText == 'sales'" (click)="setSearch('sales')">Sales</button>
+                            <button class="btn btn-sm" [class.active]="searchText == 'Information Technology'" (click)="setSearch('Information Technology')">IT</button>
+                            <button class="btn btn-sm" [class.active]="searchText == 'DIC'" (click)="setSearch('DIC')">DIC</button>
+                            <button class="btn btn-sm" [class.active]="searchText == 'Head Office'" (click)="setSearch('Head Office')">HO</button>
+                            <button class="btn btn-sm" [class.active]="searchText == 'pmd'" (click)="setSearch('pmd')">PMD</button>
+                        </div>
+                    </div>
+            
+                    <div class="info-text" style="margin-left: 20px">
+                        Select Recipients
+                    </div>
+
+                    <div style="max-height: 30vh; overflow: auto; margin-top: 5px; margin-left: 20px">      
+                        <table class="table table-hover table-font-md searchable" style="width:98%;margin:5px auto;">
+                            <tbody> 
+                                <ng-container *ngFor="let employee of Employees;let i=index">           
+                                    <tr class="v-middle" [class.groupRow]="employee?.IsSelected">
+                                        <ng-container *ngIf="employee?.Email" >
+                                        
+                                            <td class="text-left" style="min-width: 400px; max-width: 400px;" (click)="selectRecipient(employee)">
+                                                {{employee?.EmployeeName | ShortName}} <small class="pull-right"> {{employee?.Designation}}</small>
+                                            </td>
+
+                                        </ng-container>
+                                    </tr>
+                                </ng-container>    
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            
+                <!-- // selected recipients -->
+                <div style="flex: 1; margin: 0em 3em">
+
+                    <div *ngIf="SelectedRecipients?.length > 0" class="info-text">
+                        No. of Recipients : {{SelectedRecipients?.length}}
+                    </div>
+
+                    <div style="max-height: 30vh; overflow: auto; margin-top: 5px">      
+                        <table class="table table-hover table-font-md" style="width:98%; margin:5px auto;">
+                            <tbody> 
+                                <ng-container *ngFor="let recipient of SelectedRecipients;let i=index">           
+                                <tr class="v-middle">
+                                    <ng-container >
+                                    <td>{{i+1}}</td>
+                                    
+                                        <td class="text-left" style="min-width: 400px; max-width: 400px;" (click)="deleteRecipient(recipient)">
+                                            <i class="fa fa-ban text-danger mr-2" style="font-size: 13px" aria-hidden="true"></i>
+                                            {{recipient?.EmployeeName | ShortName}} 
+                                            <small class="pull-right"> {{recipient?.Designation}}</small>
+                                        </td>
+                                        
+
+                                    </ng-container>
+                                </tr>
+                                </ng-container>    
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        </div>
+
+
+    </div>
+    <!-- End of TAB 2 : Email Recipient -->
+
+
+
+    </div>
+    <!-- // END of ACCORDION -->
+
+</div>
+
+
+<div class="rightPanel-footer">
+    <button class="btn btn-success btn-sm" (click)="ScheduleEmail()">Save</button>
+</div>
+
+
+</div>

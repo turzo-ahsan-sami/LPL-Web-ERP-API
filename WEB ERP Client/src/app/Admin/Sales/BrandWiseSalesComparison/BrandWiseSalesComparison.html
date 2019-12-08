@@ -1,0 +1,320 @@
+<nav  aria-label="breadcrumb">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Sales & Distribution</li>
+    <li  class="breadcrumb-item">Report</li>
+    <li  class="breadcrumb-item active">Brand Wise Sales Comparison</li>
+    <li class="collapsed ml-auto">                
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search Here" id="txtTopSearch">
+        </div>
+        
+            <i class="fa fa-font large " aria-hidden="true"></i>
+        
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        <i class='fa fa-print' aria-hidden='true' onclick="printReportById('tblsalesReport', 'Brand Wise Sales Comparison')"></i>                                                          
+        <i class='fa fa-file-excel-o' aria-hidden='true' onclick="tableToExcelByID('tblsalesReport', 'Brand Wise Sales Comparison')"></i>                      
+    </li>
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+<!-- ==================================================================================================================================== -->
+
+
+
+
+
+<!-- Main Report -->
+<div class="mainContent">
+<div class="row">
+    
+
+
+
+
+<!-- Left panel - BrandList -->
+<div class="col-md-2 col-lg-2 col-xs-3">      
+    <div style="max-height: 80vh;overflow:auto">        
+        <ul class='list-group list-sm' style='max-width:300px;margin:5px auto'>
+            <li [class.active]="selectedBrandId=='0'" value='0' class='list-group-item' (click)="selectBrand('0')">All Brands <span *ngIf="Brands" class="badge badge-info pull-right">{{Brands.length}}</span> </li>
+            <ng-container  *ngFor='let brand of Brands; let i = index'>
+                <li [class.active]="brand?.BrandId==selectedBrandId" value='{{brand?.BrandId}}' class='list-group-item' (click)="selectBrand(brand?.BrandId)"> 
+                    <span class="pull-left" style="font-size: 9px"> {{i+1}}. </span>  
+                    <span class="pull-left" title="ID: {{brand.BrandId}}" style="margin-left: 5px; font-size: 11px"> {{brand?.BrandName}} </span>
+                    <span class="pull-right ml-1" title="Total Sales: {{monthNames[0]['MonthName']}}" style="font-size: 10px"> {{brand.TotalSales | LeoxCurrency}} </span>
+                </li>
+            </ng-container>
+        </ul>    
+    </div>    
+</div>
+<!--End of Left panel -->
+
+
+
+
+
+
+
+
+
+
+    
+<!-- Right panel - Sale Details List || Single Brand -->
+<div class="col-md-10 col-lg-10 col-xs-9">
+
+
+    <!-- Months -->
+    <form action="" class="form-inline" >       
+        <div class="input-group input-group-sm" style="margin: auto 10px auto 0px;">
+            <div class="btn-group" role="group" aria-label="Basic example">
+                <ng-container *ngFor="let month of monthNames; let i = index">
+                    <button type="button" class="btn btn-sm" [class.btn-secondary]="month.IsSelected" (click)="selectMonth(month, i)">{{month.MonthName}}</button>
+                </ng-container>
+            </div>
+        </div>
+    </form>   
+
+    <!-- LOCATION -->
+    <form action="" class="form-inline mt-2">
+        <!-- Operational Area -->
+        <div class="input-group input-group-sm">
+            <select style="margin: auto 10px auto 0px; min-width: 150px; max-width: 200px;" class='form-control form-control-sm'
+                [(ngModel)]="selectedOA" [ngModelOptions]="{standalone: true}" (change)="getZones()">
+                <option style="font-size: 11px" value="">Operational Area</option>
+                <option style="font-size: 11px" value="0">National Sales</option>
+                <ng-container *ngFor="let location of OAList">
+                    <option style="font-size: 11px" value="{{location.LocationCode}}">{{location.LocationName}}</option>
+                </ng-container>
+            </select>
+        </div>
+        <!-- zone -->
+        <div class="input-group input-group-sm">
+            <select style="margin: auto 10px; min-width: 150px; max-width: 200px;" class='form-control form-control-sm'
+                [(ngModel)]="selectedZone" [ngModelOptions]="{standalone: true}" (change)="getRegions()">
+                <option style="font-size: 11px" value="">Zone</option>
+                <option *ngIf="selectedBrandId != '0'" style="font-size: 11px" value="0">All Zone</option>
+                <ng-container *ngFor="let location of zoneNames">
+                    <option style="font-size: 11px" value="{{location.LocationCode}}">{{location.LocationName}}</option>
+                </ng-container>
+            </select>
+        </div>
+        <!-- region -->
+        <div class="input-group input-group-sm">
+            <select style="margin: auto 5px; min-width: 150px; max-width: 200px;" class='form-control form-control-sm'
+                [(ngModel)]="selectedRegion" [ngModelOptions]="{standalone: true}" (change)="getAreas()">
+                <option style="font-size: 11px" value="">Region</option>
+                <option *ngIf="selectedBrandId != '0'" style="font-size: 11px" value="0">All Region</option>
+                <ng-container *ngFor="let location of regionNames">
+                    <option style="font-size: 11px" value="{{location.LocationCode}}">{{location.LocationName}}</option>
+                </ng-container>
+            </select>
+        </div>
+        <!-- area -->
+        <div class="input-group input-group-sm">
+            <select style="margin: auto 5px; min-width: 150px; max-width: 200px;" class='form-control form-control-sm'
+                [(ngModel)]="selectedArea" [ngModelOptions]="{standalone: true}" (change)="getTerritories()">
+                <option style="font-size: 11px" value="">Area</option>
+                <option *ngIf="selectedBrandId != '0'" style="font-size: 11px" value="0">All Area</option>
+                <ng-container *ngFor="let location of areaNames">
+                    <option style="font-size: 11px" value="{{location.LocationCode}}">{{location.LocationName}}</option>
+                </ng-container>
+            </select>
+        </div>
+        <!-- Territory -->
+        <div class="input-group input-group-sm">
+            <select style="margin: auto 5px; min-width: 250px; max-width: 300px;" class='form-control form-control-sm'
+                [(ngModel)]="selectedTerritory" [ngModelOptions]="{standalone: true}" (change)="getTerritoryData()">
+                <option style="font-size: 11px" value="">Territory</option>
+                <option *ngIf="selectedBrandId != '0'" style="font-size: 11px" value="0">All Territory</option>
+                <ng-container *ngFor="let location of territoryNames">
+                    <option style="font-size: 11px" value="{{location.LocationCode}}">{{location.LocationName}}</option>
+                </ng-container>
+            </select>
+        </div>
+    </form>
+
+   
+    <form action="" class="form-inline mt-2">
+        <!-- load button -->
+        <button style="margin: auto 0px;" class="btn btn-sm btn-secondary" (click)="loadReport()">
+            <i class="fa fa-bar-chart" style='cursor:pointer; font-size: 16px; padding: 2px' aria-hidden="true"></i>
+            Load
+        </button>
+
+
+            <!-- Reset button -->
+        <button style="margin: auto 5px; min-width: 60px; max-width: 60px;" class="btn btn-sm btn-outline-secondary" (click)="Reset()">Reset</button>
+
+    </form>
+
+
+
+<!-- /allBrandSalesReport -->
+
+<div *ngIf="!InValid_Selection">
+
+    <!-- // REPORT CONTENT || ALL BRAND-->
+
+    <div *ngIf="selectedBrandId == '0'"  id="tblsalesReportAllBrand" class="content table-responsive table-full-width" style="width: 100%; margin-top: 15px;">
+        <div class="showInPrint">Brand Wise Sales Comparison</div>
+        <table *ngIf="selectedLocationCode.length > 0" class="table table-left table-font-md-2 table-bordered table-centered searchable">
+            <div class="rpt">
+                <thead>
+                    <tr class="v-middle header-md"> 
+                        <th rowspan="2" colspan="1" class="width-30">SL.</th>                    
+                        <th rowspan="2" colspan="1" class="width-120 group" (click)="sortData(allBrandSalesReport,'BrandName')">Brand</th>                    
+                        <ng-container *ngFor="let month of monthNames; let i = index">
+                            <th *ngIf="month.IsSelected" rowspan="1" colspan="4" class="group"> <strong>{{month.MonthName}}</strong> </th>
+                        </ng-container>
+                        <th rowspan="2" colspan="1" class="width-120 group">Brand</th>  
+                    </tr>
+                    <tr class="v-middle header-sm">    
+                        <ng-container *ngFor="let month of monthNames; let i = index">
+                            <th *ngIf="month.IsSelected" class="width-100">Target</th>
+                            <th *ngIf="month.IsSelected" class="width-100 back1">Sales</th>
+                            <th *ngIf="month.IsSelected" title="Growth" class="width-50">Gth.</th>
+                            <th *ngIf="month.IsSelected" title="Achievement" class="width-50 group">Ach.(%)</th>
+                        </ng-container>
+                    </tr>
+                </thead>
+                </div>
+                <div class='rptDiv vh-50' style="overflow: auto">
+                <tbody>
+                    <ng-container *ngFor="let sale of allBrandSalesReport; let i = index">
+                    <tr>
+                        <td class="width-30 text-left" style="font-size: 13px;">{{i+1}} </td>
+                        <td class="width-120 text-left group" style="font-size: 13px;">{{sale.BrandName}} </td>
+
+                        <ng-container *ngFor="let item of sale.LocationDetails; let j = index">
+                            <td class="calculatable text-right width-100">{{item?.SalesTarget | LeoxCurrency}}</td>
+                            <td class="calculatable text-right width-100 back1">{{item?.TotalSales | LeoxCurrency}}</td>    
+                            <td class="text-right width-50" [class.text-danger]="item.Growth < 0" [class.font-weight-bold]="item.Growth < 0">{{item?.Growth | LeoxCurrency}}</td>
+                            <td class="text-right width-50 group" [class.text-success]="item.Achievement > 90">{{item?.Achievement | LeoxCurrency}}</td>
+                        </ng-container>
+                        <td class="width-120 text-right group" style="font-size: 13px;">{{sale.BrandName}} </td>
+                    </tr>
+                    </ng-container>
+                </tbody>
+            </div>
+            <div class="rptDiv">
+                <tfoot>
+                    <td class="width-30 text-left"></td>
+                    <td class="width-120 text-right group">Total = </td>
+                    <ng-container *ngFor="let month of monthNames; let i = index">
+                        <td *ngIf="month.IsSelected" class="calculatable text-right width-100"></td>
+                        <td *ngIf="month.IsSelected" class="calculatable text-right width-100 back1"></td>    
+                        <td *ngIf="month.IsSelected" class="text-right width-50"></td>
+                        <td *ngIf="month.IsSelected" class="text-right width-50 group"></td>
+                    </ng-container>
+                </tfoot>
+            </div>
+        </table>
+    </div>
+
+
+
+
+
+
+
+    <!-- // Single Brand -->
+    <div *ngIf="selectedBrandId !='0'"  id="tblsalesReport" class="content table-responsive table-full-width" style="width: 100%; margin-top: 15px;">
+        <div class="showInPrint">Brand Wise Sales Comparison</div>
+        <table *ngIf="salesReport.length > 0" class="table table-left table-font-md-2 table-bordered table-centered searchable">
+            <div class="rpt">
+            <thead>
+                <tr class="v-middle header-md"> 
+                    <th rowspan="1" colspan="2" class="group">Parent Location</th>                    
+                    <th rowspan="1" colspan="3" class="group">Location</th>
+                    <ng-container *ngFor="let month of monthNames; let i = index">
+                        <th *ngIf="month.IsSelected" rowspan="1" colspan="5" class="group"> <strong>{{month.MonthName}}</strong> </th>
+                    </ng-container>
+                </tr>
+                <tr class="v-middle header-sm">
+
+                    <th class="width-60">Code</th>
+                    <th class="width-200 group">Name</th>
+
+                    <th class="width-60">Code</th>
+                    <th class="width-200">Name</th>
+                    <th class="width-50 group">ST Percent</th>
+                    <ng-container *ngFor="let month of monthNames; let i = index">
+                        <th *ngIf="month.IsSelected" class="width-100">Target</th>
+                        <th *ngIf="month.IsSelected" class="width-100 back1">Sales</th>
+                        <th *ngIf="month.IsSelected" title="Average" class="width-100">Avg.</th>
+                        <th *ngIf="month.IsSelected" title="Growth" class="width-50">Gth.</th>
+                        <th *ngIf="month.IsSelected" title="Achievement" class="width-50 group">Ach.(%)</th>
+                    </ng-container>
+                </tr>
+            </thead>
+            </div>
+            <div class='rptDiv vh-50' style="overflow: auto">
+            <tbody>
+                <ng-container *ngFor="let sale of salesReport; let i = index">
+                <tr  [class.groupRow]="sale?.ParentLocationCode.length>0">
+                    <td class="width-60" style="font-size: 13px;">{{sale.ParentLocationCode}}</td>
+                    <td class="width-200 text-left group" style="font-size: 13px;">{{sale.ParentLocationName}} </td>
+                    
+                    <td class="width-60" style="font-size: 13px;">{{sale.LocationCode}}</td>
+                    <td class="width-200 text-left" style="font-size: 13px;">{{sale.LocationName}} </td>
+                    <td class="width-50 group" title="ST Percent">{{sale?.STPercent | number:'1.0-2'}}</td>
+                    
+                    <ng-container *ngFor="let item of sale.LocationDetails; let j = index">
+                        <td class="calculatable text-right width-100">{{item?.SalesTarget | LeoxCurrency}}</td>
+                        <td class="calculatable text-right width-100 back1">{{item?.TotalSales | LeoxCurrency}}</td>    
+                        <td class="text-right width-100">{{item?.Average | LeoxCurrency}}</td>    
+                        <td class="text-right width-50" [class.text-danger]="item.Growth < 0" [class.font-weight-bold]="item.Growth < 0">{{item?.Growth | number:'1.0-2'}}</td>
+                        <td class="text-right width-50 group" [class.text-success]="item.Achievement > 90">{{item?.Achievement | number:'1.0-2'}}</td>
+                    </ng-container>
+                </tr>
+                </ng-container>
+            </tbody>
+            </div>
+            <div class="rptDiv">
+                <tfoot>
+                    <td class="width-60"></td>
+                    <td class="width-200 group"></td>
+                    <td class="width-60"></td>
+                    <td style="width: 250px" class="text-right group">Total = </td>
+                    <ng-container *ngFor="let month of monthNames; let i = index">
+                        <td *ngIf="month.IsSelected" class="calculatable width-100"></td>
+                        <td *ngIf="month.IsSelected" class="calculatable width-100 back1"></td>
+                        <td *ngIf="month.IsSelected" class="width-100"></td>
+                        <td *ngIf="month.IsSelected" class="width-50"></td>
+                        <td *ngIf="month.IsSelected" class="width-50 group"></td>
+                    </ng-container>
+                </tfoot>
+            </div>
+        </table>
+    </div>
+
+</div>
+
+
+<div *ngIf="InValid_Selection" style="margin-top:100px;">PLEASE SELECT A LOCATION</div>
+
+    
+</div>
+<!--End of Right panel || Single Brand -->
+
+
+
+
+
+
+
+
+
+        
+
+
+
+
+
+
+</div>
+</div>
+<!-- End of Main Report -->
+
+

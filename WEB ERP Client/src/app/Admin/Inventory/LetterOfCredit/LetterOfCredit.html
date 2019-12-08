@@ -1,0 +1,939 @@
+<nav  aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb" >
+<li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+<li class="breadcrumb-item">Home</li>
+<li class="breadcrumb-item">Inventory Management</li>
+<li class="breadcrumb-item">Operation</li>
+<li class="breadcrumb-item active">Letter of Credit</li>
+<li class="ml-auto">
+
+<div class="topSearch">
+    <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+    <i class="fa fa-search"></i>
+</div>
+
+<i *ngIf="tabCode == 'pre'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divPreLC','PI Received Materials')"></i>                                                          
+<i *ngIf="tabCode == 'pre'" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divPreLC', 'PI Received Materials')"></i>                                                          
+
+<i *ngIf="tabCode == 'post'" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divPostLC','POST LC')"></i>                                                          
+<i *ngIf="tabCode == 'post'" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('divPostLC', 'POST LC')"></i>                                                          
+
+<i class="fa fa-font large " aria-hidden="true"></i>
+<i class="fa fa-arrows-alt" aria-hidden="true" onclick='setFullWidth()' style='cursor:pointer;font-size:15px;'></i>
+<i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+
+</li>
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+    
+
+    
+
+<div class="maincontent">
+
+<!-- Nav tabs -->
+<ul class="nav nav-tabs" role="tablist">
+    
+    <li class="nav-item" (click)="getPreLCMaterials('0')"><a class="nav-link active" href="#divPreLC" data-toggle="tab" onclick="return false;">Pre LC <span *ngIf="PIReceivedMaterials?.length > 0">[{{PIReceivedMaterials?.length}}]</span> </a></li>
+    
+    <li class="nav-item" (click)="getLetterOfCreditList('0')"><a class="nav-link" href="#divPostLC" data-toggle="tab" onclick="return false;"> Post LC <span *ngIf="PostLCMaterials?.length > 0">[{{PostLCMaterials?.length}}]</span> </a></li>        
+</ul>
+
+
+<!-- Tab panes -->
+<div class="tab-content mt-1">
+    
+
+<!-- TAB 1 | PRE LC-->
+<div role="tabpanel" class="tab-pane active" id="divPreLC">
+<div class="content">
+
+<NoDataFound *ngIf="PIReceivedMaterials?.length == 0" [Message]="'No Pre LC found'"></NoDataFound>
+
+<div *ngIf="PIReceivedMaterials?.length > 0" class="table-full-width mt-2 report">
+<table class="table table-sm table-font-md table-bordered table-centered">
+    <div class="rptDiv">
+    <thead>
+        <tr class="v-middle header-sm">
+            <th style="width: 25px"></th>
+            <th class="width-100 sortable" (click)="sortData(PIReceivedMaterials, 'PICode')">PI Code</th>
+            <th class='width-100 sortable' (click)="sortData(PIReceivedMaterials, 'PINumber')">PI No.</th> 
+            <th class='width-300 sortable'  (click)="sortData(PIReceivedMaterials, 'IndentorName')">Indentor</th>
+            <th class='width-300 sortable' (click)="sortData(PIReceivedMaterials, 'MaterialName')">Material</th>
+            <th class='width-90 back1 sortable' (click)="sortData(PIReceivedMaterials, 'Quantity')">Quantity</th>
+            <th class='width-80 sortable' (click)="sortData(PIReceivedMaterials, 'Rate')">Rate</th>
+            <th class='width-50 sortable' (click)="sortData(PIReceivedMaterials, 'ModeOfShipment')" title="Mode of Shipment">MoS</th>                       
+            <th class='width-40'>UOM</th>           
+            <th class='width-70'>Currency</th>           
+            <th class='width-80 sortable' (click)="sortData(PIReceivedMaterials, 'HSCode')">HS Code</th>
+            <th class='width-90 sortable' (click)="sortData(PIReceivedMaterials, 'LCQuantity')">LC Qty.</th>
+            <th class='width-90 sortable' (click)="sortData(PIReceivedMaterials, 'BlockListQuantity')">Block List Qty.</th>
+        </tr>
+    </thead>
+    </div>
+    <div class='rptDiv vh-7'>
+    <tbody>
+        <ng-container *ngFor="let item of PIReceivedMaterials; let i = index">
+            <tr class="v-middle" [class.less-important]="item.Quantity > item?.BlockListQuantity">
+                <td style="width: 25px">
+                    <!-- <input type="checkbox" [(ngModel)]="item.IsSelected" (click)="getPIReceivedMaterialDetails(item)"> -->
+                    <input type="checkbox" [(ngModel)]="item.IsSelected" [disabled]="(item.Quantity > item?.BlockListQuantity) || item.isDisabled" (click)="getPIReceivedMaterialDetails(item)">
+                </td>    
+                <td class="width-100 hoverlink left">
+                    <span (click)="setReferenceModule('', item?.PICode)">{{item?.PICode}}</span>
+                    <i class="fa fa-file-o font-size-14 pull-right" (click)="isLCTTLetter = true"></i>
+                </td>       
+                <td class='width-100 left'>{{item?.PINumber}}</td>       
+                <td class='width-300 left hoverlink' (click)="setReferenceModule('', item?.IndentorCode)">
+                    <span>{{item?.IndentorName}}</span> 
+                    <br>
+                    <span class="ml-2 font-size-10">M: {{item?.ManufacturerName}}</span>
+                    <br>
+                    <span class="ml-2 font-size-10">S: {{item?.SupplierName}}</span>
+                </td>
+                <td class='width-300 left hoverlink' (click)="setReferenceModule('', item?.MaterialCode)">
+                    {{item?.MaterialName}}
+                    <strong *ngIf="material?.MaterialGrade" class="text-success">| Grade: {{material?.MaterialGrade}}</strong>
+                    <br>
+                    <small *ngIf="isBlockListQualify" class="less-important">Quantity ({{item.Quantity}}) > BlockListQuantity ({{item?.BlockListQuantity}})</small>
+                </td>
+                <td class='width-90 back1 text-right'>{{item?.Quantity | number:'1.2-4'}}</td>
+                <td class='width-80 text-right'>{{item?.Rate | number:'1.2-4'}}</td>
+                <td class='width-50'>{{item?.ModeOfShipment}}</td>
+                <td class='width-40'> {{item?.UOM}}</td>
+                <td class='width-70'> {{item?.CurrencyName}}</td>
+                <td class='width-80 left'>{{item?.HSCode}}</td>         
+                <td class='width-90 text-right'>{{item?.LCQuantity | number:'1.2-4'}}</td>
+                <td class='width-90 text-right'>{{item?.BlockListQuantity | number:'1.2-4'}}</td>
+            </tr>
+        </ng-container>
+    </tbody>
+    </div>
+</table>
+</div>
+
+</div>
+</div>
+<!-- END OF TAB 1 | PRE LC-->
+
+
+<!-- TAB 2 | POST LC -->       
+<div role="tabpanel" class="tab-pane" id="divPostLC">
+<div class="content">
+
+<NoDataFound *ngIf="PostLCMaterials?.length == 0" [Message]="'No Post LC found'"></NoDataFound>
+
+<div *ngIf="PostLCMaterials?.length > 0" class="table-full-width mt-2 report">
+
+<table class="table table-sm table-font-md table-bordered table-centered">
+    <div  class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm">                   
+            <th class='width-130'>LC Code</th>
+
+            <th class='width-100 sortable' (click)="sortData(PostLCMaterials, 'PINumber')">PI No.</th> 
+            <th class='width-300 sortable'  (click)="sortData(PostLCMaterials, 'SupplierName')">Indentor</th>
+            <th class='width-300 sortable' (click)="sortData(PostLCMaterials, 'MaterialName')">Material</th>
+
+            <th class='width-90 back1 sortable' (click)="sortData(PostLCMaterials, 'Quantity')">Quantity</th>
+            <th class='width-80 sortable' (click)="sortData(PostLCMaterials, 'Rate')">Rate</th>
+            <th class='width-50 sortable' (click)="sortData(PostLCMaterials, 'ModeOfShipment')" title="Mode of Shipment">MoS</th>                       
+            <th class='width-40'>UOM</th>           
+            <th class='width-70'>Currency</th>           
+
+            <th class='width-100' (click)="sortData(PostLCMaterials, 'RequisitionCode')">Req. Code</th>
+            <th class='width-300'>Remarks</th>
+            <th class='width-300' >Created By</th>
+        </tr>
+    </thead>
+    </div>
+    <div  class='rptDiv vh-7'>
+    <tbody>
+        <tr class="v-middle" *ngFor="let item of PostLCMaterials; let i=index">            
+            <td class='width-130 left link'>
+                <span (click)="getPostLCDetails(item)">{{item?.LCCode}}</span>
+                <i class="fa fa-file-o font-size-14 pull-right" (click)="isLCTTLetter = true"></i>
+            </td>
+
+            <td class="width-100 link left" (click)="setReferenceModule('', item?.PICode)">{{item?.PINumber}}</td>            
+            <td class='width-300 left hoverlink' (click)="setReferenceModule('', item?.IndentorCode)">
+                <span>{{item?.IndentorName}}</span> 
+                <br>
+                <span class="ml-2 font-size-10">M: {{item?.ManufacturerName}}</span>
+                <br>
+                <span class="ml-2 font-size-10">S: {{item?.SupplierName}}</span>
+            </td>
+            <td class='width-300 left hoverlink' (click)="setReferenceModule('', item?.MaterialCode)">
+                {{item?.MaterialName}}
+                <strong *ngIf="material?.MaterialGrade" class="text-success">| Grade: {{material?.MaterialGrade}}</strong>
+                <br>
+                <small *ngIf="isBlockListQualify" class="less-important">Quantity ({{item.Quantity}}) > BlockListQuantity ({{item?.BlockListQuantity}})</small>
+            </td>
+
+            <td class='width-90 back1 text-right'>{{item?.Quantity | number:'1.2-4'}}</td>
+            <td class='width-80 text-right'>{{item?.Rate | number:'1.2-4'}}</td>
+            <td class='width-50'>{{item?.ModeOfShipment}}</td>
+            <td class='width-40'> {{item?.UOM}}</td>
+            <td class='width-70'> {{item?.CurrencyName}}</td>
+
+            <td class='width-100 left' (click)="setReferenceModule('', item?.RequisitionCode)">{{item?.RequisitionCode}}</td>
+            <td class='width-300 left'>{{item?.Remarks}}</td>            
+            <td class='width-300 left'>{{item?.CreatedBy}} <span class="pull-right">{{item?.CreatedOn | date: 'dd MMM yyyy'}}</span></td>
+        </tr>
+    </tbody>
+    </div>
+
+</table>
+
+</div>
+
+</div>
+</div>
+<!-- END OF TAB 2 | POST LC -->  
+
+</div>
+<!-- End of Tab Content  -->
+    
+</div>
+     
+<!-- End of Main Content -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- right panel | Pre LC Form -->
+<div *ngIf="tabCode=='pre' && selectedMaterials?.length>0" class="rightPanel fullScreenTable" style="width:85%; overflow: auto !important;" >
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" title="Close this panel" (click)="closePreLCForm()"></i>
+    <strong>Pre LC</strong>                              
+</div>
+
+
+<div class="rightPanel-content">
+
+<div style="width: fit-content; margin-left: 10px; padding: 5px; background-color: #eee; font-size: 20px; font-weight: bold">
+    Indentor: {{selectedMaterials[0]?.IndentorName}}
+</div>
+
+<!-- // selected materials  -->
+<div class="mt-5 ml-2 report">
+
+<table class="table table-sm table-font-md table-bordered">
+    <div class="rptDiv">
+        <thead>            
+            <tr class="v-middle header-sm">
+                <th class="width-100">PI No.</th>
+                <th class="width-300">Material</th>
+                <th class="width-40">UOM</th>
+                <th class="width-60">Currency</th>
+                <th class="width-90">Quantity</th>
+                <th class="width-90">Rate</th>
+                <th class="width-90">Total</th>
+                <th class="width-90">BDT</th>
+                <th class="width-90" title="Block List Quantity">B.L. Qty.</th>
+                <th class="width-40">MoS</th>
+                <th class="width-100">PI Code</th>
+            </tr>
+        </thead>
+    </div>
+    <div class="rptDiv vh-3">
+        <tbody>
+            <tr class="v-middle" *ngFor="let item of selectedMaterials">
+                <td class="width-100 link" (click)="setReferenceModule('', item?.PICode)">{{item?.PINumber}}</td>       
+                <td class="width-300 left">{{item?.MaterialName}}</td>
+                <td class="width-40">{{item?.UOM}}</td>
+                <td class="width-60">{{item?.CurrencyName}}</td>
+                <td class="width-90 text-right">{{item.Quantity}}</td>
+                <td class="width-90 text-right">{{item?.Rate | number:'1.2-4'}}</td>
+                <td class="width-90 text-right">{{item?.TotalAmount | number:'1.0-2'}}</td>
+                <td class="width-90 text-right">{{item?.AmountInBDT | number:'1.0-2'}}</td>
+                <td class="width-90 text-right">{{item?.BlockListQuantity}}</td>
+                <td class="width-40">{{item?.ModeOfShipment}}</td>
+                <td class='width-100 left'>{{item?.PICode}}</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="6" class="text-right">Total = </td>
+                <td class="width-90 text-right">{{selectedMaterials?.TotalAmount | number:'1.0-2'}}</td>
+                <td class="width-90 text-right">{{selectedMaterials?.AmountInBDT | number:'1.0-2'}}</td>
+                <td colspan="3"></td>
+            </tr>
+        </tfoot>
+    </div>
+</table>
+
+</div>
+
+
+
+<div class="row mt-5 ml-2" style="width: 900px; display: inline-flex">
+
+<table class="table table-sm table-font-md table-form" style="width: 420px">
+
+    <tr class="v-middle">
+        <td class="width-150 left">Bank</td>
+        <td colspan="3" class="left"> 
+            <select class="form-control form-control-sm" [(ngModel)]="PreLCForm.BankID" #selectedbank (change)="PreLCForm.BankID = selectedbank.value;">
+                <option *ngFor="let bank of BankList; let i=index" [value]="bank.BankID">
+                    {{bank.BankName}}
+                </option>
+            </select>
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="width-120 left">Advisory Bank</td>
+        <td class="pl-4 width-150 left"> 
+            <select class="form-control form-control-sm" [(ngModel)]="PreLCForm.AdvisoryBankID" #bank (change)="PreLCForm.AdvisoryBankID = bank.value;">
+                <option *ngFor="let item of BankOfSellerList" [value]="item.BankCode"> {{item.BankName}} </option>                                      
+            </select>
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">Insurance No.</td>
+        <td class="pl-4 left"> 
+            <input type="text" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PreLCForm.InsuranceNumber">
+        </td>   
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">Insurance Value</td>
+        <td class="pl-4 left"> 
+            <input type="number" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PreLCForm.InsuranceValue">
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">Insurance Date</td>
+        <td class="pl-4 left"> 
+            <input type="date" data-date="" data-date-format="DD-MM-YYYY" style="height: 30px; min-width: 240px !important;" class="form-control form-control-sm dateInput text-left" [(ngModel)]="PreLCForm.InsuranceDate">
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">Insurance Cover Note</td>
+        <td class="pl-4 left"> 
+            <input type="number" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PreLCForm.InsuranceCoverNote">
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">IRC No</td>
+        <td class="pl-4 left"> 
+            <input type="number" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PreLCForm.IRCNumber">
+        </td>
+    </tr>
+
+</table>  
+
+<table class="table table-sm table-font-md table-form ml-3" style="width: 420px">
+    
+    <tr class="v-middle">
+        <td class="left">Country Of Origin</td>
+        <td class="pl-4 left">             
+            <select  class="form-control form-control-sm"  [(ngModel)]="PreLCForm.CountryOfOrigin" #country (change)="PreLCForm.CountryOfOrigin = selectedbank.value;">
+                <option *ngFor="let country of CountryList.countries | sort: 'name'" [ngValue]="country.name">{{country?.name}}</option>
+            </select>            
+        </td>
+    </tr>
+    
+    <tr class="v-middle">
+        <td class="left">LC Amount</td>
+        <td class="width-150 pl-4 left"> 
+            <input type="number" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PreLCForm.LCValue">
+        </td>
+    </tr>
+        
+
+    <tr class="v-middle">
+        <td class="left">LC Type</td>
+        <td class="pl-4 left"> 
+            <select class="form-control form-control-sm" [(ngModel)]="PreLCForm.LCType" #lctt (change)="PreLCForm.LCType = lctt.value;">
+                <option [value]="'LC'">LC</option>
+                <option [value]="'TT'">TT</option>
+                <option [value]="'CAD'">CAD</option>
+            </select>
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">Margin</td>
+        <td class="pl-4 left"> 
+            <input type="text" style="height: 30px;" class="form-control form-control-sm text-left" [(ngModel)]="PreLCForm.Margin">
+        </td>
+    </tr>   
+    
+    <tr class="v-middle">
+    <td class="left">LC Date</td>
+        <td class="pl-4 left"> 
+            <input type="date" data-date="" data-date-format="DD-MM-YYYY" style="height: 30px; min-width: 240px !important;" class="form-control form-control-sm dateInput text-left" [(ngModel)]="PreLCForm.LCDate">
+        </td>
+    </tr>
+    
+    <tr class="v-middle">
+    <td class="left">Credit Facility</td>
+        <td class="pl-4 left"> 
+            <select class="form-control form-control-sm" [(ngModel)]="PreLCForm.CreditFacility" #crf (change)="PreLCForm.CreditFacility = crf.value;">
+                <option [value]="'LATR'">LATR</option>
+                <option [value]="'Cash'">Cash</option>
+                <option [value]="'Term Loan'">Term Loan</option>
+            </select>
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">LCA Form No</td>
+        <td class="pl-4 left"> 
+            <input type="number" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PreLCForm.LCAFormNo">
+        </td>
+    </tr>
+    
+</table>
+
+
+<textarea rows="3" style="width: 850px" placeholder="Remarks:" [(ngModel)]="PreLCForm.Remarks"></textarea>
+
+</div>
+
+</div>
+
+<div class="rightPanel-footer">
+<button class="btn btn-sm btn-success" (click)="saveNewLC()">  <i class="fa fa-floppy-o" aria-hidden="true"></i> Save</button>
+</div>
+
+</div>
+<!-- end of right panel  | Pre LC Form -->
+
+    
+
+
+
+<!-- right panel | Post LC Form -->
+<div *ngIf="tabCode=='post' && selectedMaterials?.length>0" class="rightPanel fullScreenTable" style="width:85%; overflow: auto !important;" >
+
+<div class="rightPanel-head" style="text-align: center">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" title="Close this panel" (click)="selectedMaterials = []"></i>
+    <strong>Post LC : {{SelectedLC?.LCCode}}</strong>                              
+</div>
+
+
+<div class="rightPanel-content">
+
+<div class="text-center">
+    <div style="width: fit-content; margin-left: 10px; padding: 5px; background-color: #eee; font-size: 20px; font-weight: bold">
+        Indentor: {{selectedMaterials[0]?.IndentorName}}
+    </div>
+</div>
+
+<!-- // selected materials  -->
+<div class="mt-2 ml-2 report">
+
+<table class="table table-sm table-font-md table-bordered">
+    <div class="rptDiv">
+        <thead>            
+            <tr class="v-middle header-sm">
+                <th class="width-100">PI No.</th>
+                <th class="width-300">Material</th>
+                <th class="width-40">UOM</th>
+                <th class="width-60">Currency</th>
+                <th class="width-90">Quantity</th>
+                <th class="width-90">Rate</th>
+                <th class="width-90">Total</th>
+                <th class="width-90">BDT</th>
+                <th class="width-90" title="Block List Quantity">B.L. Qty.</th>
+                <th class="width-40">MoS</th>
+                <th class="width-100">PI Code</th>
+            </tr>
+        </thead>
+    </div>
+    <div class="rptDiv vh-3">
+        <tbody>
+            <tr class="v-middle" *ngFor="let item of selectedMaterials">
+                <td class="width-100 link" (click)="setReferenceModule('', item?.PICode)">{{item?.PINumber}}</td>       
+                <td class="width-300 left">{{item?.MaterialName}}</td>
+                <td class="width-40">{{item?.UOM}}</td>
+                <td class="width-60">{{item?.CurrencyName}}</td>
+                <td class="width-90 text-right">{{item.Quantity}}</td>
+                <td class="width-90 text-right">{{item?.Rate | number:'1.2-4'}}</td>
+                <td class="width-90 text-right">{{item?.TotalAmount | number:'1.0-2'}}</td>
+                <td class="width-90 text-right">{{item?.AmountInBDT | number:'1.0-2'}}</td>
+                <td class="width-90 text-right">{{item?.BlockListQuantity}}</td>
+                <td class="width-40">{{item?.ModeOfShipment}}</td>
+                <td class='width-100 left'>{{item?.PICode}}</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="6" class="text-right">Total = </td>
+                <td class="width-90 text-right">{{selectedMaterials?.TotalAmount | number:'1.0-2'}}</td>
+                <td class="width-90 text-right">{{selectedMaterials?.AmountInBDT | number:'1.0-2'}}</td>
+                <td colspan="3"></td>
+            </tr>
+        </tfoot>
+    </div>
+</table>
+
+</div>
+
+
+
+<div class="row mt-5 ml-2" style="width: 900px; display: inline-flex">
+
+<table class="table table-sm table-font-md table-form" style="width: 420px">
+
+    <tr class="v-middle">
+        <td class="width-150 left">Bank</td>
+        <td colspan="3" class="left"> 
+            <select class="form-control form-control-sm font-size-12" [(ngModel)]="PostLCForm.BankID" #selectedbank (change)="PostLCForm.BankID = selectedbank.value;">
+                <option *ngFor="let bank of BankList; let i=index" [value]="bank.BankID">
+                    {{bank.BankName}}
+                </option>
+            </select>
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="width-120 left">Advisory Bank</td>
+        <td class="pl-4 width-150 left"> 
+            <select class="form-control form-control-sm" [(ngModel)]="PostLCForm.AdvisoryBankID" #bank (change)="PostLCForm.AdvisoryBankID = bank.value;">
+                <option *ngFor="let item of BankOfSellerList" [value]="item.BankCode"> {{item.BankName}} </option>                                      
+            </select>
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">Insurance No.</td>
+        <td class="pl-4 left"> 
+            <input type="text" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PostLCForm.InsuranceNumber">
+        </td>   
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">Insurance Value</td>
+        <td class="pl-4 left"> 
+            <input type="number" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PostLCForm.InsuranceValue">
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">Insurance Date</td>
+        <td class="pl-4 left"> 
+            <input type="date" data-date="" data-date-format="DD-MM-YYYY" style="height: 30px; min-width: 240px !important;" class="form-control form-control-sm dateInput text-left" [(ngModel)]="PostLCForm.InsuranceDate">
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">Insurance Cover Note</td>
+        <td class="pl-4 left"> 
+            <input type="number" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PostLCForm.InsuranceCoverNote">
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">IRC No</td>
+        <td class="pl-4 left"> 
+            <input type="number" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PostLCForm.IRCNumber">
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left text-info">Last Shipment Date</td>
+        <td class="pl-4 left"> 
+            <input type="date" data-date="" data-date-format="DD-MM-YYYY" style="height: 30px; min-width: 240px !important;" class="form-control form-control-sm dateInput text-left" [(ngModel)]="PostLCForm.LastShipmentDate">
+        </td>
+    </tr>
+    
+    <tr class="v-middle">
+        <td class="left text-info">Expire Date</td>
+        <td class="pl-4 left"> 
+            <input type="date" data-date="" data-date-format="DD-MM-YYYY" style="height: 30px; min-width: 240px !important;" class="form-control form-control-sm dateInput text-left" [(ngModel)]="PostLCForm.ExpireDate">
+        </td>
+    </tr>
+
+</table>  
+
+<table class="table table-sm table-font-md table-form ml-3" style="width: 420px">
+    
+    <tr class="v-middle">
+        <td class="left">Country Of Origin</td>
+        <td class="pl-4 left">             
+            <select  class="form-control form-control-sm font-size-12"  [(ngModel)]="PostLCForm.CountryOfOrigin" #country (change)="PostLCForm.CountryOfOrigin = selectedbank.value;">
+                <option *ngFor="let country of CountryList.countries | sort: 'name'" [ngValue]="country.name">{{country?.name}}</option>
+            </select>            
+        </td>
+    </tr>
+    
+    <tr class="v-middle">
+        <td class="left">LC Amount</td>
+        <td class="width-150 pl-4 left"> 
+            <input type="number" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PostLCForm.LCValue">
+        </td>
+    </tr>
+    
+    <tr class="v-middle">
+        <td class="left text-info">Currency Conv. Rate</td>
+        <td class="width-150 pl-4 left"> 
+            <input type="number" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PostLCForm.CurrencyConversionRate">
+        </td>
+    </tr>
+    
+    <tr class="v-middle">
+        <td class="left text-info">LC No.</td>
+        <td class="width-150 pl-4 left"> 
+            <input type="number" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PostLCForm.LCNumber">
+        </td>
+    </tr>
+        
+
+    <tr class="v-middle">
+        <td class="left">LC Type</td>
+        <td class="pl-4 left"> 
+            <select class="form-control form-control-sm font-size-12" [(ngModel)]="PostLCForm.LCType" #lctt (change)="PostLCForm.LCType = lctt.value;">
+                <option [value]="'LC'">LC</option>
+                <option [value]="'TT'">TT</option>
+                <option [value]="'CAD'">CAD</option>
+            </select>
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">Margin</td>
+        <td class="pl-4 left"> 
+            <input type="text" style="height: 30px;" class="form-control form-control-sm text-left" [(ngModel)]="PostLCForm.Margin">
+        </td>
+    </tr>   
+    
+    <tr class="v-middle">
+    <td class="left">LC Date</td>
+        <td class="pl-4 left"> 
+            <input type="date" data-date="" data-date-format="DD-MM-YYYY" style="height: 30px; min-width: 240px !important;" class="form-control form-control-sm dateInput text-left" [(ngModel)]="PostLCForm.LCDate">
+        </td>
+    </tr>
+    
+    
+    <tr class="v-middle">
+    <td class="left">Credit Facility</td>
+        <td class="pl-4 left"> 
+            <select class="form-control form-control-sm font-size-12" [(ngModel)]="PostLCForm.CreditFacility" #crf (change)="PostLCForm.CreditFacility = crf.value;">
+                <option [value]="'LATR'">LATR</option>
+                <option [value]="'Cash'">Cash</option>
+                <option [value]="'Term Loan'">Term Loan</option>
+            </select>
+        </td>
+    </tr>
+
+    <tr class="v-middle">
+        <td class="left">LCA Form No</td>
+        <td class="pl-4 left"> 
+            <input type="number" style="height: 30px" class="form-control form-control-sm text-left" [(ngModel)]="PostLCForm.LCAFormNo">
+        </td>
+    </tr>
+    
+</table>
+
+
+<textarea rows="3" style="width: 850px" placeholder="Remarks:" [(ngModel)]="PostLCForm.Remarks"></textarea>
+
+</div>
+
+</div>
+
+<div class="rightPanel-footer">
+<button class="btn btn-sm btn-success" (click)="savePostLC()">  <i class="fa fa-floppy-o" aria-hidden="true"></i> Save</button>
+</div>
+
+</div>
+<!-- end of right panel  | Post LC Form -->
+
+
+
+
+
+
+<!-- right panel | LC /FTT Opening Letter -->
+<div *ngIf="isLCTTLetter" class="rightPanel fullScreenTable"  style="min-width: 66%; max-width: 66%; overflow: auto !important;">
+
+<div class="rightPanel-head" style="text-align: center">
+
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" title="Close this panel" (click)="isLCTTLetter = false;"></i>
+    <strong>L/C Opening Letter</strong>      
+    <button class="btn btn-sm btn-secondary pull-right" onclick="printReportById('divLCApplication','')"><i class='fa fa-print font-size-14' ></i>Print</button>      
+
+</div>
+
+
+<div class="rightPanel-content" id="divLCApplication" style="width: 900px; margin: 0px auto;">
+
+    <div class="nonPrintContent" style="font-size: 16px; margin: 10px 10px">
+        <span> Date: {{printDate}} </span>
+
+        <p style="width: 780px"> 
+            <br> To, 
+            <input type="text" class="form-control form-control-sm width-300 mt-2" [(ngModel)]="bankDetails.designation" />
+            <select class="form-control form-control-sm width-300 mt-1" [(ngModel)]="bankDetails.BankName" #lcbank (change)="bankDetails.BankName = lcbank.value;">
+                <option *ngFor="let bank of BankList; let i=index" [value]="bank.BankName">
+                    {{bank.BankName}}
+                </option>
+            </select>
+            <input type="text" class="form-control form-control-sm width-300 mt-1" [(ngModel)]="bankDetails.Branch" />
+            <input type="text" class="form-control form-control-sm width-300 mt-1" [(ngModel)]="bankDetails.Address" />
+        </p>
+
+        <p style="display: inline-flex; width: 780px">
+            <span style="padding-top: 5px; width: 100px"> Subject: </span> 
+            <textarea *ngIf="LCType == 'LC'"  type="text" style="margin-left: 5px; font-size: 14px;" class="form-control form-control-sm" [(ngModel)]="subjectLC"> </textarea>
+            <textarea *ngIf="LCType == 'TT'" type="text" style="margin-left: 5px; font-size: 14px;" class="form-control form-control-sm" [(ngModel)]="subjectFTT"> </textarea>
+        </p>
+
+        <p  style="width: 780px">
+            <span style="padding-top: 5px; width: 100px"> Dear Sir, </span>
+            <br>
+            <textarea type="text" style="font-size: 14px" class="form-control form-control-sm" [(ngModel)]="letterContent"></textarea>
+        </p>
+
+        <table class="printTable table table-sm table-font-md noBorder" style="width: 780px">
+            <tr class="v-middle">
+                <td style="font-size: 16px; border: none; text-align: left; width: 6cm">Name/Address of Supplier</td>
+                <td style="border: none">:</td>
+                <td style="font-size: 16px; border: none; text-align: left; padding-left: 20px">{{addressOfSupplier}}</td>
+            </tr>
+            <tr class="v-middle">
+                <td style="font-size: 16px; border: none; text-align: left;">Name/Address of Applicant</td>
+                <td style="border: none">:</td>
+                <td style="font-size: 16px; border: none; text-align: left; padding-left: 20px">{{addressOfApplicant}}</td>
+            </tr>
+        </table>
+
+        <table class="printTable table table-sm table-font-md table-bordered" style="width: 780px; margin-top: 5px">
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 16px;">Item of Import</td>
+                <td style="text-align: left; font-size: 16px;" colspan="3">: Raw Materials: Cefuroxime etc.</td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; width: 210px; font-size: 16px;">Amount of L/C</td>
+                <td style="text-align: left; width: 180px; font-size: 16px;">: USd 76,000.00</td>
+                <td style="text-align: left; width: 210px; font-size: 16px;">Margin</td>
+                <td style="text-align: left; width: 180px; font-size: 16px;">: 10%</td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 16px;">Country of Origin</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+                <td style="text-align: left; font-size: 16px;">H.S. Code No</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 16px;">Port of Shipment</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+                <td style="text-align: left; font-size: 16px;">Delivery Term</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+            </tr>
+            
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 16px;">Indent No.</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+                <td style="text-align: left; font-size: 16px;">Date</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 16px;">PSI Instruction</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+                <td style="text-align: left; font-size: 16px;">Confirmation</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 16px;">Insurance Cover note No.</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+                <td style="text-align: left; font-size: 16px;">Date</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 16px;">IRC No.</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+                <td style="text-align: left; font-size: 16px;">Partial Shipment</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 16px;">LCA Form No.</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+                <td style="text-align: left; font-size: 16px;">Credit Facility</td>
+                <td style="text-align: left; font-size: 16px;">: </td>
+            </tr>
+
+        </table>
+
+        <p  style="width: 780px">
+            <textarea type="text" style="font-size: 14px" class="form-control form-control-sm" [(ngModel)]="letterContent2"></textarea>
+        </p>
+        
+        <p  style="width: 780px">
+            <span style="font-size: 16px"> 
+                <br>
+                <br> Thanking you.
+                <br>
+                <br>
+                <br> Yours faithfully, 
+                <br>
+                <br>
+                <br>
+                <br> __________________
+                <br> Dr. A. M. Shamim
+                <br> Managing Director
+            </span>
+        </p>
+
+        
+
+    </div>
+
+    <div class="showInPrint" style="font-size: 22px; margin: 10px 10px; font-family: 'Arial Narrow', Arial, sans-serif;">
+        <span> Date: {{printDate}} </span>
+
+        <p> 
+            <br> To, 
+            <br> {{bankDetails.designation}},
+            <br> {{bankDetails.BankName}}
+            <br> {{bankDetails.Branch}}
+            <br> {{bankDetails.Address}}
+        </p>
+
+        <p style="display: inline-flex; width: 880px">
+            <span style="padding-top: 5px; width: 100px"> Subject: </span> 
+            <span *ngIf="LCType == 'LC'"   style="padding-top: 5px; margin-left: 5px; font-size: 22px;">{{subjectLC}}</span>
+            <span *ngIf="LCType == 'TT'"  style="padding-top: 5px; margin-left: 5px; font-size: 22px;">{{subjectFTT}}</span>
+        </p>
+
+        <p  style="width: 880px">
+            <span style="padding-top: 5px; width: 100px"> Dear Sir, </span>
+            <br>
+            <span style="font-size: 22px"> {{letterContent}} </span>
+        </p>
+
+        <table class="printTable table table-sm table-font-md table-no-border" style="width: 880px; border: 0px!important;">
+            <tr class="v-middle">
+                <td style="font-size: 22px; border: none; text-align: left; width: 300px; font-family: 'Arial Narrow', Arial, sans-serif;">Name/Address of Supplier</td>
+                <td style="border: none">:</td>
+                <td style="font-size: 22px; border: none; text-align: left; padding-left: 20px; font-family: 'Arial Narrow', Arial, sans-serif;">{{addressOfSupplier}}</td>
+            </tr>
+            <tr class="v-middle">
+                <td style="font-size: 22px; border: none; text-align: left; font-family: 'Arial Narrow', Arial, sans-serif;">Name/Address of Applicant</td>
+                <td style="border: none">:</td>
+                <td style="font-size: 22px; border: none; text-align: left; padding-left: 20px; font-family: 'Arial Narrow', Arial, sans-serif;">{{addressOfApplicant}}</td>
+            </tr>
+        </table>
+
+        <table class="printTable table table-sm table-font-md table-bordered" style="width: 945px; margin-top: 20px">
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">Item of Import</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;" colspan="3">: Raw Materials: Cefuroxime etc.</td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; width: 220px; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">Amount of L/C</td>
+                <td style="text-align: left; width: 220px; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: USd 76,000.00</td>
+                <td style="text-align: left; width: 220px; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">Margin</td>
+                <td style="text-align: left; width: 220px; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: 10%</td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">Country of Origin</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">H.S. Code No</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">Port of Shipment</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">Delivery Term</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+            </tr>
+            
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">Indent No.</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">Date</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">PSI Instruction</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">Confirmation</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">Insurance Cover note No.</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">Date</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">IRC No.</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">Partial Shipment</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+            </tr>
+
+            <tr class="v-middle">
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">LCA Form No.</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">Credit Facility</td>
+                <td style="text-align: left; font-size: 22px; font-family: 'Arial Narrow', Arial, sans-serif;">: </td>
+            </tr>
+
+        </table>
+
+        <p  style="width: 880px">
+            <span style="font-size: 22px;"> {{letterContent2}} </span>
+        </p>
+        
+        <p  style="width: 880px">
+            <span style="font-size: 22px;"> 
+                <br>
+                <br> Thanking you.
+                <br>
+                <br>
+                <br> Yours faithfully, 
+                <br>
+                <br>
+                <br>
+                <br> __________________
+                <br> Dr. A. M. Shamim
+                <br> Managing Director
+            </span>
+        </p>
+
+        
+
+    </div>
+
+</div>
+
+
+</div>
+<!-- end of right panel | LC/FTT Opening Letter  -->
+

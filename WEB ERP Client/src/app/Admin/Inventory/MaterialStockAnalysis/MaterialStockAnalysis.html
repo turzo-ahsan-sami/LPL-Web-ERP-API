@@ -1,0 +1,55 @@
+<nav  aria-label="breadcrumb" class="hidden-sm-down">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Home</li>
+    <li  class="breadcrumb-item">Inventory Management</li>
+    <li  class="breadcrumb-item active">Material Stock Analysis</li>
+    <li class="ml-auto">
+
+        <div class="topSearch">
+            <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+            <i class="fa fa-search"></i>
+        </div>
+
+    </li>
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+<div class="maincontent">
+
+<div class="report">
+    
+<table class="printTable table table-sm table-left table-font-md table-bordered">
+<div  class='rptDiv'>
+    <thead>
+        <tr class="v-middle header-sm">
+            <th class='width-40'>SN</th>            
+            <th class='width-100'>Material Code</th>
+            <th class='width-400'>Material</th>
+            <th class='width-250'>Product</th>
+
+            <th class='width-50'>UOM</th>
+            <th class='width-150'>Std. Qty.</th>
+        </tr>
+    </thead>
+</div>
+<div  class='rptDiv vh-7'>
+    <tbody>
+        <tr *ngFor="let item of productMaterialStock;let i=index">
+            <td class='width-40'>{{i+1}}</td>
+            <td class='width-100 left' (click)="setReferenceModule('', item?.MaterialCode)">{{item?.MaterialCode}}</td>
+            <td class='width-400 left hoverlink' (click)="setReferenceModule('', item?.MaterialCode)">{{item?.MaterialName}}</td>
+            <td class='width-250 left'>{{item?.ProductName}}</td>
+
+            <td class='width-50'>{{item?.UOM}}</td>
+            <td class='width-150 text-right'>{{item?.StandardQuantity | LeoxCurrency}}</td>
+        </tr>
+    </tbody>
+</div>
+
+</table>
+    
+</div>
+
+</div>

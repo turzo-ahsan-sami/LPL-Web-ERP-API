@@ -1,0 +1,202 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i></li>
+        <li class="breadcrumb-item">HRMS</li>
+        <li class="breadcrumb-item">Operation</li>
+        <li class="breadcrumb-item active">Depot and Sales Location Mapping</li>
+        <li class="collapsed ml-auto">
+            <i class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReport('Depot and Sales Location Mapping')"></i>                                                          
+            <i class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcel('PrintContent', 'Depot and Sales Location Mapping')"></i>                                                          
+            <i class="fa fa-font large " aria-hidden="true"></i>
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+            <i class="fa fa-search btn-filter"  aria-hidden="true"></i>
+        </li>
+    </ol>
+</nav>
+<!-- BREADCRUMB END -->
+
+
+<!-- MAIN CONTENT -->
+<div class="row" style="width: 60%; margin: 30px 60px;">       
+
+<div id="divReportContent" class="content PrintContent mt-3">
+
+    <table class="table table-font-md table-bordered table-centered table-striped" style="width: auto">        
+        <thead>
+            <tr class="header-md">
+                
+                <th colspan="2">Depots</th>
+                <th colspan="5">Region Details</th>                      
+                
+            </tr>
+            <tr class="header-md">
+                
+                    <th class='width-50 v-middle'>Code</th>
+                    <th class='width-200 v-middle'>Depot Name</th>
+    
+                    <th class='width-150 v-middle'>Region Name</th>                       
+                    <th class='width-80 v-middle '>Code</th>
+    
+                    <th class='width-300 v-middle'>Employee</th>
+                    <th class='width-250 v-middle'>Email</th>
+                </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let depot of DepotList;let i=index">
+                <tr id="tr{{depot?.LocationCode}}">
+                    
+                    <td class='width-50 less-important'>{{depot?.LocationCode}}</td>
+                    <td class='width-150 left link' (click)="loadRegionList(depot)">{{depot?.LocationName}}</td>
+                    
+                    <td class='width-150 left'>                        
+                        <span *ngIf="depot?.RegionName != null" title="Remove privilege for this menu" (click)="deleteRegion(depot?.DepotLocationID, depot?.RegionID)"><i class="fa fa-ban text-danger fa-sm" aria-hidden="true"></i></span>
+                        <span class="ml-3">{{depot?.RegionName}}</span>
+                    </td>                    
+                    <td class='width-80'>{{depot?.RegionCode}}</td>
+                    
+                    <td class='width-300 left'>
+                        <div class="profile" *ngIf="depot?.EmployeeName != null" style="vertical-align: inherit !important;">
+                            <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{depot?.ProfileImagename}}" alt="">
+                        </div>    
+                        <div class="profile-content" *ngIf="depot?.EmployeeName != null">                           
+                            <span>{{depot?.EmployeeName}}</span>
+                            <br>
+                            <span><small>{{depot?.Designation}}</small></span>                            
+                        </div>
+                    </td>
+                    <td class='width-250 left' style="word-wrap: break-word; ">
+                        <div class="profile-content">                           
+                            <span>{{depot?.Email}}</span>
+                            <br>                                
+                            <span><small>{{depot?.EmployeeID}},</small></span>
+                            <span><small>{{depot?.Mobile}}</small></span>  
+                        </div>
+                    </td>
+                </tr>                
+            </ng-container>
+        </tbody>            
+    </table>    
+</div>
+<!-- End of Depot Location Mapping Table -->
+
+
+</div>
+<!--END of MAIN CONTENT -->
+
+
+
+<!-- Modal Open -->
+<!-- <div id='divRegionsList' class='modal fade' role='dialog'>
+<div class='modal-dialog' style="max-width:28%;">
+<div class='modal-content'>            
+        <div class='modal-header'>   
+            <h4 class='header-md'>Region List</h4>      
+        </div>            
+        <div class='modal-body'>       
+        <div style="max-height:400px;overflow:auto;">        
+            <ul class="list-group">
+                <ng-container *ngFor="let region of regionsList; let i=index">
+                    <li class="list-group-item" [class.active]="region.IsSelected == true" (click)="setRegion(i)" title="Region Name"> 
+                    <span>{{region?.LocationName}}</span>
+                    <span style="float: right;">  <small title="Parent Location">{{region?.ParentLocation}}</small> </span>
+                    </li>
+                </ng-container>
+            </ul>        
+        </div>        
+        <div style="margin-top:25px;">
+            <input class="btn btn-success" type="button" value="Save" (click)="saveRegions()"/>
+            <button  id='btnCloseModal' type='button' class='btn btn-dark' data-dismiss='modal'>Close</button>
+        </div>        
+        </div>           
+</div>
+</div>
+</div> -->
+
+<!-- END of MODAL -->
+
+
+
+
+<!-- RIGHT PANEL Requisition Materials -->
+
+<div *ngIf="isRegionList" class="rightPanel fullScreenTable" style="width:30%">
+<div class="rightPanel-head">
+    <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="isRegionList = false" title="Close this panel"></i>
+    <span style="margin: 30%;">Region List</span>
+</div>
+<div id="tblrequisitionMaterialDetails" class="rightPanel-content" style="margin: 10px 30%; max-height: 90vh; overflow: auto;">
+    <table class="table table-font-md table-bordered table-centered table-striped" style="width: auto">
+        <tr *ngFor="let region of regionsList; let i=index">
+            <td class="width-200 text-left" [class.subOpen]="region.IsSelected == true" (click)="setRegion(i)">{{region?.LocationName}}</td>
+        </tr>
+        <tr>
+            <td colspan="2" style="border: none">
+                <button class="btn btn-sm btn-success mt-2 mb-2 ml-2" (click)="saveRegions()">Save</button>
+                <button class='btn btn-sm btn-dark mt-2 mb-2 ml-2' (click)="isRegionList = false">Close</button>
+            </td>
+        </tr>
+    </table>
+
+    <!-- <div style="max-height:70vh;overflow:auto;">        
+        <ul class="list-group">
+            <ng-container *ngFor="let region of regionsList; let i=index">
+                <li class="list-group-item" [class.active]="region.IsSelected == true" (click)="setRegion(i)" title="Region Name"> 
+                <span style="font-size: 13px">{{region?.LocationName}}</span>
+                <span style="float: right;">  <small title="Parent Location">{{region?.ParentLocation}}</small> </span>
+                </li>
+            </ng-container>
+        </ul>        
+    </div>        
+    <div style="margin-top:25px;">
+        <input class="btn btn-success" type="button" value="Save" (click)="saveRegions()"/>
+        <button  id='btnCloseModal' type='button' class='btn btn-dark' data-dismiss='modal'>Close</button>
+    </div> -->
+</div>
+</div>
+<!-- END of RIGHT PANEL -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Error Message -->
+<div class="alert alert-danger" *ngIf="errors">
+    {{errors}}
+    <a style="margin-left:10px" class="close" (click)="errors=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="message">
+    {{message}}
+    <a style="margin-left:10px" class="close" (click)="message=''" aria-label="close">&times;</a>
+</div>
+<!-- END OF REPORT -->

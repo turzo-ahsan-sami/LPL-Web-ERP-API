@@ -1,0 +1,388 @@
+<nav  aria-label="breadcrumb">
+<ol class="breadcrumb" >
+    <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+    <li  class="breadcrumb-item">Sales & Distribution</li>
+    <li  class="breadcrumb-item">Report</li>
+    <li  class="breadcrumb-item active">Brand Wise Sales Analysis</li>
+    <li class="collapsed ml-auto">                
+        <i class="fa fa-font large " aria-hidden="true"></i>
+        <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        <i class='fa fa-desktop' aria-hidden='true' onclick="setProjection()"></i>                         
+                            
+    </li>
+
+</ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+    
+
+
+<!-- MAIN CONTENT -->
+
+<div class="mainContent" style="margin-top:10px;" >
+
+<!-- DAILY SALES STATUS -->
+<DailySalesStatus></DailySalesStatus>
+<!--  -->
+    
+    
+<div *ngIf="sales?.length>0" id="tblBrand" class="fullScreenTable" style="max-width:100%;">
+    
+    <table  class="table table-left table-font-md table-bordered table-centered table-value-report" style="max-width:100%; width:100%;">    
+    <div  class="rptDiv">
+    
+        <thead>
+            <tr>
+                <th class="width-130 left v-middle group" rowspan="2"> <span class="link" (click)="sortArray('BrandName')">Brand</span>  
+                    <span class="badge badge-secondary pull-right">{{sales?.length}}</span>
+                </th>
+                <th class="" colspan="3">Value <small>(Yearly)</small></th>
+                <th class="group">Monthly</th>
+                <th class="group" colspan="7">Up to <small id='dateUpto'>[ {{monthStartDate | date: 'MMM dd'}} - {{today | date: 'MMM dd'}} ] </small> </th>
+                <th class="group" colspan="3">Daily Sales</th>
+                <th class="group text-success" colspan="2" title="Growth">Grw'{{today | date: 'yy'}}</th>
+                <th class="group text-info" colspan="2">Rank <small>(Year)</small></th>
+                <th class="text-primary group" colspan="4">Contribution</th>
+                <th class="text-primary" class="width-100 v-middle" rowspan="2"><span class="link" (click)="sortArray('BrandName')">Brand</span></th>
+                <th rowspan="2" class="width-500"></th>
+            </tr>
+            <tr class="header-normal">
+                            
+                <th class="width-90">{{secondLastYear}}</th>
+                <th class="width-90">{{lastYear}}</th>
+                <th class="width-100">{{currentYear}}</th>
+                <th class="group width-90 back1">{{PrvMonth}}</th>
+                
+                <th class="width-80">{{secondLastYear}}</th>
+                <th class="width-80">{{lastYear}}</th>
+                <th class="width-90">{{PrvMonth}}</th>
+                <th class="width-30" title="{{PrvMonth}} Rank"><span class="link" (click)="sortArray('LastMonthRank')">R</span></th>
+
+                <th class="width-90 back1"><span class="link" (click)="sortArray('TotalSalesUpto4')">{{currentMonthName}}</span></th>
+                <th class="width-70" title="{{currentMonthName}} Growth"><span class="link" (click)="sortArray('MonthlyGrowthValue')">Grw {{today | date: 'MMM,yy'}}</span></th>
+                <th class="width-30 group" title="{{currentMonthName}} Rank"><span class="link" (click)="sortArray('CurrentMonthRank')">R</span></th>
+                            
+                <th class="width-80" style="font-weight:normal;font-size: 11px;">{{lastYearYesterday | date: 'EEE dd MMM, yyyy'}}</th>
+                <th class="width-80" style="font-weight:normal;font-size: 11px;">{{lastMonthYesterday | date: 'EEE dd MMM, yyyy'}}</th>
+                <th class="width-80 group" style="font-weight:normal;font-size: 11px;">{{yesterday | date: 'EEE dd MMM, yyyy'}}</th>
+                
+                <th class="width-40" style="font-size: 11px;"><span class="link" (click)="sortArrayDesc('Growth1')">{{lastYear}}</span></th>
+                <th class="width-40 group" style="font-size: 11px;"><span class="link" (click)="sortArrayDesc('Growth2')">{{currentYear}}</span></th>
+
+                <th class="width-40" style="font-size: 11px;"><span class="link" (click)="sortArray('Rank1')">{{lastYear}}</span></th>
+                <th class="width-40 group" style="font-size: 11px;"><span class="link" (click)="sortArray('Rank2')">{{currentYear}}</span></th>
+                
+                <th class="width-40" style="font-size: 11px;"><span class="link" (click)="sortArrayDesc('Contribution1')">{{lastYear}}</span></th>
+                <th class="width-40 group" style="font-size: 11px;"><span class="link" (click)="sortArrayDesc('Contribution2')">{{currentYear}}</span></th>
+                
+                <th class="width-40" style="font-size: 11px;"><span class="link" (click)="sortArrayDesc('LastMonthContribution')">{{lastMonthYesterday | date: 'MMM,yy'}}</span></th>
+                <th class="width-40 group" style="font-size: 11px;"><span class="link" (click)="sortArrayDesc('CurrentMonthContribution')">{{today | date: 'MMM,yy'}}</span></th>
+    
+                
+    
+            </tr>
+        </thead>
+    </div>
+        
+    <div class="rptDiv" style="height: 65vh; overflow:auto">
+    
+    
+        <tbody>
+            <ng-container *ngFor="let sale of sales;let i=index">
+
+            <tr>
+                
+                <td class="width-130 left group link"  id="{{sale?.BrandId}}"  [class.subOpen]="sale.IsOpen" (click)="showZoneWiseSales(i)"> 
+                    <a  [class.text-success]="sale?.CurrentMonthRank<11">{{sale?.BrandName}}</a> 
+                    <span *ngIf="sale?.CurrentMonthRank<11" class="pull-right less-important" title="{{currentMonthName}} Rank">{{sale?.CurrentMonthRank}}</span>
+                </td>
+                
+                <td class="width-90 calculatable" title="{{sale?.Value1 | LeoxCurrency}}">{{sale?.YearOneSales | LeoxCurrency}}</td>
+                <td class="width-90 calculatable">{{sale?.YearTwoSales | LeoxCurrency}}</td>
+                <td class="width-100 calculatable">{{sale?.YearThreeSales | LeoxCurrency}}</td>
+                <td class="width-90 calculatable group impVal-no impVal-1 back1">{{sale?.LastMonthSales | LeoxCurrency}}</td>
+                
+                <!-- UPTO -->
+                <td class="width-80 calculatable">{{sale?.TotalSalesUpto1 | LeoxCurrency}}</td>
+                <td class="width-80 calculatable">{{sale?.TotalSalesUpto2 | LeoxCurrency}}</td>
+                <td class="width-90 calculatable">{{sale?.TotalSalesUpto3 | LeoxCurrency}}</td>
+                <td class="width-30 " >{{sale?.LastMonthRank | LeoxCurrency}}</td>
+                <td class="width-90 calculatable back1"  [class.text-success]="sale?.CurrentMonthRank<11">{{sale?.TotalSalesUpto4 | LeoxCurrency}}</td>
+                <td class="width-70 text-center" [class.text-danger]="sale?.MonthlyGrowthValue<0" title="Value: {{sale?.MonthlyGrowthValue | LeoxCurrency}}"> {{getGrowth(sale?.TotalSalesUpto4, sale?.TotalSalesUpto3) | LeoxCurrency}}</td>
+                <td class="width-30 group" [class.text-success]="sale?.CurrentMonthRank<11">{{sale?.CurrentMonthRank | LeoxCurrency}}</td>
+                
+                <!-- DAILY SALES -->
+                
+                <td class="width-80 calculatable">{{sale?.DailySales1 | LeoxCurrency}}</td>
+                <td class="width-80 calculatable">{{sale?.DailySales2 | LeoxCurrency}}</td>
+                <td class="width-80 calculatable group">{{sale?.DailySales3 | LeoxCurrency}}</td>
+    
+    
+                <!-- GROWTH -->
+                <td class="width-40" *ngIf="sale?.Growth1>=0">{{sale?.Growth1 | LeoxCurrency}}</td>
+                <td class="width-40" *ngIf="sale?.Growth1<0" ><span class="badge badge-danger">{{sale?.Growth1 | LeoxCurrency}}</span></td>
+                
+                <td class="width-40 group" *ngIf="sale?.Growth2>=0">{{sale?.Growth2 | LeoxCurrency}}</td>
+                <td class="width-40 group" *ngIf="sale?.Growth2<0"><span class="badge badge-danger">{{sale?.Growth2 | LeoxCurrency}}</span></td>
+    
+    
+                <!-- RANK -->
+                <td class="width-40">{{sale?.Rank1 | LeoxCurrency}}</td>
+                <td class="width-40 group ">
+                    {{sale?.Rank2 | LeoxCurrency}}
+                    <i *ngIf="sale?.Rank1 < sale?.Rank2" class="fa fa-caret-down val-down " title="Rank is Down. Last year rank : {{sale?.Rank1}}" aria-hidden="true"></i>
+                    <i *ngIf="sale?.Rank1 > sale?.Rank2" class="fa fa-caret-up val-up " title="Rank is Up. Last year rank : {{sale?.Rank1}}" aria-hidden="true"></i>
+                </td>
+                
+                <!-- Contribution -->
+
+                <td class="width-40 calculatable" title="Brand Total: {{sale?.YearTwoSales | LeoxCurrency}}, Year Total: {{totalYearSales1 | LeoxCurrency}}">
+                    {{sale?.Contribution1 | number:'1.0-1'}}                    
+                </td>
+                <td class="width-40 calculatable group" title="Brand Total: {{sale?.YearThreeSales | LeoxCurrency}}, Year Total: {{totalYearSales2 | LeoxCurrency}}">
+                    {{sale?.Contribution2  | number:'1.0-1'}}                    
+                </td>
+                <td class="width-40 calculatable" [class.text-danger]="sale?.Contribution2 > sale?.LastMonthContribution"  title="Brand Total: {{sale?.LastMonthSales | LeoxCurrency}}, Year Total: {{LastMonthTotalSales | LeoxCurrency}}">
+                    {{sale?.LastMonthContribution  | number:'1.0-1'}}                    
+                </td>
+                <td class="width-40 calculatable group" [class.text-danger]="sale?.Contribution2 > sale?.CurrentMonthContribution" title="Brand Total: {{sale?.TotalSalesUpto4 | LeoxCurrency}}, Year Total: {{CurrentMonthTotalSales | LeoxCurrency}}">
+                    {{sale?.CurrentMonthContribution  | number:'1.0-1'}}                    
+                </td>
+                
+    
+                <td class="width-100">{{sale?.BrandName}}</td>
+                <td class="width-500"></td>
+            </tr>
+
+            <!-- SUB REPORT -->
+
+            <tr *ngIf="sale.IsOpen">
+                <td colspan="28"  class="subReportBG">
+                    <BrandWiseSalesDetails [Brand]="sale"></BrandWiseSalesDetails>
+                </td>
+            </tr>
+
+            <!-- END -->
+
+        </ng-container>
+
+        </tbody>
+    </div>
+    <div   class="rptDiv" >
+        
+        <tfoot>
+            <tr class="footer-normal">
+                <td class="width-130 text-right group">Total TP = </td>
+                <td class="width-90 calculatable"></td>
+                <td class="width-90 calculatable"></td>
+                <td class="width-100 calculatable"></td>
+                <td class="width-90 calculatable group"></td>
+
+                <td class="width-80 calculatable"></td>
+                <td class="width-80 calculatable"></td>
+                <td class="width-90 calculatable"></td>
+                <td class="width-30 " style="color:white;"></td>
+                <td class="width-90 calculatable"></td>
+                <td class="width-70 ">{{AllBrandMonthlyGrowthInValue | LeoxCurrency}}</td>
+                <td class="width-30 group"></td>
+
+                <td class="width-80 calculatable"></td>
+                <td class="width-80 calculatable"></td>
+                <td class="width-80 calculatable group"></td>
+
+                <td class="width-40"></td>
+                <td class="width-40 group"></td>
+
+                <td class="width-40"></td>
+                <td class="width-40 group"></td>
+                
+                <td class="width-40 calculatable"></td>
+                <td class="width-40 calculatable group"></td>
+                <td class="width-40 calculatable"></td>
+                <td class="width-40 calculatable group"></td>
+
+
+            </tr>
+        </tfoot>
+       
+    </div>
+    
+    </table>
+</div>
+    
+ 
+
+<div class="info-text">Click on column header to sort the data</div>
+    
+</div>
+    
+
+
+
+
+
+<div id="tblBrand" class="fullScreenTable" style="display: none; max-width:100%;">
+
+<div class="outerbox">
+<div class="innerbox">
+
+    <table  class="table table-left table-font-md table-bordered table-centered table-value-report table-fixed-head" >    
+        <thead>
+            
+            <tr class="header-normal">
+                            
+                <th class="width-130">Brand</th>
+                <th class="width-90">{{secondLastYear}}</th>
+                <th class="width-90">{{lastYear}}</th>
+                <th class="width-90">{{currentYear}}</th>
+                <th class="group width-90 back1">{{PrvMonth}}</th>
+                
+                <th class="width-80">{{secondLastYear}}</th>
+                <th class="width-80">{{lastYear}}</th>
+                <th class="width-90">{{PrvMonth}}</th>
+                <th class="width-30" title="{{PrvMonth}} Rank"><span class="link" (click)="sortArray('LastMonthRank')">R</span></th>
+                <th class="width-90 back1"><span class="link" (click)="sortArray('TotalSalesUpto4')">{{currentMonthName}}</span></th>
+                <th class="width-70" title="{{currentMonthName}} Growth">Grw </th>
+                <th class="width-30 group" title="{{currentMonthName}} Rank"><span class="link" (click)="sortArray('CurrentMonthRank')">R</span></th>
+                            
+                <th class="width-120" style="font-weight:normal;font-size: 11px;">{{lastYearYesterday | date: 'EEE dd MMM, yyyy'}}</th>
+                <th class="width-120" style="font-weight:normal;font-size: 11px;">{{lastMonthYesterday | date: 'EEE dd MMM, yyyy'}}</th>
+                <th class="width-120 group" style="font-weight:normal;font-size: 11px;">{{yesterday | date: 'EEE dd MMM, yyyy'}}</th>
+                
+                <th class="width-60" style="font-size: 11px;"><span class="link" (click)="sortArrayDesc('Growth1')">{{lastYear}}</span></th>
+                <th class="width-60 group" style="font-size: 11px;"><span class="link" (click)="sortArrayDesc('Growth2')">{{currentYear}}</span></th>
+
+                <th class="width-60" style="font-size: 11px;"><span class="link" (click)="sortArray('Rank1')">{{lastYear}}</span></th>
+                <th class="width-60 group" style="font-size: 11px;"><span class="link" (click)="sortArray('Rank2')">{{currentYear}}</span></th>
+                
+                <th class="width-60" style="font-size: 11px;"><span class="link" (click)="sortArrayDesc('Contribution1')">{{lastYear}}</span></th>
+                <th class="width-60" style="font-size: 11px;"><span class="link" (click)="sortArrayDesc('Contribution2')">{{currentYear}}</span></th>
+                <th class="width-60" style="font-size: 11px;"><span class="link" (click)="sortArrayDesc('CurrentMonthContribution')">{{today | date: 'MMM,yy'}}</span></th>
+    
+                
+    
+            </tr>
+        </thead>
+    
+        <tbody>
+            <ng-container *ngFor="let sale of sales;let i=index">
+
+            <tr>
+                
+                <td class="width-130 left group link"  id="{{sale?.BrandId}}"  [class.subOpen]="sale.IsOpen" (click)="showZoneWiseSales(i)"> 
+                    <a  [class.text-success]="sale?.CurrentMonthRank<11">{{sale?.BrandName}}</a> 
+                    <span *ngIf="sale?.CurrentMonthRank<11" class="pull-right less-important" title="{{currentMonthName}} Rank">{{sale?.CurrentMonthRank}}</span>
+                </td>
+                
+                <td class="width-90 calculatable" title="{{sale?.Value1 | LeoxCurrency}}">{{sale?.YearOneSales | LeoxCurrency}}</td>
+                <td class="width-90 calculatable">{{sale?.YearTwoSales | LeoxCurrency}}</td>
+                <td class="width-90 calculatable">{{sale?.YearThreeSales | LeoxCurrency}}</td>
+                <td class="width-90 calculatable group impVal-no impVal-1 back1">{{sale?.LastMonthSales | LeoxCurrency}}</td>
+                
+                <!-- UPTO -->
+                <td class="width-80 calculatable">{{sale?.TotalSalesUpto1 | LeoxCurrency}}</td>
+                <td class="width-80 calculatable">{{sale?.TotalSalesUpto2 | LeoxCurrency}}</td>
+                <td class="width-90 calculatable">{{sale?.TotalSalesUpto3 | LeoxCurrency}}</td>
+                <td class="width-30 " >{{sale?.LastMonthRank | LeoxCurrency}}</td>
+                <td class="width-90 calculatable back1"  [class.text-success]="sale?.CurrentMonthRank<11">{{sale?.TotalSalesUpto4 | LeoxCurrency}}</td>
+                <td class="width-70 text-center" [class.text-danger]="sale?.MonthlyGrowthValue<0" title="Value: {{sale?.MonthlyGrowthValue | LeoxCurrency}}"> {{getGrowth(sale?.TotalSalesUpto4, sale?.TotalSalesUpto3) | LeoxCurrency}}</td>
+                <td class="width-30 group" [class.text-success]="sale?.CurrentMonthRank<11">{{sale?.CurrentMonthRank | LeoxCurrency}}</td>
+                
+                <!-- DAILY SALES -->
+                
+                <td class="width-120 calculatable">{{sale?.DailySales1 | LeoxCurrency}}</td>
+                <td class="width-120 calculatable">{{sale?.DailySales2 | LeoxCurrency}}</td>
+                <td class="width-120 calculatable group">{{sale?.DailySales3 | LeoxCurrency}}</td>
+    
+    
+                <!-- GROWTH -->
+                <td class="width-60" *ngIf="sale?.Growth1>=0">{{sale?.Growth1 | LeoxCurrency}}</td>
+                <td class="width-60" *ngIf="sale?.Growth1<0" ><span class="badge badge-danger">{{sale?.Growth1 | LeoxCurrency}}</span></td>
+                
+                <td class="width-60 group" *ngIf="sale?.Growth2>=0">{{sale?.Growth2 | LeoxCurrency}}</td>
+                <td class="width-60 group" *ngIf="sale?.Growth2<0"><span class="badge badge-danger">{{sale?.Growth2 | LeoxCurrency}}</span></td>
+    
+    
+                <!-- RANK -->
+                <td class="width-60">{{sale?.Rank1 | LeoxCurrency}}</td>
+                <td class="width-60 group ">
+                    {{sale?.Rank2 | LeoxCurrency}}
+                    <i *ngIf="sale?.Rank1 < sale?.Rank2" class="fa fa-caret-down val-down " title="Rank is Down. Last year rank : {{sale?.Rank1}}" aria-hidden="true"></i>
+                    <i *ngIf="sale?.Rank1 > sale?.Rank2" class="fa fa-caret-up val-up " title="Rank is Up. Last year rank : {{sale?.Rank1}}" aria-hidden="true"></i>
+                </td>
+                
+                <!-- Contribution -->
+
+                <td class="width-60 calculatable" title="Brand Total: {{sale?.YearTwoSales | LeoxCurrency}}, Year Total: {{totalYearSales1 | LeoxCurrency}}">
+                    {{sale?.Contribution1 | number:'1.0-1'}}                    
+                </td>
+                <td class="width-60 calculatable group" title="Brand Total: {{sale?.YearThreeSales | LeoxCurrency}}, Year Total: {{totalYearSales2 | LeoxCurrency}}">
+                    {{sale?.Contribution2  | number:'1.0-1'}}                    
+                </td>
+                <td class="width-60 calculatable group" [class.text-danger]="sale?.Contribution2 > sale?.CurrentMonthContribution" title="Brand Total: {{sale?.TotalSalesUpto4 | LeoxCurrency}}, Year Total: {{CurrentMonthTotalSales | LeoxCurrency}}">
+                    {{sale?.CurrentMonthContribution  | number:'1.0-1'}}                    
+                </td>
+    
+                <td class="width-100">{{sale?.BrandName}}</td>
+                <td class="width-500"></td>
+            </tr>
+
+            <!-- SUB REPORT -->
+
+            <tr *ngIf="sale.IsOpen">
+                <td colspan="23"  class="subReportBG">
+                    <BrandWiseSalesDetails [Brand]="sale"></BrandWiseSalesDetails>
+                </td>
+            </tr>
+
+            <!-- END -->
+
+        </ng-container>
+
+        </tbody>
+        <tfoot>
+            <tr class="footer-normal">
+                <td class="width-130 text-right group">Total TP = </td>
+                <td class="width-90 calculatable"></td>
+                <td class="width-90 calculatable"></td>
+                <td class="width-90 calculatable"></td>
+                <td class="width-90 calculatable group"></td>
+
+                <td class="width-80 calculatable"></td>
+                <td class="width-80 calculatable"></td>
+                <td class="width-90 calculatable"></td>
+                <td class="width-30 " style="color:white;"></td>
+                <td class="width-90 calculatable"></td>
+                <td class="width-70 ">{{AllBrandMonthlyGrowthInValue | LeoxCurrency}}</td>
+                <td class="width-30 group"></td>
+
+                <td class="width-80 calculatable"></td>
+                <td class="width-80 calculatable"></td>
+                <td class="width-80 calculatable group"></td>
+
+                <td class="width-40"></td>
+                <td class="width-40 group"></td>
+
+                <td class="width-40"></td>
+                <td class="width-40 group"></td>
+                
+                <td class="width-40 calculatable"></td>
+                <td class="width-40 calculatable"></td>
+                <td class="width-40 calculatable group"></td>
+
+
+            </tr>
+        </tfoot>
+
+    
+    </table>
+
+</div>    
+</div>
+
+
+    
+    

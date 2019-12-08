@@ -1,0 +1,369 @@
+<nav aria-label="breadcrumb" role="navigation">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li class="breadcrumb-item">Human Resources Management</li>
+        <li class="breadcrumb-item">IT</li>
+        <li class="breadcrumb-item active">Set Privilege</li>
+        <li class="collapsed ml-auto">                
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search"></i>
+            </div>
+            <i class="fa fa-font large " aria-hidden="true"></i>
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>                         
+        </li>
+    </ol>
+</nav>
+
+<!-- BREADCRUMB END -->
+
+
+<!-- tabs navbar -->
+
+<div class="col-md-12" style="margin: 10px 10px;">          
+<ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item"><a  class="nav-link active" href="#divEmployeeWiseUserPrivilege" aria-controls="divEmployeeWiseUserPrivilege" role="tab" data-toggle="tab">Privilege Settings</a></li>
+    <li class="nav-item"><a class="nav-link" href="#divReportWiseUserPrivilege" aria-controls="divReportWiseUserPrivilege" role="tab" data-toggle="tab">Menu Privileged Users</a></li>        
+</ul>
+</div>
+<!-- end of navbar -->
+
+<!-- TABS -->
+<div class="tab-content" >
+
+
+<!-- TAB 1 -->
+<div role="tabpanel" class="tab-pane active" id="divEmployeeWiseUserPrivilege">
+<div class="row" style="margin-left: 5px;">
+
+<!-- LEFT card -->
+
+
+<div class="col-md-5" style="margin:10px auto">
+
+    <div style="display: flex;">
+        
+        <div style="flex: 0 0 35%; margin-right: 10px; border: 1px solid #fff">            
+
+            <!-- departments select -->
+            <div style="max-height: 40vh; overflow: auto; border-top: 1px solid #fff; border-bottom: 1px solid #fff; margin: 10px 5px;">
+                <ul class="list-group list-sm">
+                    <ng-container *ngFor="let department of departments">
+                        <li (click)="getDepartmentEmployees(department?.DepartmentName);" [class.active]="department.IsSelected == true" class="list-group-item">{{department?.DepartmentName}}</li>
+                    </ng-container>
+                </ul>
+            </div>
+            <!-- end of departments -->
+                
+            <!-- office locations select -->
+            <div style="max-height: 40vh; overflow: auto; border-top: 1px solid #fff; border-bottom: 1px solid #fff; margin: 20px 5px;">
+                <ul class="list-group list-sm">
+                    <ng-container *ngFor="let location of locations">
+                        <li (click)="getOfficeEmployees(location);" [class.active]="location.IsSelected == true" class="list-group-item">{{location?.LocationName}}</li>
+                    </ng-container>
+                </ul>
+            </div>
+            <!-- end of office locations -->
+
+        </div>
+    
+        <div style="flex: 1; border: 1px solid #fff; width: 200px;">
+            <div class="content" style="height: 85vh; overflow:auto" >
+                <table class="table table-hover table-striped table-font-md searchable">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                        </tr>
+                        <tr class="filters">
+                            <th><input type="text" class="form-control" placeholder="Name" disabled></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let emp of employees;let i=index">
+                            <td style="width:280px;"  class="text-left" id='{{emp?.UserID}}' (click)="getUserPrivileges(emp)">
+                                
+                                <div class="profile">
+                                        <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{emp.ProfileImageName}}" alt="">
+                                </div>
+                                <div class="profile-content">
+                                    <span>{{emp?.EmployeeName}}</span><br/> 
+                                    <small>{{emp?.Designation}}</small> 
+                                </div>
+                                <small class='pull-right'>{{emp?.EmployeeID}}</small>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>    
+    
+    </div>
+
+</div>
+<!-- End of LEFT CARD -->
+
+<!-- REPORT card -->
+<div class="col-md-7 ml-sm-auto"  role="main">
+<div  class="filterable" style="width:98%;margin:10px auto">
+    
+<div id="divT" class="report">
+
+<table class="table table-sm table-centered table-bordered" style="width:auto">
+    <div class="rptDiv">
+    <thead>
+        <tr class="header-sm v-middle">
+            <th colspan="9">
+                <h6 class="pull-left" style="font-size: 16px">Privilege for <strong>{{employeeName}}</strong> <span class="badge badge-secondary ml-2">{{privileges?.totalPrivilegedMenus}}</span> </h6>
+                <div>
+                    <button class="btn btn-outline-secondary btn-sm" routerLink='/it/menu'>Menu Settings</button>
+                </div>
+            </th>
+        </tr>
+        <tr class="header-sm v-middle">
+            <th class="width-300 left"></th>
+            <th class="width-60 center">View Only</th>
+            <th class="width-60 center">Add</th>
+            <th class="width-60 center">Update</th>
+            <th class="width-60 center">Delete</th>
+            <th class="width-60 center">Print</th>
+            <th class="width-60 center">Full Access</th>
+            <th class="width-60 center">Total Request</th>
+            <th class="width-200 center">Updated by</th>            
+        </tr>
+    </thead>
+    </div>
+    <div class="rptDiv vh-6">
+        <tbody>
+            <tr *ngFor="let menu of privileges;let i=index">
+                <td class="width-300 left"  (click)="setEdit(menu,0)">
+                    <span [class.menuname]="menu?.IsParentMenu==false" href='#'  data-toggle="modal" data-target="#divModal"> {{menu?.MenuName}}</span>
+                </td>
+                
+                <td class="width-60 center" (click)="setPrivilege(menu,5)" > 
+                    <span *ngIf="!menu?.IsParentMenu" [class.tick-success]="menu?.HasViewOnly" class="tick fa fa-check"></span>
+                </td>
+
+                <td class="width-60 center" (click)="setPrivilege(menu,0)" > 
+                    <span *ngIf="!menu?.IsParentMenu" [class.tick-success]="menu?.HasInsert" class="tick fa fa-check"></span>
+                </td>
+
+                <td class="width-60 center"(click)="setPrivilege(menu,1)" > 
+                    <span *ngIf="!menu?.IsParentMenu" [class.tick-success]="menu?.HasUpdate" class="tick fa fa-check"></span>
+                </td>
+
+                <td class="width-60 center"  (click)="setPrivilege(menu,2)" > 
+                    <span *ngIf="!menu?.IsParentMenu" [class.tick-success]="menu?.HasDelete"class="tick fa fa-check"></span>
+                </td>
+
+                <td class="width-60 center" (click)="setPrivilege(menu,3)"> 
+                    <span *ngIf="!menu?.IsParentMenu" [class.tick-success]="menu?.HasPrint"  class="tick fa fa-check"></span>
+                </td>
+
+                <td class="width-60 center"  (click)="setPrivilege(menu,4)"> 
+                    <span *ngIf="!menu?.IsParentMenu" [class.tick-success]="menu?.HasFullAccess" class="tick fa fa-check"></span>
+                </td>
+                <td class="width-60 center">{{menu?.TotalRequest}}</td>
+                <td class="width-200 faded left"> <small *ngIf="menu?.UpdatedBy">{{menu?.UpdatedBy | ShortName}}, {{menu?.UpdatedOn | date}} </small> </td>
+            </tr>              
+        </tbody>
+    </div>
+</table>
+
+
+</div>
+
+
+</div>    
+</div>
+<!-- END of REPORT CARD -->
+
+</div>
+</div>
+<!-- END of TAB 1 -->
+
+
+<!-- TAB 2 ................................................................................... -->
+<div role="tabpanel" class="tab-pane" id="divReportWiseUserPrivilege">
+<div class="row" style="margin-left: 10px;">
+
+    <!-- LEFT card -->
+    <div class="col-md-3" style="margin:10px auto; max-height:85vh; overflow:auto">
+    
+    <table class="table table-hover table-striped table-font-md">
+        <thead>
+            <tr class="width-300 text-left">
+                <th>Report Name</th>
+            </tr>                
+        </thead>
+        <tbody>
+            <tr *ngFor="let menu of privileges; let i=index">
+                <td class="left" (click)="getMenuPrivilegedUser(menu)">
+                    <span [class.menuname]="menu?.IsParentMenu==false" > 
+                        {{menu?.MenuName}} 
+                    </span>
+                </td>
+            </tr>
+        </tbody>        
+    </table>        
+    </div>
+    <!-- End of LEFT CARD -->
+        
+    <!-- REPORT card -->
+    <div class="col-md-9 ml-sm-auto"  role="main">
+           
+
+        <div *ngIf="privilegedUsers==null" style="text-align: center">
+            <h5 class="mt-3">Please select a menu</h5>
+        </div>
+
+
+        <div *ngIf="privilegedUsers!=null">
+            
+            <div style="display: inline; text-align: center">
+                <h5 style="font-size: 16px;" class="text-dark">Total Employees: <span class="badge badge-success">{{privilegedUsers?.length}}</span>
+                    <button style="margin-right: 20px;" class="btn btn-sm btn-outline-primary pull-right" (click)="addMultiplePrivileges('Information Technology')">Add More</button>
+                </h5>
+            </div>
+
+            
+    
+            <div class="content table-responsive table-full-width PrintContent">
+            <table class="table table-hover table-font-md table-striped mt-3">
+                <thead>
+                    <tr>
+                        <th class='width-30'></th>
+                        <th class='width-250'>Employee Name</th>
+                        <th class='width-60'>Request</th>
+                        <th class='width-150'>Designation</th>
+                        <th class='width-180'>Department</th>
+                        <th class='width-250'>E-mail</th>
+                        <th class='width-120'>Mobile</th>
+                        <th class='width-120'>Joinning Date</th>
+                        <th class='width-120'>Updated On</th>
+                        <th class='width-100'>Employee ID</th>
+                        <th class='width-100'>User Id</th>
+                        <th class='width-50'>SN</th>
+                    </tr>                    
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of privilegedUsers;let i=index">
+                        <td class="width-30 v-middle" title="Remove privilege for this menu" (click)="deletePrivilege(item)">
+                            <i class="fa fa-ban text-danger" style="font-size: 16px;margin-top:10px;" aria-hidden="true"></i>
+                        </td>
+                        <td class='width-250 left'>                            
+                            <div class="profile ">
+                                <img src="https://www.lplmis.com/lplmis/attachment/profileimage/{{item?.ProfileImagename}}" alt="">
+                            </div>                            
+                            <div class="profile-content link" (click)="setITLogin(item)">
+                                {{item?.EmployeeName}}
+                            </div>
+                        </td>                        
+                        <td class='width-60 text-center'>{{item?.TotalRequest}}</td>
+                        <td class='width-150'>{{item?.Designation}}</td>
+                        <td class='width-180'>{{item?.Department}}</td>
+                        <td class='width-250'>{{item?.Email}}</td>
+                        <td class='width-120'>{{item?.Mobile}}</td>
+                        <td class='width-120'>{{item?.JoinningDate | date: 'dd MMM yyyy'}}</td>
+                        <td class='width-120'>{{item?.UpdatedOn | date: 'dd MMM yyyy'}}</td>
+                        <td class='width-100'>{{item?.EmployeeID}}</td>
+                        <td class='width-100'>{{item?.UserId}}</td>
+                        <td class='width-50'>{{i+1}}</td>
+                    </tr>
+                </tbody>
+                
+            </table>            
+            </div>
+        </div>
+   
+    </div>
+    <!-- END of REPORT CARD -->
+        
+</div>
+</div>
+<!-- END of TAB 2 .............................................................................-->
+
+</div>
+<!-- END of TABS -->
+
+
+
+
+
+
+<!-- RIGHT PANEL -->
+<!-- Add More Employees -->
+
+<div *ngIf="IsaddMultiplePrivileges" class="rightPanel fullScreenTable" style="width:70%px; max-width:900px;width:40%">
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="IsaddMultiplePrivileges=false" title="Close this panel"></i>
+        <h6 class='title'>Set Privileges for : <strong>{{selectedMenuName}}</strong></h6>
+    </div>
+
+    <div class="rightPanel-content" style="padding: 5px 10px; overflow: auto;">
+
+            <div class="input-group mt-2 mb-2 " style="text-align: center">
+                <input class="form-control" type="text" placeholder="Type and click search" (keydown)="searchEmployeeOnEnter($event)"  [(ngModel)]="searchText"  id="txtTopSearch">
+                <div class="input-group-prepend " style="cursor: pointer;" (click)="searchEmployee()">
+                    <div class="input-group-text" ><span class="fa fa-search"></span> </div>
+                </div>
+            </div>
+
+            <div style="text-align: center" class="mt-2 mb-2 btn-group">
+                <button style="font-size: 12px" class="btn btn-outline-secondary btn-sm" (click)="addMultiplePrivileges('ZSM')">ZSM</button>
+                <button style="font-size: 12px" class="btn btn-outline-secondary btn-sm" (click)="addMultiplePrivileges('RSM')">RSM</button>
+                <button style="font-size: 12px" class="btn btn-outline-secondary btn-sm" (click)="addMultiplePrivileges('ASM')">ASM</button>
+                <button style="font-size: 12px" class="btn btn-outline-secondary btn-sm" (click)="addMultiplePrivileges('sales')">Sales</button>
+                <button style="font-size: 12px" class="btn btn-outline-secondary btn-sm" (click)="addMultiplePrivileges('Information Technology')">IT</button>
+                <button style="font-size: 12px" class="btn btn-outline-secondary btn-sm" (click)="addMultiplePrivileges('HR')">HR</button>
+                <button style="font-size: 12px" class="btn btn-outline-secondary btn-sm" (click)="addMultiplePrivileges('Head Office')">HO</button>
+                <button style="font-size: 12px" class="btn btn-outline-secondary btn-sm" (click)="addMultiplePrivileges('pmd')">PMD</button>
+                <button style="font-size: 12px" class="btn btn-outline-secondary btn-sm" (click)="addMultiplePrivileges('FAC')">Factory</button>
+            </div>
+
+            <ul class="list-group list-xs" style="height:auto; max-height: 58vh; overflow:auto">
+                <li *ngFor="let item of MultipleEmployees; let i=index" class="list-group-item" [class.active]="item.IsSelected == true"
+                    (click)="selectMultipleEmployees(item, i)">
+                    <span class="pull-left" style="font-size: 12px;">{{item?.EmployeeName | ShortName}}
+                        <small class="less-important">({{item?.UserID}})</small>
+                    </span>
+                    <small class="pull-right">{{item?.Designation}}</small>
+                </li>
+            </ul>
+            
+            <div class="btn-group">    
+                <button style="margin: 10px auto;" class="btn btn-sm btn-outline-success" (click)="setMultiplePrivileges()">Set Privilege</button>   
+                <button style="margin: 10px auto;" class="btn btn-sm btn-outline-secondary" (click)="selectAllorClear(1)">Select All</button>   
+                <button style="margin: 10px auto;" class="btn btn-sm btn-outline-danger" (click)="selectAllorClear(0)">Clear</button>   
+            </div>
+
+    </div>
+</div>
+
+
+<!-- END OF RIGHT PANEL -->
+<!-- Add More Employees -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Error Message -->
+<div class="alert alert-danger" *ngIf="errors">
+    {{errors}}
+    <a style="margin-left:10px" class="close" (click)="errors=''" aria-label="close">&times;</a>
+</div>
+<div class="alert alert-success" *ngIf="message">
+    {{message}}
+    <a style="margin-left:10px" class="close" (click)="message=''" aria-label="close">&times;</a>
+</div>
+        

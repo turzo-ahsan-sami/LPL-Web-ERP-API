@@ -1,0 +1,270 @@
+<nav  aria-label="breadcrumb" class="hidden-sm-down">
+    <ol class="breadcrumb" >
+        <li class="breadcrumb-item"><i class="fa fa-home" aria-hidden="true"></i> </li>
+        <li  class="breadcrumb-item">Home</li>
+        <li  class="breadcrumb-item">Inventory Management</li>
+        <li  class="breadcrumb-item">Operation</li>
+        <li  class="breadcrumb-item active">Advance Requisition Approval</li>
+        <li class="ml-auto">
+            <div class="topSearch">
+                <input class="form-control form-control-sm" placeholder="Search here" id="txtTopSearch">
+                <i class="fa fa-search"></i>
+            </div>
+
+            <i class="fa fa-arrows-alt" aria-hidden="true" onclick='setFullWidth()' style='cursor:pointer;font-size:15px;'></i>
+            
+            <i *ngIf="tabPending" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divPending','Advance Requisition Approval')"></i>                                                          
+            <i *ngIf="tabPending" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblPendingList', 'Advance Requisition Approval')"></i>                                                          
+            
+            <i *ngIf="tabApproved" class='fa fa-print' style='cursor:pointer;' aria-hidden='true' onclick="printReportById('divApproved','Advance Requisition Approval')"></i>                                                          
+            <i *ngIf="tabApproved" class='fa fa-file-excel-o' style='cursor:pointer;' aria-hidden='true' onclick="tableToExcelByID('tblApprovedList', 'Advance Requisition Approval')"></i>                                                          
+    
+            <i class="fa fa-font large " aria-hidden="true"></i>
+            <i class='fa fa-thumb-tack' aria-hidden='true' onclick="setFixedContent()"></i>
+        </li>
+    </ol>    
+</nav>
+<!-- BREADCRUMB END -->
+
+
+
+
+<!-- Main Content -->
+<div class="row">
+
+
+<div style="display: flex"> 
+
+<!-- Left Flex -->
+<div style="flex: 0 0 5%; margin: 10px 10px;">        
+<div class="vh-Max-2 content" style="overflow:auto" >
+    <ul class="list-group">
+        <li *ngFor="let billgroup of BillGroupList" style="text-align: left; font-size: 12px;" class="list-group-item" [class.active]="billgroup.IsSelected == true" (click)="loadOrderList(billgroup)">
+            <span>{{billgroup.BillGroupName}}</span>
+        </li>
+    </ul>
+</div>
+</div>
+<!-- End of left Flex -->
+
+
+<!-- Right Flex -->
+<div style="flex: 1">
+
+<!-- Nav tabs -->
+<div style="width:99%; position:relative; margin: 10px 10px;">
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item"><a class="nav-link active"  href="#divPending"     aria-controls="home"    role="tab" data-toggle="tab" (click)="loadPendingTab()">  Pending Advance Requisition  <span> [{{reqPendingList?.length}}]  </span> </a></li>
+        <li class="nav-item"><a class="nav-link"         href="#divApproved"    aria-controls="profile" role="tab" data-toggle="tab" (click)="loadApprovedTab()"> Approved Requisition <span> [{{reqApprovedList?.length}}] </span> </a></li>        
+    </ul>
+</div>
+<!-- end of nav tabs -->
+
+
+<!-- Tab panes -->
+<div class="tab-content" style="margin: 10px 10px;">
+    
+    <!-- TAB 1 Pending-->
+    <div role="tabpanel" class="tab-pane active" id="divPending" aria-labelledby="tab1">
+    <div class="content">
+        
+        <div class="table-full-width" id="tblPendingList">
+        <table class="searchable table table-left table-font-md table-bordered table-centered table-nav" style="width: auto;">                
+            <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-md">
+                    <th  class="width-30"> SL            </th>
+                    <th  class="width-120"> PO ID         </th>
+                    <th  class="width-300"> Subject      </th>
+                    
+                    <th  class="width-100 back2"> Bill Amount  </th>                    
+                    <th  class="width-60  back2"> %            </th>
+                    <th  class="width-100 back2"> Advance      </th>
+
+                    <th  class="width-100"> Requested On         </th>
+                    
+                    <th  class="width-200"> Supplier     </th>                    
+                    <th  class="width-250"> Remarks      </th> 
+                </tr>                                        
+            </thead>
+            </div>
+            <div class="rptDiv vh-Max-2" style="overflow-y:auto;">
+            <tbody>
+                <tr *ngFor="let item of reqPendingList; let i = index">
+                    <td  class="width-30">{{i+1}}</td>
+                    <td  class="width-120 link" (click)="openRightpanel(item)" >{{item?.POID}}
+                        <img class="pull-right newItem" *ngIf="IsNewData(item?.AdvanceRequestedOn)" src="assets/img/new.png"/>
+                    </td>
+                    <td  class="width-300 text-left">{{item?.Subject}} 
+                        <span *ngIf="item.IsUrgent" class="pull-right text-danger"> <small>URGENT</small> </span>
+                    </td>
+
+                    <td  class="width-100 text-right back2">{{item?.POAmount | LeoxCurrency}}</td>                    
+                    <td  class="width-60  back2">{{item?.AdvancePercent }}</td>
+                    <td  class="width-100 text-right back2">{{item?.AdvancePaymentAmount | LeoxCurrency}}</td>
+
+                    <td  class="width-100">{{item?.AdvanceRequestedOn   | date: 'dd MMM yyyy'}}</td>
+                    <td  class="width-200 text-left">{{item?.SupplierName}}</td>                    
+                    <td  class="width-250 text-left">{{item?.Remarks}}</td>
+                </tr>                                            
+            </tbody>                
+            </div>            
+        </table>                
+        </div>
+
+    </div>
+    </div>
+    <!-- End of Tab 1 -->
+
+    <!-- TAB 2 Approved -->       
+    <div role="tabpanel" class="tab-pane" id="divApproved">
+    <div class="content" style="margin: 20px 10px;">
+        
+        <div class="table-full-width" id="tblApprovedList">
+        <table class="searchable table table-left table-font-md table-bordered table-centered" style="width: auto;">                
+            <div class="rptDiv">
+            <thead>
+                <tr class="v-middle header-md">
+                    <th  class="width-30"> SL            </th>
+                    <th  class="width-100"> PO ID         </th>
+                    <th  class="width-200"> Subject      </th>
+                    
+                    <th  class="width-100 back2"> Bill Amount  </th>                    
+                    <th  class="width-60  back2"> %            </th>
+                    <th  class="width-100 back2"> Advance      </th>
+
+                    <th  class="width-100"> Requested On         </th>                    
+                    <th  class="width-200"> Supplier     </th>
+                    
+
+                    <th  class="width-150"> Remarks      </th>   
+                    <th  class="width-150"> Requested By      </th>   
+
+                    <th  class="width-150"> Approval Remarks      </th>              
+                    <th  class="width-250"> Approved By      </th>              
+                </tr>                                        
+            </thead>
+            </div>
+            <div class="rptDiv vh-Max-2" style="overflow-y:auto;">
+            <tbody>
+                <tr *ngFor="let item2 of reqApprovedList; let i = index">
+                    <td  class="width-30">{{i+1}}</td>
+                    <td  class="width-100 link" (click)="setReferenceModule('', item2?.POID)">{{item2?.POID}}</td>
+                    <td  class="width-200 text-left">{{item2?.Subject}}</td>
+                    
+                    <td  class="width-100 text-right back2">{{item2?.POAmount | LeoxCurrency}}</td>                    
+                    <td  class="width-60  back2">{{item2?.AdvancePercent }}</td>
+                    <td  class="width-100 text-right back2">{{item2?.AdvancePaymentAmount | LeoxCurrency}}</td>
+
+                    <td  class="width-100">{{item2?.AdvanceRequestedOn   | date: 'dd MMM yyyy'}}</td>
+                    
+                    
+                    <td  class="width-200 text-left">{{item2?.SupplierName}}</td>
+                
+                    <td  class="width-150 text-left">{{item2?.Remarks}}</td>
+                    <td  class="width-150 text-left">{{item2?.RequestedBy | ShortName}}</td>
+
+                    <td  class="width-150 text-left">{{item2?.ApprovalRemarks}}</td>
+                    <td  class="width-250 text-left">{{item2?.ApprovedBy | ShortName}}, <small>{{item2?.ApprovedOn |  date: 'dd MMM yyyy'}}</small></td>
+                </tr>                                            
+            </tbody>                
+            </div>
+        </table>                
+        </div>
+    
+    </div>
+    </div>
+    <!-- End of tab 2 -->
+
+</div>
+<!-- End of Tab Content     -->
+
+
+</div>
+<!-- End of Right Flex -->
+
+
+</div>
+<!-- End of Main Content -->
+
+
+
+
+
+
+
+
+
+<!-- right panel -->
+<div *ngIf="rightPanelOpen" class="rightPanel fullScreenTable" style="min-width: 600px; width: 40%; max-width: 700px;overflow: auto !important;" >
+
+    <div class="rightPanel-head" style="text-align: center">
+        <i class="fa fa-times-circle fa-close" aria-hidden="true" (click)="rightPanelOpen=false" title="Close this panel"></i>
+        <strong>Advance Requisition Approval</strong>                              
+    </div>
+    
+    <!-- Right Panel Content -->
+    <div class="rightPanel-content ml-2 mt-5">
+    
+            <!-- Advance Payment Approval -->
+            <div>
+            <table class="table table-left table-centered  table-font-md-2" style="width: auto;">
+                <div class="rptDiv">
+                <tbody>                        
+                    <tr>
+                        <td class="text-left" style="min-width: 250px;">PO ID</td>
+                        <td class="text-left"> {{POID}} </td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">Supplier</td>
+                            <td class="text-left"> <strong> {{supplier}} </strong> </td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">Subject</td>
+                            <td class="text-left">{{subject}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">Bill Amount</td>
+                            <td class="text-left" > <strong> {{POAmount | LeoxCurrency}} </strong> </td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">Advance Percent</td>
+                            <td class="text-left"> {{AdvancePercent}}%</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">Advance Amount</td>
+                            <td class="text-left"> {{AdvancePayment | LeoxCurrency}} </td>                        
+                        </tr>
+                        <tr>
+                            <td class="text-left">Date</td>
+                            <td class="text-left"> {{Date |  date: 'dd MMM yyyy'}} </td>                        
+                        </tr>
+                    
+                        <tr>
+                            <td class="text-left">Remarks</td>
+                            <td class="text-left"><textarea style="width:400px; height: auto; padding: 2px;" type="text" class="form-control" [(ngModel)]="Remarks">   </textarea> </td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td >
+                                <button style="float: left" type="button" class="btn btn-success btn-sm" (click)="approveAdvanceRequisition()">Approve</button>
+                                <button style="float: left; margin-left: 10px " type="button" class="btn btn-danger btn-sm" (click)="rightPanelOpen=false">Cancel</button>
+                            </td>
+                        </tr>
+                </tbody>
+                </div>
+            </table>
+            </div>
+            <!-- End of Advance Payment Approval -->
+            
+    
+    </div>
+    <!-- End of Right Panel Content -->
+
+</div>
+<!-- end of right panel  -->
+
+
+
+
+
