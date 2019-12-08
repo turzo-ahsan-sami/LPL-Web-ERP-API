@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="InventoryModelStoreContainer" CdmEntityContainer="SCMEntities">
+    <EntitySetMapping Name="LetterOfCredits">
+      <EntityTypeMapping TypeName="InventoryModel.LetterOfCredit">
+        <MappingFragment StoreEntitySet="LetterOfCredits">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+          <ScalarProperty Name="CanceledReason" ColumnName="CanceledReason" />
+          <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+          <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="ApprovedOn" ColumnName="ApprovedOn" />
+          <ScalarProperty Name="IsBankApproved" ColumnName="IsBankApproved" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="InsuranceCoverNote" ColumnName="InsuranceCoverNote" />
+          <ScalarProperty Name="LCAFormNo" ColumnName="LCAFormNo" />
+          <ScalarProperty Name="IRCNumber" ColumnName="IRCNumber" />
+          <ScalarProperty Name="CreditFacility" ColumnName="CreditFacility" />
+          <ScalarProperty Name="LCType" ColumnName="LCType" />
+          <ScalarProperty Name="Margin" ColumnName="Margin" />
+          <ScalarProperty Name="InsuranceValue" ColumnName="InsuranceValue" />
+          <ScalarProperty Name="InsuranceNumber" ColumnName="InsuranceNumber" />
+          <ScalarProperty Name="InsuranceDate" ColumnName="InsuranceDate" />
+          <ScalarProperty Name="PreLCDate" ColumnName="PreLCDate" />
+          <ScalarProperty Name="AdvisoryBankID" ColumnName="AdvisoryBankID" />
+          <ScalarProperty Name="BankID" ColumnName="BankID" />
+          <ScalarProperty Name="CurrencyConversionRate" ColumnName="CurrencyConversionRate" />
+          <ScalarProperty Name="ExpireDate" ColumnName="ExpireDate" />
+          <ScalarProperty Name="LastShipmentDate" ColumnName="LastShipmentDate" />
+          <ScalarProperty Name="LCDate" ColumnName="LCDate" />
+          <ScalarProperty Name="LCNumber" ColumnName="LCNumber" />
+          <ScalarProperty Name="LCCode" ColumnName="LCCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LetterOfCredits_Details">
+      <EntityTypeMapping TypeName="InventoryModel.LetterOfCredits_Details">
+        <MappingFragment StoreEntitySet="LetterOfCredits_Details">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="ModeOfShipment" ColumnName="ModeOfShipment" />
+          <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+          <ScalarProperty Name="Rate" ColumnName="Rate" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="ManufacturerCode" ColumnName="ManufacturerCode" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="IndentorCode" ColumnName="IndentorCode" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="PIID" ColumnName="PIID" />
+          <ScalarProperty Name="LCID" ColumnName="LCID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

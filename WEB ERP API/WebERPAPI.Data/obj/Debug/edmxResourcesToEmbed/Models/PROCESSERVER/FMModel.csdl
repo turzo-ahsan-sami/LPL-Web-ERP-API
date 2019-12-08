@@ -1,0 +1,494 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="FMModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="FMEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="AITVats" EntityType="FMModel.AITVat" />
+    <EntitySet Name="Bill_Review_AccountHeads" EntityType="FMModel.Bill_Review_AccountHeads" />
+    <EntitySet Name="BillTrans" EntityType="FMModel.BillTran" />
+    <EntitySet Name="GRNTrans" EntityType="FMModel.GRNTran" />
+    <EntitySet Name="Voucher_Detail" EntityType="FMModel.Voucher_Detail" />
+    <EntitySet Name="Voucher_Master" EntityType="FMModel.Voucher_Master" />
+    <AssociationSet Name="FK_AITVat_Voucher_Master" Association="FMModel.FK_AITVat_Voucher_Master">
+      <End Role="Voucher_Master" EntitySet="Voucher_Master" />
+      <End Role="AITVat" EntitySet="AITVats" />
+    </AssociationSet>
+    <AssociationSet Name="FK_BillTran_Voucher_Master" Association="FMModel.FK_BillTran_Voucher_Master">
+      <End Role="Voucher_Master" EntitySet="Voucher_Master" />
+      <End Role="BillTran" EntitySet="BillTrans" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GRNTran_Voucher_Master" Association="FMModel.FK_GRNTran_Voucher_Master">
+      <End Role="Voucher_Master" EntitySet="Voucher_Master" />
+      <End Role="GRNTran" EntitySet="GRNTrans" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Voucher_Detail_Voucher_Master" Association="FMModel.FK_Voucher_Detail_Voucher_Master">
+      <End Role="Voucher_Master" EntitySet="Voucher_Master" />
+      <End Role="Voucher_Detail" EntitySet="Voucher_Detail" />
+    </AssociationSet>
+    <EntitySet Name="AccountsExpenseDetails" EntityType="FMModel.AccountsExpenseDetail" />
+    <EntitySet Name="AccountsExpenseHeads" EntityType="FMModel.AccountsExpenseHead" />
+    <EntitySet Name="AccountsExpenseHeadGroups" EntityType="FMModel.AccountsExpenseHeadGroup" />
+    <EntitySet Name="AccountsExpenseMasters" EntityType="FMModel.AccountsExpenseMaster" />
+    <EntitySet Name="DepotExpenseDetails" EntityType="FMModel.DepotExpenseDetail" />
+    <EntitySet Name="DepotExpenseHeads" EntityType="FMModel.DepotExpenseHead" />
+    <EntitySet Name="DepotExpenseMasters" EntityType="FMModel.DepotExpenseMaster" />
+    <AssociationSet Name="FK_AccountsExpenseDetails_AccountsExpenseHead" Association="FMModel.FK_AccountsExpenseDetails_AccountsExpenseHead">
+      <End Role="AccountsExpenseHead" EntitySet="AccountsExpenseHeads" />
+      <End Role="AccountsExpenseDetail" EntitySet="AccountsExpenseDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AccountsExpenseDetails_AccountsExpenseMaster" Association="FMModel.FK_AccountsExpenseDetails_AccountsExpenseMaster">
+      <End Role="AccountsExpenseMaster" EntitySet="AccountsExpenseMasters" />
+      <End Role="AccountsExpenseDetail" EntitySet="AccountsExpenseDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AccountsExpenseHead_AccountsExpenseGroup" Association="FMModel.FK_AccountsExpenseHead_AccountsExpenseGroup">
+      <End Role="AccountsExpenseHeadGroup" EntitySet="AccountsExpenseHeadGroups" />
+      <End Role="AccountsExpenseHead" EntitySet="AccountsExpenseHeads" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DepotExpenseHead_AccountsExpenseHead" Association="FMModel.FK_DepotExpenseHead_AccountsExpenseHead">
+      <End Role="AccountsExpenseHead" EntitySet="AccountsExpenseHeads" />
+      <End Role="DepotExpenseHead" EntitySet="DepotExpenseHeads" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DepotExpenseDetails_DepotExpenseHead" Association="FMModel.FK_DepotExpenseDetails_DepotExpenseHead">
+      <End Role="DepotExpenseHead" EntitySet="DepotExpenseHeads" />
+      <End Role="DepotExpenseDetail" EntitySet="DepotExpenseDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DepotExpenseDetails_DepotExpensMaster" Association="FMModel.FK_DepotExpenseDetails_DepotExpensMaster">
+      <End Role="DepotExpenseMaster" EntitySet="DepotExpenseMasters" />
+      <End Role="DepotExpenseDetail" EntitySet="DepotExpenseDetails" />
+    </AssociationSet>
+    <EntitySet Name="Bill_Review" EntityType="FMModel.Bill_Review" />
+  </EntityContainer>
+  <EntityType Name="AITVat">
+    <Key>
+      <PropertyRef Name="VoucherID" />
+      <PropertyRef Name="SLNo" />
+    </Key>
+    <Property Name="VoucherID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SLNo" Type="Int32" Nullable="false" />
+    <Property Name="ChallanBLNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ChallanBLDate" Type="DateTime" Precision="3" />
+    <Property Name="LCNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ACode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Debit" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="Credit" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="AddedBy" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Voucher_Master" Relationship="FMModel.FK_AITVat_Voucher_Master" FromRole="AITVat" ToRole="Voucher_Master" />
+  </EntityType>
+  <EntityType Name="Bill_Review_AccountHeads">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="HeadName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="OrderNo" Type="Int32" />
+    <Property Name="AccountsTitle" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="MainAccountCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="SubAccountCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CostCenter" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="IsDebit" Type="Boolean" />
+    <Property Name="IsCredit" Type="Boolean" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="TransactionType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <Property Name="MainAccountTitle" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="BillTran">
+    <Key>
+      <PropertyRef Name="VoucherID" />
+      <PropertyRef Name="SLNo" />
+    </Key>
+    <Property Name="VoucherID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SLNo" Type="Int32" Nullable="false" />
+    <Property Name="ACode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SupplierID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="VoucherRefNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PONo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RefNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RefDate" Type="DateTime" Precision="3" />
+    <Property Name="Debit" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="Credit" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="PayStatus" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PayType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AdjustmentAmt" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="AddedBy" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Voucher_Master" Relationship="FMModel.FK_BillTran_Voucher_Master" FromRole="BillTran" ToRole="Voucher_Master" />
+  </EntityType>
+  <EntityType Name="GRNTran">
+    <Key>
+      <PropertyRef Name="VoucherID" />
+      <PropertyRef Name="GRNID" />
+      <PropertyRef Name="SLNo" />
+    </Key>
+    <Property Name="VoucherID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="GRNID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SLNo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaterialCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LcId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProjectCD" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BatchID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IssueID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ACode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ReceiveQty" Type="Decimal" Nullable="false" Precision="18" Scale="6" />
+    <Property Name="QCQty" Type="Decimal" Nullable="false" Precision="18" Scale="6" />
+    <Property Name="UOM" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UnitPrice" Type="Decimal" Nullable="false" Precision="18" Scale="4" />
+    <Property Name="Debit" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="Credit" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="AddedBy" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Voucher_Master" Relationship="FMModel.FK_GRNTran_Voucher_Master" FromRole="GRNTran" ToRole="Voucher_Master" />
+  </EntityType>
+  <EntityType Name="Voucher_Detail">
+    <Key>
+      <PropertyRef Name="VoucherID" />
+      <PropertyRef Name="SLNo" />
+    </Key>
+    <Property Name="VoucherID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SLNo" Type="Int32" Nullable="false" />
+    <Property Name="ACode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CostCenterID" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+    <Property Name="Debit" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="Credit" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="BSDate" Type="DateTime" Precision="3" />
+    <Property Name="ChequeHandOverDate" Type="DateTime" Precision="3" />
+    <Property Name="AddedBy" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Voucher_Master" Relationship="FMModel.FK_Voucher_Detail_Voucher_Master" FromRole="Voucher_Detail" ToRole="Voucher_Master" />
+  </EntityType>
+  <EntityType Name="Voucher_Master">
+    <Key>
+      <PropertyRef Name="VoucherID" />
+    </Key>
+    <Property Name="VoucherID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SourceID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TypeID" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="VoucherDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="VoucherNo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RefNo" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="RefDate" Type="DateTime" Precision="3" />
+    <Property Name="Amount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="Narration" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="PayType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsApproved" Type="Boolean" Nullable="false" />
+    <Property Name="ApprovedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+    <Property Name="ApprovedComment" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsAcPayee" Type="Boolean" Nullable="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="AddedBy" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="AITVats" Relationship="FMModel.FK_AITVat_Voucher_Master" FromRole="Voucher_Master" ToRole="AITVat" />
+    <NavigationProperty Name="BillTrans" Relationship="FMModel.FK_BillTran_Voucher_Master" FromRole="Voucher_Master" ToRole="BillTran" />
+    <NavigationProperty Name="GRNTrans" Relationship="FMModel.FK_GRNTran_Voucher_Master" FromRole="Voucher_Master" ToRole="GRNTran" />
+    <NavigationProperty Name="Voucher_Detail" Relationship="FMModel.FK_Voucher_Detail_Voucher_Master" FromRole="Voucher_Master" ToRole="Voucher_Detail" />
+    <Property Name="IsAutoGenerated" Type="Boolean" />
+    <Property Name="BillID" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <Association Name="FK_AITVat_Voucher_Master">
+    <End Type="FMModel.Voucher_Master" Role="Voucher_Master" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="FMModel.AITVat" Role="AITVat" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Voucher_Master">
+        <PropertyRef Name="VoucherID" />
+      </Principal>
+      <Dependent Role="AITVat">
+        <PropertyRef Name="VoucherID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_BillTran_Voucher_Master">
+    <End Type="FMModel.Voucher_Master" Role="Voucher_Master" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="FMModel.BillTran" Role="BillTran" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Voucher_Master">
+        <PropertyRef Name="VoucherID" />
+      </Principal>
+      <Dependent Role="BillTran">
+        <PropertyRef Name="VoucherID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GRNTran_Voucher_Master">
+    <End Type="FMModel.Voucher_Master" Role="Voucher_Master" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="FMModel.GRNTran" Role="GRNTran" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Voucher_Master">
+        <PropertyRef Name="VoucherID" />
+      </Principal>
+      <Dependent Role="GRNTran">
+        <PropertyRef Name="VoucherID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Voucher_Detail_Voucher_Master">
+    <End Type="FMModel.Voucher_Master" Role="Voucher_Master" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="FMModel.Voucher_Detail" Role="Voucher_Detail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Voucher_Master">
+        <PropertyRef Name="VoucherID" />
+      </Principal>
+      <Dependent Role="Voucher_Detail">
+        <PropertyRef Name="VoucherID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="AccountsExpenseDetail">
+    <Key>
+      <PropertyRef Name="ExpenseDetailID" />
+    </Key>
+    <Property Name="ExpenseDetailID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ExpenseID" Type="Int32" Nullable="false" />
+    <Property Name="ExpenseHeadID" Type="Int32" Nullable="false" />
+    <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Remarks" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="AddedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="AccountsExpenseHead" Relationship="FMModel.FK_AccountsExpenseDetails_AccountsExpenseHead" FromRole="AccountsExpenseDetail" ToRole="AccountsExpenseHead" />
+    <NavigationProperty Name="AccountsExpenseMaster" Relationship="FMModel.FK_AccountsExpenseDetails_AccountsExpenseMaster" FromRole="AccountsExpenseDetail" ToRole="AccountsExpenseMaster" />
+  </EntityType>
+  <EntityType Name="AccountsExpenseHead">
+    <Key>
+      <PropertyRef Name="ExpenseHeadID" />
+    </Key>
+    <Property Name="ExpenseHeadID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="HeadName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="GroupID" Type="Int32" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="AddedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="AccountsExpenseDetails" Relationship="FMModel.FK_AccountsExpenseDetails_AccountsExpenseHead" FromRole="AccountsExpenseHead" ToRole="AccountsExpenseDetail" />
+    <NavigationProperty Name="AccountsExpenseHeadGroup" Relationship="FMModel.FK_AccountsExpenseHead_AccountsExpenseGroup" FromRole="AccountsExpenseHead" ToRole="AccountsExpenseHeadGroup" />
+    <NavigationProperty Name="DepotExpenseHeads" Relationship="FMModel.FK_DepotExpenseHead_AccountsExpenseHead" FromRole="AccountsExpenseHead" ToRole="DepotExpenseHead" />
+  </EntityType>
+  <EntityType Name="AccountsExpenseHeadGroup">
+    <Key>
+      <PropertyRef Name="GroupID" />
+    </Key>
+    <Property Name="GroupID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="AddedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="AccountsExpenseHeads" Relationship="FMModel.FK_AccountsExpenseHead_AccountsExpenseGroup" FromRole="AccountsExpenseHeadGroup" ToRole="AccountsExpenseHead" />
+  </EntityType>
+  <EntityType Name="AccountsExpenseMaster">
+    <Key>
+      <PropertyRef Name="ExpenseID" />
+    </Key>
+    <Property Name="ExpenseID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ExpenseDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="AddedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="AccountsExpenseDetails" Relationship="FMModel.FK_AccountsExpenseDetails_AccountsExpenseMaster" FromRole="AccountsExpenseMaster" ToRole="AccountsExpenseDetail" />
+  </EntityType>
+  <EntityType Name="DepotExpenseDetail">
+    <Key>
+      <PropertyRef Name="ExpenseDetailID" />
+    </Key>
+    <Property Name="ExpenseDetailID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ExpenseID" Type="Int32" Nullable="false" />
+    <Property Name="ExpenseHeadID" Type="Int32" Nullable="false" />
+    <Property Name="Purpose" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Remarks" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="AddedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="DepotExpenseHead" Relationship="FMModel.FK_DepotExpenseDetails_DepotExpenseHead" FromRole="DepotExpenseDetail" ToRole="DepotExpenseHead" />
+    <NavigationProperty Name="DepotExpenseMaster" Relationship="FMModel.FK_DepotExpenseDetails_DepotExpensMaster" FromRole="DepotExpenseDetail" ToRole="DepotExpenseMaster" />
+  </EntityType>
+  <EntityType Name="DepotExpenseHead">
+    <Key>
+      <PropertyRef Name="ExpenseHeadID" />
+    </Key>
+    <Property Name="ExpenseHeadID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="HeadName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="AccountsExpenseHeadID" Type="Int32" />
+    <Property Name="AddedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="AccountsExpenseHead" Relationship="FMModel.FK_DepotExpenseHead_AccountsExpenseHead" FromRole="DepotExpenseHead" ToRole="AccountsExpenseHead" />
+    <NavigationProperty Name="DepotExpenseDetails" Relationship="FMModel.FK_DepotExpenseDetails_DepotExpenseHead" FromRole="DepotExpenseHead" ToRole="DepotExpenseDetail" />
+  </EntityType>
+  <EntityType Name="DepotExpenseMaster">
+    <Key>
+      <PropertyRef Name="ExpenseID" />
+    </Key>
+    <Property Name="ExpenseID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ExpenseDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="CashInHand" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="ExpenseReturn" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="ExpenseReturnCause" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="CashToHeadOffice" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="CashToHeadCause" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ClosingBalanceCause" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="IsLocked" Type="Boolean" />
+    <Property Name="LockChangedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="LockLastChanged" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="DepoID" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="AddedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="DepotExpenseDetails" Relationship="FMModel.FK_DepotExpenseDetails_DepotExpensMaster" FromRole="DepotExpenseMaster" ToRole="DepotExpenseDetail" />
+  </EntityType>
+  <Association Name="FK_AccountsExpenseDetails_AccountsExpenseHead">
+    <End Type="FMModel.AccountsExpenseHead" Role="AccountsExpenseHead" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="FMModel.AccountsExpenseDetail" Role="AccountsExpenseDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AccountsExpenseHead">
+        <PropertyRef Name="ExpenseHeadID" />
+      </Principal>
+      <Dependent Role="AccountsExpenseDetail">
+        <PropertyRef Name="ExpenseHeadID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AccountsExpenseDetails_AccountsExpenseMaster">
+    <End Type="FMModel.AccountsExpenseMaster" Role="AccountsExpenseMaster" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="FMModel.AccountsExpenseDetail" Role="AccountsExpenseDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AccountsExpenseMaster">
+        <PropertyRef Name="ExpenseID" />
+      </Principal>
+      <Dependent Role="AccountsExpenseDetail">
+        <PropertyRef Name="ExpenseID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AccountsExpenseHead_AccountsExpenseGroup">
+    <End Type="FMModel.AccountsExpenseHeadGroup" Role="AccountsExpenseHeadGroup" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="FMModel.AccountsExpenseHead" Role="AccountsExpenseHead" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AccountsExpenseHeadGroup">
+        <PropertyRef Name="GroupID" />
+      </Principal>
+      <Dependent Role="AccountsExpenseHead">
+        <PropertyRef Name="GroupID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DepotExpenseHead_AccountsExpenseHead">
+    <End Type="FMModel.AccountsExpenseHead" Role="AccountsExpenseHead" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="FMModel.DepotExpenseHead" Role="DepotExpenseHead" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AccountsExpenseHead">
+        <PropertyRef Name="ExpenseHeadID" />
+      </Principal>
+      <Dependent Role="DepotExpenseHead">
+        <PropertyRef Name="AccountsExpenseHeadID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DepotExpenseDetails_DepotExpenseHead">
+    <End Type="FMModel.DepotExpenseHead" Role="DepotExpenseHead" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="FMModel.DepotExpenseDetail" Role="DepotExpenseDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DepotExpenseHead">
+        <PropertyRef Name="ExpenseHeadID" />
+      </Principal>
+      <Dependent Role="DepotExpenseDetail">
+        <PropertyRef Name="ExpenseHeadID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DepotExpenseDetails_DepotExpensMaster">
+    <End Type="FMModel.DepotExpenseMaster" Role="DepotExpenseMaster" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="FMModel.DepotExpenseDetail" Role="DepotExpenseDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DepotExpenseMaster">
+        <PropertyRef Name="ExpenseID" />
+      </Principal>
+      <Dependent Role="DepotExpenseDetail">
+        <PropertyRef Name="ExpenseID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Bill_Review">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BillCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="AdvancePaid" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="CarryingCharge" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="LoadingCharge" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="OtherCharge" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="BillAmount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TDS" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="AdvanceVAT" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="OthersDeduction" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="OthersAddition" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TotalPayable" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="ChallanBillNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ChallanBillDate" Type="DateTime" Precision="0" />
+    <Property Name="IsSCMVerified" Type="Boolean" />
+    <Property Name="IsAccountVerified" Type="Boolean" />
+    <Property Name="IsManagementApproved" Type="Boolean" />
+    <Property Name="SCMVerifiedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="SCMVerfiedOn" Type="DateTime" Precision="3" />
+    <Property Name="SCMRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="AccountsVerifiedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="AccountsVerifiedOn" Type="DateTime" Precision="3" />
+    <Property Name="AccountsRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="ManagementApprovedOn" Type="DateTime" Precision="3" />
+    <Property Name="ManagementRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsCanceled" Type="Boolean" />
+    <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ReasonToCancel" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+</Schema>

@@ -1,0 +1,254 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="InventoryModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="LetterOfCredits">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LCCode" Type="varchar" MaxLength="15" />
+          <Property Name="LCNumber" Type="varchar" MaxLength="25" />
+          <Property Name="LCDate" Type="date" />
+          <Property Name="LastShipmentDate" Type="date" />
+          <Property Name="ExpireDate" Type="date" />
+          <Property Name="CurrencyConversionRate" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="BankID" Type="int" />
+          <Property Name="AdvisoryBankID" Type="int" />
+          <Property Name="PreLCDate" Type="date" />
+          <Property Name="InsuranceDate" Type="date" />
+          <Property Name="InsuranceNumber" Type="varchar" MaxLength="25" />
+          <Property Name="InsuranceValue" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Margin" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="LCType" Type="varchar" MaxLength="10" />
+          <Property Name="CreditFacility" Type="varchar" MaxLength="50" />
+          <Property Name="IRCNumber" Type="varchar" MaxLength="50" />
+          <Property Name="LCAFormNo" Type="varchar" MaxLength="50" />
+          <Property Name="InsuranceCoverNote" Type="varchar" MaxLength="500" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="IsBankApproved" Type="bit" />
+          <Property Name="ApprovedOn" Type="date" />
+          <Property Name="Remarks" Type="varchar" MaxLength="500" />
+          <Property Name="IsCanceled" Type="bit" />
+          <Property Name="CanceledBy" Type="varchar" MaxLength="15" />
+          <Property Name="CanceledReason" Type="varchar" MaxLength="500" />
+          <Property Name="CanceledOn" Type="datetime" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="LetterOfCredits_Details">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LCID" Type="int" />
+          <Property Name="PIID" Type="int" />
+          <Property Name="RequisitionCode" Type="varchar" MaxLength="15" />
+          <Property Name="MaterialCode" Type="varchar" MaxLength="15" />
+          <Property Name="IndentorCode" Type="varchar" MaxLength="15" />
+          <Property Name="SupplierCode" Type="varchar" MaxLength="15" />
+          <Property Name="ManufacturerCode" Type="varchar" MaxLength="15" />
+          <Property Name="Quantity" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="Rate" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="CurrencyID" Type="int" />
+          <Property Name="ModeOfShipment" Type="varchar" MaxLength="15" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_LetterOfCredit_Details_LetterOfCredit">
+          <End Role="LetterOfCredits" Type="Self.LetterOfCredits" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LetterOfCredits_Details" Type="Self.LetterOfCredits_Details" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LetterOfCredits">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LetterOfCredits_Details">
+              <PropertyRef Name="LCID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="InventoryModelStoreContainer">
+          <EntitySet Name="LetterOfCredits" EntityType="Self.LetterOfCredits" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LetterOfCredits_Details" EntityType="Self.LetterOfCredits_Details" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_LetterOfCredit_Details_LetterOfCredit" Association="Self.FK_LetterOfCredit_Details_LetterOfCredit">
+            <End Role="LetterOfCredits" EntitySet="LetterOfCredits" />
+            <End Role="LetterOfCredits_Details" EntitySet="LetterOfCredits_Details" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="InventoryModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="SCMEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="LetterOfCredits" EntityType="InventoryModel.LetterOfCredit" />
+          <EntitySet Name="LetterOfCredits_Details" EntityType="InventoryModel.LetterOfCredits_Details" />
+          <AssociationSet Name="FK_LetterOfCredit_Details_LetterOfCredit" Association="InventoryModel.FK_LetterOfCredit_Details_LetterOfCredit">
+            <End Role="LetterOfCredit" EntitySet="LetterOfCredits" />
+            <End Role="LetterOfCredits_Details" EntitySet="LetterOfCredits_Details" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="LetterOfCredit">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LCCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="LCNumber" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="LCDate" Type="DateTime" Precision="0" />
+          <Property Name="LastShipmentDate" Type="DateTime" Precision="0" />
+          <Property Name="ExpireDate" Type="DateTime" Precision="0" />
+          <Property Name="CurrencyConversionRate" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="BankID" Type="Int32" />
+          <Property Name="AdvisoryBankID" Type="Int32" />
+          <Property Name="PreLCDate" Type="DateTime" Precision="0" />
+          <Property Name="InsuranceDate" Type="DateTime" Precision="0" />
+          <Property Name="InsuranceNumber" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="InsuranceValue" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Margin" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="LCType" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="CreditFacility" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IRCNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LCAFormNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InsuranceCoverNote" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="IsBankApproved" Type="Boolean" />
+          <Property Name="ApprovedOn" Type="DateTime" Precision="0" />
+          <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IsCanceled" Type="Boolean" />
+          <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CanceledReason" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="LetterOfCredits_Details" Relationship="InventoryModel.FK_LetterOfCredit_Details_LetterOfCredit" FromRole="LetterOfCredit" ToRole="LetterOfCredits_Details" />
+        </EntityType>
+        <EntityType Name="LetterOfCredits_Details">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LCID" Type="Int32" />
+          <Property Name="PIID" Type="Int32" />
+          <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="IndentorCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ManufacturerCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Quantity" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="Rate" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="CurrencyID" Type="Int32" />
+          <Property Name="ModeOfShipment" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="LetterOfCredit" Relationship="InventoryModel.FK_LetterOfCredit_Details_LetterOfCredit" FromRole="LetterOfCredits_Details" ToRole="LetterOfCredit" />
+        </EntityType>
+        <Association Name="FK_LetterOfCredit_Details_LetterOfCredit">
+          <End Type="InventoryModel.LetterOfCredit" Role="LetterOfCredit" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="InventoryModel.LetterOfCredits_Details" Role="LetterOfCredits_Details" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LetterOfCredit">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LetterOfCredits_Details">
+              <PropertyRef Name="LCID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="InventoryModelStoreContainer" CdmEntityContainer="SCMEntities">
+          <EntitySetMapping Name="LetterOfCredits">
+            <EntityTypeMapping TypeName="InventoryModel.LetterOfCredit">
+              <MappingFragment StoreEntitySet="LetterOfCredits">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+                <ScalarProperty Name="CanceledReason" ColumnName="CanceledReason" />
+                <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+                <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="ApprovedOn" ColumnName="ApprovedOn" />
+                <ScalarProperty Name="IsBankApproved" ColumnName="IsBankApproved" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="InsuranceCoverNote" ColumnName="InsuranceCoverNote" />
+                <ScalarProperty Name="LCAFormNo" ColumnName="LCAFormNo" />
+                <ScalarProperty Name="IRCNumber" ColumnName="IRCNumber" />
+                <ScalarProperty Name="CreditFacility" ColumnName="CreditFacility" />
+                <ScalarProperty Name="LCType" ColumnName="LCType" />
+                <ScalarProperty Name="Margin" ColumnName="Margin" />
+                <ScalarProperty Name="InsuranceValue" ColumnName="InsuranceValue" />
+                <ScalarProperty Name="InsuranceNumber" ColumnName="InsuranceNumber" />
+                <ScalarProperty Name="InsuranceDate" ColumnName="InsuranceDate" />
+                <ScalarProperty Name="PreLCDate" ColumnName="PreLCDate" />
+                <ScalarProperty Name="AdvisoryBankID" ColumnName="AdvisoryBankID" />
+                <ScalarProperty Name="BankID" ColumnName="BankID" />
+                <ScalarProperty Name="CurrencyConversionRate" ColumnName="CurrencyConversionRate" />
+                <ScalarProperty Name="ExpireDate" ColumnName="ExpireDate" />
+                <ScalarProperty Name="LastShipmentDate" ColumnName="LastShipmentDate" />
+                <ScalarProperty Name="LCDate" ColumnName="LCDate" />
+                <ScalarProperty Name="LCNumber" ColumnName="LCNumber" />
+                <ScalarProperty Name="LCCode" ColumnName="LCCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LetterOfCredits_Details">
+            <EntityTypeMapping TypeName="InventoryModel.LetterOfCredits_Details">
+              <MappingFragment StoreEntitySet="LetterOfCredits_Details">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="ModeOfShipment" ColumnName="ModeOfShipment" />
+                <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+                <ScalarProperty Name="Rate" ColumnName="Rate" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="ManufacturerCode" ColumnName="ManufacturerCode" />
+                <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+                <ScalarProperty Name="IndentorCode" ColumnName="IndentorCode" />
+                <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+                <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+                <ScalarProperty Name="PIID" ColumnName="PIID" />
+                <ScalarProperty Name="LCID" ColumnName="LCID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

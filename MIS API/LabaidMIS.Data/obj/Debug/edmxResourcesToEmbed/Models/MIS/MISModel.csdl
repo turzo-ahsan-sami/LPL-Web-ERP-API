@@ -1,0 +1,469 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="MISModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="MISEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="BrandWiseYearlyComparisons" EntityType="MISModel.BrandWiseYearlyComparison" />
+    <EntitySet Name="ReportColumnTypes" EntityType="MISModel.ReportColumnType" />
+    <EntitySet Name="ReportDurationTypes" EntityType="MISModel.ReportDurationType" />
+    <EntitySet Name="ProductWiseYearlyComparisons" EntityType="MISModel.ProductWiseYearlyComparison" />
+    <EntitySet Name="ZoneWiseSales" EntityType="MISModel.ZoneWiseSale" />
+    <EntitySet Name="SalesTargets" EntityType="MISModel.SalesTarget" />
+    <EntitySet Name="LocationWiseSales" EntityType="MISModel.LocationWiseSale" />
+    <EntitySet Name="SyncEventLogs" EntityType="MISModel.SyncEventLog" />
+    <EntitySet Name="BOMMasters" EntityType="MISModel.BOMMaster" />
+    <EntitySet Name="DepotAndSalesLocationMappings" EntityType="MISModel.DepotAndSalesLocationMapping" />
+    <EntitySet Name="LocationTypes" EntityType="MISModel.LocationType" />
+    <EntitySet Name="Locations" EntityType="MISModel.Location" />
+    <EntitySet Name="Products" EntityType="MISModel.Product" />
+    <EntitySet Name="AreaMasters" EntityType="MISModel.AreaMaster" />
+    <EntitySet Name="OAMasters" EntityType="MISModel.OAMaster" />
+    <EntitySet Name="RegionMasters" EntityType="MISModel.RegionMaster" />
+    <EntitySet Name="ZoneMasters" EntityType="MISModel.ZoneMaster" />
+    <EntitySet Name="TerritoryMasters" EntityType="MISModel.TerritoryMaster" />
+    <AssociationSet Name="FK_TerritoryMaster_AreaMaster" Association="MISModel.FK_TerritoryMaster_AreaMaster">
+      <End Role="AreaMaster" EntitySet="AreaMasters" />
+      <End Role="TerritoryMaster" EntitySet="TerritoryMasters" />
+    </AssociationSet>
+    <EntitySet Name="Employee_Department" EntityType="MISModel.Employee_Department" />
+    <EntitySet Name="SalesAverage_Daily" EntityType="MISModel.SalesAverage_Daily" />
+    <EntitySet Name="Material_Profile" EntityType="MISModel.Material_Profile" />
+    <EntitySet Name="Material_PurchaseTimeline" EntityType="MISModel.Material_PurchaseTimeline" />
+  </EntityContainer>
+  <EntityType Name="BrandWiseYearlyComparison">
+    <Key>
+      <PropertyRef Name="BrandId" />
+      <PropertyRef Name="ReportColumnTypeId" />
+      <PropertyRef Name="YearNo" />
+      <PropertyRef Name="MonthNo" />
+    </Key>
+    <Property Name="BrandId" Type="Int32" Nullable="false" />
+    <Property Name="ReportColumnTypeId" Type="Int32" Nullable="false" />
+    <Property Name="ReportDurationTypeId" Type="Byte" Nullable="false" />
+    <Property Name="YearNo" Type="Int32" Nullable="false" />
+    <Property Name="MonthNo" Type="Int32" Nullable="false" />
+    <Property Name="ColumnValue" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="SalesWithVAT" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="NetSales" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="Remarks" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedById" Type="Int32" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="ReportColumnType">
+    <Key>
+      <PropertyRef Name="ReportColumnTypeId" />
+    </Key>
+    <Property Name="ReportColumnTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ReportColumnTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="0" />
+    <Property Name="CreatedById" Type="Int32" />
+  </EntityType>
+  <EntityType Name="ReportDurationType">
+    <Key>
+      <PropertyRef Name="ReportDurationTypeId" />
+    </Key>
+    <Property Name="ReportDurationTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ReportDurationTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedById" Type="Int32" />
+  </EntityType>
+  <EntityType Name="ProductWiseYearlyComparison">
+    <Key>
+      <PropertyRef Name="BrandId" />
+      <PropertyRef Name="ProductID" />
+      <PropertyRef Name="ReportColumnTypeId" />
+      <PropertyRef Name="ReportDurationTypeId" />
+      <PropertyRef Name="ColumnValue" />
+    </Key>
+    <Property Name="BrandId" Type="Int32" Nullable="false" />
+    <Property Name="ProductID" Type="Int32" Nullable="false" />
+    <Property Name="ReportColumnTypeId" Type="Int32" Nullable="false" />
+    <Property Name="ReportDurationTypeId" Type="Byte" Nullable="false" />
+    <Property Name="YearNo" Type="Int32" />
+    <Property Name="MonthNo" Type="Byte" />
+    <Property Name="DayNo" Type="Int32" />
+    <Property Name="ReportDate" Type="DateTime" Precision="0" />
+    <Property Name="ColumnValue" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="Remarks" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedById" Type="Int32" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="ZoneWiseSale">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BrandId" Type="Int32" />
+    <Property Name="ZoneId" Type="Int32" />
+    <Property Name="RegionId" Type="Int32" />
+    <Property Name="ProductId" Type="Int32" />
+    <Property Name="YearNo" Type="Int32" />
+    <Property Name="MonthNo" Type="Int32" />
+    <Property Name="InvoiceDate" Type="DateTime" Precision="0" />
+    <Property Name="SoldQuantity" Type="Int32" />
+    <Property Name="SoldValue" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="0" />
+    <Property Name="AreaId" Type="Int32" />
+    <Property Name="TerritoryID" Type="Int32" />
+  </EntityType>
+  <EntityType Name="SalesTarget">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BrandId" Type="Int32" />
+    <Property Name="ZoneId" Type="Int32" />
+    <Property Name="RegionId" Type="Int32" />
+    <Property Name="Average" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="LocationWiseSale">
+    <Key>
+      <PropertyRef Name="ID" />
+      <PropertyRef Name="BrandId" />
+      <PropertyRef Name="ZoneId" />
+      <PropertyRef Name="RegionId" />
+      <PropertyRef Name="AreaId" />
+      <PropertyRef Name="TerritoryID" />
+      <PropertyRef Name="ProductId" />
+      <PropertyRef Name="YearNo" />
+      <PropertyRef Name="MonthNo" />
+      <PropertyRef Name="InvoiceDate" />
+    </Key>
+    <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BrandId" Type="Int32" Nullable="false" />
+    <Property Name="ZoneId" Type="Int32" Nullable="false" />
+    <Property Name="RegionId" Type="Int32" Nullable="false" />
+    <Property Name="AreaId" Type="Int32" Nullable="false" />
+    <Property Name="TerritoryID" Type="Int32" Nullable="false" />
+    <Property Name="ProductId" Type="Int32" Nullable="false" />
+    <Property Name="YearNo" Type="Int32" Nullable="false" />
+    <Property Name="MonthNo" Type="Int32" Nullable="false" />
+    <Property Name="InvoiceDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="SoldQuantity" Type="Int32" />
+    <Property Name="SoldValue" Type="Decimal" Precision="18" Scale="2" />
+  </EntityType>
+  <EntityType Name="SyncEventLog">
+    <Key>
+      <PropertyRef Name="SyncId" />
+    </Key>
+    <Property Name="SyncId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProcedureName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LogDetails" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="BOMMaster">
+    <Key>
+      <PropertyRef Name="BOMID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BOMID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="BOMDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="CommercialProductID" Type="Int32" />
+    <Property Name="CommercialCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ProductID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="BatchQty" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="BatchUOM" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BatchWeight" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="BatchWeightUOM" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TheoOutput" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="TheoOutputUOM" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="StdOutput" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="StdOutputUOM" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="APIPhilarWeight" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="APIPhilarUOM" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="APIPhilarM" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsInActive" Type="Boolean" Nullable="false" />
+    <Property Name="Location" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MachinenameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="DepotAndSalesLocationMapping">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DepotLocationID" Type="Int32" />
+    <Property Name="RegionID" Type="Int32" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="LocationType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LocationTypeName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="0" />
+  </EntityType>
+  <EntityType Name="Location">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LocationCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="LocationName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="LocationTypeId" Type="Int32" />
+    <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="Product">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CompanyID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProductName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="ProductType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProductForm" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DosageForm" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="GenericName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="DarNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PackSize" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UOM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="SalesCode" Type="String" MaxLength="4" FixedLength="false" Unicode="false" />
+    <Property Name="PPS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="SPS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="MPS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Strength" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="TP" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Vat" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="VatPayable" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="MRP" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="ShelfMonth" Type="Int32" />
+    <Property Name="ShelfYear" Type="Int32" />
+    <Property Name="ProductionLeadTime" Type="Int32" />
+    <Property Name="QALeadTime" Type="Int32" />
+    <Property Name="Location" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="MachinenameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="ShowingStatus" Type="Boolean" />
+    <Property Name="Addedby" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <Property Name="ProductionLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="QAValidLeadTime" Type="Int32" />
+    <Property Name="QAComLeadTime" Type="Int32" />
+    <Property Name="QATenBatchLeadTime" Type="Int32" />
+    <Property Name="QAReleaseValidLeadTime" Type="Int32" />
+    <Property Name="QAReleaseComLeadTime" Type="Int32" />
+    <Property Name="ProductPriorityID" Type="Int32" />
+  </EntityType>
+  <EntityType Name="AreaMaster">
+    <Key>
+      <PropertyRef Name="AreaCode" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AreaCode" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="RegionCode" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="OAID" Type="Int32" />
+    <Property Name="ZoneID" Type="Int32" />
+    <Property Name="RegionID" Type="Int32" />
+    <Property Name="AreaName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="STPercent" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+    <Property Name="STValue" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+    <Property Name="SampleCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="IsInActive" Type="Boolean" Nullable="false" />
+    <Property Name="Location" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MachineNameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="TerritoryMasters" Relationship="MISModel.FK_TerritoryMaster_AreaMaster" FromRole="AreaMaster" ToRole="TerritoryMaster" />
+  </EntityType>
+  <EntityType Name="OAMaster">
+    <Key>
+      <PropertyRef Name="OACode" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OACode" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="OAName" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="STPercent" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+    <Property Name="STValue" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+    <Property Name="IsInActive" Type="Boolean" Nullable="false" />
+    <Property Name="Location" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MachineNameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="RegionMaster">
+    <Key>
+      <PropertyRef Name="ID" />
+      <PropertyRef Name="RegionCode" />
+      <PropertyRef Name="ZoneCode" />
+      <PropertyRef Name="RegionName" />
+      <PropertyRef Name="STPercent" />
+      <PropertyRef Name="STValue" />
+      <PropertyRef Name="Budget" />
+      <PropertyRef Name="IsInActive" />
+      <PropertyRef Name="Location" />
+      <PropertyRef Name="MachineNameIP" />
+      <PropertyRef Name="Transfered" />
+      <PropertyRef Name="HOTransfered" />
+      <PropertyRef Name="Addedby" />
+      <PropertyRef Name="DateAdded" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RegionCode" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="OAID" Type="Int32" />
+    <Property Name="ZoneID" Type="Int32" />
+    <Property Name="ZoneCode" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="RegionName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="STPercent" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+    <Property Name="STValue" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+    <Property Name="Budget" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="SampleCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="IsInActive" Type="Boolean" Nullable="false" />
+    <Property Name="Location" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MachineNameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="ZoneMaster">
+    <Key>
+      <PropertyRef Name="ID" />
+      <PropertyRef Name="ZoneCode" />
+      <PropertyRef Name="OACode" />
+      <PropertyRef Name="ZoneName" />
+      <PropertyRef Name="STPercent" />
+      <PropertyRef Name="STValue" />
+      <PropertyRef Name="IsInActive" />
+      <PropertyRef Name="Location" />
+      <PropertyRef Name="MachineNameIP" />
+      <PropertyRef Name="Transfered" />
+      <PropertyRef Name="HOTransfered" />
+      <PropertyRef Name="Addedby" />
+      <PropertyRef Name="DateAdded" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ZoneCode" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="OAID" Type="Int32" />
+    <Property Name="OACode" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ZoneName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="STPercent" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+    <Property Name="STValue" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+    <Property Name="IsInActive" Type="Boolean" Nullable="false" />
+    <Property Name="Location" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MachineNameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="TerritoryMaster">
+    <Key>
+      <PropertyRef Name="TerritoryCode" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TerritoryCode" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="OAID" Type="Int32" />
+    <Property Name="ZoneID" Type="Int32" />
+    <Property Name="RegionID" Type="Int32" />
+    <Property Name="AreaID" Type="Int32" />
+    <Property Name="AreaCode" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="TerritoryName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="TeamCode" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="STPercent" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+    <Property Name="STValue" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+    <Property Name="SampleCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="IsInActive" Type="Boolean" Nullable="false" />
+    <Property Name="Location" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MachineNameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="AreaMaster" Relationship="MISModel.FK_TerritoryMaster_AreaMaster" FromRole="TerritoryMaster" ToRole="AreaMaster" />
+  </EntityType>
+  <Association Name="FK_TerritoryMaster_AreaMaster">
+    <End Type="MISModel.AreaMaster" Role="AreaMaster" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="MISModel.TerritoryMaster" Role="TerritoryMaster" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AreaMaster">
+        <PropertyRef Name="AreaCode" />
+      </Principal>
+      <Dependent Role="TerritoryMaster">
+        <PropertyRef Name="AreaCode" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Employee_Department">
+    <Key>
+      <PropertyRef Name="DepartmentID" />
+    </Key>
+    <Property Name="DepartmentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DepartmentName" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="false" />
+    <Property Name="ShowingStatus" Type="Boolean" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="0" />
+    <Property Name="CreatedByID" Type="Int32" />
+    <Property Name="ShortName" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="SalesAverage_Daily">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="InvoiceDate" Type="DateTime" Precision="0" />
+    <Property Name="SalesAverage" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TotalSalesUpto" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="ExpectedMonthEndTotalSales" Type="Decimal" Precision="18" Scale="2" />
+  </EntityType>
+  <EntityType Name="Material_Profile">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="OneBatchRequiredQuantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="TotalRunningBatch" Type="Int32" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Material_PurchaseTimeline">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Code" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="VersionNo" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Quantity" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Rate" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Remarks" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+    <Property Name="Step" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EventTime" Type="DateTime" Precision="3" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="SupplierName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="EventDays" Type="Int32" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+</Schema>

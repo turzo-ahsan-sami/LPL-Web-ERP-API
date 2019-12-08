@@ -1,0 +1,6 @@
+C:\PROJECT\MIS API\LabaidMIS.Classes\bin\Debug\LabaidMIS.Classes.dll
+C:\PROJECT\MIS API\LabaidMIS.Classes\bin\Debug\LabaidMIS.Classes.pdb
+C:\PROJECT\MIS API\LabaidMIS.Classes\obj\Debug\LabaidMIS.Classes.csprojAssemblyReference.cache
+C:\PROJECT\MIS API\LabaidMIS.Classes\obj\Debug\LabaidMIS.Classes.csproj.CoreCompileInputs.cache
+C:\PROJECT\MIS API\LabaidMIS.Classes\obj\Debug\LabaidMIS.Classes.dll
+C:\PROJECT\MIS API\LabaidMIS.Classes\obj\Debug\LabaidMIS.Classes.pdb

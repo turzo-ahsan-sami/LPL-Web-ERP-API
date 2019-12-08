@@ -1,0 +1,162 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DBServerMaintenanceModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="DatabaseBackup_Config">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IPAddress" Type="varchar" MaxLength="25" />
+          <Property Name="ServerName" Type="varchar" MaxLength="50" />
+          <Property Name="LocalBackupDir" Type="varchar" MaxLength="250" />
+          <Property Name="CentralBackupDir" Type="varchar" MaxLength="250" />
+          <Property Name="AppUpdateDir" Type="varchar" MaxLength="250" />
+          <Property Name="FirstBackupTime" Type="varchar" MaxLength="5" />
+          <Property Name="SecondBackupTime" Type="varchar" MaxLength="5" />
+          <Property Name="LocalBackupDriveFreeSpaceInMB" Type="int" />
+          <Property Name="CurrentAppVersion" Type="varchar" MaxLength="25" />
+          <Property Name="AppUpdatedOn" Type="datetime" />
+          <Property Name="IsBackupActive" Type="bit" />
+          <Property Name="LastBackupTime" Type="datetime" />
+          <Property Name="LastScheduleCode" Type="varchar" MaxLength="25" />
+          <Property Name="DatabaseList" Type="varchar" MaxLength="250" />
+          <Property Name="Remarks" Type="varchar" MaxLength="500" />
+          <Property Name="OrderNo" Type="int" />
+          <Property Name="CreatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="DatabaseBackupLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServerName" Type="varchar" MaxLength="50" />
+          <Property Name="DatabaseName" Type="varchar" MaxLength="25" />
+          <Property Name="IPAddress" Type="varchar" MaxLength="50" />
+          <Property Name="BackupFilename" Type="varchar" MaxLength="150" />
+          <Property Name="FileSizeInMB" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AppVersion" Type="varchar" MaxLength="15" />
+          <Property Name="DriveCurrentFreeSpaceInMB" Type="int" />
+          <Property Name="CreatedOn" Type="datetime" />
+        </EntityType>
+        <EntityContainer Name="DBServerMaintenanceModelStoreContainer">
+          <EntitySet Name="DatabaseBackup_Config" EntityType="Self.DatabaseBackup_Config" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DatabaseBackupLog" EntityType="Self.DatabaseBackupLog" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DBServerMaintenanceModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="DatabaseBackup_Config">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IPAddress" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="ServerName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LocalBackupDir" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="CentralBackupDir" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="AppUpdateDir" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="FirstBackupTime" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="SecondBackupTime" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="LocalBackupDriveFreeSpaceInMB" Type="Int32" />
+          <Property Name="CurrentAppVersion" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="AppUpdatedOn" Type="DateTime" Precision="3" />
+          <Property Name="IsBackupActive" Type="Boolean" />
+          <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="LastBackupTime" Type="DateTime" Precision="3" />
+          <Property Name="LastScheduleCode" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="OrderNo" Type="Int32" />
+          <Property Name="DatabaseList" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="DatabaseBackupLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServerName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatabaseName" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="IPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BackupFilename" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="FileSizeInMB" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AppVersion" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="DriveCurrentFreeSpaceInMB" Type="Int32" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityContainer Name="DBServerMaintenanceEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="DatabaseBackup_Config" EntityType="Self.DatabaseBackup_Config" />
+          <EntitySet Name="DatabaseBackupLogs" EntityType="Self.DatabaseBackupLog" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DBServerMaintenanceModelStoreContainer" CdmEntityContainer="DBServerMaintenanceEntities">
+          <EntitySetMapping Name="DatabaseBackup_Config">
+            <EntityTypeMapping TypeName="DBServerMaintenanceModel.DatabaseBackup_Config">
+              <MappingFragment StoreEntitySet="DatabaseBackup_Config">
+                <ScalarProperty Name="DatabaseList" ColumnName="DatabaseList" />
+                <ScalarProperty Name="OrderNo" ColumnName="OrderNo" />
+                <ScalarProperty Name="LastScheduleCode" ColumnName="LastScheduleCode" />
+                <ScalarProperty Name="LastBackupTime" ColumnName="LastBackupTime" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="IPAddress" ColumnName="IPAddress" />
+                <ScalarProperty Name="ServerName" ColumnName="ServerName" />
+                <ScalarProperty Name="LocalBackupDir" ColumnName="LocalBackupDir" />
+                <ScalarProperty Name="CentralBackupDir" ColumnName="CentralBackupDir" />
+                <ScalarProperty Name="AppUpdateDir" ColumnName="AppUpdateDir" />
+                <ScalarProperty Name="FirstBackupTime" ColumnName="FirstBackupTime" />
+                <ScalarProperty Name="SecondBackupTime" ColumnName="SecondBackupTime" />
+                <ScalarProperty Name="LocalBackupDriveFreeSpaceInMB" ColumnName="LocalBackupDriveFreeSpaceInMB" />
+                <ScalarProperty Name="CurrentAppVersion" ColumnName="CurrentAppVersion" />
+                <ScalarProperty Name="AppUpdatedOn" ColumnName="AppUpdatedOn" />
+                <ScalarProperty Name="IsBackupActive" ColumnName="IsBackupActive" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DatabaseBackupLogs">
+            <EntityTypeMapping TypeName="DBServerMaintenanceModel.DatabaseBackupLog">
+              <MappingFragment StoreEntitySet="DatabaseBackupLog">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ServerName" ColumnName="ServerName" />
+                <ScalarProperty Name="DatabaseName" ColumnName="DatabaseName" />
+                <ScalarProperty Name="IPAddress" ColumnName="IPAddress" />
+                <ScalarProperty Name="BackupFilename" ColumnName="BackupFilename" />
+                <ScalarProperty Name="FileSizeInMB" ColumnName="FileSizeInMB" />
+                <ScalarProperty Name="AppVersion" ColumnName="AppVersion" />
+                <ScalarProperty Name="DriveCurrentFreeSpaceInMB" ColumnName="DriveCurrentFreeSpaceInMB" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,339 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="MISModel2.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Employees">
+    <Key>
+      <PropertyRef Name="EmployeeID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserID" Type="int" />
+    <Property Name="EmployeeID" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="CardNo" Type="int" />
+    <Property Name="Salutation" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="FName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="MName" Type="varchar" MaxLength="100" />
+    <Property Name="LName" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="NickName" Type="varchar" MaxLength="50" />
+    <Property Name="EmployeeName" Type="varchar" MaxLength="100" />
+    <Property Name="FatherName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="MotherName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="DOB" Type="datetime" Nullable="false" />
+    <Property Name="JoiningPosition" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="JoiningPositionID" Type="int" />
+    <Property Name="EmployeePositionID" Type="int" />
+    <Property Name="BloodGroup" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Height" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Weight" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Nationality" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Religion" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Sex" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="MaritalStatus" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Telephone" Type="varchar" MaxLength="50" />
+    <Property Name="Mobile" Type="varchar" MaxLength="50" />
+    <Property Name="Email" Type="varchar" MaxLength="50" />
+    <Property Name="PresentAddress" Type="varchar" MaxLength="500" Nullable="false" />
+    <Property Name="PermanentAddress" Type="varchar" MaxLength="500" Nullable="false" />
+    <Property Name="NationalIDNo" Type="varchar" MaxLength="50" />
+    <Property Name="EPersonName" Type="varchar" MaxLength="100" />
+    <Property Name="EPersonAddress" Type="varchar" MaxLength="500" />
+    <Property Name="EPersonTelephone" Type="varchar" MaxLength="50" />
+    <Property Name="EmployeeStatus" Type="varchar" MaxLength="50" />
+    <Property Name="EmployeeType" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="CompanyID" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="Department" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="SubDepartment" Type="varchar" MaxLength="50" />
+    <Property Name="Designation" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Location" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Zone" Type="varchar" MaxLength="50" />
+    <Property Name="Region" Type="varchar" MaxLength="50" />
+    <Property Name="Area" Type="varchar" MaxLength="50" />
+    <Property Name="Territory" Type="varchar" MaxLength="50" />
+    <Property Name="DOJ" Type="datetime" Nullable="false" />
+    <Property Name="DOS" Type="datetime" />
+    <Property Name="JoiningGrade" Type="varchar" MaxLength="50" />
+    <Property Name="AcademicAward" Type="varchar" MaxLength="1000" />
+    <Property Name="DrivingLicence" Type="varchar" MaxLength="100" />
+    <Property Name="Passport" Type="varchar" MaxLength="20" />
+    <Property Name="VisitCountry" Type="varchar" MaxLength="1000" />
+    <Property Name="ExtraActivities" Type="varchar" MaxLength="1000" />
+    <Property Name="MajorIllness" Type="varchar" MaxLength="1000" />
+    <Property Name="SuperVisorID" Type="varchar" MaxLength="50" />
+    <Property Name="ConfirmationDate" Type="datetime" />
+    <Property Name="ConfirmationStatus" Type="varchar" MaxLength="50" />
+    <Property Name="Certification" Type="bit" Nullable="false" />
+    <Property Name="LastAppDate" Type="datetime" />
+    <Property Name="LastAppType" Type="varchar" MaxLength="50" />
+    <Property Name="CostCenter" Type="varchar" MaxLength="50" />
+    <Property Name="Remarks" Type="varchar" MaxLength="500" />
+    <Property Name="LeaveRuleID" Type="varchar" MaxLength="50" />
+    <Property Name="MachineNameIP" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="Transfered" Type="bit" Nullable="false" />
+    <Property Name="HOTransfered" Type="bit" Nullable="false" />
+    <Property Name="Addedby" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="Updatedby" Type="varchar" MaxLength="20" />
+    <Property Name="DateUpdated" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+  </EntityType>
+  <EntityType Name="Inventory_PPIC_ProductionSchedule">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MPSID" Type="int" />
+    <Property Name="MPSBatchScheduleID" Type="int" />
+    <Property Name="ScheduleCode" Type="varchar" MaxLength="15" />
+    <Property Name="YearNo" Type="int" />
+    <Property Name="MonthNo" Type="int" />
+    <Property Name="ScheduleNo" Type="int" />
+    <Property Name="ScheduleStartDate" Type="date" />
+    <Property Name="ScheduleEndDate" Type="date" />
+    <Property Name="Remarks" Type="varchar" MaxLength="150" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Inventory_PPIC_ProductionSchedule_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ProductScheduleID" Type="int" />
+    <Property Name="ProductID" Type="int" />
+    <Property Name="TotalBatch" Type="int" />
+    <Property Name="BatchPriority" Type="int" />
+    <Property Name="Remarks" Type="varchar" MaxLength="150" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Inventory_ProductionPlanning_BatchSchedule">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MPSID" Type="int" />
+    <Property Name="ScheduleCode" Type="varchar" MaxLength="15" />
+    <Property Name="ScheduleDate" Type="date" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Inventory_ProductionPlanning_BatchSchedule_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ScheduleID" Type="int" />
+    <Property Name="ProductID" Type="int" />
+    <Property Name="BatchScheduleDate" Type="date" />
+    <Property Name="TotalBatchQuantity" Type="int" />
+    <Property Name="CreatedOn" Type="date" />
+    <Property Name="UpdatedOn" Type="datetime" />
+    <Property Name="UpdateRemarks" Type="varchar" MaxLength="500" />
+  </EntityType>
+  <EntityType Name="Inventory_ProductionPlanning_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MPSID" Type="int" Nullable="false" />
+    <Property Name="ProductID" Type="int" Nullable="false" />
+    <Property Name="BatchUnitQuantity" Type="int" />
+    <Property Name="DayCoverForecast" Type="int" />
+    <Property Name="DayCoverSale" Type="int" />
+    <Property Name="ForecastMonth1CommercialQty" Type="int" />
+    <Property Name="ForecastMonth1SampleQty" Type="int" />
+    <Property Name="ForecastMonth2CommercialQty" Type="int" />
+    <Property Name="ForecastMonth2SampleQty" Type="int" />
+    <Property Name="ForecastCurrentMonthCommercialQty" Type="int" />
+    <Property Name="ForecastCurrentMonthSampleQty" Type="int" />
+    <Property Name="ForecastMonth3SampleQty" Type="int" />
+    <Property Name="ForecastMonth3CommercialQty" Type="int" />
+    <Property Name="LastMonthSalesQty" Type="int" />
+    <Property Name="NoOfBatchRequired" Type="int" />
+    <Property Name="NoOfBatchRequiredOutput" Type="int" />
+    <Property Name="SalesUptoQty" Type="int" />
+    <Property Name="TotalBatchInProgress" Type="int" />
+    <Property Name="TotalBatchOutputInProgress" Type="int" />
+    <Property Name="TotalFreeStock" Type="int" />
+    <Property Name="TotalInProgress" Type="int" />
+    <Property Name="TotalQuantityDayCoverForecast" Type="int" />
+    <Property Name="TotalQuantityDayCoverSale" Type="int" />
+    <Property Name="TwoMonthsAgoSalesQty" Type="int" />
+  </EntityType>
+  <EntityType Name="Inventory_ProductionPlanning_Master">
+    <Key>
+      <PropertyRef Name="MPSID" />
+    </Key>
+    <Property Name="MPSID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MPSCode" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="YearNo" Type="int" />
+    <Property Name="MonthNo" Type="int" />
+    <Property Name="ScheduleDate" Type="date" Nullable="false" />
+    <Property Name="BatchInProgress" Type="int" Nullable="false" />
+    <Property Name="TotalBatchRequired" Type="int" Nullable="false" />
+    <Property Name="ShortagePercent" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedById" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Inventory_ProductionPlanning_MaterialDetails">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DetailsID" Type="int" Nullable="false" />
+    <Property Name="ProductID" Type="int" />
+    <Property Name="MaterialCode" Type="varchar" MaxLength="15" />
+    <Property Name="TotalBatchQuantity" Type="decimal" Precision="18" Scale="4" />
+    <Property Name="FreeStock" Type="decimal" Precision="18" Scale="4" />
+    <Property Name="RequisitionQuantity" Type="decimal" Precision="18" Scale="4" />
+    <Property Name="BookingQuantity" Type="decimal" Precision="18" Scale="4" />
+    <Property Name="QuarantineQuantity" Type="decimal" Precision="18" Scale="4" />
+  </EntityType>
+  <EntityType Name="Material_Shortage">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MaterialCode" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="YearNo" Type="int" />
+    <Property Name="MonthNo" Type="int" />
+    <Property Name="FreeStockOnReportDate" Type="decimal" Precision="18" Scale="4" />
+    <Property Name="BookingQuantity" Type="decimal" Precision="18" Scale="4" />
+    <Property Name="QuarantineQuantity" Type="decimal" Precision="18" Scale="4" />
+    <Property Name="FreeStockAfterBatch" Type="decimal" Precision="18" Scale="4" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+  </EntityType>
+  <EntityType Name="Products">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ProductionLocation" Type="varchar" MaxLength="50" />
+    <Property Name="ProductCode" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="CompanyID" Type="varchar" MaxLength="50" />
+    <Property Name="ProductName" Type="varchar" MaxLength="200" />
+    <Property Name="ProductType" Type="varchar" MaxLength="50" />
+    <Property Name="ProductPriorityID" Type="int" />
+    <Property Name="ProductForm" Type="varchar" MaxLength="50" />
+    <Property Name="DosageForm" Type="varchar" MaxLength="50" />
+    <Property Name="GenericName" Type="varchar" MaxLength="500" />
+    <Property Name="DarNo" Type="varchar" MaxLength="50" />
+    <Property Name="PackSize" Type="varchar" MaxLength="50" />
+    <Property Name="UOM" Type="varchar" MaxLength="20" />
+    <Property Name="SalesCode" Type="varchar" MaxLength="4" />
+    <Property Name="PPS" Type="varchar" MaxLength="20" />
+    <Property Name="SPS" Type="varchar" MaxLength="20" />
+    <Property Name="MPS" Type="varchar" MaxLength="20" />
+    <Property Name="Strength" Type="varchar" MaxLength="10" />
+    <Property Name="TP" Type="numeric" Precision="18" Scale="2" />
+    <Property Name="Vat" Type="numeric" Precision="18" Scale="2" />
+    <Property Name="VatPayable" Type="numeric" Precision="18" Scale="2" />
+    <Property Name="MRP" Type="numeric" Precision="18" Scale="2" />
+    <Property Name="ShelfMonth" Type="int" />
+    <Property Name="ShelfYear" Type="int" />
+    <Property Name="ProductionLeadTime" Type="int" />
+    <Property Name="QALeadTime" Type="int" />
+    <Property Name="QAValidLeadTime" Type="int" />
+    <Property Name="QAComLeadTime" Type="int" />
+    <Property Name="QATenBatchLeadTime" Type="int" />
+    <Property Name="QAReleaseValidLeadTime" Type="int" />
+    <Property Name="QAReleaseComLeadTime" Type="int" />
+    <Property Name="Location" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="MachinenameIP" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="Transfered" Type="bit" Nullable="false" />
+    <Property Name="HOTransfered" Type="bit" Nullable="false" />
+    <Property Name="ShowingStatus" Type="bit" />
+    <Property Name="Addedby" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="Updatedby" Type="varchar" MaxLength="20" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <Association Name="FK_Inventory_PPIC_ProductionSchedule_Details_Inventory_PPIC_ProductionSchedule">
+    <End Role="Inventory_PPIC_ProductionSchedule" Type="Self.Inventory_PPIC_ProductionSchedule" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_PPIC_ProductionSchedule_Details" Type="Self.Inventory_PPIC_ProductionSchedule_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_PPIC_ProductionSchedule">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_PPIC_ProductionSchedule_Details">
+        <PropertyRef Name="ProductScheduleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_ProductionPlanning_BatchSchedule_Details_Inventory_ProductionPlanning_BatchSchedule">
+    <End Role="Inventory_ProductionPlanning_BatchSchedule" Type="Self.Inventory_ProductionPlanning_BatchSchedule" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_ProductionPlanning_BatchSchedule_Details" Type="Self.Inventory_ProductionPlanning_BatchSchedule_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_ProductionPlanning_BatchSchedule">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_ProductionPlanning_BatchSchedule_Details">
+        <PropertyRef Name="ScheduleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_ProductionPlanning_MaterialDetails_Inventory_ProductionPlanning_Details">
+    <End Role="Inventory_ProductionPlanning_Details" Type="Self.Inventory_ProductionPlanning_Details" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_ProductionPlanning_MaterialDetails" Type="Self.Inventory_ProductionPlanning_MaterialDetails" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_ProductionPlanning_Details">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_ProductionPlanning_MaterialDetails">
+        <PropertyRef Name="DetailsID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ProductionPlanning_Details_ProductionPlanning_Master">
+    <End Role="Inventory_ProductionPlanning_Master" Type="Self.Inventory_ProductionPlanning_Master" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_ProductionPlanning_Details" Type="Self.Inventory_ProductionPlanning_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_ProductionPlanning_Master">
+        <PropertyRef Name="MPSID" />
+      </Principal>
+      <Dependent Role="Inventory_ProductionPlanning_Details">
+        <PropertyRef Name="MPSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="MISModel2StoreContainer">
+    <EntitySet Name="Employees" EntityType="Self.Employees" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_PPIC_ProductionSchedule" EntityType="Self.Inventory_PPIC_ProductionSchedule" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_PPIC_ProductionSchedule_Details" EntityType="Self.Inventory_PPIC_ProductionSchedule_Details" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_ProductionPlanning_BatchSchedule" EntityType="Self.Inventory_ProductionPlanning_BatchSchedule" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_ProductionPlanning_BatchSchedule_Details" EntityType="Self.Inventory_ProductionPlanning_BatchSchedule_Details" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_ProductionPlanning_Details" EntityType="Self.Inventory_ProductionPlanning_Details" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_ProductionPlanning_Master" EntityType="Self.Inventory_ProductionPlanning_Master" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_ProductionPlanning_MaterialDetails" EntityType="Self.Inventory_ProductionPlanning_MaterialDetails" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Material_Shortage" EntityType="Self.Material_Shortage" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Products" EntityType="Self.Products" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Inventory_PPIC_ProductionSchedule_Details_Inventory_PPIC_ProductionSchedule" Association="Self.FK_Inventory_PPIC_ProductionSchedule_Details_Inventory_PPIC_ProductionSchedule">
+      <End Role="Inventory_PPIC_ProductionSchedule" EntitySet="Inventory_PPIC_ProductionSchedule" />
+      <End Role="Inventory_PPIC_ProductionSchedule_Details" EntitySet="Inventory_PPIC_ProductionSchedule_Details" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_ProductionPlanning_BatchSchedule_Details_Inventory_ProductionPlanning_BatchSchedule" Association="Self.FK_Inventory_ProductionPlanning_BatchSchedule_Details_Inventory_ProductionPlanning_BatchSchedule">
+      <End Role="Inventory_ProductionPlanning_BatchSchedule" EntitySet="Inventory_ProductionPlanning_BatchSchedule" />
+      <End Role="Inventory_ProductionPlanning_BatchSchedule_Details" EntitySet="Inventory_ProductionPlanning_BatchSchedule_Details" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_ProductionPlanning_MaterialDetails_Inventory_ProductionPlanning_Details" Association="Self.FK_Inventory_ProductionPlanning_MaterialDetails_Inventory_ProductionPlanning_Details">
+      <End Role="Inventory_ProductionPlanning_Details" EntitySet="Inventory_ProductionPlanning_Details" />
+      <End Role="Inventory_ProductionPlanning_MaterialDetails" EntitySet="Inventory_ProductionPlanning_MaterialDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ProductionPlanning_Details_ProductionPlanning_Master" Association="Self.FK_ProductionPlanning_Details_ProductionPlanning_Master">
+      <End Role="Inventory_ProductionPlanning_Master" EntitySet="Inventory_ProductionPlanning_Master" />
+      <End Role="Inventory_ProductionPlanning_Details" EntitySet="Inventory_ProductionPlanning_Details" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

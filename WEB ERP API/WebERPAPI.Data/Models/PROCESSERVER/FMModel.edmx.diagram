@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="979196499ae6481db2baffb7be1bfddf" Name="Diagram1">
+        <EntityTypeShape EntityType="FMModel.AITVat" Width="1.5" PointX="8" PointY="6" />
+        <EntityTypeShape EntityType="FMModel.Bill_Review_AccountHeads" Width="2.5" PointX="2.75" PointY="9.75" />
+        <EntityTypeShape EntityType="FMModel.BillTran" Width="1.5" PointX="8" PointY="10.5" />
+        <EntityTypeShape EntityType="FMModel.GRNTran" Width="1.5" PointX="8" PointY="16" />
+        <EntityTypeShape EntityType="FMModel.Voucher_Detail" Width="1.5" PointX="8" PointY="1.75" />
+        <EntityTypeShape EntityType="FMModel.Voucher_Master" Width="1.5" PointX="5.75" PointY="8.625" />
+        <AssociationConnector Association="FMModel.FK_AITVat_Voucher_Master" />
+        <AssociationConnector Association="FMModel.FK_BillTran_Voucher_Master" />
+        <AssociationConnector Association="FMModel.FK_GRNTran_Voucher_Master" />
+        <AssociationConnector Association="FMModel.FK_Voucher_Detail_Voucher_Master" />
+        <EntityTypeShape EntityType="FMModel.AccountsExpenseDetail" Width="2.125" PointX="16.375" PointY="11.375" />
+        <EntityTypeShape EntityType="FMModel.AccountsExpenseHead" Width="2.125" PointX="13.5" PointY="11.375" />
+        <EntityTypeShape EntityType="FMModel.AccountsExpenseHeadGroup" Width="2.125" PointX="10.375" PointY="11.75" />
+        <EntityTypeShape EntityType="FMModel.AccountsExpenseMaster" Width="2.125" PointX="19.75" PointY="8.375" />
+        <EntityTypeShape EntityType="FMModel.DepotExpenseDetail" Width="2.125" PointX="16.25" PointY="15.375" />
+        <EntityTypeShape EntityType="FMModel.DepotExpenseHead" Width="2.125" PointX="13.375" PointY="15.625" />
+        <EntityTypeShape EntityType="FMModel.DepotExpenseMaster" Width="2.125" PointX="19.25" PointY="15" />
+        <AssociationConnector Association="FMModel.FK_AccountsExpenseDetails_AccountsExpenseHead" />
+        <AssociationConnector Association="FMModel.FK_AccountsExpenseDetails_AccountsExpenseMaster" />
+        <AssociationConnector Association="FMModel.FK_AccountsExpenseHead_AccountsExpenseGroup" />
+        <AssociationConnector Association="FMModel.FK_DepotExpenseHead_AccountsExpenseHead" />
+        <AssociationConnector Association="FMModel.FK_DepotExpenseDetails_DepotExpenseHead" />
+        <AssociationConnector Association="FMModel.FK_DepotExpenseDetails_DepotExpensMaster" />
+        <EntityTypeShape EntityType="FMModel.Bill_Review" Width="1.5" PointX="0.75" PointY="0.75" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

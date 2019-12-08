@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="SupplierModelStoreContainer" CdmEntityContainer="SupplierEntities">
+    <EntitySetMapping Name="Supplier_Design_Submit">
+      <EntityTypeMapping TypeName="SupplierModel.Supplier_Design_Submit">
+        <MappingFragment StoreEntitySet="Supplier_Design_Submit">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="IsEmailSent" ColumnName="IsEmailSent" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Supplier_TDS">
+      <EntityTypeMapping TypeName="SupplierModel.Supplier_TDS">
+        <MappingFragment StoreEntitySet="Supplier_TDS">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="TDSPercent" ColumnName="TDSPercent" />
+          <ScalarProperty Name="BillGroupID" ColumnName="BillGroupID" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SupplierDesign_StatusReport">
+      <EntityTypeMapping TypeName="SupplierModel.SupplierDesign_StatusReport">
+        <MappingFragment StoreEntitySet="SupplierDesign_StatusReport">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SupplierDesign_StatusReport_Message">
+      <EntityTypeMapping TypeName="SupplierModel.SupplierDesign_StatusReport_Message">
+        <MappingFragment StoreEntitySet="SupplierDesign_StatusReport_Message">
+          <ScalarProperty Name="SentOn" ColumnName="SentOn" />
+          <ScalarProperty Name="NotifyPersonName" ColumnName="NotifyPersonName" />
+          <ScalarProperty Name="NotifyMessage" ColumnName="NotifyMessage" />
+          <ScalarProperty Name="StatusReportID" ColumnName="StatusReportID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

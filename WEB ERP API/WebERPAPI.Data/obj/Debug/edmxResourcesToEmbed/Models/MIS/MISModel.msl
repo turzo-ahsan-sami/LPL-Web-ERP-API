@@ -1,0 +1,408 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="MISModelStoreContainer" CdmEntityContainer="MISEntities">
+    <EntitySetMapping Name="BrandWiseYearlyComparisons">
+      <EntityTypeMapping TypeName="MISModel.BrandWiseYearlyComparison">
+        <MappingFragment StoreEntitySet="BrandWiseYearlyComparison">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedById" ColumnName="CreatedById" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="NetSales" ColumnName="NetSales" />
+          <ScalarProperty Name="SalesWithVAT" ColumnName="SalesWithVAT" />
+          <ScalarProperty Name="ColumnValue" ColumnName="ColumnValue" />
+          <ScalarProperty Name="MonthNo" ColumnName="MonthNo" />
+          <ScalarProperty Name="YearNo" ColumnName="YearNo" />
+          <ScalarProperty Name="ReportDurationTypeId" ColumnName="ReportDurationTypeId" />
+          <ScalarProperty Name="ReportColumnTypeId" ColumnName="ReportColumnTypeId" />
+          <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ReportColumnTypes">
+      <EntityTypeMapping TypeName="MISModel.ReportColumnType">
+        <MappingFragment StoreEntitySet="ReportColumnType">
+          <ScalarProperty Name="CreatedById" ColumnName="CreatedById" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="ReportColumnTypeName" ColumnName="ReportColumnTypeName" />
+          <ScalarProperty Name="ReportColumnTypeId" ColumnName="ReportColumnTypeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ReportDurationTypes">
+      <EntityTypeMapping TypeName="MISModel.ReportDurationType">
+        <MappingFragment StoreEntitySet="ReportDurationType">
+          <ScalarProperty Name="CreatedById" ColumnName="CreatedById" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="ReportDurationTypeName" ColumnName="ReportDurationTypeName" />
+          <ScalarProperty Name="ReportDurationTypeId" ColumnName="ReportDurationTypeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProductWiseYearlyComparisons">
+      <EntityTypeMapping TypeName="MISModel.ProductWiseYearlyComparison">
+        <MappingFragment StoreEntitySet="ProductWiseYearlyComparison">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedById" ColumnName="CreatedById" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="ColumnValue" ColumnName="ColumnValue" />
+          <ScalarProperty Name="ReportDate" ColumnName="ReportDate" />
+          <ScalarProperty Name="DayNo" ColumnName="DayNo" />
+          <ScalarProperty Name="MonthNo" ColumnName="MonthNo" />
+          <ScalarProperty Name="YearNo" ColumnName="YearNo" />
+          <ScalarProperty Name="ReportDurationTypeId" ColumnName="ReportDurationTypeId" />
+          <ScalarProperty Name="ReportColumnTypeId" ColumnName="ReportColumnTypeId" />
+          <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+          <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ZoneWiseSales">
+      <EntityTypeMapping TypeName="MISModel.ZoneWiseSale">
+        <MappingFragment StoreEntitySet="ZoneWiseSales">
+          <ScalarProperty Name="TerritoryID" ColumnName="TerritoryID" />
+          <ScalarProperty Name="AreaId" ColumnName="AreaId" />
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="SoldValue" ColumnName="SoldValue" />
+          <ScalarProperty Name="SoldQuantity" ColumnName="SoldQuantity" />
+          <ScalarProperty Name="InvoiceDate" ColumnName="InvoiceDate" />
+          <ScalarProperty Name="MonthNo" ColumnName="MonthNo" />
+          <ScalarProperty Name="YearNo" ColumnName="YearNo" />
+          <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+          <ScalarProperty Name="RegionId" ColumnName="RegionId" />
+          <ScalarProperty Name="ZoneId" ColumnName="ZoneId" />
+          <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SalesTargets">
+      <EntityTypeMapping TypeName="MISModel.SalesTarget">
+        <MappingFragment StoreEntitySet="SalesTarget">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="Average" ColumnName="Average" />
+          <ScalarProperty Name="RegionId" ColumnName="RegionId" />
+          <ScalarProperty Name="ZoneId" ColumnName="ZoneId" />
+          <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LocationWiseSales">
+      <EntityTypeMapping TypeName="MISModel.LocationWiseSale">
+        <MappingFragment StoreEntitySet="LocationWiseSales">
+          <ScalarProperty Name="SoldValue" ColumnName="SoldValue" />
+          <ScalarProperty Name="SoldQuantity" ColumnName="SoldQuantity" />
+          <ScalarProperty Name="InvoiceDate" ColumnName="InvoiceDate" />
+          <ScalarProperty Name="MonthNo" ColumnName="MonthNo" />
+          <ScalarProperty Name="YearNo" ColumnName="YearNo" />
+          <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+          <ScalarProperty Name="TerritoryID" ColumnName="TerritoryID" />
+          <ScalarProperty Name="AreaId" ColumnName="AreaId" />
+          <ScalarProperty Name="RegionId" ColumnName="RegionId" />
+          <ScalarProperty Name="ZoneId" ColumnName="ZoneId" />
+          <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SyncEventLogs">
+      <EntityTypeMapping TypeName="MISModel.SyncEventLog">
+        <MappingFragment StoreEntitySet="SyncEventLog">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="LogDetails" ColumnName="LogDetails" />
+          <ScalarProperty Name="ProcedureName" ColumnName="ProcedureName" />
+          <ScalarProperty Name="SyncId" ColumnName="SyncId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BOMMasters">
+      <EntityTypeMapping TypeName="MISModel.BOMMaster">
+        <MappingFragment StoreEntitySet="BOMMaster">
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="MachinenameIP" ColumnName="MachinenameIP" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="IsInActive" ColumnName="IsInActive" />
+          <ScalarProperty Name="APIPhilarM" ColumnName="APIPhilarM" />
+          <ScalarProperty Name="APIPhilarUOM" ColumnName="APIPhilarUOM" />
+          <ScalarProperty Name="APIPhilarWeight" ColumnName="APIPhilarWeight" />
+          <ScalarProperty Name="StdOutputUOM" ColumnName="StdOutputUOM" />
+          <ScalarProperty Name="StdOutput" ColumnName="StdOutput" />
+          <ScalarProperty Name="TheoOutputUOM" ColumnName="TheoOutputUOM" />
+          <ScalarProperty Name="TheoOutput" ColumnName="TheoOutput" />
+          <ScalarProperty Name="BatchWeightUOM" ColumnName="BatchWeightUOM" />
+          <ScalarProperty Name="BatchWeight" ColumnName="BatchWeight" />
+          <ScalarProperty Name="BatchUOM" ColumnName="BatchUOM" />
+          <ScalarProperty Name="BatchQty" ColumnName="BatchQty" />
+          <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+          <ScalarProperty Name="CommercialCode" ColumnName="CommercialCode" />
+          <ScalarProperty Name="CommercialProductID" ColumnName="CommercialProductID" />
+          <ScalarProperty Name="BOMDate" ColumnName="BOMDate" />
+          <ScalarProperty Name="BOMID" ColumnName="BOMID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DepotAndSalesLocationMappings">
+      <EntityTypeMapping TypeName="MISModel.DepotAndSalesLocationMapping">
+        <MappingFragment StoreEntitySet="DepotAndSalesLocationMapping">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="RegionID" ColumnName="RegionID" />
+          <ScalarProperty Name="DepotLocationID" ColumnName="DepotLocationID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LocationTypes">
+      <EntityTypeMapping TypeName="MISModel.LocationType">
+        <MappingFragment StoreEntitySet="LocationType">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="LocationTypeName" ColumnName="LocationTypeName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Locations">
+      <EntityTypeMapping TypeName="MISModel.Location">
+        <MappingFragment StoreEntitySet="Location">
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="LocationTypeId" ColumnName="LocationTypeId" />
+          <ScalarProperty Name="LocationName" ColumnName="LocationName" />
+          <ScalarProperty Name="LocationCode" ColumnName="LocationCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Products">
+      <EntityTypeMapping TypeName="MISModel.Product">
+        <MappingFragment StoreEntitySet="Products">
+          <ScalarProperty Name="ProductPriorityID" ColumnName="ProductPriorityID" />
+          <ScalarProperty Name="QAReleaseComLeadTime" ColumnName="QAReleaseComLeadTime" />
+          <ScalarProperty Name="QAReleaseValidLeadTime" ColumnName="QAReleaseValidLeadTime" />
+          <ScalarProperty Name="QATenBatchLeadTime" ColumnName="QATenBatchLeadTime" />
+          <ScalarProperty Name="QAComLeadTime" ColumnName="QAComLeadTime" />
+          <ScalarProperty Name="QAValidLeadTime" ColumnName="QAValidLeadTime" />
+          <ScalarProperty Name="ProductionLocation" ColumnName="ProductionLocation" />
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="ShowingStatus" ColumnName="ShowingStatus" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="MachinenameIP" ColumnName="MachinenameIP" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="QALeadTime" ColumnName="QALeadTime" />
+          <ScalarProperty Name="ProductionLeadTime" ColumnName="ProductionLeadTime" />
+          <ScalarProperty Name="ShelfYear" ColumnName="ShelfYear" />
+          <ScalarProperty Name="ShelfMonth" ColumnName="ShelfMonth" />
+          <ScalarProperty Name="MRP" ColumnName="MRP" />
+          <ScalarProperty Name="VatPayable" ColumnName="VatPayable" />
+          <ScalarProperty Name="Vat" ColumnName="Vat" />
+          <ScalarProperty Name="TP" ColumnName="TP" />
+          <ScalarProperty Name="Strength" ColumnName="Strength" />
+          <ScalarProperty Name="MPS" ColumnName="MPS" />
+          <ScalarProperty Name="SPS" ColumnName="SPS" />
+          <ScalarProperty Name="PPS" ColumnName="PPS" />
+          <ScalarProperty Name="SalesCode" ColumnName="SalesCode" />
+          <ScalarProperty Name="UOM" ColumnName="UOM" />
+          <ScalarProperty Name="PackSize" ColumnName="PackSize" />
+          <ScalarProperty Name="DarNo" ColumnName="DarNo" />
+          <ScalarProperty Name="GenericName" ColumnName="GenericName" />
+          <ScalarProperty Name="DosageForm" ColumnName="DosageForm" />
+          <ScalarProperty Name="ProductForm" ColumnName="ProductForm" />
+          <ScalarProperty Name="ProductType" ColumnName="ProductType" />
+          <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+          <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+          <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AreaMasters">
+      <EntityTypeMapping TypeName="MISModel.AreaMaster">
+        <MappingFragment StoreEntitySet="AreaMaster">
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="IsInActive" ColumnName="IsInActive" />
+          <ScalarProperty Name="SampleCategory" ColumnName="SampleCategory" />
+          <ScalarProperty Name="STValue" ColumnName="STValue" />
+          <ScalarProperty Name="STPercent" ColumnName="STPercent" />
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="AreaName" ColumnName="AreaName" />
+          <ScalarProperty Name="RegionID" ColumnName="RegionID" />
+          <ScalarProperty Name="ZoneID" ColumnName="ZoneID" />
+          <ScalarProperty Name="OAID" ColumnName="OAID" />
+          <ScalarProperty Name="RegionCode" ColumnName="RegionCode" />
+          <ScalarProperty Name="AreaCode" ColumnName="AreaCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="OAMasters">
+      <EntityTypeMapping TypeName="MISModel.OAMaster">
+        <MappingFragment StoreEntitySet="OAMaster">
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="IsInActive" ColumnName="IsInActive" />
+          <ScalarProperty Name="STValue" ColumnName="STValue" />
+          <ScalarProperty Name="STPercent" ColumnName="STPercent" />
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="OAName" ColumnName="OAName" />
+          <ScalarProperty Name="OACode" ColumnName="OACode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RegionMasters">
+      <EntityTypeMapping TypeName="MISModel.RegionMaster">
+        <MappingFragment StoreEntitySet="RegionMaster">
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="IsInActive" ColumnName="IsInActive" />
+          <ScalarProperty Name="SampleCategory" ColumnName="SampleCategory" />
+          <ScalarProperty Name="Budget" ColumnName="Budget" />
+          <ScalarProperty Name="STValue" ColumnName="STValue" />
+          <ScalarProperty Name="STPercent" ColumnName="STPercent" />
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="RegionName" ColumnName="RegionName" />
+          <ScalarProperty Name="ZoneCode" ColumnName="ZoneCode" />
+          <ScalarProperty Name="ZoneID" ColumnName="ZoneID" />
+          <ScalarProperty Name="OAID" ColumnName="OAID" />
+          <ScalarProperty Name="RegionCode" ColumnName="RegionCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ZoneMasters">
+      <EntityTypeMapping TypeName="MISModel.ZoneMaster">
+        <MappingFragment StoreEntitySet="ZoneMaster">
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="IsInActive" ColumnName="IsInActive" />
+          <ScalarProperty Name="STValue" ColumnName="STValue" />
+          <ScalarProperty Name="STPercent" ColumnName="STPercent" />
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="ZoneName" ColumnName="ZoneName" />
+          <ScalarProperty Name="OACode" ColumnName="OACode" />
+          <ScalarProperty Name="OAID" ColumnName="OAID" />
+          <ScalarProperty Name="ZoneCode" ColumnName="ZoneCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TerritoryMasters">
+      <EntityTypeMapping TypeName="MISModel.TerritoryMaster">
+        <MappingFragment StoreEntitySet="TerritoryMaster">
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="IsInActive" ColumnName="IsInActive" />
+          <ScalarProperty Name="SampleCategory" ColumnName="SampleCategory" />
+          <ScalarProperty Name="STValue" ColumnName="STValue" />
+          <ScalarProperty Name="STPercent" ColumnName="STPercent" />
+          <ScalarProperty Name="TeamCode" ColumnName="TeamCode" />
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="TerritoryName" ColumnName="TerritoryName" />
+          <ScalarProperty Name="AreaCode" ColumnName="AreaCode" />
+          <ScalarProperty Name="AreaID" ColumnName="AreaID" />
+          <ScalarProperty Name="RegionID" ColumnName="RegionID" />
+          <ScalarProperty Name="ZoneID" ColumnName="ZoneID" />
+          <ScalarProperty Name="OAID" ColumnName="OAID" />
+          <ScalarProperty Name="TerritoryCode" ColumnName="TerritoryCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Employee_Department">
+      <EntityTypeMapping TypeName="MISModel.Employee_Department">
+        <MappingFragment StoreEntitySet="Employee_Department">
+          <ScalarProperty Name="ShortName" ColumnName="ShortName" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="ShowingStatus" ColumnName="ShowingStatus" />
+          <ScalarProperty Name="DepartmentName" ColumnName="DepartmentName" />
+          <ScalarProperty Name="DepartmentID" ColumnName="DepartmentID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SalesAverage_Daily">
+      <EntityTypeMapping TypeName="MISModel.SalesAverage_Daily">
+        <MappingFragment StoreEntitySet="SalesAverage_Daily">
+          <ScalarProperty Name="ExpectedMonthEndTotalSales" ColumnName="ExpectedMonthEndTotalSales" />
+          <ScalarProperty Name="TotalSalesUpto" ColumnName="TotalSalesUpto" />
+          <ScalarProperty Name="SalesAverage" ColumnName="SalesAverage" />
+          <ScalarProperty Name="InvoiceDate" ColumnName="InvoiceDate" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Material_Profile">
+      <EntityTypeMapping TypeName="MISModel.Material_Profile">
+        <MappingFragment StoreEntitySet="Material_Profile">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="TotalRunningBatch" ColumnName="TotalRunningBatch" />
+          <ScalarProperty Name="OneBatchRequiredQuantity" ColumnName="OneBatchRequiredQuantity" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Material_PurchaseTimeline">
+      <EntityTypeMapping TypeName="MISModel.Material_PurchaseTimeline">
+        <MappingFragment StoreEntitySet="Material_PurchaseTimeline">
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="EventDays" ColumnName="EventDays" />
+          <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="EventTime" ColumnName="EventTime" />
+          <ScalarProperty Name="Step" ColumnName="Step" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="Rate" ColumnName="Rate" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="VersionNo" ColumnName="VersionNo" />
+          <ScalarProperty Name="Code" ColumnName="Code" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

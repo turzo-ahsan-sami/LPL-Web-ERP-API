@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e0ceafd2e3574a55bb7a4e72c9120398" Name="Diagram1" ZoomLevel="86">
+        <EntityTypeShape EntityType="InventoryModel.Bill_GroupType" Width="1.5" PointX="14.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Bill_Payment_Advance" Width="1.5" PointX="5.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Bill_Payment_Details" Width="1.5" PointX="16.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Bill_Payment_Status" Width="1.5" PointX="17.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Bill_PaymentType" Width="1.5" PointX="18.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.BillDetail" Width="1.5" PointX="3" PointY="17.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.BillMaster" Width="1.5" PointX="0.75" PointY="16.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Comparative_Study" Width="1.5" PointX="14.75" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Comparative_Study_Details" Width="1.5" PointX="17" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Comparative_Study_Internal_Approval" Width="1.5" PointX="14.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Comparative_Study_Internal_Approval_Details" Width="1.5" PointX="17" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.GRNDetail" Width="1.5" PointX="12" PointY="14.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.GRNMaster" Width="1.5" PointX="9.75" PointY="13.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.LC" Width="1.5" PointX="3" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Material" Width="1.5" PointX="7.75" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.POMaster" Width="1.5" PointX="3" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.POReq" Width="1.5" PointX="7.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.POReqDetail" Width="1.5" PointX="12.25" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.PriorityStatu" Width="1.5" PointX="19.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Quotation_Invitation_Details" Width="1.5" PointX="15" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Quotation_Invitations" Width="1.5" PointX="12.75" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Quotation_Received" Width="1.5" PointX="9.75" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Quotation_Received_Details" Width="1.5" PointX="12" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Supplier" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Supplier_Design_Submit" Width="1.5" PointX="11.75" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Supplier_TDS" Width="1.5" PointX="13.75" PointY="19.75" IsExpanded="true" />
+        <AssociationConnector Association="InventoryModel.FK_BillDetails_BillMaster" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryModel.FK_Comparative_Study_Details_Comparative_Study" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryModel.FK_Comparative_Study_Internal_Approval_Details_Comparative_Study_Internal_Approval" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryModel.FK_GRNDetail_GRNMaster" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryModel.FK_LC_Suppler" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryModel.FK_POReqDetail_Material" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryModel.FK_POMaster_Supplier" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryModel.FK_POReqDetail_POReq" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryModel.FK_Quotation_Invitation_Details_Quotation_Invitations" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryModel.FK_Quotation_Received_Details_Quotation_Received" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="InventoryModel.RequisitionFollowUp" Width="1.5" PointX="5.375" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.IntermediateMaterialConversion" Width="1.5" PointX="7.375" PointY="21.75" />
+        <EntityTypeShape EntityType="InventoryModel.DosageForm" Width="1.5" PointX="21.375" PointY="13.75" />
+        <EntityTypeShape EntityType="InventoryModel.ProductionLocation" Width="1.5" PointX="21.375" PointY="16.75" />
+        <EntityTypeShape EntityType="InventoryModel.ProductionScheduleIgnoredMaterial" Width="1.5" PointX="21.375" PointY="19.75" />
+        <EntityTypeShape EntityType="InventoryModel.BankInfo" Width="1.5" PointX="22.375" PointY="0.75" />
+        <EntityTypeShape EntityType="InventoryModel.ProductPriority" Width="1.5" PointX="22.375" PointY="5.75" />
+        <EntityTypeShape EntityType="InventoryModel.ProductProcess" Width="1.5" PointX="22.375" PointY="8.75" />
+        <EntityTypeShape EntityType="InventoryModel.ProcessDef" Width="1.5" PointX="14.375" PointY="22.75" />
+        <EntityTypeShape EntityType="InventoryModel.Challan_Approval_Request" Width="1.5" PointX="21.75" PointY="22.75" />
+        <EntityTypeShape EntityType="InventoryModel.CodeMap" Width="1.5" PointX="0.75" PointY="23.75" />
+        <EntityTypeShape EntityType="InventoryModel.PODetail" Width="1.5" PointX="10.125" PointY="0.75" />
+        <AssociationConnector Association="InventoryModel.FK_PODetail_Material" />
+        <AssociationConnector Association="InventoryModel.FK_PODetail_POMaster" />
+        <AssociationConnector Association="InventoryModel.FK_PODetail_POReq" />
+        <EntityTypeShape EntityType="InventoryModel.Quotation_Invitation_Import_Details" Width="1.5" PointX="9.375" PointY="23.75" />
+        <EntityTypeShape EntityType="InventoryModel.Quotation_Invitations_Import" Width="1.5" PointX="11.375" PointY="23.75" />
+        <EntityTypeShape EntityType="InventoryModel.Currency" Width="1.5" PointX="23.375" PointY="12.75" />
+        <EntityTypeShape EntityType="InventoryModel.Quotation_Received_Import" Width="1.5" PointX="23.375" PointY="15.75" />
+        <EntityTypeShape EntityType="InventoryModel.Quotation_Received_Import_Details" Width="2" PointX="24.375" PointY="0.75" />
+        <AssociationConnector Association="InventoryModel.FK_Quotation_Invitation_Import_Details_Quotation_Invitation_Import_Details" />
+        <AssociationConnector Association="InventoryModel.FK_Quotation_Invitation_Import_Details_Quotation_Invitations_Import" />
+        <AssociationConnector Association="InventoryModel.FK_Quotation_Received_Import_Details_Quotation_Received_Import" />
+        <EntityTypeShape EntityType="InventoryModel.Comparative_Study_Import" Width="1.5" PointX="24.375" PointY="19.125" />
+        <EntityTypeShape EntityType="InventoryModel.Comparative_Study_Import_Details" Width="1.5" PointX="26.625" PointY="20" />
+        <AssociationConnector Association="InventoryModel.FK_Comparative_Study_Import_Details_Comparative_Study_Import_Details" />
+        <EntityTypeShape EntityType="InventoryModel.Comparative_Study_Import_InternalApproval" Width="1.5" PointX="24.375" PointY="7" />
+        <EntityTypeShape EntityType="InventoryModel.Comparative_Study_Import_InternalApproval_Details" Width="1.5" PointX="26.625" PointY="7" />
+        <AssociationConnector Association="InventoryModel.FK_Comparative_Study_Import_InternalApproval_Details_Comparative_Study_Import_InternalApproval" />
+        <EntityTypeShape EntityType="InventoryModel.ProformaInvoice_Invitation" Width="1.5" PointX="16.375" PointY="24.75" />
+        <EntityTypeShape EntityType="InventoryModel.ProformaInvoice_Invitation_Details" Width="1.5" PointX="18.375" PointY="24.75" />
+        <EntityTypeShape EntityType="InventoryModel.ProformaInvoice" Width="1.5" PointX="25.375" PointY="10.75" />
+        <EntityTypeShape EntityType="InventoryModel.ProformaInvoice_Details" Width="1.5" PointX="13.375" PointY="25.75" />
+        <AssociationConnector Association="InventoryModel.FK_ProformaInvoice_Details_ProformaInvoice" />
+        <EntityTypeShape EntityType="InventoryModel.Proforma_BlockList" Width="1.5" PointX="20.375" PointY="25.75" />
+        <EntityTypeShape EntityType="InventoryModel.Proforma_BlockList_Details" Width="1.5" PointX="22.375" PointY="25.75" />
+        <AssociationConnector Association="InventoryModel.FK_Proforma_BlockList_Details_Proforma_BlockList" />
+        <AssociationConnector Association="InventoryModel.FK_ProformaInvoice_Invitation_Details_ProformaInvoice_Invitation" />
+        <EntityTypeShape EntityType="InventoryModel.BankOfSupplier" Width="1.5" PointX="19.375" PointY="3.75" />
+        <EntityTypeShape EntityType="InventoryModel.MaterialSourceApproval" Width="1.5" PointX="19.375" PointY="8.75" />
+        <EntityTypeShape EntityType="InventoryModel.LCDetail" Width="1.5" PointX="5.25" PointY="3.375" />
+        <AssociationConnector Association="InventoryModel.FK_LC_LCDetail" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

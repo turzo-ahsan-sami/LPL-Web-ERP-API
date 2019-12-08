@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="SDModelStoreContainer" CdmEntityContainer="SDEntities">
+    <EntitySetMapping Name="bak_VWTargetInfo">
+      <EntityTypeMapping TypeName="SDModel.bak_VWTargetInfo">
+        <MappingFragment StoreEntitySet="bak_VWTargetInfo">
+          <ScalarProperty Name="Year" ColumnName="Year" />
+          <ScalarProperty Name="Month" ColumnName="Month" />
+          <ScalarProperty Name="TerritoryID" ColumnName="TerritoryID" />
+          <ScalarProperty Name="TerritoryName" ColumnName="TerritoryName" />
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+          <ScalarProperty Name="Designation" ColumnName="Designation" />
+          <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+          <ScalarProperty Name="productName" ColumnName="productName" />
+          <ScalarProperty Name="PackSize" ColumnName="PackSize" />
+          <ScalarProperty Name="TradePrice" ColumnName="TradePrice" />
+          <ScalarProperty Name="TargetQty" ColumnName="TargetQty" />
+          <ScalarProperty Name="AreaID" ColumnName="AreaID" />
+          <ScalarProperty Name="AreaName" ColumnName="AreaName" />
+          <ScalarProperty Name="ASMID" ColumnName="ASMID" />
+          <ScalarProperty Name="ASMName" ColumnName="ASMName" />
+          <ScalarProperty Name="RegionID" ColumnName="RegionID" />
+          <ScalarProperty Name="RegionName" ColumnName="RegionName" />
+          <ScalarProperty Name="RSMID" ColumnName="RSMID" />
+          <ScalarProperty Name="RSMName" ColumnName="RSMName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SalesOrders">
+      <EntityTypeMapping TypeName="SDModel.SalesOrder">
+        <MappingFragment StoreEntitySet="SalesOrder">
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="IsLocked" ColumnName="IsLocked" />
+          <ScalarProperty Name="Error" ColumnName="Error" />
+          <ScalarProperty Name="IsProblem" ColumnName="IsProblem" />
+          <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+          <ScalarProperty Name="FileName" ColumnName="FileName" />
+          <ScalarProperty Name="DAID" ColumnName="DAID" />
+          <ScalarProperty Name="DepoID" ColumnName="DepoID" />
+          <ScalarProperty Name="InvoiceType" ColumnName="InvoiceType" />
+          <ScalarProperty Name="InvoiceDate" ColumnName="InvoiceDate" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="DeliveryShift" ColumnName="DeliveryShift" />
+          <ScalarProperty Name="DeliveryDate" ColumnName="DeliveryDate" />
+          <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+          <ScalarProperty Name="ChemistID" ColumnName="ChemistID" />
+          <ScalarProperty Name="OrderNo" ColumnName="OrderNo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Sales_Return_detail">
+      <EntityTypeMapping TypeName="SDModel.Sales_Return_detail">
+        <MappingFragment StoreEntitySet="Sales_Return_detail">
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="ccReturnDiscount" ColumnName="ccReturnDiscount" />
+          <ScalarProperty Name="ccReturnVat" ColumnName="ccReturnVat" />
+          <ScalarProperty Name="ccReturnTP" ColumnName="ccReturnTP" />
+          <ScalarProperty Name="ccReturnQty" ColumnName="ccReturnQty" />
+          <ScalarProperty Name="RegionName" ColumnName="RegionName" />
+          <ScalarProperty Name="RegionID" ColumnName="RegionID" />
+          <ScalarProperty Name="AreaName" ColumnName="AreaName" />
+          <ScalarProperty Name="AreaID" ColumnName="AreaID" />
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="TerritoryName" ColumnName="TerritoryName" />
+          <ScalarProperty Name="TerritoryID" ColumnName="TerritoryID" />
+          <ScalarProperty Name="PD" ColumnName="PD" />
+          <ScalarProperty Name="STotalVat" ColumnName="STotalVat" />
+          <ScalarProperty Name="STotalTP" ColumnName="STotalTP" />
+          <ScalarProperty Name="SID_DAmount" ColumnName="SID_DAmount" />
+          <ScalarProperty Name="BonusReturnQty" ColumnName="BonusReturnQty" />
+          <ScalarProperty Name="ReturnQuantity" ColumnName="ReturnQuantity" />
+          <ScalarProperty Name="SBonusQty" ColumnName="SBonusQty" />
+          <ScalarProperty Name="SoldQty" ColumnName="SoldQty" />
+          <ScalarProperty Name="TransitBonus" ColumnName="TransitBonus" />
+          <ScalarProperty Name="TransitQty" ColumnName="TransitQty" />
+          <ScalarProperty Name="orderQuantity" ColumnName="orderQuantity" />
+          <ScalarProperty Name="Vat" ColumnName="Vat" />
+          <ScalarProperty Name="Tradeprice" ColumnName="Tradeprice" />
+          <ScalarProperty Name="PackSize" ColumnName="PackSize" />
+          <ScalarProperty Name="BrandName" ColumnName="BrandName" />
+          <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+          <ScalarProperty Name="InvoiceID" ColumnName="InvoiceID" />
+          <ScalarProperty Name="Receivable" ColumnName="Receivable" />
+          <ScalarProperty Name="InvoiceType" ColumnName="InvoiceType" />
+          <ScalarProperty Name="DepotID" ColumnName="DepotID" />
+          <ScalarProperty Name="DAID" ColumnName="DAID" />
+          <ScalarProperty Name="ChemistAddress" ColumnName="ChemistAddress" />
+          <ScalarProperty Name="ChemistName" ColumnName="ChemistName" />
+          <ScalarProperty Name="ChemistID" ColumnName="ChemistID" />
+          <ScalarProperty Name="InvoiceDate" ColumnName="InvoiceDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Conference_Proposal">
+      <EntityTypeMapping TypeName="SDModel.Conference_Proposal">
+        <MappingFragment StoreEntitySet="Conference_Proposal">
+          <ScalarProperty Name="PMDManagerApprovedOn" ColumnName="PMDManagerApprovedOn" />
+          <ScalarProperty Name="IsPMDManagerApproved" ColumnName="IsPMDManagerApproved" />
+          <ScalarProperty Name="GMApprovedOn" ColumnName="GMApprovedOn" />
+          <ScalarProperty Name="IsGMApproved" ColumnName="IsGMApproved" />
+          <ScalarProperty Name="ZMApprovedOn" ColumnName="ZMApprovedOn" />
+          <ScalarProperty Name="IsZMApproved" ColumnName="IsZMApproved" />
+          <ScalarProperty Name="HasPrintedMaterials" ColumnName="HasPrintedMaterials" />
+          <ScalarProperty Name="HasGiftItem" ColumnName="HasGiftItem" />
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+          <ScalarProperty Name="CPCode" ColumnName="CPCode" />
+          <ScalarProperty Name="InHousePerticipants" ColumnName="InHousePerticipants" />
+          <ScalarProperty Name="DoctorCumChemistPerticipants" ColumnName="DoctorCumChemistPerticipants" />
+          <ScalarProperty Name="PCOrRPMPerticipants" ColumnName="PCOrRPMPerticipants" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="ExpectedOutcome" ColumnName="ExpectedOutcome" />
+          <ScalarProperty Name="IsPresentationSlideRequired" ColumnName="IsPresentationSlideRequired" />
+          <ScalarProperty Name="OtherCharge" ColumnName="OtherCharge" />
+          <ScalarProperty Name="OtherChargeName" ColumnName="OtherChargeName" />
+          <ScalarProperty Name="PerPersonFoodCharge" ColumnName="PerPersonFoodCharge" />
+          <ScalarProperty Name="VenueCharge" ColumnName="VenueCharge" />
+          <ScalarProperty Name="ConferenceTopics" ColumnName="ConferenceTopics" />
+          <ScalarProperty Name="TotalParticipantDoctors" ColumnName="TotalParticipantDoctors" />
+          <ScalarProperty Name="ConferenceDate" ColumnName="ConferenceDate" />
+          <ScalarProperty Name="VenueName" ColumnName="VenueName" />
+          <ScalarProperty Name="InstituteName" ColumnName="InstituteName" />
+          <ScalarProperty Name="EventDate" ColumnName="EventDate" />
+          <ScalarProperty Name="TypeOfCP" ColumnName="TypeOfCP" />
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="MPOID" ColumnName="MPOID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LabaidChemistLocations">
+      <EntityTypeMapping TypeName="SDModel.LabaidChemistLocation">
+        <MappingFragment StoreEntitySet="LabaidChemistLocation">
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="ChemistID" ColumnName="ChemistID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

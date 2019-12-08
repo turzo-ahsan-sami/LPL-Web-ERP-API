@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="DBServerMaintenanceModelStoreContainer" CdmEntityContainer="DBServerMaintenanceEntities">
+    <EntitySetMapping Name="DatabaseBackup_Config">
+      <EntityTypeMapping TypeName="DBServerMaintenanceModel.DatabaseBackup_Config">
+        <MappingFragment StoreEntitySet="DatabaseBackup_Config">
+          <ScalarProperty Name="DatabaseList" ColumnName="DatabaseList" />
+          <ScalarProperty Name="OrderNo" ColumnName="OrderNo" />
+          <ScalarProperty Name="LastScheduleCode" ColumnName="LastScheduleCode" />
+          <ScalarProperty Name="LastBackupTime" ColumnName="LastBackupTime" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="IPAddress" ColumnName="IPAddress" />
+          <ScalarProperty Name="ServerName" ColumnName="ServerName" />
+          <ScalarProperty Name="LocalBackupDir" ColumnName="LocalBackupDir" />
+          <ScalarProperty Name="CentralBackupDir" ColumnName="CentralBackupDir" />
+          <ScalarProperty Name="AppUpdateDir" ColumnName="AppUpdateDir" />
+          <ScalarProperty Name="FirstBackupTime" ColumnName="FirstBackupTime" />
+          <ScalarProperty Name="SecondBackupTime" ColumnName="SecondBackupTime" />
+          <ScalarProperty Name="LocalBackupDriveFreeSpaceInMB" ColumnName="LocalBackupDriveFreeSpaceInMB" />
+          <ScalarProperty Name="CurrentAppVersion" ColumnName="CurrentAppVersion" />
+          <ScalarProperty Name="AppUpdatedOn" ColumnName="AppUpdatedOn" />
+          <ScalarProperty Name="IsBackupActive" ColumnName="IsBackupActive" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DatabaseBackupLogs">
+      <EntityTypeMapping TypeName="DBServerMaintenanceModel.DatabaseBackupLog">
+        <MappingFragment StoreEntitySet="DatabaseBackupLog">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ServerName" ColumnName="ServerName" />
+          <ScalarProperty Name="DatabaseName" ColumnName="DatabaseName" />
+          <ScalarProperty Name="IPAddress" ColumnName="IPAddress" />
+          <ScalarProperty Name="BackupFilename" ColumnName="BackupFilename" />
+          <ScalarProperty Name="FileSizeInMB" ColumnName="FileSizeInMB" />
+          <ScalarProperty Name="AppVersion" ColumnName="AppVersion" />
+          <ScalarProperty Name="DriveCurrentFreeSpaceInMB" ColumnName="DriveCurrentFreeSpaceInMB" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

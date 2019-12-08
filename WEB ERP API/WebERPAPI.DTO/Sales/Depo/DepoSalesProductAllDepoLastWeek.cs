@@ -1,0 +1,18 @@
+﻿using System;
+
+namespace WebERPAPI.DTO.Sales.Depo
+{
+    public class DepoSalesProductAllDepoLastWeek
+    {
+        public Nullable<int> LocationID { get; set; }
+        public Nullable<DateTime> InvoiceDate { get; set; }
+        public Nullable<int> TotalQuantity { get; set; }
+    }
+
+    public class DepoSalesProductAllDepoLastWeekReport
+    {
+        public Nullable<int> LocationID { get; set; }
+        public Nullable<DateTime> InvoiceDate { get; set; }
+        public Nullable<int> TotalQuantity { get; set; }
+    }
+}

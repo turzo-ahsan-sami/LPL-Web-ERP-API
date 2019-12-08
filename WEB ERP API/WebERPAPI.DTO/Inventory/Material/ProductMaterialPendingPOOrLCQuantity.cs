@@ -1,0 +1,12 @@
+﻿using System;
+
+namespace WebERPAPI.DTO.Inventory.Material
+{
+    public class ProductMaterialPendingPOOrLCQuantity
+    {
+        public string MaterialCode { get; set; }
+
+        public Nullable<decimal> RequisitionQuantity { get; set; }
+        public Nullable<decimal> POQuantity { get; set; }
+    }
+}

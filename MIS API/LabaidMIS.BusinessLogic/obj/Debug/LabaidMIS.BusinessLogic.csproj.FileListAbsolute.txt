@@ -1,0 +1,8 @@
+C:\PROJECT\MIS API\LabaidMIS\bin\LabaidMIS.BusinessLogic.dll.config
+C:\PROJECT\MIS API\LabaidMIS\bin\LabaidMIS.BusinessLogic.dll
+C:\PROJECT\MIS API\LabaidMIS\bin\LabaidMIS.BusinessLogic.pdb
+C:\PROJECT\MIS API\LabaidMIS.BusinessLogic\obj\Debug\LabaidMIS.BusinessLogic.csprojAssemblyReference.cache
+C:\PROJECT\MIS API\LabaidMIS.BusinessLogic\obj\Debug\LabaidMIS.BusinessLogic.csproj.CoreCompileInputs.cache
+C:\PROJECT\MIS API\LabaidMIS.BusinessLogic\obj\Debug\LabaidMIS.BusinessLogic.csproj.CopyComplete
+C:\PROJECT\MIS API\LabaidMIS.BusinessLogic\obj\Debug\LabaidMIS.BusinessLogic.dll
+C:\PROJECT\MIS API\LabaidMIS.BusinessLogic\obj\Debug\LabaidMIS.BusinessLogic.pdb

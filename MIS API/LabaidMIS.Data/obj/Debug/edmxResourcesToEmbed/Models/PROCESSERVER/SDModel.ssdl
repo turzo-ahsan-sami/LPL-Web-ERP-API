@@ -1,0 +1,216 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="SDModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="bak_VWTargetInfo">
+    <Key>
+      <PropertyRef Name="Year" />
+      <PropertyRef Name="Month" />
+      <PropertyRef Name="TerritoryID" />
+      <PropertyRef Name="ProductID" />
+    </Key>
+    <Property Name="Year" Type="int" Nullable="false" />
+    <Property Name="Month" Type="int" Nullable="false" />
+    <Property Name="TerritoryID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TerritoryName" Type="varchar" MaxLength="500" Nullable="false" />
+    <Property Name="EmployeeID" Type="varchar" MaxLength="50" />
+    <Property Name="EmployeeName" Type="varchar" MaxLength="50" />
+    <Property Name="Designation" Type="varchar" MaxLength="50" />
+    <Property Name="ProductID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="productName" Type="varchar" MaxLength="200" />
+    <Property Name="PackSize" Type="varchar" MaxLength="20" />
+    <Property Name="TradePrice" Type="numeric" Precision="18" Scale="2" />
+    <Property Name="TargetQty" Type="int" />
+    <Property Name="AreaID" Type="varchar" MaxLength="50" />
+    <Property Name="AreaName" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="ASMID" Type="varchar" MaxLength="50" />
+    <Property Name="ASMName" Type="varchar" MaxLength="50" />
+    <Property Name="RegionID" Type="varchar" MaxLength="50" />
+    <Property Name="RegionName" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="RSMID" Type="varchar" MaxLength="50" />
+    <Property Name="RSMName" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Conference_Proposal">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CPCode" Type="varchar" MaxLength="15" />
+    <Property Name="MPOID" Type="varchar" MaxLength="15" />
+    <Property Name="EmployeeID" Type="varchar" MaxLength="15" />
+    <Property Name="TypeOfCP" Type="varchar" MaxLength="15" />
+    <Property Name="EventDate" Type="date" />
+    <Property Name="InstituteName" Type="varchar" MaxLength="500" />
+    <Property Name="VenueName" Type="varchar" MaxLength="250" />
+    <Property Name="ConferenceDate" Type="date" />
+    <Property Name="PCOrRPMPerticipants" Type="int" />
+    <Property Name="DoctorCumChemistPerticipants" Type="int" />
+    <Property Name="InHousePerticipants" Type="int" />
+    <Property Name="TotalParticipantDoctors" Type="int" />
+    <Property Name="ConferenceTopics" Type="varchar" MaxLength="500" />
+    <Property Name="VenueCharge" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="PerPersonFoodCharge" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="OtherChargeName" Type="varchar" MaxLength="50" />
+    <Property Name="OtherCharge" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="IsPresentationSlideRequired" Type="bit" />
+    <Property Name="HasGiftItem" Type="bit" />
+    <Property Name="HasPrintedMaterials" Type="bit" />
+    <Property Name="ExpectedOutcome" Type="text" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="IsZMApproved" Type="bit" />
+    <Property Name="ZMApprovedOn" Type="date" />
+    <Property Name="IsPMDManagerApproved" Type="bit" />
+    <Property Name="PMDManagerApprovedOn" Type="date" />
+    <Property Name="IsGMApproved" Type="bit" />
+    <Property Name="GMApprovedOn" Type="date" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'SD.dbo.LabaidChemistLocation' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="LabaidChemistLocation">
+    <Key>
+      <PropertyRef Name="ID" />
+      <PropertyRef Name="ChemistID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ChemistID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Location" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'SD.dbo.Sales_Return_detail' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="Sales_Return_detail">
+    <Key>
+      <PropertyRef Name="InvoiceDate" />
+      <PropertyRef Name="ChemistID" />
+      <PropertyRef Name="InvoiceType" />
+      <PropertyRef Name="InvoiceID" />
+      <PropertyRef Name="ProductID" />
+      <PropertyRef Name="BrandName" />
+      <PropertyRef Name="PackSize" />
+      <PropertyRef Name="Tradeprice" />
+      <PropertyRef Name="Vat" />
+      <PropertyRef Name="Transfered" />
+    </Key>
+    <Property Name="InvoiceDate" Type="datetime" Nullable="false" />
+    <Property Name="ChemistID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="ChemistName" Type="varchar" MaxLength="500" />
+    <Property Name="ChemistAddress" Type="varchar" MaxLength="255" />
+    <Property Name="DAID" Type="varchar" MaxLength="50" />
+    <Property Name="DepotID" Type="varchar" MaxLength="50" />
+    <Property Name="InvoiceType" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="Receivable" Type="numeric" Precision="18" Scale="2" />
+    <Property Name="InvoiceID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="ProductID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="BrandName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="PackSize" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Tradeprice" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Vat" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="orderQuantity" Type="numeric" Precision="18" Scale="2" />
+    <Property Name="TransitQty" Type="numeric" Precision="18" Scale="2" />
+    <Property Name="TransitBonus" Type="numeric" Precision="18" Scale="2" />
+    <Property Name="SoldQty" Type="numeric" Precision="10" Scale="2" />
+    <Property Name="SBonusQty" Type="numeric" Precision="18" Scale="2" />
+    <Property Name="ReturnQuantity" Type="numeric" Precision="18" Scale="2" />
+    <Property Name="BonusReturnQty" Type="numeric" Precision="18" Scale="2" />
+    <Property Name="SID_DAmount" Type="numeric" Precision="18" Scale="4" />
+    <Property Name="STotalTP" Type="numeric" Precision="37" Scale="4" />
+    <Property Name="STotalVat" Type="numeric" Precision="37" Scale="4" />
+    <Property Name="PD" Type="numeric" Precision="18" Scale="4" />
+    <Property Name="TerritoryID" Type="varchar" MaxLength="50" />
+    <Property Name="TerritoryName" Type="varchar" MaxLength="500" />
+    <Property Name="EmployeeID" Type="varchar" MaxLength="50" />
+    <Property Name="AreaID" Type="varchar" MaxLength="50" />
+    <Property Name="AreaName" Type="varchar" MaxLength="50" />
+    <Property Name="RegionID" Type="varchar" MaxLength="50" />
+    <Property Name="RegionName" Type="varchar" MaxLength="500" />
+    <Property Name="ccReturnQty" Type="numeric" Precision="18" Scale="4" />
+    <Property Name="ccReturnTP" Type="numeric" Precision="18" Scale="4" />
+    <Property Name="ccReturnVat" Type="numeric" Precision="18" Scale="4" />
+    <Property Name="ccReturnDiscount" Type="numeric" Precision="18" Scale="4" />
+    <Property Name="Transfered" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SalesOrder">
+    <Key>
+      <PropertyRef Name="OrderNo" />
+    </Key>
+    <Property Name="OrderNo" Type="int" Nullable="false" />
+    <Property Name="ChemistID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="OrderDate" Type="datetime" />
+    <Property Name="DeliveryDate" Type="datetime" />
+    <Property Name="DeliveryShift" Type="varchar" MaxLength="50" />
+    <Property Name="EmployeeID" Type="varchar" MaxLength="50" />
+    <Property Name="MobileNo" Type="varchar" MaxLength="50" />
+    <Property Name="Remarks" Type="varchar" MaxLength="200" />
+    <Property Name="InvoiceDate" Type="datetime" />
+    <Property Name="InvoiceType" Type="varchar" MaxLength="50" />
+    <Property Name="DepoID" Type="varchar" MaxLength="50" />
+    <Property Name="DAID" Type="varchar" MaxLength="50" />
+    <Property Name="FileName" Type="varchar" MaxLength="500" />
+    <Property Name="IsApproved" Type="bit" Nullable="false" />
+    <Property Name="IsProblem" Type="bit" Nullable="false" />
+    <Property Name="Error" Type="varchar" MaxLength="50" />
+    <Property Name="IsLocked" Type="bit" Nullable="false" />
+    <Property Name="Location" Type="varchar" MaxLength="50" />
+    <Property Name="MachineNameIP" Type="varchar" MaxLength="100" />
+    <Property Name="Transfered" Type="bit" Nullable="false" />
+    <Property Name="HOTransfered" Type="bit" Nullable="false" />
+    <Property Name="Addedby" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="Updatedby" Type="varchar" MaxLength="50" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityContainer Name="SDModelStoreContainer">
+    <EntitySet Name="bak_VWTargetInfo" EntityType="Self.bak_VWTargetInfo" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Conference_Proposal" EntityType="Self.Conference_Proposal" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SalesOrder" EntityType="Self.SalesOrder" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LabaidChemistLocation" EntityType="Self.LabaidChemistLocation" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [LabaidChemistLocation].[ID] AS [ID], 
+    [LabaidChemistLocation].[ChemistID] AS [ChemistID], 
+    [LabaidChemistLocation].[Location] AS [Location]
+    FROM [dbo].[LabaidChemistLocation] AS [LabaidChemistLocation]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="Sales_Return_detail" EntityType="Self.Sales_Return_detail" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [Sales_Return_detail].[InvoiceDate] AS [InvoiceDate], 
+    [Sales_Return_detail].[ChemistID] AS [ChemistID], 
+    [Sales_Return_detail].[ChemistName] AS [ChemistName], 
+    [Sales_Return_detail].[ChemistAddress] AS [ChemistAddress], 
+    [Sales_Return_detail].[DAID] AS [DAID], 
+    [Sales_Return_detail].[DepotID] AS [DepotID], 
+    [Sales_Return_detail].[InvoiceType] AS [InvoiceType], 
+    [Sales_Return_detail].[Receivable] AS [Receivable], 
+    [Sales_Return_detail].[InvoiceID] AS [InvoiceID], 
+    [Sales_Return_detail].[ProductID] AS [ProductID], 
+    [Sales_Return_detail].[BrandName] AS [BrandName], 
+    [Sales_Return_detail].[PackSize] AS [PackSize], 
+    [Sales_Return_detail].[Tradeprice] AS [Tradeprice], 
+    [Sales_Return_detail].[Vat] AS [Vat], 
+    [Sales_Return_detail].[orderQuantity] AS [orderQuantity], 
+    [Sales_Return_detail].[TransitQty] AS [TransitQty], 
+    [Sales_Return_detail].[TransitBonus] AS [TransitBonus], 
+    [Sales_Return_detail].[SoldQty] AS [SoldQty], 
+    [Sales_Return_detail].[SBonusQty] AS [SBonusQty], 
+    [Sales_Return_detail].[ReturnQuantity] AS [ReturnQuantity], 
+    [Sales_Return_detail].[BonusReturnQty] AS [BonusReturnQty], 
+    [Sales_Return_detail].[SID_DAmount] AS [SID_DAmount], 
+    [Sales_Return_detail].[STotalTP] AS [STotalTP], 
+    [Sales_Return_detail].[STotalVat] AS [STotalVat], 
+    [Sales_Return_detail].[PD] AS [PD], 
+    [Sales_Return_detail].[TerritoryID] AS [TerritoryID], 
+    [Sales_Return_detail].[TerritoryName] AS [TerritoryName], 
+    [Sales_Return_detail].[EmployeeID] AS [EmployeeID], 
+    [Sales_Return_detail].[AreaID] AS [AreaID], 
+    [Sales_Return_detail].[AreaName] AS [AreaName], 
+    [Sales_Return_detail].[RegionID] AS [RegionID], 
+    [Sales_Return_detail].[RegionName] AS [RegionName], 
+    [Sales_Return_detail].[ccReturnQty] AS [ccReturnQty], 
+    [Sales_Return_detail].[ccReturnTP] AS [ccReturnTP], 
+    [Sales_Return_detail].[ccReturnVat] AS [ccReturnVat], 
+    [Sales_Return_detail].[ccReturnDiscount] AS [ccReturnDiscount], 
+    [Sales_Return_detail].[Transfered] AS [Transfered]
+    FROM [dbo].[Sales_Return_detail] AS [Sales_Return_detail]</DefiningQuery>
+    </EntitySet>
+  </EntityContainer>
+</Schema>

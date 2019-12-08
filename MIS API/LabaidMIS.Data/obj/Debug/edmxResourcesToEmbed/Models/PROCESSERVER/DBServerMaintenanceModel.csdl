@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="DBServerMaintenanceModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="DatabaseBackup_Config">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="IPAddress" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="ServerName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LocalBackupDir" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="CentralBackupDir" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="AppUpdateDir" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="FirstBackupTime" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+    <Property Name="SecondBackupTime" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+    <Property Name="LocalBackupDriveFreeSpaceInMB" Type="Int32" />
+    <Property Name="CurrentAppVersion" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="AppUpdatedOn" Type="DateTime" Precision="3" />
+    <Property Name="IsBackupActive" Type="Boolean" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="LastBackupTime" Type="DateTime" Precision="3" />
+    <Property Name="LastScheduleCode" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="OrderNo" Type="Int32" />
+    <Property Name="DatabaseList" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="DatabaseBackupLog">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ServerName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DatabaseName" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="IPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BackupFilename" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="FileSizeInMB" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="AppVersion" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="DriveCurrentFreeSpaceInMB" Type="Int32" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityContainer Name="DBServerMaintenanceEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="DatabaseBackup_Config" EntityType="Self.DatabaseBackup_Config" />
+    <EntitySet Name="DatabaseBackupLogs" EntityType="Self.DatabaseBackupLog" />
+  </EntityContainer>
+</Schema>

@@ -1,0 +1,8 @@
+C:\PROJECT\WEB ERP API\WebERPAPI\bin\WebERPAPI.Data.dll.config
+C:\PROJECT\WEB ERP API\WebERPAPI\bin\WebERPAPI.Data.dll
+C:\PROJECT\WEB ERP API\WebERPAPI\bin\WebERPAPI.Data.pdb
+C:\PROJECT\WEB ERP API\WebERPAPI.Data\obj\Debug\WebERPAPI.Data.csprojAssemblyReference.cache
+C:\PROJECT\WEB ERP API\WebERPAPI.Data\obj\Debug\WebERPAPI.Data.csproj.CoreCompileInputs.cache
+C:\PROJECT\WEB ERP API\WebERPAPI.Data\obj\Debug\WebERPAPI.Data.csproj.CopyComplete
+C:\PROJECT\WEB ERP API\WebERPAPI.Data\obj\Debug\WebERPAPI.Data.dll
+C:\PROJECT\WEB ERP API\WebERPAPI.Data\obj\Debug\WebERPAPI.Data.pdb

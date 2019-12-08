@@ -1,0 +1,359 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="SystemManagerModelStoreContainer" CdmEntityContainer="SystemManagerEntities">
+    <EntitySetMapping Name="Applications">
+      <EntityTypeMapping TypeName="SystemManagerModel.Application">
+        <MappingFragment StoreEntitySet="Application">
+          <ScalarProperty Name="ApplicationID" ColumnName="ApplicationID" />
+          <ScalarProperty Name="ApplicationName" ColumnName="ApplicationName" />
+          <ScalarProperty Name="ApplicationDescription" ColumnName="ApplicationDescription" />
+          <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
+          <ScalarProperty Name="ApplicationLogo" ColumnName="ApplicationLogo" />
+          <ScalarProperty Name="ApplicationLogoPath" ColumnName="ApplicationLogoPath" />
+          <ScalarProperty Name="SequenceNo" ColumnName="SequenceNo" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ApplicationUsers">
+      <EntityTypeMapping TypeName="SystemManagerModel.ApplicationUser">
+        <MappingFragment StoreEntitySet="ApplicationUser">
+          <ScalarProperty Name="ApplicationID" ColumnName="ApplicationID" />
+          <ScalarProperty Name="UserCode" ColumnName="UserCode" />
+          <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Menus">
+      <EntityTypeMapping TypeName="SystemManagerModel.Menu">
+        <MappingFragment StoreEntitySet="Menu">
+          <ScalarProperty Name="MenuID" ColumnName="MenuID" />
+          <ScalarProperty Name="ValueMember" ColumnName="ValueMember" />
+          <ScalarProperty Name="DisplayMember" ColumnName="DisplayMember" />
+          <ScalarProperty Name="ParentID" ColumnName="ParentID" />
+          <ScalarProperty Name="IsVisible" ColumnName="IsVisible" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="UDID" ColumnName="UDID" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="FormName" ColumnName="FormName" />
+          <ScalarProperty Name="MenuType" ColumnName="MenuType" />
+          <ScalarProperty Name="MenuSequence" ColumnName="MenuSequence" />
+          <ScalarProperty Name="DataType" ColumnName="DataType" />
+          <ScalarProperty Name="RestrictionLimit" ColumnName="RestrictionLimit" />
+          <ScalarProperty Name="Assembly" ColumnName="Assembly" />
+          <ScalarProperty Name="NameSpace" ColumnName="NameSpace" />
+          <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+          <ScalarProperty Name="IsAdminOnly" ColumnName="IsAdminOnly" />
+          <ScalarProperty Name="ParameterSQL" ColumnName="ParameterSQL" />
+          <ScalarProperty Name="IsSP" ColumnName="IsSP" />
+          <ScalarProperty Name="ResourcePath" ColumnName="ResourcePath" />
+          <ScalarProperty Name="FileName" ColumnName="FileName" />
+          <ScalarProperty Name="AttachReport" ColumnName="AttachReport" />
+          <ScalarProperty Name="DefaultReport" ColumnName="DefaultReport" />
+          <ScalarProperty Name="ChartType" ColumnName="ChartType" />
+          <ScalarProperty Name="ReportSourceName" ColumnName="ReportSourceName" />
+          <ScalarProperty Name="CrossTab" ColumnName="CrossTab" />
+          <ScalarProperty Name="ColumnData" ColumnName="ColumnData" />
+          <ScalarProperty Name="LineData" ColumnName="LineData" />
+          <ScalarProperty Name="TitleBottom" ColumnName="TitleBottom" />
+          <ScalarProperty Name="TitleTop" ColumnName="TitleTop" />
+          <ScalarProperty Name="TitleRight" ColumnName="TitleRight" />
+          <ScalarProperty Name="TitleLeft" ColumnName="TitleLeft" />
+          <ScalarProperty Name="LegendVisible" ColumnName="LegendVisible" />
+          <ScalarProperty Name="YExtent" ColumnName="YExtent" />
+          <ScalarProperty Name="Y2Extent" ColumnName="Y2Extent" />
+          <ScalarProperty Name="XExtent" ColumnName="XExtent" />
+          <ScalarProperty Name="RowLabelsColumn" ColumnName="RowLabelsColumn" />
+          <ScalarProperty Name="ReportType" ColumnName="ReportType" />
+          <ScalarProperty Name="ExcludeColumns" ColumnName="ExcludeColumns" />
+          <ScalarProperty Name="IsWebMenu" ColumnName="IsWebMenu" />
+          <ScalarProperty Name="Route" ColumnName="Route" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserLocations">
+      <EntityTypeMapping TypeName="SystemManagerModel.UserLocation">
+        <MappingFragment StoreEntitySet="UserLocation">
+          <ScalarProperty Name="UserCode" ColumnName="UserCode" />
+          <ScalarProperty Name="LocationID" ColumnName="LocationID" />
+          <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Web_Menus">
+      <EntityTypeMapping TypeName="SystemManagerModel.Web_Menus">
+        <MappingFragment StoreEntitySet="Web_Menus">
+          <ScalarProperty Name="IsNonPrivilegedMenu" ColumnName="IsNonPrivilegedMenu" />
+          <ScalarProperty Name="MenuID" ColumnName="MenuID" />
+          <ScalarProperty Name="MenuName" ColumnName="MenuName" />
+          <ScalarProperty Name="ParentMenuId" ColumnName="ParentMenuId" />
+          <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+          <ScalarProperty Name="Route" ColumnName="Route" />
+          <ScalarProperty Name="ShowingStatus" ColumnName="ShowingStatus" />
+          <ScalarProperty Name="CreatedById" ColumnName="CreatedById" />
+          <ScalarProperty Name="Createdon" ColumnName="Createdon" />
+          <ScalarProperty Name="UpdatedById" ColumnName="UpdatedById" />
+          <ScalarProperty Name="Updatedon" ColumnName="Updatedon" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Web_UserPrivileges">
+      <EntityTypeMapping TypeName="SystemManagerModel.Web_UserPrivileges">
+        <MappingFragment StoreEntitySet="Web_UserPrivileges">
+          <ScalarProperty Name="HasApprove" ColumnName="HasApprove" />
+          <ScalarProperty Name="HasVerify" ColumnName="HasVerify" />
+          <ScalarProperty Name="HasReview" ColumnName="HasReview" />
+          <ScalarProperty Name="HasView" ColumnName="HasView" />
+          <ScalarProperty Name="IsVisited" ColumnName="IsVisited" />
+          <ScalarProperty Name="PrivilegeId" ColumnName="PrivilegeId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="MenuId" ColumnName="MenuId" />
+          <ScalarProperty Name="HasInsert" ColumnName="HasInsert" />
+          <ScalarProperty Name="HasUpdate" ColumnName="HasUpdate" />
+          <ScalarProperty Name="HasDelete" ColumnName="HasDelete" />
+          <ScalarProperty Name="HasPrint" ColumnName="HasPrint" />
+          <ScalarProperty Name="HasFullAccess" ColumnName="HasFullAccess" />
+          <ScalarProperty Name="UpdatedById" ColumnName="UpdatedById" />
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="v_ApplicationMenus">
+      <EntityTypeMapping TypeName="SystemManagerModel.v_ApplicationMenus">
+        <MappingFragment StoreEntitySet="v_ApplicationMenus">
+          <ScalarProperty Name="ApplicationID" ColumnName="ApplicationID" />
+          <ScalarProperty Name="ApplicationName" ColumnName="ApplicationName" />
+          <ScalarProperty Name="ApplicationDescription" ColumnName="ApplicationDescription" />
+          <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
+          <ScalarProperty Name="ApplicationLogo" ColumnName="ApplicationLogo" />
+          <ScalarProperty Name="ApplicationLogoPath" ColumnName="ApplicationLogoPath" />
+          <ScalarProperty Name="SequenceNo" ColumnName="SequenceNo" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="MenuID" ColumnName="MenuID" />
+          <ScalarProperty Name="ValueMember" ColumnName="ValueMember" />
+          <ScalarProperty Name="DisplayMember" ColumnName="DisplayMember" />
+          <ScalarProperty Name="ParentID" ColumnName="ParentID" />
+          <ScalarProperty Name="IsVisible" ColumnName="IsVisible" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="UDID" ColumnName="UDID" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="FormName" ColumnName="FormName" />
+          <ScalarProperty Name="MenuType" ColumnName="MenuType" />
+          <ScalarProperty Name="MenuSequence" ColumnName="MenuSequence" />
+          <ScalarProperty Name="DataType" ColumnName="DataType" />
+          <ScalarProperty Name="RestrictionLimit" ColumnName="RestrictionLimit" />
+          <ScalarProperty Name="Assembly" ColumnName="Assembly" />
+          <ScalarProperty Name="NameSpace" ColumnName="NameSpace" />
+          <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+          <ScalarProperty Name="IsAdminOnly" ColumnName="IsAdminOnly" />
+          <ScalarProperty Name="ParameterSQL" ColumnName="ParameterSQL" />
+          <ScalarProperty Name="IsSP" ColumnName="IsSP" />
+          <ScalarProperty Name="ResourcePath" ColumnName="ResourcePath" />
+          <ScalarProperty Name="FileName" ColumnName="FileName" />
+          <ScalarProperty Name="AttachReport" ColumnName="AttachReport" />
+          <ScalarProperty Name="DefaultReport" ColumnName="DefaultReport" />
+          <ScalarProperty Name="ChartType" ColumnName="ChartType" />
+          <ScalarProperty Name="ReportSourceName" ColumnName="ReportSourceName" />
+          <ScalarProperty Name="CrossTab" ColumnName="CrossTab" />
+          <ScalarProperty Name="ColumnData" ColumnName="ColumnData" />
+          <ScalarProperty Name="LineData" ColumnName="LineData" />
+          <ScalarProperty Name="TitleBottom" ColumnName="TitleBottom" />
+          <ScalarProperty Name="TitleTop" ColumnName="TitleTop" />
+          <ScalarProperty Name="TitleRight" ColumnName="TitleRight" />
+          <ScalarProperty Name="TitleLeft" ColumnName="TitleLeft" />
+          <ScalarProperty Name="LegendVisible" ColumnName="LegendVisible" />
+          <ScalarProperty Name="YExtent" ColumnName="YExtent" />
+          <ScalarProperty Name="Y2Extent" ColumnName="Y2Extent" />
+          <ScalarProperty Name="XExtent" ColumnName="XExtent" />
+          <ScalarProperty Name="RowLabelsColumn" ColumnName="RowLabelsColumn" />
+          <ScalarProperty Name="ReportType" ColumnName="ReportType" />
+          <ScalarProperty Name="ExcludeColumns" ColumnName="ExcludeColumns" />
+          <ScalarProperty Name="IsWebMenu" ColumnName="IsWebMenu" />
+          <ScalarProperty Name="MenuTransfered" ColumnName="MenuTransfered" />
+          <ScalarProperty Name="MenuHOTransfered" ColumnName="MenuHOTransfered" />
+          <ScalarProperty Name="MenuLocation" ColumnName="MenuLocation" />
+          <ScalarProperty Name="Route" ColumnName="Route" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="v_WebApplicationMenus">
+      <EntityTypeMapping TypeName="SystemManagerModel.v_WebApplicationMenus">
+        <MappingFragment StoreEntitySet="v_WebApplicationMenus">
+          <ScalarProperty Name="IsNonPrivilegedMenu" ColumnName="IsNonPrivilegedMenu" />
+          <ScalarProperty Name="Createdby" ColumnName="Createdby" />
+          <ScalarProperty Name="Route" ColumnName="Route" />
+          <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+          <ScalarProperty Name="ParentMenuId" ColumnName="ParentMenuId" />
+          <ScalarProperty Name="MenuName" ColumnName="MenuName" />
+          <ScalarProperty Name="MenuID" ColumnName="MenuID" />
+          <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Locations">
+      <EntityTypeMapping TypeName="SystemManagerModel.Location">
+        <MappingFragment StoreEntitySet="Location">
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="Location1" ColumnName="Location" />
+          <ScalarProperty Name="IsCurrent" ColumnName="IsCurrent" />
+          <ScalarProperty Name="LocationType" ColumnName="LocationType" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="LocationName" ColumnName="LocationName" />
+          <ScalarProperty Name="LocationID" ColumnName="LocationID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tblUsers">
+      <EntityTypeMapping TypeName="SystemManagerModel.tblUser">
+        <MappingFragment StoreEntitySet="tblUser">
+          <ScalarProperty Name="EmailPassword" ColumnName="EmailPassword" />
+          <ScalarProperty Name="IsWebAppAllowed" ColumnName="IsWebAppAllowed" />
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+          <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+          <ScalarProperty Name="Signature" ColumnName="Signature" />
+          <ScalarProperty Name="DefaultLocation" ColumnName="DefaultLocation" />
+          <ScalarProperty Name="IsInternal" ColumnName="IsInternal" />
+          <ScalarProperty Name="UserTypeId" ColumnName="UserTypeId" />
+          <ScalarProperty Name="EmployeeCode" ColumnName="EmployeeCode" />
+          <ScalarProperty Name="LogonTime" ColumnName="LogonTime" />
+          <ScalarProperty Name="IsLoggedIn" ColumnName="IsLoggedIn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="IsAdmin" ColumnName="IsAdmin" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="UserCode" ColumnName="UserCode" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Web_UserFavoriteMenus">
+      <EntityTypeMapping TypeName="SystemManagerModel.Web_UserFavoriteMenus">
+        <MappingFragment StoreEntitySet="Web_UserFavoriteMenus">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="MenuID" ColumnName="MenuID" />
+          <ScalarProperty Name="UserID" ColumnName="UserID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PasswordRegistries">
+      <EntityTypeMapping TypeName="SystemManagerModel.PasswordRegistry">
+        <MappingFragment StoreEntitySet="PasswordRegistry">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="IsShareable" ColumnName="IsShareable" />
+          <ScalarProperty Name="PasswordTypeID" ColumnName="PasswordTypeID" />
+          <ScalarProperty Name="UserPassword" ColumnName="UserPassword" />
+          <ScalarProperty Name="UserID" ColumnName="UserID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PasswordRegistry_PasswordType">
+      <EntityTypeMapping TypeName="SystemManagerModel.PasswordRegistry_PasswordType">
+        <MappingFragment StoreEntitySet="PasswordRegistry_PasswordType">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="UserID" ColumnName="UserID" />
+          <ScalarProperty Name="PasswordTypeName" ColumnName="PasswordTypeName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PasswordRegistry_SharedWith">
+      <EntityTypeMapping TypeName="SystemManagerModel.PasswordRegistry_SharedWith">
+        <MappingFragment StoreEntitySet="PasswordRegistry_SharedWith">
+          <ScalarProperty Name="UserID" ColumnName="UserID" />
+          <ScalarProperty Name="PasswordRegistryID" ColumnName="PasswordRegistryID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Notifications">
+      <EntityTypeMapping TypeName="SystemManagerModel.Notification">
+        <MappingFragment StoreEntitySet="Notification">
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="SeenOn" ColumnName="SeenOn" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="RecepientUserID" ColumnName="RecepientUserID" />
+          <ScalarProperty Name="Message" ColumnName="Message" />
+          <ScalarProperty Name="Title" ColumnName="Title" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Web_UserLogDetails">
+      <EntityTypeMapping TypeName="SystemManagerModel.Web_UserLogDetails">
+        <MappingFragment StoreEntitySet="Web_UserLogDetails">
+          <ScalarProperty Name="LocationDetails" ColumnName="LocationDetails" />
+          <ScalarProperty Name="DeviceDetails" ColumnName="DeviceDetails" />
+          <ScalarProperty Name="GUID" ColumnName="GUID" />
+          <ScalarProperty Name="IPAddress" ColumnName="IPAddress" />
+          <ScalarProperty Name="Logtime" ColumnName="Logtime" />
+          <ScalarProperty Name="UserID" ColumnName="UserID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="WebTokenManagers">
+      <EntityTypeMapping TypeName="SystemManagerModel.WebTokenManager">
+        <MappingFragment StoreEntitySet="WebTokenManager">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="ExpiredOn" ColumnName="ExpiredOn" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="OtherCode" ColumnName="OtherCode" />
+          <ScalarProperty Name="POCode" ColumnName="POCode" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="QuotationCode" ColumnName="QuotationCode" />
+          <ScalarProperty Name="Token" ColumnName="Token" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Web_Applications">
+      <EntityTypeMapping TypeName="SystemManagerModel.Web_Applications">
+        <MappingFragment StoreEntitySet="Web_Applications">
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="OrderNo" ColumnName="OrderNo" />
+          <ScalarProperty Name="ShortName" ColumnName="ShortName" />
+          <ScalarProperty Name="ApplicationDescription" ColumnName="ApplicationDescription" />
+          <ScalarProperty Name="ApplicationName" ColumnName="ApplicationName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

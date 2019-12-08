@@ -1,0 +1,460 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="DMModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Districts">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DivisionID" Type="int" />
+    <Property Name="DistictCode" Type="varchar" MaxLength="5" />
+    <Property Name="DistrictName" Type="varchar" MaxLength="100" />
+    <Property Name="NameInBangla" Type="varchar" MaxLength="250" />
+    <Property Name="Latitude" Type="decimal" Precision="18" Scale="10" />
+    <Property Name="Longitude" Type="decimal" Precision="18" Scale="10" />
+    <Property Name="Websites" Type="varchar" MaxLength="250" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+  </EntityType>
+  <EntityType Name="DocTerritory">
+    <Key>
+      <PropertyRef Name="DoctorCode" />
+      <PropertyRef Name="TerritoryID" />
+    </Key>
+    <Property Name="DoctorCode" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TerritoryID" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="TeamCode" Type="varchar" MaxLength="10" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DoctorTerritoryMapLog">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="LogDetails" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TerritoryID" Type="varchar" MaxLength="50" />
+    <Property Name="DoctorID" Type="varchar" MaxLength="50" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Markets">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MarketCode" Type="varchar" MaxLength="15" />
+    <Property Name="MarketName" Type="varchar" MaxLength="250" Nullable="false" />
+    <Property Name="UpazilaID" Type="int" />
+    <Property Name="ThanaID" Type="int" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="IsApproved" Type="bit" />
+    <Property Name="ApprovedBy" Type="varchar" MaxLength="15" />
+    <Property Name="ApprovedOn" Type="datetime" />
+    <Property Name="CreatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="PrescriptionTarget">
+    <Key>
+      <PropertyRef Name="YearNo" />
+      <PropertyRef Name="MonthNo" />
+      <PropertyRef Name="WorkAreaID" />
+    </Key>
+    <Property Name="YearNo" Type="int" Nullable="false" />
+    <Property Name="MonthNo" Type="int" Nullable="false" />
+    <Property Name="MonthName" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="WorkAreaType" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="WorkAreaID" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="WorkAreaName" Type="varchar" MaxLength="500" />
+    <Property Name="EmployeeID" Type="varchar" MaxLength="20" />
+    <Property Name="EmployeeName" Type="varchar" MaxLength="200" />
+    <Property Name="Designation" Type="varchar" MaxLength="100" />
+    <Property Name="MobileNo" Type="varchar" MaxLength="50" />
+    <Property Name="DOJ" Type="datetime" />
+    <Property Name="TargetQty" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="20" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="TerritoryAndMarket">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TerritoryID" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="MarketName" Type="varchar" MaxLength="250" Nullable="false" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="IsApproved" Type="bit" />
+    <Property Name="ApprovedBy" Type="varchar" MaxLength="15" />
+    <Property Name="ApprovedOn" Type="datetime" />
+    <Property Name="CreatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="TerritoryMaster">
+    <Key>
+      <PropertyRef Name="TerritoryID" />
+    </Key>
+    <Property Name="TerritoryID" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="AreaID" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="TerritoryName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="EmployeeID" Type="varchar" MaxLength="20" />
+    <Property Name="TeamCode" Type="varchar" MaxLength="10" />
+    <Property Name="STPercent" Type="numeric" Precision="18" Scale="3" Nullable="false" />
+    <Property Name="STValue" Type="numeric" Precision="18" Scale="3" Nullable="false" />
+    <Property Name="SampleCategory" Type="varchar" MaxLength="100" />
+    <Property Name="IsInActive" Type="bit" Nullable="false" />
+    <Property Name="Location" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="MachineNameIP" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="Transfered" Type="bit" Nullable="false" />
+    <Property Name="HOTransfered" Type="bit" Nullable="false" />
+    <Property Name="Addedby" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="Updatedby" Type="varchar" MaxLength="50" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Thanas">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DistrictID" Type="int" />
+    <Property Name="ThanaName" Type="varchar" MaxLength="100" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="50" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Upazilas">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DistrictID" Type="int" />
+    <Property Name="UpazilaName" Type="varchar" MaxLength="100" />
+    <Property Name="NameInBangla" Type="varchar" MaxLength="250" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'DM.dbo.vwDoctorAllInfo' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="vwDoctorAllInfo">
+    <Key>
+      <PropertyRef Name="DoctorCode" />
+      <PropertyRef Name="DoctorName" />
+      <PropertyRef Name="Location" />
+      <PropertyRef Name="MachinenameIP" />
+      <PropertyRef Name="Transfered" />
+      <PropertyRef Name="HOTransfered" />
+      <PropertyRef Name="Addedby" />
+      <PropertyRef Name="DateAdded" />
+    </Key>
+    <Property Name="DoctorCode" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="DoctorName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="Degree" Type="varchar" MaxLength="100" />
+    <Property Name="Designation" Type="varchar" MaxLength="100" />
+    <Property Name="SpecialityID" Type="int" />
+    <Property Name="Speciality" Type="varchar" MaxLength="200" />
+    <Property Name="Mobile" Type="varchar" MaxLength="20" />
+    <Property Name="EmailID" Type="varchar" MaxLength="50" />
+    <Property Name="BirthDay" Type="datetime" />
+    <Property Name="MarriageDay" Type="datetime" />
+    <Property Name="PotentialLevel" Type="varchar" MaxLength="100" />
+    <Property Name="ChamberAddress" Type="varchar" MaxLength="1000" />
+    <Property Name="HChamberAddress" Type="varchar" MaxLength="1000" />
+    <Property Name="Likings" Type="varchar" MaxLength="500" />
+    <Property Name="Dislikings" Type="varchar" MaxLength="500" />
+    <Property Name="PreftoLabaid" Type="varchar" MaxLength="100" />
+    <Property Name="Comments" Type="varchar" MaxLength="1000" />
+    <Property Name="AvgNoofPatient" Type="varchar" MaxLength="20" />
+    <Property Name="AvgNoofPres" Type="varchar" MaxLength="20" />
+    <Property Name="ReftoLabaid" Type="varchar" MaxLength="500" />
+    <Property Name="ReftoOther" Type="varchar" MaxLength="1000" />
+    <Property Name="TypeofPatient" Type="varchar" MaxLength="2000" />
+    <Property Name="SupportiveMedicine" Type="varchar" MaxLength="2000" />
+    <Property Name="ChoiceofProducts" Type="varchar" MaxLength="2000" />
+    <Property Name="ApproachtoGenPres" Type="varchar" MaxLength="2000" />
+    <Property Name="PatientsInvNo" Type="varchar" MaxLength="20" />
+    <Property Name="LabDiagPatientsNo" Type="varchar" MaxLength="20" />
+    <Property Name="DiagLabFasc" Type="varchar" MaxLength="2000" />
+    <Property Name="LabDiagTestFavor" Type="varchar" MaxLength="2000" />
+    <Property Name="RefPatientNo" Type="varchar" MaxLength="20" />
+    <Property Name="HospitalDemand" Type="varchar" MaxLength="20" />
+    <Property Name="HospitalComments" Type="varchar" MaxLength="500" />
+    <Property Name="GenRef1" Type="varchar" MaxLength="50" />
+    <Property Name="GenRef2" Type="varchar" MaxLength="50" />
+    <Property Name="GenRef3" Type="varchar" MaxLength="50" />
+    <Property Name="GenRef4" Type="varchar" MaxLength="50" />
+    <Property Name="GenRef5" Type="varchar" MaxLength="50" />
+    <Property Name="PresCom1" Type="varchar" MaxLength="50" />
+    <Property Name="PresCom2" Type="varchar" MaxLength="50" />
+    <Property Name="PresCom3" Type="varchar" MaxLength="50" />
+    <Property Name="PresCom4" Type="varchar" MaxLength="50" />
+    <Property Name="PresCom5" Type="varchar" MaxLength="50" />
+    <Property Name="CompetitorsActivity" Type="varchar" MaxLength="5000" />
+    <Property Name="MPersonName" Type="varchar" MaxLength="100" />
+    <Property Name="MPersonDesignation" Type="varchar" MaxLength="1000" />
+    <Property Name="MPersonMobile" Type="varchar" MaxLength="50" />
+    <Property Name="Location" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="MachinenameIP" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="Transfered" Type="bit" Nullable="false" />
+    <Property Name="HOTransfered" Type="bit" Nullable="false" />
+    <Property Name="Addedby" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="Updatedby" Type="varchar" MaxLength="20" />
+    <Property Name="DateUpdated" Type="datetime" />
+    <Property Name="TeamCode" Type="varchar" MaxLength="10" />
+    <Property Name="TerritoryID" Type="varchar" MaxLength="20" />
+    <Property Name="TerritoryName" Type="varchar" MaxLength="100" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'DM.dbo.vwTerrAreaRegionEmpName' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="vwTerrAreaRegionEmpName">
+    <Key>
+      <PropertyRef Name="CompanyID" />
+      <PropertyRef Name="TerritoryID" />
+      <PropertyRef Name="TerritoryName" />
+      <PropertyRef Name="STPercent" />
+      <PropertyRef Name="TeamName" />
+      <PropertyRef Name="AreaID" />
+    </Key>
+    <Property Name="CompanyID" Type="varchar" MaxLength="2" Nullable="false" />
+    <Property Name="TerritoryID" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="TerritoryName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="STPercent" Type="numeric" Precision="18" Scale="3" Nullable="false" />
+    <Property Name="TSampleCategory" Type="varchar" MaxLength="100" />
+    <Property Name="TeamCode" Type="varchar" MaxLength="10" />
+    <Property Name="TeamName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="AreaID" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="EmployeeID" Type="varchar" MaxLength="20" />
+    <Property Name="EmployeeName" Type="varchar" MaxLength="100" />
+    <Property Name="MIODesignation" Type="varchar" MaxLength="50" />
+    <Property Name="MIOMobile" Type="varchar" MaxLength="50" />
+    <Property Name="MIODOJ" Type="datetime" />
+    <Property Name="AreaName" Type="varchar" MaxLength="50" />
+    <Property Name="ASMID" Type="varchar" MaxLength="20" />
+    <Property Name="ASMName" Type="varchar" MaxLength="100" />
+    <Property Name="ASMDesignation" Type="varchar" MaxLength="50" />
+    <Property Name="ASMMobile" Type="varchar" MaxLength="50" />
+    <Property Name="ASampleCategory" Type="varchar" MaxLength="100" />
+    <Property Name="ASMDOJ" Type="datetime" />
+    <Property Name="RegionID" Type="varchar" MaxLength="20" />
+    <Property Name="RegionName" Type="varchar" MaxLength="50" />
+    <Property Name="RSMID" Type="varchar" MaxLength="20" />
+    <Property Name="RSMName" Type="varchar" MaxLength="100" />
+    <Property Name="RSMDesignation" Type="varchar" MaxLength="50" />
+    <Property Name="RSMMobile" Type="varchar" MaxLength="50" />
+    <Property Name="RSMDOJ" Type="datetime" />
+    <Property Name="RSampleCategory" Type="varchar" MaxLength="100" />
+    <Property Name="ZoneID" Type="varchar" MaxLength="20" />
+    <Property Name="ZoneName" Type="varchar" MaxLength="50" />
+    <Property Name="ZSMID" Type="varchar" MaxLength="20" />
+    <Property Name="ZSMName" Type="varchar" MaxLength="100" />
+    <Property Name="ZSMDesignation" Type="varchar" MaxLength="50" />
+    <Property Name="ZSMMobile" Type="varchar" MaxLength="50" />
+    <Property Name="ZSMDOJ" Type="datetime" />
+    <Property Name="OAID" Type="varchar" MaxLength="20" />
+    <Property Name="OAName" Type="varchar" MaxLength="500" />
+    <Property Name="DSM_ASTSMID" Type="varchar" MaxLength="20" />
+    <Property Name="DSM_ASTSMName" Type="varchar" MaxLength="100" />
+    <Property Name="DSM_ASTSMDesig" Type="varchar" MaxLength="50" />
+    <Property Name="DSM_ASTSMMobile" Type="varchar" MaxLength="50" />
+    <Property Name="OADOJ" Type="datetime" />
+  </EntityType>
+  <Association Name="FK_DocTerritory_TerritoryMaster">
+    <End Role="TerritoryMaster" Type="Self.TerritoryMaster" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="DocTerritory" Type="Self.DocTerritory" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TerritoryMaster">
+        <PropertyRef Name="TerritoryID" />
+      </Principal>
+      <Dependent Role="DocTerritory">
+        <PropertyRef Name="TerritoryID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Markets_Upazilas">
+    <End Role="Upazilas" Type="Self.Upazilas" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Markets" Type="Self.Markets" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Upazilas">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Markets">
+        <PropertyRef Name="UpazilaID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Thanas_Districts">
+    <End Role="Districts" Type="Self.Districts" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Thanas" Type="Self.Thanas" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Districts">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Thanas">
+        <PropertyRef Name="DistrictID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Upazilas_Districts">
+    <End Role="Districts" Type="Self.Districts" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Upazilas" Type="Self.Upazilas" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Districts">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Upazilas">
+        <PropertyRef Name="DistrictID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="DMModelStoreContainer">
+    <EntitySet Name="Districts" EntityType="Self.Districts" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DocTerritory" EntityType="Self.DocTerritory" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DoctorTerritoryMapLog" EntityType="Self.DoctorTerritoryMapLog" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Markets" EntityType="Self.Markets" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PrescriptionTarget" EntityType="Self.PrescriptionTarget" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TerritoryAndMarket" EntityType="Self.TerritoryAndMarket" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TerritoryMaster" EntityType="Self.TerritoryMaster" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Thanas" EntityType="Self.Thanas" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Upazilas" EntityType="Self.Upazilas" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="vwDoctorAllInfo" EntityType="Self.vwDoctorAllInfo" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [vwDoctorAllInfo].[DoctorCode] AS [DoctorCode], 
+    [vwDoctorAllInfo].[DoctorName] AS [DoctorName], 
+    [vwDoctorAllInfo].[Degree] AS [Degree], 
+    [vwDoctorAllInfo].[Designation] AS [Designation], 
+    [vwDoctorAllInfo].[SpecialityID] AS [SpecialityID], 
+    [vwDoctorAllInfo].[Speciality] AS [Speciality], 
+    [vwDoctorAllInfo].[Mobile] AS [Mobile], 
+    [vwDoctorAllInfo].[EmailID] AS [EmailID], 
+    [vwDoctorAllInfo].[BirthDay] AS [BirthDay], 
+    [vwDoctorAllInfo].[MarriageDay] AS [MarriageDay], 
+    [vwDoctorAllInfo].[PotentialLevel] AS [PotentialLevel], 
+    [vwDoctorAllInfo].[ChamberAddress] AS [ChamberAddress], 
+    [vwDoctorAllInfo].[HChamberAddress] AS [HChamberAddress], 
+    [vwDoctorAllInfo].[Likings] AS [Likings], 
+    [vwDoctorAllInfo].[Dislikings] AS [Dislikings], 
+    [vwDoctorAllInfo].[PreftoLabaid] AS [PreftoLabaid], 
+    [vwDoctorAllInfo].[Comments] AS [Comments], 
+    [vwDoctorAllInfo].[AvgNoofPatient] AS [AvgNoofPatient], 
+    [vwDoctorAllInfo].[AvgNoofPres] AS [AvgNoofPres], 
+    [vwDoctorAllInfo].[ReftoLabaid] AS [ReftoLabaid], 
+    [vwDoctorAllInfo].[ReftoOther] AS [ReftoOther], 
+    [vwDoctorAllInfo].[TypeofPatient] AS [TypeofPatient], 
+    [vwDoctorAllInfo].[SupportiveMedicine] AS [SupportiveMedicine], 
+    [vwDoctorAllInfo].[ChoiceofProducts] AS [ChoiceofProducts], 
+    [vwDoctorAllInfo].[ApproachtoGenPres] AS [ApproachtoGenPres], 
+    [vwDoctorAllInfo].[PatientsInvNo] AS [PatientsInvNo], 
+    [vwDoctorAllInfo].[LabDiagPatientsNo] AS [LabDiagPatientsNo], 
+    [vwDoctorAllInfo].[DiagLabFasc] AS [DiagLabFasc], 
+    [vwDoctorAllInfo].[LabDiagTestFavor] AS [LabDiagTestFavor], 
+    [vwDoctorAllInfo].[RefPatientNo] AS [RefPatientNo], 
+    [vwDoctorAllInfo].[HospitalDemand] AS [HospitalDemand], 
+    [vwDoctorAllInfo].[HospitalComments] AS [HospitalComments], 
+    [vwDoctorAllInfo].[GenRef1] AS [GenRef1], 
+    [vwDoctorAllInfo].[GenRef2] AS [GenRef2], 
+    [vwDoctorAllInfo].[GenRef3] AS [GenRef3], 
+    [vwDoctorAllInfo].[GenRef4] AS [GenRef4], 
+    [vwDoctorAllInfo].[GenRef5] AS [GenRef5], 
+    [vwDoctorAllInfo].[PresCom1] AS [PresCom1], 
+    [vwDoctorAllInfo].[PresCom2] AS [PresCom2], 
+    [vwDoctorAllInfo].[PresCom3] AS [PresCom3], 
+    [vwDoctorAllInfo].[PresCom4] AS [PresCom4], 
+    [vwDoctorAllInfo].[PresCom5] AS [PresCom5], 
+    [vwDoctorAllInfo].[CompetitorsActivity] AS [CompetitorsActivity], 
+    [vwDoctorAllInfo].[MPersonName] AS [MPersonName], 
+    [vwDoctorAllInfo].[MPersonDesignation] AS [MPersonDesignation], 
+    [vwDoctorAllInfo].[MPersonMobile] AS [MPersonMobile], 
+    [vwDoctorAllInfo].[Location] AS [Location], 
+    [vwDoctorAllInfo].[MachinenameIP] AS [MachinenameIP], 
+    [vwDoctorAllInfo].[Transfered] AS [Transfered], 
+    [vwDoctorAllInfo].[HOTransfered] AS [HOTransfered], 
+    [vwDoctorAllInfo].[Addedby] AS [Addedby], 
+    [vwDoctorAllInfo].[DateAdded] AS [DateAdded], 
+    [vwDoctorAllInfo].[Updatedby] AS [Updatedby], 
+    [vwDoctorAllInfo].[DateUpdated] AS [DateUpdated], 
+    [vwDoctorAllInfo].[TeamCode] AS [TeamCode], 
+    [vwDoctorAllInfo].[TerritoryID] AS [TerritoryID], 
+    [vwDoctorAllInfo].[TerritoryName] AS [TerritoryName]
+    FROM [dbo].[vwDoctorAllInfo] AS [vwDoctorAllInfo]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="vwTerrAreaRegionEmpName" EntityType="Self.vwTerrAreaRegionEmpName" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [vwTerrAreaRegionEmpName].[CompanyID] AS [CompanyID], 
+    [vwTerrAreaRegionEmpName].[TerritoryID] AS [TerritoryID], 
+    [vwTerrAreaRegionEmpName].[TerritoryName] AS [TerritoryName], 
+    [vwTerrAreaRegionEmpName].[STPercent] AS [STPercent], 
+    [vwTerrAreaRegionEmpName].[TSampleCategory] AS [TSampleCategory], 
+    [vwTerrAreaRegionEmpName].[TeamCode] AS [TeamCode], 
+    [vwTerrAreaRegionEmpName].[TeamName] AS [TeamName], 
+    [vwTerrAreaRegionEmpName].[AreaID] AS [AreaID], 
+    [vwTerrAreaRegionEmpName].[EmployeeID] AS [EmployeeID], 
+    [vwTerrAreaRegionEmpName].[EmployeeName] AS [EmployeeName], 
+    [vwTerrAreaRegionEmpName].[MIODesignation] AS [MIODesignation], 
+    [vwTerrAreaRegionEmpName].[MIOMobile] AS [MIOMobile], 
+    [vwTerrAreaRegionEmpName].[MIODOJ] AS [MIODOJ], 
+    [vwTerrAreaRegionEmpName].[AreaName] AS [AreaName], 
+    [vwTerrAreaRegionEmpName].[ASMID] AS [ASMID], 
+    [vwTerrAreaRegionEmpName].[ASMName] AS [ASMName], 
+    [vwTerrAreaRegionEmpName].[ASMDesignation] AS [ASMDesignation], 
+    [vwTerrAreaRegionEmpName].[ASMMobile] AS [ASMMobile], 
+    [vwTerrAreaRegionEmpName].[ASampleCategory] AS [ASampleCategory], 
+    [vwTerrAreaRegionEmpName].[ASMDOJ] AS [ASMDOJ], 
+    [vwTerrAreaRegionEmpName].[RegionID] AS [RegionID], 
+    [vwTerrAreaRegionEmpName].[RegionName] AS [RegionName], 
+    [vwTerrAreaRegionEmpName].[RSMID] AS [RSMID], 
+    [vwTerrAreaRegionEmpName].[RSMName] AS [RSMName], 
+    [vwTerrAreaRegionEmpName].[RSMDesignation] AS [RSMDesignation], 
+    [vwTerrAreaRegionEmpName].[RSMMobile] AS [RSMMobile], 
+    [vwTerrAreaRegionEmpName].[RSMDOJ] AS [RSMDOJ], 
+    [vwTerrAreaRegionEmpName].[RSampleCategory] AS [RSampleCategory], 
+    [vwTerrAreaRegionEmpName].[ZoneID] AS [ZoneID], 
+    [vwTerrAreaRegionEmpName].[ZoneName] AS [ZoneName], 
+    [vwTerrAreaRegionEmpName].[ZSMID] AS [ZSMID], 
+    [vwTerrAreaRegionEmpName].[ZSMName] AS [ZSMName], 
+    [vwTerrAreaRegionEmpName].[ZSMDesignation] AS [ZSMDesignation], 
+    [vwTerrAreaRegionEmpName].[ZSMMobile] AS [ZSMMobile], 
+    [vwTerrAreaRegionEmpName].[ZSMDOJ] AS [ZSMDOJ], 
+    [vwTerrAreaRegionEmpName].[OAID] AS [OAID], 
+    [vwTerrAreaRegionEmpName].[OAName] AS [OAName], 
+    [vwTerrAreaRegionEmpName].[DSM_ASTSMID] AS [DSM_ASTSMID], 
+    [vwTerrAreaRegionEmpName].[DSM_ASTSMName] AS [DSM_ASTSMName], 
+    [vwTerrAreaRegionEmpName].[DSM_ASTSMDesig] AS [DSM_ASTSMDesig], 
+    [vwTerrAreaRegionEmpName].[DSM_ASTSMMobile] AS [DSM_ASTSMMobile], 
+    [vwTerrAreaRegionEmpName].[OADOJ] AS [OADOJ]
+    FROM [dbo].[vwTerrAreaRegionEmpName] AS [vwTerrAreaRegionEmpName]</DefiningQuery>
+    </EntitySet>
+    <AssociationSet Name="FK_DocTerritory_TerritoryMaster" Association="Self.FK_DocTerritory_TerritoryMaster">
+      <End Role="TerritoryMaster" EntitySet="TerritoryMaster" />
+      <End Role="DocTerritory" EntitySet="DocTerritory" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Markets_Upazilas" Association="Self.FK_Markets_Upazilas">
+      <End Role="Upazilas" EntitySet="Upazilas" />
+      <End Role="Markets" EntitySet="Markets" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Thanas_Districts" Association="Self.FK_Thanas_Districts">
+      <End Role="Districts" EntitySet="Districts" />
+      <End Role="Thanas" EntitySet="Thanas" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Upazilas_Districts" Association="Self.FK_Upazilas_Districts">
+      <End Role="Districts" EntitySet="Districts" />
+      <End Role="Upazilas" EntitySet="Upazilas" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

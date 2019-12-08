@@ -1,0 +1,565 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DMModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="PrescriptionTarget">
+          <Key>
+            <PropertyRef Name="YearNo" />
+            <PropertyRef Name="MonthNo" />
+            <PropertyRef Name="WorkAreaID" />
+          </Key>
+          <Property Name="YearNo" Type="int" Nullable="false" />
+          <Property Name="MonthNo" Type="int" Nullable="false" />
+          <Property Name="MonthName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="WorkAreaType" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="WorkAreaID" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="WorkAreaName" Type="varchar" MaxLength="500" />
+          <Property Name="EmployeeID" Type="varchar" MaxLength="20" />
+          <Property Name="EmployeeName" Type="varchar" MaxLength="200" />
+          <Property Name="Designation" Type="varchar" MaxLength="100" />
+          <Property Name="MobileNo" Type="varchar" MaxLength="50" />
+          <Property Name="DOJ" Type="datetime" />
+          <Property Name="TargetQty" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="AddedBy" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+          <Property Name="UpdatedBy" Type="varchar" MaxLength="20" />
+          <Property Name="DateUpdated" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Promo_Item_MainGroup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GroupName" Type="varchar" MaxLength="50" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Promo_Item_SubGroup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MainGroupID" Type="int" Nullable="false" />
+          <Property Name="GroupName" Type="varchar" MaxLength="50" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Requisition_Promo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequisitionCode" Type="varchar" MaxLength="25" />
+          <Property Name="PromoYearNo" Type="int" />
+          <Property Name="PromoMonthNo" Type="int" />
+          <Property Name="ItemSubGroupId" Type="int" />
+          <Property Name="TermsAndCondition" Type="varchar" MaxLength="1500" />
+          <Property Name="IsVerified" Type="bit" />
+          <Property Name="VerifiedByID" Type="varchar" MaxLength="15" />
+          <Property Name="VerifiedOn" Type="datetime" />
+          <Property Name="IsApproved" Type="bit" />
+          <Property Name="ApprovedByID" Type="varchar" MaxLength="15" />
+          <Property Name="ApprovedOn" Type="datetime" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+        </EntityType>
+        <EntityType Name="Requisition_Promo_Details">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequisitionID" Type="int" />
+          <Property Name="MaterialCode" Type="varchar" MaxLength="15" />
+          <Property Name="Quantity" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="DeliveryDate" Type="datetime" />
+          <Property Name="Remarks" Type="varchar" MaxLength="250" />
+          <Property Name="PaperQuality" Type="varchar" MaxLength="250" />
+          <Property Name="PaperSize" Type="varchar" MaxLength="250" />
+          <Property Name="Printing" Type="varchar" MaxLength="250" />
+          <Property Name="Lamination" Type="varchar" MaxLength="250" />
+          <Property Name="PaperCover" Type="varchar" MaxLength="250" />
+          <Property Name="PSizeCover" Type="varchar" MaxLength="250" />
+          <Property Name="PrintingCover" Type="varchar" MaxLength="250" />
+          <Property Name="PaperInner" Type="varchar" MaxLength="250" />
+          <Property Name="NoOfLeafs" Type="varchar" MaxLength="250" />
+          <Property Name="LeafSize" Type="varchar" MaxLength="250" />
+          <Property Name="LeafPaper" Type="varchar" MaxLength="250" />
+          <Property Name="BindingType" Type="varchar" MaxLength="250" />
+          <Property Name="BindingPosition" Type="varchar" MaxLength="250" />
+          <Property Name="Creasing" Type="varchar" MaxLength="250" />
+          <Property Name="Perforation" Type="varchar" MaxLength="250" />
+          <Property Name="Position" Type="varchar" MaxLength="250" />
+          <Property Name="OtherSpecification" Type="varchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="StoreMaster">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StoreName" Type="varchar" MaxLength="150" />
+          <Property Name="OfficeLocationID" Type="int" />
+          <Property Name="Remarks" Type="varchar" MaxLength="500" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="CreatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TerritoryMaster">
+          <Key>
+            <PropertyRef Name="TerritoryID" />
+          </Key>
+          <Property Name="TerritoryID" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="AreaID" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="TerritoryName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="EmployeeID" Type="varchar" MaxLength="20" />
+          <Property Name="TeamCode" Type="varchar" MaxLength="10" />
+          <Property Name="STPercent" Type="numeric" Precision="18" Scale="3" Nullable="false" />
+          <Property Name="STValue" Type="numeric" Precision="18" Scale="3" Nullable="false" />
+          <Property Name="SampleCategory" Type="varchar" MaxLength="100" />
+          <Property Name="IsInActive" Type="bit" Nullable="false" />
+          <Property Name="Location" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MachineNameIP" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Transfered" Type="bit" Nullable="false" />
+          <Property Name="HOTransfered" Type="bit" Nullable="false" />
+          <Property Name="Addedby" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+          <Property Name="Updatedby" Type="varchar" MaxLength="50" />
+          <Property Name="DateUpdated" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_Promo_Item_SubGroup_Promo_Item_MainGroup">
+          <End Role="Promo_Item_MainGroup" Type="Self.Promo_Item_MainGroup" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Promo_Item_SubGroup" Type="Self.Promo_Item_SubGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Promo_Item_MainGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Promo_Item_SubGroup">
+              <PropertyRef Name="MainGroupID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Requisition_Promo_Details_Requisition_Promo">
+          <End Role="Requisition_Promo" Type="Self.Requisition_Promo" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Requisition_Promo_Details" Type="Self.Requisition_Promo_Details" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Requisition_Promo">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Requisition_Promo_Details">
+              <PropertyRef Name="RequisitionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Requisition_Promo_Promo_Item_SubGroup">
+          <End Role="Promo_Item_SubGroup" Type="Self.Promo_Item_SubGroup" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Requisition_Promo" Type="Self.Requisition_Promo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Promo_Item_SubGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Requisition_Promo">
+              <PropertyRef Name="ItemSubGroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DMModelStoreContainer">
+          <EntitySet Name="PrescriptionTarget" EntityType="Self.PrescriptionTarget" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Promo_Item_MainGroup" EntityType="Self.Promo_Item_MainGroup" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Promo_Item_SubGroup" EntityType="Self.Promo_Item_SubGroup" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Requisition_Promo" EntityType="Self.Requisition_Promo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Requisition_Promo_Details" EntityType="Self.Requisition_Promo_Details" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StoreMaster" EntityType="Self.StoreMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TerritoryMaster" EntityType="Self.TerritoryMaster" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Promo_Item_SubGroup_Promo_Item_MainGroup" Association="Self.FK_Promo_Item_SubGroup_Promo_Item_MainGroup">
+            <End Role="Promo_Item_MainGroup" EntitySet="Promo_Item_MainGroup" />
+            <End Role="Promo_Item_SubGroup" EntitySet="Promo_Item_SubGroup" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Requisition_Promo_Details_Requisition_Promo" Association="Self.FK_Requisition_Promo_Details_Requisition_Promo">
+            <End Role="Requisition_Promo" EntitySet="Requisition_Promo" />
+            <End Role="Requisition_Promo_Details" EntitySet="Requisition_Promo_Details" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Requisition_Promo_Promo_Item_SubGroup" Association="Self.FK_Requisition_Promo_Promo_Item_SubGroup">
+            <End Role="Promo_Item_SubGroup" EntitySet="Promo_Item_SubGroup" />
+            <End Role="Requisition_Promo" EntitySet="Requisition_Promo" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DMModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="PrescriptionTarget">
+          <Key>
+            <PropertyRef Name="YearNo" />
+            <PropertyRef Name="MonthNo" />
+            <PropertyRef Name="WorkAreaID" />
+          </Key>
+          <Property Name="YearNo" Type="Int32" Nullable="false" />
+          <Property Name="MonthNo" Type="Int32" Nullable="false" />
+          <Property Name="MonthName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="WorkAreaType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="WorkAreaID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="WorkAreaName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Designation" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MobileNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DOJ" Type="DateTime" Precision="3" />
+          <Property Name="TargetQty" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="AddedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityContainer Name="DMEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="PrescriptionTargets" EntityType="Self.PrescriptionTarget" />
+          <EntitySet Name="TerritoryMasters" EntityType="DMModel.TerritoryMaster" />
+          <EntitySet Name="Promo_Item_MainGroup" EntityType="DMModel.Promo_Item_MainGroup" />
+          <EntitySet Name="Promo_Item_SubGroup" EntityType="DMModel.Promo_Item_SubGroup" />
+          <EntitySet Name="Requisition_Promo" EntityType="DMModel.Requisition_Promo" />
+          <EntitySet Name="Requisition_Promo_Details" EntityType="DMModel.Requisition_Promo_Details" />
+          <AssociationSet Name="FK_Promo_Item_SubGroup_Promo_Item_MainGroup" Association="DMModel.FK_Promo_Item_SubGroup_Promo_Item_MainGroup">
+            <End Role="Promo_Item_MainGroup" EntitySet="Promo_Item_MainGroup" />
+            <End Role="Promo_Item_SubGroup" EntitySet="Promo_Item_SubGroup" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Requisition_Promo_Promo_Item_SubGroup" Association="DMModel.FK_Requisition_Promo_Promo_Item_SubGroup">
+            <End Role="Promo_Item_SubGroup" EntitySet="Promo_Item_SubGroup" />
+            <End Role="Requisition_Promo" EntitySet="Requisition_Promo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Requisition_Promo_Details_Requisition_Promo" Association="DMModel.FK_Requisition_Promo_Details_Requisition_Promo">
+            <End Role="Requisition_Promo" EntitySet="Requisition_Promo" />
+            <End Role="Requisition_Promo_Details" EntitySet="Requisition_Promo_Details" />
+          </AssociationSet>
+          <EntitySet Name="StoreMasters" EntityType="DMModel.StoreMaster" />
+        </EntityContainer>
+        <EntityType Name="TerritoryMaster">
+          <Key>
+            <PropertyRef Name="TerritoryID" />
+          </Key>
+          <Property Name="TerritoryID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="AreaID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TerritoryName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TeamCode" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="STPercent" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+          <Property Name="STValue" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+          <Property Name="SampleCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IsInActive" Type="Boolean" Nullable="false" />
+          <Property Name="Location" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MachineNameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Transfered" Type="Boolean" Nullable="false" />
+          <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+          <Property Name="Addedby" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Updatedby" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Promo_Item_MainGroup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Promo_Item_SubGroup" Relationship="DMModel.FK_Promo_Item_SubGroup_Promo_Item_MainGroup" FromRole="Promo_Item_MainGroup" ToRole="Promo_Item_SubGroup" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Promo_Item_SubGroup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MainGroupID" Type="Int32" Nullable="false" />
+          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Promo_Item_MainGroup" Relationship="DMModel.FK_Promo_Item_SubGroup_Promo_Item_MainGroup" FromRole="Promo_Item_SubGroup" ToRole="Promo_Item_MainGroup" />
+          <NavigationProperty Name="Requisition_Promo" Relationship="DMModel.FK_Requisition_Promo_Promo_Item_SubGroup" FromRole="Promo_Item_SubGroup" ToRole="Requisition_Promo" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Requisition_Promo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequisitionCode" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="PromoYearNo" Type="Int32" />
+          <Property Name="PromoMonthNo" Type="Int32" />
+          <Property Name="ItemSubGroupId" Type="Int32" />
+          <Property Name="TermsAndCondition" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+          <Property Name="IsVerified" Type="Boolean" />
+          <Property Name="VerifiedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="VerifiedOn" Type="DateTime" Precision="3" />
+          <Property Name="IsApproved" Type="Boolean" />
+          <Property Name="ApprovedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ApprovedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Promo_Item_SubGroup" Relationship="DMModel.FK_Requisition_Promo_Promo_Item_SubGroup" FromRole="Requisition_Promo" ToRole="Promo_Item_SubGroup" />
+          <NavigationProperty Name="Requisition_Promo_Details" Relationship="DMModel.FK_Requisition_Promo_Details_Requisition_Promo" FromRole="Requisition_Promo" ToRole="Requisition_Promo_Details" />
+        </EntityType>
+        <EntityType Name="Requisition_Promo_Details">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequisitionID" Type="Int32" />
+          <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Quantity" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="DeliveryDate" Type="DateTime" Precision="3" />
+          <Property Name="Remarks" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="PaperQuality" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="PaperSize" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Printing" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Lamination" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="PaperCover" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="PSizeCover" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="PrintingCover" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="PaperInner" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="NoOfLeafs" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="LeafSize" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="LeafPaper" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="BindingType" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="BindingPosition" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Creasing" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Perforation" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Position" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="OtherSpecification" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Requisition_Promo" Relationship="DMModel.FK_Requisition_Promo_Details_Requisition_Promo" FromRole="Requisition_Promo_Details" ToRole="Requisition_Promo" />
+        </EntityType>
+        <Association Name="FK_Promo_Item_SubGroup_Promo_Item_MainGroup">
+          <End Type="DMModel.Promo_Item_MainGroup" Role="Promo_Item_MainGroup" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DMModel.Promo_Item_SubGroup" Role="Promo_Item_SubGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Promo_Item_MainGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Promo_Item_SubGroup">
+              <PropertyRef Name="MainGroupID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Requisition_Promo_Promo_Item_SubGroup">
+          <End Type="DMModel.Promo_Item_SubGroup" Role="Promo_Item_SubGroup" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DMModel.Requisition_Promo" Role="Requisition_Promo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Promo_Item_SubGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Requisition_Promo">
+              <PropertyRef Name="ItemSubGroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Requisition_Promo_Details_Requisition_Promo">
+          <End Type="DMModel.Requisition_Promo" Role="Requisition_Promo" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DMModel.Requisition_Promo_Details" Role="Requisition_Promo_Details" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Requisition_Promo">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Requisition_Promo_Details">
+              <PropertyRef Name="RequisitionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="StoreMaster">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StoreName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="OfficeLocationID" Type="Int32" />
+          <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DMModelStoreContainer" CdmEntityContainer="DMEntities">
+          <EntitySetMapping Name="PrescriptionTargets">
+            <EntityTypeMapping TypeName="DMModel.PrescriptionTarget">
+              <MappingFragment StoreEntitySet="PrescriptionTarget">
+                <ScalarProperty Name="YearNo" ColumnName="YearNo" />
+                <ScalarProperty Name="MonthNo" ColumnName="MonthNo" />
+                <ScalarProperty Name="MonthName" ColumnName="MonthName" />
+                <ScalarProperty Name="WorkAreaType" ColumnName="WorkAreaType" />
+                <ScalarProperty Name="WorkAreaID" ColumnName="WorkAreaID" />
+                <ScalarProperty Name="WorkAreaName" ColumnName="WorkAreaName" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+                <ScalarProperty Name="Designation" ColumnName="Designation" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="DOJ" ColumnName="DOJ" />
+                <ScalarProperty Name="TargetQty" ColumnName="TargetQty" />
+                <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TerritoryMasters">
+            <EntityTypeMapping TypeName="DMModel.TerritoryMaster">
+              <MappingFragment StoreEntitySet="TerritoryMaster">
+                <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+                <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+                <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+                <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+                <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="IsInActive" ColumnName="IsInActive" />
+                <ScalarProperty Name="SampleCategory" ColumnName="SampleCategory" />
+                <ScalarProperty Name="STValue" ColumnName="STValue" />
+                <ScalarProperty Name="STPercent" ColumnName="STPercent" />
+                <ScalarProperty Name="TeamCode" ColumnName="TeamCode" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="TerritoryName" ColumnName="TerritoryName" />
+                <ScalarProperty Name="AreaID" ColumnName="AreaID" />
+                <ScalarProperty Name="TerritoryID" ColumnName="TerritoryID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Promo_Item_MainGroup">
+            <EntityTypeMapping TypeName="DMModel.Promo_Item_MainGroup">
+              <MappingFragment StoreEntitySet="Promo_Item_MainGroup">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Promo_Item_SubGroup">
+            <EntityTypeMapping TypeName="DMModel.Promo_Item_SubGroup">
+              <MappingFragment StoreEntitySet="Promo_Item_SubGroup">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+                <ScalarProperty Name="MainGroupID" ColumnName="MainGroupID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Requisition_Promo">
+            <EntityTypeMapping TypeName="DMModel.Requisition_Promo">
+              <MappingFragment StoreEntitySet="Requisition_Promo">
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="ApprovedOn" ColumnName="ApprovedOn" />
+                <ScalarProperty Name="ApprovedByID" ColumnName="ApprovedByID" />
+                <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+                <ScalarProperty Name="VerifiedOn" ColumnName="VerifiedOn" />
+                <ScalarProperty Name="VerifiedByID" ColumnName="VerifiedByID" />
+                <ScalarProperty Name="IsVerified" ColumnName="IsVerified" />
+                <ScalarProperty Name="TermsAndCondition" ColumnName="TermsAndCondition" />
+                <ScalarProperty Name="ItemSubGroupId" ColumnName="ItemSubGroupId" />
+                <ScalarProperty Name="PromoMonthNo" ColumnName="PromoMonthNo" />
+                <ScalarProperty Name="PromoYearNo" ColumnName="PromoYearNo" />
+                <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Requisition_Promo_Details">
+            <EntityTypeMapping TypeName="DMModel.Requisition_Promo_Details">
+              <MappingFragment StoreEntitySet="Requisition_Promo_Details">
+                <ScalarProperty Name="OtherSpecification" ColumnName="OtherSpecification" />
+                <ScalarProperty Name="Position" ColumnName="Position" />
+                <ScalarProperty Name="Perforation" ColumnName="Perforation" />
+                <ScalarProperty Name="Creasing" ColumnName="Creasing" />
+                <ScalarProperty Name="BindingPosition" ColumnName="BindingPosition" />
+                <ScalarProperty Name="BindingType" ColumnName="BindingType" />
+                <ScalarProperty Name="LeafPaper" ColumnName="LeafPaper" />
+                <ScalarProperty Name="LeafSize" ColumnName="LeafSize" />
+                <ScalarProperty Name="NoOfLeafs" ColumnName="NoOfLeafs" />
+                <ScalarProperty Name="PaperInner" ColumnName="PaperInner" />
+                <ScalarProperty Name="PrintingCover" ColumnName="PrintingCover" />
+                <ScalarProperty Name="PSizeCover" ColumnName="PSizeCover" />
+                <ScalarProperty Name="PaperCover" ColumnName="PaperCover" />
+                <ScalarProperty Name="Lamination" ColumnName="Lamination" />
+                <ScalarProperty Name="Printing" ColumnName="Printing" />
+                <ScalarProperty Name="PaperSize" ColumnName="PaperSize" />
+                <ScalarProperty Name="PaperQuality" ColumnName="PaperQuality" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="DeliveryDate" ColumnName="DeliveryDate" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+                <ScalarProperty Name="RequisitionID" ColumnName="RequisitionID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StoreMasters">
+            <EntityTypeMapping TypeName="DMModel.StoreMaster">
+              <MappingFragment StoreEntitySet="StoreMaster">
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="OfficeLocationID" ColumnName="OfficeLocationID" />
+                <ScalarProperty Name="StoreName" ColumnName="StoreName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,7 @@
+C:\PROJECT\MIS API\LabaidMIS\bin\LabaidMIS.Library.dll
+C:\PROJECT\MIS API\LabaidMIS\bin\LabaidMIS.Library.pdb
+C:\PROJECT\MIS API\LabaidMIS.Library\obj\Release\LabaidMIS.Library.csprojAssemblyReference.cache
+C:\PROJECT\MIS API\LabaidMIS.Library\obj\Release\LabaidMIS.Library.csproj.CoreCompileInputs.cache
+C:\PROJECT\MIS API\LabaidMIS.Library\obj\Release\LabaidMIS.Library.csproj.CopyComplete
+C:\PROJECT\MIS API\LabaidMIS.Library\obj\Release\LabaidMIS.Library.dll
+C:\PROJECT\MIS API\LabaidMIS.Library\obj\Release\LabaidMIS.Library.pdb

@@ -1,0 +1,1113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DMModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Districts">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DivisionID" Type="int" />
+          <Property Name="DistictCode" Type="varchar" MaxLength="5" />
+          <Property Name="DistrictName" Type="varchar" MaxLength="100" />
+          <Property Name="NameInBangla" Type="varchar" MaxLength="250" />
+          <Property Name="Latitude" Type="decimal" Precision="18" Scale="10" />
+          <Property Name="Longitude" Type="decimal" Precision="18" Scale="10" />
+          <Property Name="Websites" Type="varchar" MaxLength="250" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+        </EntityType>
+        <EntityType Name="DocTerritory">
+          <Key>
+            <PropertyRef Name="DoctorCode" />
+            <PropertyRef Name="TerritoryID" />
+          </Key>
+          <Property Name="DoctorCode" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TerritoryID" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="TeamCode" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DoctorTerritoryMapLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LogDetails" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TerritoryID" Type="varchar" MaxLength="50" />
+          <Property Name="DoctorID" Type="varchar" MaxLength="50" />
+          <Property Name="AddedBy" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Markets">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MarketCode" Type="varchar" MaxLength="15" />
+          <Property Name="MarketName" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="UpazilaID" Type="int" />
+          <Property Name="ThanaID" Type="int" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="IsApproved" Type="bit" />
+          <Property Name="ApprovedBy" Type="varchar" MaxLength="15" />
+          <Property Name="ApprovedOn" Type="datetime" />
+          <Property Name="CreatedBy" Type="varchar" MaxLength="15" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="UpdatedBy" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="PrescriptionTarget">
+          <Key>
+            <PropertyRef Name="YearNo" />
+            <PropertyRef Name="MonthNo" />
+            <PropertyRef Name="WorkAreaID" />
+          </Key>
+          <Property Name="YearNo" Type="int" Nullable="false" />
+          <Property Name="MonthNo" Type="int" Nullable="false" />
+          <Property Name="MonthName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="WorkAreaType" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="WorkAreaID" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="WorkAreaName" Type="varchar" MaxLength="500" />
+          <Property Name="EmployeeID" Type="varchar" MaxLength="20" />
+          <Property Name="EmployeeName" Type="varchar" MaxLength="200" />
+          <Property Name="Designation" Type="varchar" MaxLength="100" />
+          <Property Name="MobileNo" Type="varchar" MaxLength="50" />
+          <Property Name="DOJ" Type="datetime" />
+          <Property Name="TargetQty" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="AddedBy" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+          <Property Name="UpdatedBy" Type="varchar" MaxLength="20" />
+          <Property Name="DateUpdated" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TerritoryAndMarket">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TerritoryID" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="MarketName" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="IsApproved" Type="bit" />
+          <Property Name="ApprovedBy" Type="varchar" MaxLength="15" />
+          <Property Name="ApprovedOn" Type="datetime" />
+          <Property Name="CreatedBy" Type="varchar" MaxLength="15" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="UpdatedBy" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TerritoryMaster">
+          <Key>
+            <PropertyRef Name="TerritoryID" />
+          </Key>
+          <Property Name="TerritoryID" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="AreaID" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="TerritoryName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="EmployeeID" Type="varchar" MaxLength="20" />
+          <Property Name="TeamCode" Type="varchar" MaxLength="10" />
+          <Property Name="STPercent" Type="numeric" Precision="18" Scale="3" Nullable="false" />
+          <Property Name="STValue" Type="numeric" Precision="18" Scale="3" Nullable="false" />
+          <Property Name="SampleCategory" Type="varchar" MaxLength="100" />
+          <Property Name="IsInActive" Type="bit" Nullable="false" />
+          <Property Name="Location" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MachineNameIP" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Transfered" Type="bit" Nullable="false" />
+          <Property Name="HOTransfered" Type="bit" Nullable="false" />
+          <Property Name="Addedby" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+          <Property Name="Updatedby" Type="varchar" MaxLength="50" />
+          <Property Name="DateUpdated" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Thanas">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DistrictID" Type="int" />
+          <Property Name="ThanaName" Type="varchar" MaxLength="100" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="50" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Upazilas">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DistrictID" Type="int" />
+          <Property Name="UpazilaName" Type="varchar" MaxLength="100" />
+          <Property Name="NameInBangla" Type="varchar" MaxLength="250" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'DM.dbo.vwDoctorAllInfo' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwDoctorAllInfo">
+          <Key>
+            <PropertyRef Name="DoctorCode" />
+            <PropertyRef Name="DoctorName" />
+            <PropertyRef Name="Location" />
+            <PropertyRef Name="MachinenameIP" />
+            <PropertyRef Name="Transfered" />
+            <PropertyRef Name="HOTransfered" />
+            <PropertyRef Name="Addedby" />
+            <PropertyRef Name="DateAdded" />
+          </Key>
+          <Property Name="DoctorCode" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DoctorName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Degree" Type="varchar" MaxLength="100" />
+          <Property Name="Designation" Type="varchar" MaxLength="100" />
+          <Property Name="SpecialityID" Type="int" />
+          <Property Name="Speciality" Type="varchar" MaxLength="200" />
+          <Property Name="Mobile" Type="varchar" MaxLength="20" />
+          <Property Name="EmailID" Type="varchar" MaxLength="50" />
+          <Property Name="BirthDay" Type="datetime" />
+          <Property Name="MarriageDay" Type="datetime" />
+          <Property Name="PotentialLevel" Type="varchar" MaxLength="100" />
+          <Property Name="ChamberAddress" Type="varchar" MaxLength="1000" />
+          <Property Name="HChamberAddress" Type="varchar" MaxLength="1000" />
+          <Property Name="Likings" Type="varchar" MaxLength="500" />
+          <Property Name="Dislikings" Type="varchar" MaxLength="500" />
+          <Property Name="PreftoLabaid" Type="varchar" MaxLength="100" />
+          <Property Name="Comments" Type="varchar" MaxLength="1000" />
+          <Property Name="AvgNoofPatient" Type="varchar" MaxLength="20" />
+          <Property Name="AvgNoofPres" Type="varchar" MaxLength="20" />
+          <Property Name="ReftoLabaid" Type="varchar" MaxLength="500" />
+          <Property Name="ReftoOther" Type="varchar" MaxLength="1000" />
+          <Property Name="TypeofPatient" Type="varchar" MaxLength="2000" />
+          <Property Name="SupportiveMedicine" Type="varchar" MaxLength="2000" />
+          <Property Name="ChoiceofProducts" Type="varchar" MaxLength="2000" />
+          <Property Name="ApproachtoGenPres" Type="varchar" MaxLength="2000" />
+          <Property Name="PatientsInvNo" Type="varchar" MaxLength="20" />
+          <Property Name="LabDiagPatientsNo" Type="varchar" MaxLength="20" />
+          <Property Name="DiagLabFasc" Type="varchar" MaxLength="2000" />
+          <Property Name="LabDiagTestFavor" Type="varchar" MaxLength="2000" />
+          <Property Name="RefPatientNo" Type="varchar" MaxLength="20" />
+          <Property Name="HospitalDemand" Type="varchar" MaxLength="20" />
+          <Property Name="HospitalComments" Type="varchar" MaxLength="500" />
+          <Property Name="GenRef1" Type="varchar" MaxLength="50" />
+          <Property Name="GenRef2" Type="varchar" MaxLength="50" />
+          <Property Name="GenRef3" Type="varchar" MaxLength="50" />
+          <Property Name="GenRef4" Type="varchar" MaxLength="50" />
+          <Property Name="GenRef5" Type="varchar" MaxLength="50" />
+          <Property Name="PresCom1" Type="varchar" MaxLength="50" />
+          <Property Name="PresCom2" Type="varchar" MaxLength="50" />
+          <Property Name="PresCom3" Type="varchar" MaxLength="50" />
+          <Property Name="PresCom4" Type="varchar" MaxLength="50" />
+          <Property Name="PresCom5" Type="varchar" MaxLength="50" />
+          <Property Name="CompetitorsActivity" Type="varchar" MaxLength="5000" />
+          <Property Name="MPersonName" Type="varchar" MaxLength="100" />
+          <Property Name="MPersonDesignation" Type="varchar" MaxLength="1000" />
+          <Property Name="MPersonMobile" Type="varchar" MaxLength="50" />
+          <Property Name="Location" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="MachinenameIP" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Transfered" Type="bit" Nullable="false" />
+          <Property Name="HOTransfered" Type="bit" Nullable="false" />
+          <Property Name="Addedby" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+          <Property Name="Updatedby" Type="varchar" MaxLength="20" />
+          <Property Name="DateUpdated" Type="datetime" />
+          <Property Name="TeamCode" Type="varchar" MaxLength="10" />
+          <Property Name="TerritoryID" Type="varchar" MaxLength="20" />
+          <Property Name="TerritoryName" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'DM.dbo.vwTerrAreaRegionEmpName' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwTerrAreaRegionEmpName">
+          <Key>
+            <PropertyRef Name="CompanyID" />
+            <PropertyRef Name="TerritoryID" />
+            <PropertyRef Name="TerritoryName" />
+            <PropertyRef Name="STPercent" />
+            <PropertyRef Name="TeamName" />
+            <PropertyRef Name="AreaID" />
+          </Key>
+          <Property Name="CompanyID" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="TerritoryID" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="TerritoryName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="STPercent" Type="numeric" Precision="18" Scale="3" Nullable="false" />
+          <Property Name="TSampleCategory" Type="varchar" MaxLength="100" />
+          <Property Name="TeamCode" Type="varchar" MaxLength="10" />
+          <Property Name="TeamName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="AreaID" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="EmployeeID" Type="varchar" MaxLength="20" />
+          <Property Name="EmployeeName" Type="varchar" MaxLength="100" />
+          <Property Name="MIODesignation" Type="varchar" MaxLength="50" />
+          <Property Name="MIOMobile" Type="varchar" MaxLength="50" />
+          <Property Name="MIODOJ" Type="datetime" />
+          <Property Name="AreaName" Type="varchar" MaxLength="50" />
+          <Property Name="ASMID" Type="varchar" MaxLength="20" />
+          <Property Name="ASMName" Type="varchar" MaxLength="100" />
+          <Property Name="ASMDesignation" Type="varchar" MaxLength="50" />
+          <Property Name="ASMMobile" Type="varchar" MaxLength="50" />
+          <Property Name="ASampleCategory" Type="varchar" MaxLength="100" />
+          <Property Name="ASMDOJ" Type="datetime" />
+          <Property Name="RegionID" Type="varchar" MaxLength="20" />
+          <Property Name="RegionName" Type="varchar" MaxLength="50" />
+          <Property Name="RSMID" Type="varchar" MaxLength="20" />
+          <Property Name="RSMName" Type="varchar" MaxLength="100" />
+          <Property Name="RSMDesignation" Type="varchar" MaxLength="50" />
+          <Property Name="RSMMobile" Type="varchar" MaxLength="50" />
+          <Property Name="RSMDOJ" Type="datetime" />
+          <Property Name="RSampleCategory" Type="varchar" MaxLength="100" />
+          <Property Name="ZoneID" Type="varchar" MaxLength="20" />
+          <Property Name="ZoneName" Type="varchar" MaxLength="50" />
+          <Property Name="ZSMID" Type="varchar" MaxLength="20" />
+          <Property Name="ZSMName" Type="varchar" MaxLength="100" />
+          <Property Name="ZSMDesignation" Type="varchar" MaxLength="50" />
+          <Property Name="ZSMMobile" Type="varchar" MaxLength="50" />
+          <Property Name="ZSMDOJ" Type="datetime" />
+          <Property Name="OAID" Type="varchar" MaxLength="20" />
+          <Property Name="OAName" Type="varchar" MaxLength="500" />
+          <Property Name="DSM_ASTSMID" Type="varchar" MaxLength="20" />
+          <Property Name="DSM_ASTSMName" Type="varchar" MaxLength="100" />
+          <Property Name="DSM_ASTSMDesig" Type="varchar" MaxLength="50" />
+          <Property Name="DSM_ASTSMMobile" Type="varchar" MaxLength="50" />
+          <Property Name="OADOJ" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_DocTerritory_TerritoryMaster">
+          <End Role="TerritoryMaster" Type="Self.TerritoryMaster" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DocTerritory" Type="Self.DocTerritory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TerritoryMaster">
+              <PropertyRef Name="TerritoryID" />
+            </Principal>
+            <Dependent Role="DocTerritory">
+              <PropertyRef Name="TerritoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Markets_Upazilas">
+          <End Role="Upazilas" Type="Self.Upazilas" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Markets" Type="Self.Markets" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Upazilas">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Markets">
+              <PropertyRef Name="UpazilaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Thanas_Districts">
+          <End Role="Districts" Type="Self.Districts" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Thanas" Type="Self.Thanas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Districts">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Thanas">
+              <PropertyRef Name="DistrictID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Upazilas_Districts">
+          <End Role="Districts" Type="Self.Districts" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Upazilas" Type="Self.Upazilas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Districts">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Upazilas">
+              <PropertyRef Name="DistrictID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DMModelStoreContainer">
+          <EntitySet Name="Districts" EntityType="Self.Districts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DocTerritory" EntityType="Self.DocTerritory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DoctorTerritoryMapLog" EntityType="Self.DoctorTerritoryMapLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Markets" EntityType="Self.Markets" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PrescriptionTarget" EntityType="Self.PrescriptionTarget" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TerritoryAndMarket" EntityType="Self.TerritoryAndMarket" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TerritoryMaster" EntityType="Self.TerritoryMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Thanas" EntityType="Self.Thanas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Upazilas" EntityType="Self.Upazilas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="vwDoctorAllInfo" EntityType="Self.vwDoctorAllInfo" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwDoctorAllInfo].[DoctorCode] AS [DoctorCode], 
+    [vwDoctorAllInfo].[DoctorName] AS [DoctorName], 
+    [vwDoctorAllInfo].[Degree] AS [Degree], 
+    [vwDoctorAllInfo].[Designation] AS [Designation], 
+    [vwDoctorAllInfo].[SpecialityID] AS [SpecialityID], 
+    [vwDoctorAllInfo].[Speciality] AS [Speciality], 
+    [vwDoctorAllInfo].[Mobile] AS [Mobile], 
+    [vwDoctorAllInfo].[EmailID] AS [EmailID], 
+    [vwDoctorAllInfo].[BirthDay] AS [BirthDay], 
+    [vwDoctorAllInfo].[MarriageDay] AS [MarriageDay], 
+    [vwDoctorAllInfo].[PotentialLevel] AS [PotentialLevel], 
+    [vwDoctorAllInfo].[ChamberAddress] AS [ChamberAddress], 
+    [vwDoctorAllInfo].[HChamberAddress] AS [HChamberAddress], 
+    [vwDoctorAllInfo].[Likings] AS [Likings], 
+    [vwDoctorAllInfo].[Dislikings] AS [Dislikings], 
+    [vwDoctorAllInfo].[PreftoLabaid] AS [PreftoLabaid], 
+    [vwDoctorAllInfo].[Comments] AS [Comments], 
+    [vwDoctorAllInfo].[AvgNoofPatient] AS [AvgNoofPatient], 
+    [vwDoctorAllInfo].[AvgNoofPres] AS [AvgNoofPres], 
+    [vwDoctorAllInfo].[ReftoLabaid] AS [ReftoLabaid], 
+    [vwDoctorAllInfo].[ReftoOther] AS [ReftoOther], 
+    [vwDoctorAllInfo].[TypeofPatient] AS [TypeofPatient], 
+    [vwDoctorAllInfo].[SupportiveMedicine] AS [SupportiveMedicine], 
+    [vwDoctorAllInfo].[ChoiceofProducts] AS [ChoiceofProducts], 
+    [vwDoctorAllInfo].[ApproachtoGenPres] AS [ApproachtoGenPres], 
+    [vwDoctorAllInfo].[PatientsInvNo] AS [PatientsInvNo], 
+    [vwDoctorAllInfo].[LabDiagPatientsNo] AS [LabDiagPatientsNo], 
+    [vwDoctorAllInfo].[DiagLabFasc] AS [DiagLabFasc], 
+    [vwDoctorAllInfo].[LabDiagTestFavor] AS [LabDiagTestFavor], 
+    [vwDoctorAllInfo].[RefPatientNo] AS [RefPatientNo], 
+    [vwDoctorAllInfo].[HospitalDemand] AS [HospitalDemand], 
+    [vwDoctorAllInfo].[HospitalComments] AS [HospitalComments], 
+    [vwDoctorAllInfo].[GenRef1] AS [GenRef1], 
+    [vwDoctorAllInfo].[GenRef2] AS [GenRef2], 
+    [vwDoctorAllInfo].[GenRef3] AS [GenRef3], 
+    [vwDoctorAllInfo].[GenRef4] AS [GenRef4], 
+    [vwDoctorAllInfo].[GenRef5] AS [GenRef5], 
+    [vwDoctorAllInfo].[PresCom1] AS [PresCom1], 
+    [vwDoctorAllInfo].[PresCom2] AS [PresCom2], 
+    [vwDoctorAllInfo].[PresCom3] AS [PresCom3], 
+    [vwDoctorAllInfo].[PresCom4] AS [PresCom4], 
+    [vwDoctorAllInfo].[PresCom5] AS [PresCom5], 
+    [vwDoctorAllInfo].[CompetitorsActivity] AS [CompetitorsActivity], 
+    [vwDoctorAllInfo].[MPersonName] AS [MPersonName], 
+    [vwDoctorAllInfo].[MPersonDesignation] AS [MPersonDesignation], 
+    [vwDoctorAllInfo].[MPersonMobile] AS [MPersonMobile], 
+    [vwDoctorAllInfo].[Location] AS [Location], 
+    [vwDoctorAllInfo].[MachinenameIP] AS [MachinenameIP], 
+    [vwDoctorAllInfo].[Transfered] AS [Transfered], 
+    [vwDoctorAllInfo].[HOTransfered] AS [HOTransfered], 
+    [vwDoctorAllInfo].[Addedby] AS [Addedby], 
+    [vwDoctorAllInfo].[DateAdded] AS [DateAdded], 
+    [vwDoctorAllInfo].[Updatedby] AS [Updatedby], 
+    [vwDoctorAllInfo].[DateUpdated] AS [DateUpdated], 
+    [vwDoctorAllInfo].[TeamCode] AS [TeamCode], 
+    [vwDoctorAllInfo].[TerritoryID] AS [TerritoryID], 
+    [vwDoctorAllInfo].[TerritoryName] AS [TerritoryName]
+    FROM [dbo].[vwDoctorAllInfo] AS [vwDoctorAllInfo]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwTerrAreaRegionEmpName" EntityType="Self.vwTerrAreaRegionEmpName" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwTerrAreaRegionEmpName].[CompanyID] AS [CompanyID], 
+    [vwTerrAreaRegionEmpName].[TerritoryID] AS [TerritoryID], 
+    [vwTerrAreaRegionEmpName].[TerritoryName] AS [TerritoryName], 
+    [vwTerrAreaRegionEmpName].[STPercent] AS [STPercent], 
+    [vwTerrAreaRegionEmpName].[TSampleCategory] AS [TSampleCategory], 
+    [vwTerrAreaRegionEmpName].[TeamCode] AS [TeamCode], 
+    [vwTerrAreaRegionEmpName].[TeamName] AS [TeamName], 
+    [vwTerrAreaRegionEmpName].[AreaID] AS [AreaID], 
+    [vwTerrAreaRegionEmpName].[EmployeeID] AS [EmployeeID], 
+    [vwTerrAreaRegionEmpName].[EmployeeName] AS [EmployeeName], 
+    [vwTerrAreaRegionEmpName].[MIODesignation] AS [MIODesignation], 
+    [vwTerrAreaRegionEmpName].[MIOMobile] AS [MIOMobile], 
+    [vwTerrAreaRegionEmpName].[MIODOJ] AS [MIODOJ], 
+    [vwTerrAreaRegionEmpName].[AreaName] AS [AreaName], 
+    [vwTerrAreaRegionEmpName].[ASMID] AS [ASMID], 
+    [vwTerrAreaRegionEmpName].[ASMName] AS [ASMName], 
+    [vwTerrAreaRegionEmpName].[ASMDesignation] AS [ASMDesignation], 
+    [vwTerrAreaRegionEmpName].[ASMMobile] AS [ASMMobile], 
+    [vwTerrAreaRegionEmpName].[ASampleCategory] AS [ASampleCategory], 
+    [vwTerrAreaRegionEmpName].[ASMDOJ] AS [ASMDOJ], 
+    [vwTerrAreaRegionEmpName].[RegionID] AS [RegionID], 
+    [vwTerrAreaRegionEmpName].[RegionName] AS [RegionName], 
+    [vwTerrAreaRegionEmpName].[RSMID] AS [RSMID], 
+    [vwTerrAreaRegionEmpName].[RSMName] AS [RSMName], 
+    [vwTerrAreaRegionEmpName].[RSMDesignation] AS [RSMDesignation], 
+    [vwTerrAreaRegionEmpName].[RSMMobile] AS [RSMMobile], 
+    [vwTerrAreaRegionEmpName].[RSMDOJ] AS [RSMDOJ], 
+    [vwTerrAreaRegionEmpName].[RSampleCategory] AS [RSampleCategory], 
+    [vwTerrAreaRegionEmpName].[ZoneID] AS [ZoneID], 
+    [vwTerrAreaRegionEmpName].[ZoneName] AS [ZoneName], 
+    [vwTerrAreaRegionEmpName].[ZSMID] AS [ZSMID], 
+    [vwTerrAreaRegionEmpName].[ZSMName] AS [ZSMName], 
+    [vwTerrAreaRegionEmpName].[ZSMDesignation] AS [ZSMDesignation], 
+    [vwTerrAreaRegionEmpName].[ZSMMobile] AS [ZSMMobile], 
+    [vwTerrAreaRegionEmpName].[ZSMDOJ] AS [ZSMDOJ], 
+    [vwTerrAreaRegionEmpName].[OAID] AS [OAID], 
+    [vwTerrAreaRegionEmpName].[OAName] AS [OAName], 
+    [vwTerrAreaRegionEmpName].[DSM_ASTSMID] AS [DSM_ASTSMID], 
+    [vwTerrAreaRegionEmpName].[DSM_ASTSMName] AS [DSM_ASTSMName], 
+    [vwTerrAreaRegionEmpName].[DSM_ASTSMDesig] AS [DSM_ASTSMDesig], 
+    [vwTerrAreaRegionEmpName].[DSM_ASTSMMobile] AS [DSM_ASTSMMobile], 
+    [vwTerrAreaRegionEmpName].[OADOJ] AS [OADOJ]
+    FROM [dbo].[vwTerrAreaRegionEmpName] AS [vwTerrAreaRegionEmpName]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_DocTerritory_TerritoryMaster" Association="Self.FK_DocTerritory_TerritoryMaster">
+            <End Role="TerritoryMaster" EntitySet="TerritoryMaster" />
+            <End Role="DocTerritory" EntitySet="DocTerritory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Markets_Upazilas" Association="Self.FK_Markets_Upazilas">
+            <End Role="Upazilas" EntitySet="Upazilas" />
+            <End Role="Markets" EntitySet="Markets" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Thanas_Districts" Association="Self.FK_Thanas_Districts">
+            <End Role="Districts" EntitySet="Districts" />
+            <End Role="Thanas" EntitySet="Thanas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Upazilas_Districts" Association="Self.FK_Upazilas_Districts">
+            <End Role="Districts" EntitySet="Districts" />
+            <End Role="Upazilas" EntitySet="Upazilas" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DMModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="PrescriptionTarget">
+          <Key>
+            <PropertyRef Name="YearNo" />
+            <PropertyRef Name="MonthNo" />
+            <PropertyRef Name="WorkAreaID" />
+          </Key>
+          <Property Name="YearNo" Type="Int32" Nullable="false" />
+          <Property Name="MonthNo" Type="Int32" Nullable="false" />
+          <Property Name="MonthName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="WorkAreaType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="WorkAreaID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="WorkAreaName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Designation" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MobileNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DOJ" Type="DateTime" Precision="3" />
+          <Property Name="TargetQty" Type="Decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="AddedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityContainer Name="DMEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="PrescriptionTargets" EntityType="Self.PrescriptionTarget" />
+          <EntitySet Name="TerritoryMasters" EntityType="DMModel.TerritoryMaster" />
+          <EntitySet Name="vwDoctorAllInfoes" EntityType="DMModel.vwDoctorAllInfo" />
+          <EntitySet Name="DocTerritories" EntityType="DMModel.DocTerritory" />
+          <AssociationSet Name="FK_DocTerritory_TerritoryMaster" Association="DMModel.FK_DocTerritory_TerritoryMaster">
+            <End Role="TerritoryMaster" EntitySet="TerritoryMasters" />
+            <End Role="DocTerritory" EntitySet="DocTerritories" />
+          </AssociationSet>
+          <EntitySet Name="DoctorTerritoryMapLogs" EntityType="DMModel.DoctorTerritoryMapLog" />
+          <EntitySet Name="TerritoryAndMarkets" EntityType="DMModel.TerritoryAndMarket" />
+          <EntitySet Name="Districts" EntityType="DMModel.District" />
+          <EntitySet Name="Upazilas" EntityType="DMModel.Upazila" />
+          <AssociationSet Name="FK_Upazilas_Districts" Association="DMModel.FK_Upazilas_Districts">
+            <End Role="District" EntitySet="Districts" />
+            <End Role="Upazila" EntitySet="Upazilas" />
+          </AssociationSet>
+          <EntitySet Name="Markets" EntityType="DMModel.Market" />
+          <AssociationSet Name="FK_Markets_Upazilas" Association="DMModel.FK_Markets_Upazilas">
+            <End Role="Upazila" EntitySet="Upazilas" />
+            <End Role="Market" EntitySet="Markets" />
+          </AssociationSet>
+          <EntitySet Name="Thanas" EntityType="DMModel.Thana" />
+          <AssociationSet Name="FK_Thanas_Districts" Association="DMModel.FK_Thanas_Districts">
+            <End Role="District" EntitySet="Districts" />
+            <End Role="Thana" EntitySet="Thanas" />
+          </AssociationSet>
+          <EntitySet Name="vwTerrAreaRegionEmpNames" EntityType="DMModel.vwTerrAreaRegionEmpName" />
+        </EntityContainer>
+        <EntityType Name="TerritoryMaster">
+          <Key>
+            <PropertyRef Name="TerritoryID" />
+          </Key>
+          <Property Name="TerritoryID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="AreaID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TerritoryName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TeamCode" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="STPercent" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+          <Property Name="STValue" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+          <Property Name="SampleCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IsInActive" Type="Boolean" Nullable="false" />
+          <Property Name="Location" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MachineNameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Transfered" Type="Boolean" Nullable="false" />
+          <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+          <Property Name="Addedby" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Updatedby" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="DocTerritories" Relationship="DMModel.FK_DocTerritory_TerritoryMaster" FromRole="TerritoryMaster" ToRole="DocTerritory" />
+        </EntityType>
+        <EntityType Name="vwDoctorAllInfo">
+          <Key>
+            <PropertyRef Name="DoctorCode" />
+            <PropertyRef Name="DoctorName" />
+            <PropertyRef Name="Location" />
+            <PropertyRef Name="MachinenameIP" />
+            <PropertyRef Name="Transfered" />
+            <PropertyRef Name="HOTransfered" />
+            <PropertyRef Name="Addedby" />
+            <PropertyRef Name="DateAdded" />
+          </Key>
+          <Property Name="DoctorCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DoctorName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Degree" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Designation" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="SpecialityID" Type="Int32" />
+          <Property Name="Speciality" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Mobile" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="EmailID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BirthDay" Type="DateTime" Precision="3" />
+          <Property Name="MarriageDay" Type="DateTime" Precision="3" />
+          <Property Name="PotentialLevel" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ChamberAddress" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="HChamberAddress" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="Likings" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Dislikings" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="PreftoLabaid" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Comments" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="AvgNoofPatient" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="AvgNoofPres" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ReftoLabaid" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ReftoOther" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="TypeofPatient" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="SupportiveMedicine" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="ChoiceofProducts" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="ApproachtoGenPres" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="PatientsInvNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="LabDiagPatientsNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DiagLabFasc" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="LabDiagTestFavor" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="RefPatientNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="HospitalDemand" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="HospitalComments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="GenRef1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="GenRef2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="GenRef3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="GenRef4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="GenRef5" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PresCom1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PresCom2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PresCom3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PresCom4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PresCom5" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CompetitorsActivity" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+          <Property Name="MPersonName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MPersonDesignation" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="MPersonMobile" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Location" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="MachinenameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Transfered" Type="Boolean" Nullable="false" />
+          <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+          <Property Name="Addedby" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Updatedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+          <Property Name="TeamCode" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TerritoryID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TerritoryName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="DocTerritory">
+          <Key>
+            <PropertyRef Name="DoctorCode" />
+            <PropertyRef Name="TerritoryID" />
+          </Key>
+          <Property Name="DoctorCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TerritoryID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TeamCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TerritoryMaster" Relationship="DMModel.FK_DocTerritory_TerritoryMaster" FromRole="DocTerritory" ToRole="TerritoryMaster" />
+        </EntityType>
+        <Association Name="FK_DocTerritory_TerritoryMaster">
+          <End Type="DMModel.TerritoryMaster" Role="TerritoryMaster" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DMModel.DocTerritory" Role="DocTerritory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TerritoryMaster">
+              <PropertyRef Name="TerritoryID" />
+            </Principal>
+            <Dependent Role="DocTerritory">
+              <PropertyRef Name="TerritoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="DoctorTerritoryMapLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LogDetails" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AddedBy" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="TerritoryID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DoctorID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="TerritoryAndMarket">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TerritoryID" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="MarketName" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+          <Property Name="IsApproved" Type="Boolean" />
+          <Property Name="ApprovedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ApprovedOn" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="District">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DivisionID" Type="Int32" />
+          <Property Name="DistictCode" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="DistrictName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="NameInBangla" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Latitude" Type="Decimal" Precision="18" Scale="10" />
+          <Property Name="Longitude" Type="Decimal" Precision="18" Scale="10" />
+          <Property Name="Websites" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Upazilas" Relationship="DMModel.FK_Upazilas_Districts" FromRole="District" ToRole="Upazila" />
+          <NavigationProperty Name="Thanas" Relationship="DMModel.FK_Thanas_Districts" FromRole="District" ToRole="Thana" />
+        </EntityType>
+        <EntityType Name="Upazila">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DistrictID" Type="Int32" />
+          <Property Name="UpazilaName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="NameInBangla" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="District" Relationship="DMModel.FK_Upazilas_Districts" FromRole="Upazila" ToRole="District" />
+          <NavigationProperty Name="Markets" Relationship="DMModel.FK_Markets_Upazilas" FromRole="Upazila" ToRole="Market" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="FK_Upazilas_Districts">
+          <End Type="DMModel.District" Role="District" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DMModel.Upazila" Role="Upazila" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="District">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Upazila">
+              <PropertyRef Name="DistrictID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Market">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MarketCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="MarketName" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="UpazilaID" Type="Int32" />
+          <Property Name="ThanaID" Type="Int32" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="IsApproved" Type="Boolean" />
+          <Property Name="ApprovedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ApprovedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Upazila" Relationship="DMModel.FK_Markets_Upazilas" FromRole="Market" ToRole="Upazila" />
+        </EntityType>
+        <Association Name="FK_Markets_Upazilas">
+          <End Type="DMModel.Upazila" Role="Upazila" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DMModel.Market" Role="Market" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Upazila">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Market">
+              <PropertyRef Name="UpazilaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Thana">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DistrictID" Type="Int32" />
+          <Property Name="ThanaName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="District" Relationship="DMModel.FK_Thanas_Districts" FromRole="Thana" ToRole="District" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+        </EntityType>
+        <Association Name="FK_Thanas_Districts">
+          <End Type="DMModel.District" Role="District" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DMModel.Thana" Role="Thana" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="District">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Thana">
+              <PropertyRef Name="DistrictID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="vwTerrAreaRegionEmpName">
+          <Key>
+            <PropertyRef Name="CompanyID" />
+            <PropertyRef Name="TerritoryID" />
+            <PropertyRef Name="TerritoryName" />
+            <PropertyRef Name="STPercent" />
+            <PropertyRef Name="TeamName" />
+            <PropertyRef Name="AreaID" />
+          </Key>
+          <Property Name="CompanyID" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="TerritoryID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TerritoryName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="STPercent" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+          <Property Name="TSampleCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="TeamCode" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TeamName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="AreaID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MIODesignation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MIOMobile" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MIODOJ" Type="DateTime" Precision="3" />
+          <Property Name="AreaName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ASMID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ASMName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ASMDesignation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ASMMobile" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ASampleCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ASMDOJ" Type="DateTime" Precision="3" />
+          <Property Name="RegionID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="RegionName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RSMID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="RSMName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="RSMDesignation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RSMMobile" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RSMDOJ" Type="DateTime" Precision="3" />
+          <Property Name="RSampleCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ZoneID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ZoneName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ZSMID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ZSMName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ZSMDesignation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ZSMMobile" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ZSMDOJ" Type="DateTime" Precision="3" />
+          <Property Name="OAID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="OAName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="DSM_ASTSMID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DSM_ASTSMName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DSM_ASTSMDesig" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DSM_ASTSMMobile" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="OADOJ" Type="DateTime" Precision="3" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DMModelStoreContainer" CdmEntityContainer="DMEntities">
+          <EntitySetMapping Name="PrescriptionTargets">
+            <EntityTypeMapping TypeName="DMModel.PrescriptionTarget">
+              <MappingFragment StoreEntitySet="PrescriptionTarget">
+                <ScalarProperty Name="YearNo" ColumnName="YearNo" />
+                <ScalarProperty Name="MonthNo" ColumnName="MonthNo" />
+                <ScalarProperty Name="MonthName" ColumnName="MonthName" />
+                <ScalarProperty Name="WorkAreaType" ColumnName="WorkAreaType" />
+                <ScalarProperty Name="WorkAreaID" ColumnName="WorkAreaID" />
+                <ScalarProperty Name="WorkAreaName" ColumnName="WorkAreaName" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+                <ScalarProperty Name="Designation" ColumnName="Designation" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="DOJ" ColumnName="DOJ" />
+                <ScalarProperty Name="TargetQty" ColumnName="TargetQty" />
+                <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TerritoryMasters">
+            <EntityTypeMapping TypeName="DMModel.TerritoryMaster">
+              <MappingFragment StoreEntitySet="TerritoryMaster">
+                <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+                <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+                <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+                <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+                <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="IsInActive" ColumnName="IsInActive" />
+                <ScalarProperty Name="SampleCategory" ColumnName="SampleCategory" />
+                <ScalarProperty Name="STValue" ColumnName="STValue" />
+                <ScalarProperty Name="STPercent" ColumnName="STPercent" />
+                <ScalarProperty Name="TeamCode" ColumnName="TeamCode" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="TerritoryName" ColumnName="TerritoryName" />
+                <ScalarProperty Name="AreaID" ColumnName="AreaID" />
+                <ScalarProperty Name="TerritoryID" ColumnName="TerritoryID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwDoctorAllInfoes">
+            <EntityTypeMapping TypeName="DMModel.vwDoctorAllInfo">
+              <MappingFragment StoreEntitySet="vwDoctorAllInfo">
+                <ScalarProperty Name="TerritoryName" ColumnName="TerritoryName" />
+                <ScalarProperty Name="TerritoryID" ColumnName="TerritoryID" />
+                <ScalarProperty Name="TeamCode" ColumnName="TeamCode" />
+                <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+                <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+                <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+                <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+                <ScalarProperty Name="MachinenameIP" ColumnName="MachinenameIP" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="MPersonMobile" ColumnName="MPersonMobile" />
+                <ScalarProperty Name="MPersonDesignation" ColumnName="MPersonDesignation" />
+                <ScalarProperty Name="MPersonName" ColumnName="MPersonName" />
+                <ScalarProperty Name="CompetitorsActivity" ColumnName="CompetitorsActivity" />
+                <ScalarProperty Name="PresCom5" ColumnName="PresCom5" />
+                <ScalarProperty Name="PresCom4" ColumnName="PresCom4" />
+                <ScalarProperty Name="PresCom3" ColumnName="PresCom3" />
+                <ScalarProperty Name="PresCom2" ColumnName="PresCom2" />
+                <ScalarProperty Name="PresCom1" ColumnName="PresCom1" />
+                <ScalarProperty Name="GenRef5" ColumnName="GenRef5" />
+                <ScalarProperty Name="GenRef4" ColumnName="GenRef4" />
+                <ScalarProperty Name="GenRef3" ColumnName="GenRef3" />
+                <ScalarProperty Name="GenRef2" ColumnName="GenRef2" />
+                <ScalarProperty Name="GenRef1" ColumnName="GenRef1" />
+                <ScalarProperty Name="HospitalComments" ColumnName="HospitalComments" />
+                <ScalarProperty Name="HospitalDemand" ColumnName="HospitalDemand" />
+                <ScalarProperty Name="RefPatientNo" ColumnName="RefPatientNo" />
+                <ScalarProperty Name="LabDiagTestFavor" ColumnName="LabDiagTestFavor" />
+                <ScalarProperty Name="DiagLabFasc" ColumnName="DiagLabFasc" />
+                <ScalarProperty Name="LabDiagPatientsNo" ColumnName="LabDiagPatientsNo" />
+                <ScalarProperty Name="PatientsInvNo" ColumnName="PatientsInvNo" />
+                <ScalarProperty Name="ApproachtoGenPres" ColumnName="ApproachtoGenPres" />
+                <ScalarProperty Name="ChoiceofProducts" ColumnName="ChoiceofProducts" />
+                <ScalarProperty Name="SupportiveMedicine" ColumnName="SupportiveMedicine" />
+                <ScalarProperty Name="TypeofPatient" ColumnName="TypeofPatient" />
+                <ScalarProperty Name="ReftoOther" ColumnName="ReftoOther" />
+                <ScalarProperty Name="ReftoLabaid" ColumnName="ReftoLabaid" />
+                <ScalarProperty Name="AvgNoofPres" ColumnName="AvgNoofPres" />
+                <ScalarProperty Name="AvgNoofPatient" ColumnName="AvgNoofPatient" />
+                <ScalarProperty Name="Comments" ColumnName="Comments" />
+                <ScalarProperty Name="PreftoLabaid" ColumnName="PreftoLabaid" />
+                <ScalarProperty Name="Dislikings" ColumnName="Dislikings" />
+                <ScalarProperty Name="Likings" ColumnName="Likings" />
+                <ScalarProperty Name="HChamberAddress" ColumnName="HChamberAddress" />
+                <ScalarProperty Name="ChamberAddress" ColumnName="ChamberAddress" />
+                <ScalarProperty Name="PotentialLevel" ColumnName="PotentialLevel" />
+                <ScalarProperty Name="MarriageDay" ColumnName="MarriageDay" />
+                <ScalarProperty Name="BirthDay" ColumnName="BirthDay" />
+                <ScalarProperty Name="EmailID" ColumnName="EmailID" />
+                <ScalarProperty Name="Mobile" ColumnName="Mobile" />
+                <ScalarProperty Name="Speciality" ColumnName="Speciality" />
+                <ScalarProperty Name="SpecialityID" ColumnName="SpecialityID" />
+                <ScalarProperty Name="Designation" ColumnName="Designation" />
+                <ScalarProperty Name="Degree" ColumnName="Degree" />
+                <ScalarProperty Name="DoctorName" ColumnName="DoctorName" />
+                <ScalarProperty Name="DoctorCode" ColumnName="DoctorCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DocTerritories">
+            <EntityTypeMapping TypeName="DMModel.DocTerritory">
+              <MappingFragment StoreEntitySet="DocTerritory">
+                <ScalarProperty Name="TeamCode" ColumnName="TeamCode" />
+                <ScalarProperty Name="TerritoryID" ColumnName="TerritoryID" />
+                <ScalarProperty Name="DoctorCode" ColumnName="DoctorCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DoctorTerritoryMapLogs">
+            <EntityTypeMapping TypeName="DMModel.DoctorTerritoryMapLog">
+              <MappingFragment StoreEntitySet="DoctorTerritoryMapLog">
+                <ScalarProperty Name="DoctorID" ColumnName="DoctorID" />
+                <ScalarProperty Name="TerritoryID" ColumnName="TerritoryID" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+                <ScalarProperty Name="LogDetails" ColumnName="LogDetails" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TerritoryAndMarkets">
+            <EntityTypeMapping TypeName="DMModel.TerritoryAndMarket">
+              <MappingFragment StoreEntitySet="TerritoryAndMarket">
+                <ScalarProperty Name="ApprovedOn" ColumnName="ApprovedOn" />
+                <ScalarProperty Name="ApprovedBy" ColumnName="ApprovedBy" />
+                <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="MarketName" ColumnName="MarketName" />
+                <ScalarProperty Name="TerritoryID" ColumnName="TerritoryID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Districts">
+            <EntityTypeMapping TypeName="DMModel.District">
+              <MappingFragment StoreEntitySet="Districts">
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Websites" ColumnName="Websites" />
+                <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+                <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+                <ScalarProperty Name="NameInBangla" ColumnName="NameInBangla" />
+                <ScalarProperty Name="DistrictName" ColumnName="DistrictName" />
+                <ScalarProperty Name="DistictCode" ColumnName="DistictCode" />
+                <ScalarProperty Name="DivisionID" ColumnName="DivisionID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Upazilas">
+            <EntityTypeMapping TypeName="DMModel.Upazila">
+              <MappingFragment StoreEntitySet="Upazilas">
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="NameInBangla" ColumnName="NameInBangla" />
+                <ScalarProperty Name="UpazilaName" ColumnName="UpazilaName" />
+                <ScalarProperty Name="DistrictID" ColumnName="DistrictID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Markets">
+            <EntityTypeMapping TypeName="DMModel.Market">
+              <MappingFragment StoreEntitySet="Markets">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ApprovedOn" ColumnName="ApprovedOn" />
+                <ScalarProperty Name="ApprovedBy" ColumnName="ApprovedBy" />
+                <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="ThanaID" ColumnName="ThanaID" />
+                <ScalarProperty Name="UpazilaID" ColumnName="UpazilaID" />
+                <ScalarProperty Name="MarketName" ColumnName="MarketName" />
+                <ScalarProperty Name="MarketCode" ColumnName="MarketCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Thanas">
+            <EntityTypeMapping TypeName="DMModel.Thana">
+              <MappingFragment StoreEntitySet="Thanas">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="ThanaName" ColumnName="ThanaName" />
+                <ScalarProperty Name="DistrictID" ColumnName="DistrictID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwTerrAreaRegionEmpNames">
+            <EntityTypeMapping TypeName="DMModel.vwTerrAreaRegionEmpName">
+              <MappingFragment StoreEntitySet="vwTerrAreaRegionEmpName">
+                <ScalarProperty Name="OADOJ" ColumnName="OADOJ" />
+                <ScalarProperty Name="DSM_ASTSMMobile" ColumnName="DSM_ASTSMMobile" />
+                <ScalarProperty Name="DSM_ASTSMDesig" ColumnName="DSM_ASTSMDesig" />
+                <ScalarProperty Name="DSM_ASTSMName" ColumnName="DSM_ASTSMName" />
+                <ScalarProperty Name="DSM_ASTSMID" ColumnName="DSM_ASTSMID" />
+                <ScalarProperty Name="OAName" ColumnName="OAName" />
+                <ScalarProperty Name="OAID" ColumnName="OAID" />
+                <ScalarProperty Name="ZSMDOJ" ColumnName="ZSMDOJ" />
+                <ScalarProperty Name="ZSMMobile" ColumnName="ZSMMobile" />
+                <ScalarProperty Name="ZSMDesignation" ColumnName="ZSMDesignation" />
+                <ScalarProperty Name="ZSMName" ColumnName="ZSMName" />
+                <ScalarProperty Name="ZSMID" ColumnName="ZSMID" />
+                <ScalarProperty Name="ZoneName" ColumnName="ZoneName" />
+                <ScalarProperty Name="ZoneID" ColumnName="ZoneID" />
+                <ScalarProperty Name="RSampleCategory" ColumnName="RSampleCategory" />
+                <ScalarProperty Name="RSMDOJ" ColumnName="RSMDOJ" />
+                <ScalarProperty Name="RSMMobile" ColumnName="RSMMobile" />
+                <ScalarProperty Name="RSMDesignation" ColumnName="RSMDesignation" />
+                <ScalarProperty Name="RSMName" ColumnName="RSMName" />
+                <ScalarProperty Name="RSMID" ColumnName="RSMID" />
+                <ScalarProperty Name="RegionName" ColumnName="RegionName" />
+                <ScalarProperty Name="RegionID" ColumnName="RegionID" />
+                <ScalarProperty Name="ASMDOJ" ColumnName="ASMDOJ" />
+                <ScalarProperty Name="ASampleCategory" ColumnName="ASampleCategory" />
+                <ScalarProperty Name="ASMMobile" ColumnName="ASMMobile" />
+                <ScalarProperty Name="ASMDesignation" ColumnName="ASMDesignation" />
+                <ScalarProperty Name="ASMName" ColumnName="ASMName" />
+                <ScalarProperty Name="ASMID" ColumnName="ASMID" />
+                <ScalarProperty Name="AreaName" ColumnName="AreaName" />
+                <ScalarProperty Name="MIODOJ" ColumnName="MIODOJ" />
+                <ScalarProperty Name="MIOMobile" ColumnName="MIOMobile" />
+                <ScalarProperty Name="MIODesignation" ColumnName="MIODesignation" />
+                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="AreaID" ColumnName="AreaID" />
+                <ScalarProperty Name="TeamName" ColumnName="TeamName" />
+                <ScalarProperty Name="TeamCode" ColumnName="TeamCode" />
+                <ScalarProperty Name="TSampleCategory" ColumnName="TSampleCategory" />
+                <ScalarProperty Name="STPercent" ColumnName="STPercent" />
+                <ScalarProperty Name="TerritoryName" ColumnName="TerritoryName" />
+                <ScalarProperty Name="TerritoryID" ColumnName="TerritoryID" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

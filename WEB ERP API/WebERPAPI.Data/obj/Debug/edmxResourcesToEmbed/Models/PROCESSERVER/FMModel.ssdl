@@ -1,0 +1,472 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="FMModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="AccountsExpenseDetails">
+    <Key>
+      <PropertyRef Name="ExpenseDetailID" />
+    </Key>
+    <Property Name="ExpenseDetailID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ExpenseID" Type="int" Nullable="false" />
+    <Property Name="ExpenseHeadID" Type="int" Nullable="false" />
+    <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="Remarks" Type="varchar" MaxLength="200" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateAdded" Type="datetime" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="AccountsExpenseHead">
+    <Key>
+      <PropertyRef Name="ExpenseHeadID" />
+    </Key>
+    <Property Name="ExpenseHeadID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="HeadName" Type="varchar" MaxLength="200" />
+    <Property Name="GroupID" Type="int" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateAdded" Type="datetime" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="AccountsExpenseHeadGroup">
+    <Key>
+      <PropertyRef Name="GroupID" />
+    </Key>
+    <Property Name="GroupID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="GroupName" Type="varchar" MaxLength="50" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateAdded" Type="datetime" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="AccountsExpenseMaster">
+    <Key>
+      <PropertyRef Name="ExpenseID" />
+    </Key>
+    <Property Name="ExpenseID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ExpenseDate" Type="date" Nullable="false" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateAdded" Type="datetime" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="AITVat">
+    <Key>
+      <PropertyRef Name="VoucherID" />
+      <PropertyRef Name="SLNo" />
+    </Key>
+    <Property Name="VoucherID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="SLNo" Type="int" Nullable="false" />
+    <Property Name="ChallanBLNo" Type="varchar" MaxLength="100" />
+    <Property Name="ChallanBLDate" Type="datetime" />
+    <Property Name="LCNo" Type="varchar" MaxLength="50" />
+    <Property Name="ACode" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Debit" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Credit" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Transfered" Type="bit" Nullable="false" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="20" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Bill_Review">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="BillCode" Type="varchar" MaxLength="15" />
+    <Property Name="AdvancePaid" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="CarryingCharge" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="LoadingCharge" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="OtherCharge" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="BillAmount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="TDS" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="AdvanceVAT" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="OthersDeduction" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="OthersAddition" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="TotalPayable" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="ChallanBillNo" Type="varchar" MaxLength="50" />
+    <Property Name="ChallanBillDate" Type="date" />
+    <Property Name="IsSCMVerified" Type="bit" />
+    <Property Name="IsAccountVerified" Type="bit" />
+    <Property Name="IsManagementApproved" Type="bit" />
+    <Property Name="SCMVerifiedBy" Type="varchar" MaxLength="15" />
+    <Property Name="SCMVerfiedOn" Type="datetime" />
+    <Property Name="SCMRemarks" Type="varchar" MaxLength="500" />
+    <Property Name="AccountsVerifiedBy" Type="varchar" MaxLength="15" />
+    <Property Name="AccountsVerifiedOn" Type="datetime" />
+    <Property Name="AccountsRemarks" Type="varchar" MaxLength="500" />
+    <Property Name="ManagementApprovedOn" Type="datetime" />
+    <Property Name="ManagementRemarks" Type="varchar" MaxLength="500" />
+    <Property Name="Remarks" Type="varchar" MaxLength="500" />
+    <Property Name="IsCanceled" Type="bit" />
+    <Property Name="CanceledBy" Type="varchar" MaxLength="15" />
+    <Property Name="ReasonToCancel" Type="varchar" MaxLength="500" />
+    <Property Name="CanceledOn" Type="datetime" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Bill_Review_AccountHeads">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="HeadName" Type="varchar" MaxLength="150" />
+    <Property Name="OrderNo" Type="int" />
+    <Property Name="MainAccountTitle" Type="varchar" MaxLength="150" />
+    <Property Name="AccountsTitle" Type="varchar" MaxLength="150" />
+    <Property Name="MainAccountCode" Type="varchar" MaxLength="15" />
+    <Property Name="SubAccountCode" Type="varchar" MaxLength="15" />
+    <Property Name="CostCenter" Type="varchar" MaxLength="10" />
+    <Property Name="IsDebit" Type="bit" />
+    <Property Name="IsCredit" Type="bit" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="TransactionType" Type="varchar" MaxLength="50" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="BillTran">
+    <Key>
+      <PropertyRef Name="VoucherID" />
+      <PropertyRef Name="SLNo" />
+    </Key>
+    <Property Name="VoucherID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="SLNo" Type="int" Nullable="false" />
+    <Property Name="ACode" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="SupplierID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="VoucherRefNo" Type="varchar" MaxLength="50" />
+    <Property Name="PONo" Type="varchar" MaxLength="50" />
+    <Property Name="RefNo" Type="varchar" MaxLength="50" />
+    <Property Name="RefDate" Type="datetime" />
+    <Property Name="Debit" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Credit" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PayStatus" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="PayType" Type="varchar" MaxLength="50" />
+    <Property Name="AdjustmentAmt" Type="numeric" Precision="18" Scale="2" />
+    <Property Name="Transfered" Type="bit" Nullable="false" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="20" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="DepotExpenseDetails">
+    <Key>
+      <PropertyRef Name="ExpenseDetailID" />
+    </Key>
+    <Property Name="ExpenseDetailID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ExpenseID" Type="int" Nullable="false" />
+    <Property Name="ExpenseHeadID" Type="int" Nullable="false" />
+    <Property Name="Purpose" Type="varchar" MaxLength="200" />
+    <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="Remarks" Type="varchar" MaxLength="200" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateAdded" Type="datetime" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="DepotExpenseHead">
+    <Key>
+      <PropertyRef Name="ExpenseHeadID" />
+    </Key>
+    <Property Name="ExpenseHeadID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="HeadName" Type="varchar" MaxLength="50" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="AccountsExpenseHeadID" Type="int" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateAdded" Type="datetime" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="DepotExpenseMaster">
+    <Key>
+      <PropertyRef Name="ExpenseID" />
+    </Key>
+    <Property Name="ExpenseID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ExpenseDate" Type="datetime" Nullable="false" />
+    <Property Name="CashInHand" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="ExpenseReturn" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="ExpenseReturnCause" Type="varchar" MaxLength="100" />
+    <Property Name="CashToHeadOffice" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="CashToHeadCause" Type="varchar" MaxLength="100" />
+    <Property Name="ClosingBalanceCause" Type="varchar" MaxLength="100" />
+    <Property Name="IsLocked" Type="bit" />
+    <Property Name="LockChangedBy" Type="varchar" MaxLength="10" />
+    <Property Name="LockLastChanged" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="DepoID" Type="varchar" MaxLength="10" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateAdded" Type="datetime" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="10" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="GRNTran">
+    <Key>
+      <PropertyRef Name="VoucherID" />
+      <PropertyRef Name="GRNID" />
+      <PropertyRef Name="SLNo" />
+    </Key>
+    <Property Name="VoucherID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="GRNID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="SLNo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MaterialCode" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="LcId" Type="varchar" MaxLength="50" />
+    <Property Name="ProjectCD" Type="varchar" MaxLength="50" />
+    <Property Name="BatchID" Type="varchar" MaxLength="50" />
+    <Property Name="IssueID" Type="varchar" MaxLength="50" />
+    <Property Name="ACode" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="ReceiveQty" Type="numeric" Precision="18" Scale="6" Nullable="false" />
+    <Property Name="QCQty" Type="numeric" Precision="18" Scale="6" Nullable="false" />
+    <Property Name="UOM" Type="varchar" MaxLength="50" />
+    <Property Name="UnitPrice" Type="numeric" Precision="18" Scale="4" Nullable="false" />
+    <Property Name="Debit" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Credit" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Transfered" Type="bit" Nullable="false" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="20" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Voucher_Detail">
+    <Key>
+      <PropertyRef Name="VoucherID" />
+      <PropertyRef Name="SLNo" />
+    </Key>
+    <Property Name="VoucherID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="SLNo" Type="int" Nullable="false" />
+    <Property Name="ACode" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="CostCenterID" Type="varchar" MaxLength="4" Nullable="false" />
+    <Property Name="Debit" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Credit" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="BSDate" Type="datetime" />
+    <Property Name="ChequeHandOverDate" Type="datetime" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="20" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Voucher_Master">
+    <Key>
+      <PropertyRef Name="VoucherID" />
+    </Key>
+    <Property Name="VoucherID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="SourceID" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="TypeID" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="VoucherDate" Type="datetime" Nullable="false" />
+    <Property Name="VoucherNo" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="RefNo" Type="varchar" MaxLength="500" />
+    <Property Name="RefDate" Type="datetime" />
+    <Property Name="Amount" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Narration" Type="varchar" MaxLength="500" />
+    <Property Name="PayType" Type="varchar" MaxLength="50" />
+    <Property Name="IsApproved" Type="bit" Nullable="false" />
+    <Property Name="ApprovedBy" Type="varchar" MaxLength="50" />
+    <Property Name="ApprovedDate" Type="datetime" />
+    <Property Name="ApprovedComment" Type="varchar" MaxLength="500" />
+    <Property Name="IsAcPayee" Type="bit" Nullable="false" />
+    <Property Name="Transfered" Type="bit" Nullable="false" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="20" />
+    <Property Name="DateUpdated" Type="datetime" />
+    <Property Name="BillID" Type="varchar" MaxLength="25" />
+    <Property Name="IsAutoGenerated" Type="bit" />
+  </EntityType>
+  <Association Name="FK_AccountsExpenseDetails_AccountsExpenseHead">
+    <End Role="AccountsExpenseHead" Type="Self.AccountsExpenseHead" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="AccountsExpenseDetails" Type="Self.AccountsExpenseDetails" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AccountsExpenseHead">
+        <PropertyRef Name="ExpenseHeadID" />
+      </Principal>
+      <Dependent Role="AccountsExpenseDetails">
+        <PropertyRef Name="ExpenseHeadID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AccountsExpenseDetails_AccountsExpenseMaster">
+    <End Role="AccountsExpenseMaster" Type="Self.AccountsExpenseMaster" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="AccountsExpenseDetails" Type="Self.AccountsExpenseDetails" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AccountsExpenseMaster">
+        <PropertyRef Name="ExpenseID" />
+      </Principal>
+      <Dependent Role="AccountsExpenseDetails">
+        <PropertyRef Name="ExpenseID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AccountsExpenseHead_AccountsExpenseGroup">
+    <End Role="AccountsExpenseHeadGroup" Type="Self.AccountsExpenseHeadGroup" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="AccountsExpenseHead" Type="Self.AccountsExpenseHead" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AccountsExpenseHeadGroup">
+        <PropertyRef Name="GroupID" />
+      </Principal>
+      <Dependent Role="AccountsExpenseHead">
+        <PropertyRef Name="GroupID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AITVat_Voucher_Master">
+    <End Role="Voucher_Master" Type="Self.Voucher_Master" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="AITVat" Type="Self.AITVat" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Voucher_Master">
+        <PropertyRef Name="VoucherID" />
+      </Principal>
+      <Dependent Role="AITVat">
+        <PropertyRef Name="VoucherID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_BillTran_Voucher_Master">
+    <End Role="Voucher_Master" Type="Self.Voucher_Master" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="BillTran" Type="Self.BillTran" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Voucher_Master">
+        <PropertyRef Name="VoucherID" />
+      </Principal>
+      <Dependent Role="BillTran">
+        <PropertyRef Name="VoucherID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DepotExpenseDetails_DepotExpenseHead">
+    <End Role="DepotExpenseHead" Type="Self.DepotExpenseHead" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="DepotExpenseDetails" Type="Self.DepotExpenseDetails" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DepotExpenseHead">
+        <PropertyRef Name="ExpenseHeadID" />
+      </Principal>
+      <Dependent Role="DepotExpenseDetails">
+        <PropertyRef Name="ExpenseHeadID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DepotExpenseDetails_DepotExpensMaster">
+    <End Role="DepotExpenseMaster" Type="Self.DepotExpenseMaster" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="DepotExpenseDetails" Type="Self.DepotExpenseDetails" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DepotExpenseMaster">
+        <PropertyRef Name="ExpenseID" />
+      </Principal>
+      <Dependent Role="DepotExpenseDetails">
+        <PropertyRef Name="ExpenseID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DepotExpenseHead_AccountsExpensehead">
+    <End Role="AccountsExpenseHead" Type="Self.AccountsExpenseHead" Multiplicity="0..1" />
+    <End Role="DepotExpenseHead" Type="Self.DepotExpenseHead" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AccountsExpenseHead">
+        <PropertyRef Name="ExpenseHeadID" />
+      </Principal>
+      <Dependent Role="DepotExpenseHead">
+        <PropertyRef Name="AccountsExpenseHeadID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GRNTran_Voucher_Master">
+    <End Role="Voucher_Master" Type="Self.Voucher_Master" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="GRNTran" Type="Self.GRNTran" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Voucher_Master">
+        <PropertyRef Name="VoucherID" />
+      </Principal>
+      <Dependent Role="GRNTran">
+        <PropertyRef Name="VoucherID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Voucher_Detail_Voucher_Master">
+    <End Role="Voucher_Master" Type="Self.Voucher_Master" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Voucher_Detail" Type="Self.Voucher_Detail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Voucher_Master">
+        <PropertyRef Name="VoucherID" />
+      </Principal>
+      <Dependent Role="Voucher_Detail">
+        <PropertyRef Name="VoucherID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="FMModelStoreContainer">
+    <EntitySet Name="AccountsExpenseDetails" EntityType="Self.AccountsExpenseDetails" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AccountsExpenseHead" EntityType="Self.AccountsExpenseHead" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AccountsExpenseHeadGroup" EntityType="Self.AccountsExpenseHeadGroup" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AccountsExpenseMaster" EntityType="Self.AccountsExpenseMaster" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AITVat" EntityType="Self.AITVat" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Bill_Review" EntityType="Self.Bill_Review" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Bill_Review_AccountHeads" EntityType="Self.Bill_Review_AccountHeads" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="BillTran" EntityType="Self.BillTran" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DepotExpenseDetails" EntityType="Self.DepotExpenseDetails" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DepotExpenseHead" EntityType="Self.DepotExpenseHead" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DepotExpenseMaster" EntityType="Self.DepotExpenseMaster" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="GRNTran" EntityType="Self.GRNTran" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Voucher_Detail" EntityType="Self.Voucher_Detail" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Voucher_Master" EntityType="Self.Voucher_Master" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_AccountsExpenseDetails_AccountsExpenseHead" Association="Self.FK_AccountsExpenseDetails_AccountsExpenseHead">
+      <End Role="AccountsExpenseHead" EntitySet="AccountsExpenseHead" />
+      <End Role="AccountsExpenseDetails" EntitySet="AccountsExpenseDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AccountsExpenseDetails_AccountsExpenseMaster" Association="Self.FK_AccountsExpenseDetails_AccountsExpenseMaster">
+      <End Role="AccountsExpenseMaster" EntitySet="AccountsExpenseMaster" />
+      <End Role="AccountsExpenseDetails" EntitySet="AccountsExpenseDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AccountsExpenseHead_AccountsExpenseGroup" Association="Self.FK_AccountsExpenseHead_AccountsExpenseGroup">
+      <End Role="AccountsExpenseHeadGroup" EntitySet="AccountsExpenseHeadGroup" />
+      <End Role="AccountsExpenseHead" EntitySet="AccountsExpenseHead" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AITVat_Voucher_Master" Association="Self.FK_AITVat_Voucher_Master">
+      <End Role="Voucher_Master" EntitySet="Voucher_Master" />
+      <End Role="AITVat" EntitySet="AITVat" />
+    </AssociationSet>
+    <AssociationSet Name="FK_BillTran_Voucher_Master" Association="Self.FK_BillTran_Voucher_Master">
+      <End Role="Voucher_Master" EntitySet="Voucher_Master" />
+      <End Role="BillTran" EntitySet="BillTran" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DepotExpenseDetails_DepotExpenseHead" Association="Self.FK_DepotExpenseDetails_DepotExpenseHead">
+      <End Role="DepotExpenseHead" EntitySet="DepotExpenseHead" />
+      <End Role="DepotExpenseDetails" EntitySet="DepotExpenseDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DepotExpenseDetails_DepotExpensMaster" Association="Self.FK_DepotExpenseDetails_DepotExpensMaster">
+      <End Role="DepotExpenseMaster" EntitySet="DepotExpenseMaster" />
+      <End Role="DepotExpenseDetails" EntitySet="DepotExpenseDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DepotExpenseHead_AccountsExpensehead" Association="Self.FK_DepotExpenseHead_AccountsExpensehead">
+      <End Role="AccountsExpenseHead" EntitySet="AccountsExpenseHead" />
+      <End Role="DepotExpenseHead" EntitySet="DepotExpenseHead" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GRNTran_Voucher_Master" Association="Self.FK_GRNTran_Voucher_Master">
+      <End Role="Voucher_Master" EntitySet="Voucher_Master" />
+      <End Role="GRNTran" EntitySet="GRNTran" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Voucher_Detail_Voucher_Master" Association="Self.FK_Voucher_Detail_Voucher_Master">
+      <End Role="Voucher_Master" EntitySet="Voucher_Master" />
+      <End Role="Voucher_Detail" EntitySet="Voucher_Detail" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

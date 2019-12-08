@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="18ec9275636e457e9b1607ca95ceba2c" Name="Diagram1">
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Item_MainGroup" Width="1.5" PointX="3" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Item_Specification" Width="1.5" PointX="5.25" PointY="6.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Item_SubGroup" Width="1.5" PointX="5.25" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Item_SubGroup_Specifications" Width="1.5" PointX="7.5" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Item_Version_Details" Width="1.5" PointX="12" PointY="14" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Item_Version_State" Width="1.5" PointX="7.5" PointY="18.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Item_Versions" Width="1.5" PointX="9.75" PointY="13.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Items" Width="1.5" PointX="7.5" PointY="13.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_MainGroup_Suppliers" Width="1.5" PointX="5.25" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_MainGroup_Users" Width="1.5" PointX="5.25" PointY="17.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Requisition_For_Brands" Width="1.5" PointX="12.5" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Requisition_For_Months" Width="1.5" PointX="12.5" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Requisition_Items" Width="1.5" PointX="12.5" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Requisition_Type" Width="1.5" PointX="8" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Requisitions" Width="1.5" PointX="10.25" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Stores" Width="1.5" PointX="0.75" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Types" Width="1.5" PointX="0.75" PointY="13.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_TypesAndStore" Width="1.5" PointX="3" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ProcurementModel.UnitOfMeasurement" Width="1.5" PointX="0.75" PointY="4.75" IsExpanded="true" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Item_MainGroup_Inventory_Types" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Item_SubGroup_Inventory_Item_MainGroup" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_MainGroup_Suppliers_Inventory_Item_MainGroup" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_MainGroup_Users_Inventory_Item_MainGroup" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Requisitions_Inventory_Item_MainGroup" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Item_SubGroup_Specifications_Inventory_Item_Specification" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Item_Version_Details_Inventory_Item_Specification" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Item_SubGroup_Specifications_Inventory_Item_SubGroup" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Items_Inventory_Item_SubGroup" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Item_Version_Details_Inventory_Item_Versions" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Item_Version_Inventory_Item_Version_State" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Item_Version_Inventory_Items" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Requisition_For_Brands_Inventory_Requisitions" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Requisition_For_Months_Inventory_Requisitions" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Requisition_Items_Inventory_Requisitions" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Requisitions_Inventory_Requisition_Type" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_Requisitions_Inventory_Stores" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_TypesAndStore_Inventory_Stores" ManuallyRouted="false" />
+        <AssociationConnector Association="ProcurementModel.FK_Inventory_TypesAndStore_Inventory_Types" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="ProcurementModel.Inventory_Item_UsageTypes" Width="1.5" PointX="0.75" PointY="0.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

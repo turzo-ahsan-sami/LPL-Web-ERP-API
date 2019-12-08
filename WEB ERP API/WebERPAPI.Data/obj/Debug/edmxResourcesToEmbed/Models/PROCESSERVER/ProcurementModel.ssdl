@@ -1,0 +1,636 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="ProcurementModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Inventory_Item_MainGroup">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="InventoryTypeID" Type="int" />
+    <Property Name="GroupName" Type="varchar" MaxLength="50" />
+    <Property Name="Description" Type="varchar" MaxLength="250" />
+    <Property Name="ItemCodePrefix" Type="varchar" MaxLength="2" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Inventory_Item_Specification">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SpecificationName" Type="varchar" MaxLength="150" />
+    <Property Name="UOM" Type="varchar" MaxLength="10" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+  </EntityType>
+  <EntityType Name="Inventory_Item_SubGroup">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MainGroupID" Type="int" />
+    <Property Name="GroupName" Type="varchar" MaxLength="50" />
+    <Property Name="Description" Type="varchar" MaxLength="250" />
+    <Property Name="ItemCodePrefix" Type="varchar" MaxLength="2" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Inventory_Item_SubGroup_Specifications">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SubGroupID" Type="int" />
+    <Property Name="SpecificationID" Type="int" />
+    <Property Name="SpecificationValue" Type="varchar" MaxLength="150" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+  </EntityType>
+  <EntityType Name="Inventory_Item_UsageTypes">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ItemUsageType" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+    <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Inventory_Item_Version_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="VersionID" Type="int" />
+    <Property Name="SpecificationID" Type="int" />
+    <Property Name="SpecificationValue" Type="varchar" MaxLength="150" />
+    <Property Name="UOM" Type="varchar" MaxLength="15" />
+    <Property Name="OrderNo" Type="int" />
+    <Property Name="ShowInName" Type="bit" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Inventory_Item_Version_State">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StateName" Type="varchar" MaxLength="50" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+  </EntityType>
+  <EntityType Name="Inventory_Item_Versions">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ItemID" Type="int" />
+    <Property Name="VersionNo" Type="int" />
+    <Property Name="VersionStateID" Type="int" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Inventory_Items">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SubGroupId" Type="int" Nullable="false" />
+    <Property Name="ItemCode" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="ItemName" Type="varchar" MaxLength="500" Nullable="false" />
+    <Property Name="Description" Type="varchar" MaxLength="500" />
+    <Property Name="UOM" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="MOQ" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="ItemUsageTypeID" Type="int" Nullable="false" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Inventory_MainGroup_Suppliers">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MainGroupID" Type="int" />
+    <Property Name="SupplierCode" Type="varchar" MaxLength="15" />
+    <Property Name="ManufacturerCode" Type="varchar" MaxLength="15" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+  </EntityType>
+  <EntityType Name="Inventory_MainGroup_Users">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserID" Type="int" />
+    <Property Name="MainGroupID" Type="int" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Inventory_Requisition_For_Brands">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RequisitionID" Type="int" />
+    <Property Name="BrandID" Type="int" />
+  </EntityType>
+  <EntityType Name="Inventory_Requisition_For_Months">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RequisitionID" Type="int" />
+    <Property Name="ForDate" Type="date" />
+  </EntityType>
+  <EntityType Name="Inventory_Requisition_Items">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RequisitionID" Type="int" />
+    <Property Name="ItemID" Type="int" />
+    <Property Name="Purpose" Type="varchar" MaxLength="250" />
+    <Property Name="OrderNo" Type="int" />
+    <Property Name="VersionID" Type="int" />
+    <Property Name="Quantity" Type="decimal" Precision="18" Scale="4" />
+    <Property Name="DeliveryDate" Type="datetime" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="UpdatedById" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Inventory_Requisition_Type">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TypeName" Type="varchar" MaxLength="50" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+  </EntityType>
+  <EntityType Name="Inventory_Requisitions">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RequisitionCode" Type="varchar" MaxLength="15" />
+    <Property Name="MainGroupID" Type="int" />
+    <Property Name="StoreID" Type="int" />
+    <Property Name="RequisitionTypeID" Type="int" />
+    <Property Name="Remarks" Type="varchar" MaxLength="250" />
+    <Property Name="RecommendedByID" Type="varchar" MaxLength="15" />
+    <Property Name="RecommendedOn" Type="datetime" />
+    <Property Name="IsVerified" Type="bit" />
+    <Property Name="VerifiedByID" Type="varchar" MaxLength="15" />
+    <Property Name="VerifyRemarks" Type="varchar" MaxLength="500" />
+    <Property Name="VerifiedOn" Type="datetime" />
+    <Property Name="IsApproved" Type="bit" />
+    <Property Name="ApprovedById" Type="varchar" MaxLength="15" />
+    <Property Name="ApprovalRemarks" Type="varchar" MaxLength="500" />
+    <Property Name="ApprovedOn" Type="datetime" />
+    <Property Name="IsCanceled" Type="bit" />
+    <Property Name="CanceledByID" Type="varchar" MaxLength="15" />
+    <Property Name="CanceledOn" Type="datetime" />
+    <Property Name="ReasonToCancel" Type="varchar" MaxLength="500" />
+    <Property Name="IsClosed" Type="bit" />
+    <Property Name="ClosedById" Type="varchar" MaxLength="15" />
+    <Property Name="ClosedOn" Type="datetime" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+  </EntityType>
+  <EntityType Name="Inventory_Stores">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StoreName" Type="varchar" MaxLength="150" />
+    <Property Name="OfficeLocationID" Type="int" />
+    <Property Name="Description" Type="varchar" MaxLength="500" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Inventory_Types">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TypeName" Type="varchar" MaxLength="150" Nullable="false" />
+    <Property Name="Description" Type="varchar" MaxLength="250" />
+    <Property Name="CodePrefix" Type="varchar" MaxLength="5" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Inventory_TypesAndStore">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="InventoryTypeID" Type="int" />
+    <Property Name="InventoryStoreID" Type="int" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+  </EntityType>
+  <EntityType Name="UnitOfMeasurement">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UOM" Type="varchar" MaxLength="50" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedOn" Type="datetime" />
+  </EntityType>
+  <Association Name="FK_Inventory_Item_MainGroup_Inventory_Types">
+    <End Role="Inventory_Types" Type="Self.Inventory_Types" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Item_MainGroup" Type="Self.Inventory_Item_MainGroup" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Types">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Item_MainGroup">
+        <PropertyRef Name="InventoryTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Item_SubGroup_Inventory_Item_MainGroup">
+    <End Role="Inventory_Item_MainGroup" Type="Self.Inventory_Item_MainGroup" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Item_SubGroup" Type="Self.Inventory_Item_SubGroup" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Item_MainGroup">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Item_SubGroup">
+        <PropertyRef Name="MainGroupID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Item_SubGroup_Specifications_Inventory_Item_Specification">
+    <End Role="Inventory_Item_Specification" Type="Self.Inventory_Item_Specification" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Item_SubGroup_Specifications" Type="Self.Inventory_Item_SubGroup_Specifications" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Item_Specification">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Item_SubGroup_Specifications">
+        <PropertyRef Name="SpecificationID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Item_SubGroup_Specifications_Inventory_Item_SubGroup">
+    <End Role="Inventory_Item_SubGroup" Type="Self.Inventory_Item_SubGroup" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Item_SubGroup_Specifications" Type="Self.Inventory_Item_SubGroup_Specifications" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Item_SubGroup">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Item_SubGroup_Specifications">
+        <PropertyRef Name="SubGroupID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Item_Version_Details_Inventory_Item_Specification">
+    <End Role="Inventory_Item_Specification" Type="Self.Inventory_Item_Specification" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Item_Version_Details" Type="Self.Inventory_Item_Version_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Item_Specification">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Item_Version_Details">
+        <PropertyRef Name="SpecificationID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Item_Version_Details_Inventory_Item_Versions">
+    <End Role="Inventory_Item_Versions" Type="Self.Inventory_Item_Versions" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Item_Version_Details" Type="Self.Inventory_Item_Version_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Item_Versions">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Item_Version_Details">
+        <PropertyRef Name="VersionID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Item_Version_Inventory_Item_Version_State">
+    <End Role="Inventory_Item_Version_State" Type="Self.Inventory_Item_Version_State" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Item_Versions" Type="Self.Inventory_Item_Versions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Item_Version_State">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Item_Versions">
+        <PropertyRef Name="VersionStateID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Item_Version_Inventory_Items">
+    <End Role="Inventory_Items" Type="Self.Inventory_Items" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Item_Versions" Type="Self.Inventory_Item_Versions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Items">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Item_Versions">
+        <PropertyRef Name="ItemID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Items_Inventory_Item_SubGroup">
+    <End Role="Inventory_Item_SubGroup" Type="Self.Inventory_Item_SubGroup" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Items" Type="Self.Inventory_Items" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Item_SubGroup">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Items">
+        <PropertyRef Name="SubGroupId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_MainGroup_Suppliers_Inventory_Item_MainGroup">
+    <End Role="Inventory_Item_MainGroup" Type="Self.Inventory_Item_MainGroup" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_MainGroup_Suppliers" Type="Self.Inventory_MainGroup_Suppliers" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Item_MainGroup">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_MainGroup_Suppliers">
+        <PropertyRef Name="MainGroupID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_MainGroup_Users_Inventory_Item_MainGroup">
+    <End Role="Inventory_Item_MainGroup" Type="Self.Inventory_Item_MainGroup" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_MainGroup_Users" Type="Self.Inventory_MainGroup_Users" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Item_MainGroup">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_MainGroup_Users">
+        <PropertyRef Name="MainGroupID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Requisition_For_Brands_Inventory_Requisitions">
+    <End Role="Inventory_Requisitions" Type="Self.Inventory_Requisitions" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Requisition_For_Brands" Type="Self.Inventory_Requisition_For_Brands" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Requisitions">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Requisition_For_Brands">
+        <PropertyRef Name="RequisitionID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Requisition_For_Months_Inventory_Requisitions">
+    <End Role="Inventory_Requisitions" Type="Self.Inventory_Requisitions" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Requisition_For_Months" Type="Self.Inventory_Requisition_For_Months" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Requisitions">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Requisition_For_Months">
+        <PropertyRef Name="RequisitionID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Requisition_Items_Inventory_Requisitions">
+    <End Role="Inventory_Requisitions" Type="Self.Inventory_Requisitions" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Requisition_Items" Type="Self.Inventory_Requisition_Items" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Requisitions">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Requisition_Items">
+        <PropertyRef Name="RequisitionID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Requisitions_Inventory_Item_MainGroup">
+    <End Role="Inventory_Item_MainGroup" Type="Self.Inventory_Item_MainGroup" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Requisitions" Type="Self.Inventory_Requisitions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Item_MainGroup">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Requisitions">
+        <PropertyRef Name="MainGroupID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Requisitions_Inventory_Requisition_Type">
+    <End Role="Inventory_Requisition_Type" Type="Self.Inventory_Requisition_Type" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Requisitions" Type="Self.Inventory_Requisitions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Requisition_Type">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Requisitions">
+        <PropertyRef Name="RequisitionTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_Requisitions_Inventory_Stores">
+    <End Role="Inventory_Stores" Type="Self.Inventory_Stores" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_Requisitions" Type="Self.Inventory_Requisitions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Stores">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_Requisitions">
+        <PropertyRef Name="StoreID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_TypesAndStore_Inventory_Stores">
+    <End Role="Inventory_Stores" Type="Self.Inventory_Stores" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_TypesAndStore" Type="Self.Inventory_TypesAndStore" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Stores">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_TypesAndStore">
+        <PropertyRef Name="InventoryStoreID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Inventory_TypesAndStore_Inventory_Types">
+    <End Role="Inventory_Types" Type="Self.Inventory_Types" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Inventory_TypesAndStore" Type="Self.Inventory_TypesAndStore" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_Types">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_TypesAndStore">
+        <PropertyRef Name="InventoryTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="ProcurementModelStoreContainer">
+    <EntitySet Name="Inventory_Item_MainGroup" EntityType="Self.Inventory_Item_MainGroup" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Item_Specification" EntityType="Self.Inventory_Item_Specification" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Item_SubGroup" EntityType="Self.Inventory_Item_SubGroup" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Item_SubGroup_Specifications" EntityType="Self.Inventory_Item_SubGroup_Specifications" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Item_UsageTypes" EntityType="Self.Inventory_Item_UsageTypes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Item_Version_Details" EntityType="Self.Inventory_Item_Version_Details" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Item_Version_State" EntityType="Self.Inventory_Item_Version_State" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Item_Versions" EntityType="Self.Inventory_Item_Versions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Items" EntityType="Self.Inventory_Items" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_MainGroup_Suppliers" EntityType="Self.Inventory_MainGroup_Suppliers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_MainGroup_Users" EntityType="Self.Inventory_MainGroup_Users" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Requisition_For_Brands" EntityType="Self.Inventory_Requisition_For_Brands" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Requisition_For_Months" EntityType="Self.Inventory_Requisition_For_Months" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Requisition_Items" EntityType="Self.Inventory_Requisition_Items" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Requisition_Type" EntityType="Self.Inventory_Requisition_Type" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Requisitions" EntityType="Self.Inventory_Requisitions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Stores" EntityType="Self.Inventory_Stores" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_Types" EntityType="Self.Inventory_Types" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Inventory_TypesAndStore" EntityType="Self.Inventory_TypesAndStore" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UnitOfMeasurement" EntityType="Self.UnitOfMeasurement" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Inventory_Item_MainGroup_Inventory_Types" Association="Self.FK_Inventory_Item_MainGroup_Inventory_Types">
+      <End Role="Inventory_Types" EntitySet="Inventory_Types" />
+      <End Role="Inventory_Item_MainGroup" EntitySet="Inventory_Item_MainGroup" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Item_SubGroup_Inventory_Item_MainGroup" Association="Self.FK_Inventory_Item_SubGroup_Inventory_Item_MainGroup">
+      <End Role="Inventory_Item_MainGroup" EntitySet="Inventory_Item_MainGroup" />
+      <End Role="Inventory_Item_SubGroup" EntitySet="Inventory_Item_SubGroup" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Item_SubGroup_Specifications_Inventory_Item_Specification" Association="Self.FK_Inventory_Item_SubGroup_Specifications_Inventory_Item_Specification">
+      <End Role="Inventory_Item_Specification" EntitySet="Inventory_Item_Specification" />
+      <End Role="Inventory_Item_SubGroup_Specifications" EntitySet="Inventory_Item_SubGroup_Specifications" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Item_SubGroup_Specifications_Inventory_Item_SubGroup" Association="Self.FK_Inventory_Item_SubGroup_Specifications_Inventory_Item_SubGroup">
+      <End Role="Inventory_Item_SubGroup" EntitySet="Inventory_Item_SubGroup" />
+      <End Role="Inventory_Item_SubGroup_Specifications" EntitySet="Inventory_Item_SubGroup_Specifications" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Item_Version_Details_Inventory_Item_Specification" Association="Self.FK_Inventory_Item_Version_Details_Inventory_Item_Specification">
+      <End Role="Inventory_Item_Specification" EntitySet="Inventory_Item_Specification" />
+      <End Role="Inventory_Item_Version_Details" EntitySet="Inventory_Item_Version_Details" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Item_Version_Details_Inventory_Item_Versions" Association="Self.FK_Inventory_Item_Version_Details_Inventory_Item_Versions">
+      <End Role="Inventory_Item_Versions" EntitySet="Inventory_Item_Versions" />
+      <End Role="Inventory_Item_Version_Details" EntitySet="Inventory_Item_Version_Details" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Item_Version_Inventory_Item_Version_State" Association="Self.FK_Inventory_Item_Version_Inventory_Item_Version_State">
+      <End Role="Inventory_Item_Version_State" EntitySet="Inventory_Item_Version_State" />
+      <End Role="Inventory_Item_Versions" EntitySet="Inventory_Item_Versions" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Item_Version_Inventory_Items" Association="Self.FK_Inventory_Item_Version_Inventory_Items">
+      <End Role="Inventory_Items" EntitySet="Inventory_Items" />
+      <End Role="Inventory_Item_Versions" EntitySet="Inventory_Item_Versions" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Items_Inventory_Item_SubGroup" Association="Self.FK_Inventory_Items_Inventory_Item_SubGroup">
+      <End Role="Inventory_Item_SubGroup" EntitySet="Inventory_Item_SubGroup" />
+      <End Role="Inventory_Items" EntitySet="Inventory_Items" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_MainGroup_Suppliers_Inventory_Item_MainGroup" Association="Self.FK_Inventory_MainGroup_Suppliers_Inventory_Item_MainGroup">
+      <End Role="Inventory_Item_MainGroup" EntitySet="Inventory_Item_MainGroup" />
+      <End Role="Inventory_MainGroup_Suppliers" EntitySet="Inventory_MainGroup_Suppliers" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_MainGroup_Users_Inventory_Item_MainGroup" Association="Self.FK_Inventory_MainGroup_Users_Inventory_Item_MainGroup">
+      <End Role="Inventory_Item_MainGroup" EntitySet="Inventory_Item_MainGroup" />
+      <End Role="Inventory_MainGroup_Users" EntitySet="Inventory_MainGroup_Users" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Requisition_For_Brands_Inventory_Requisitions" Association="Self.FK_Inventory_Requisition_For_Brands_Inventory_Requisitions">
+      <End Role="Inventory_Requisitions" EntitySet="Inventory_Requisitions" />
+      <End Role="Inventory_Requisition_For_Brands" EntitySet="Inventory_Requisition_For_Brands" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Requisition_For_Months_Inventory_Requisitions" Association="Self.FK_Inventory_Requisition_For_Months_Inventory_Requisitions">
+      <End Role="Inventory_Requisitions" EntitySet="Inventory_Requisitions" />
+      <End Role="Inventory_Requisition_For_Months" EntitySet="Inventory_Requisition_For_Months" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Requisition_Items_Inventory_Requisitions" Association="Self.FK_Inventory_Requisition_Items_Inventory_Requisitions">
+      <End Role="Inventory_Requisitions" EntitySet="Inventory_Requisitions" />
+      <End Role="Inventory_Requisition_Items" EntitySet="Inventory_Requisition_Items" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Requisitions_Inventory_Item_MainGroup" Association="Self.FK_Inventory_Requisitions_Inventory_Item_MainGroup">
+      <End Role="Inventory_Item_MainGroup" EntitySet="Inventory_Item_MainGroup" />
+      <End Role="Inventory_Requisitions" EntitySet="Inventory_Requisitions" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Requisitions_Inventory_Requisition_Type" Association="Self.FK_Inventory_Requisitions_Inventory_Requisition_Type">
+      <End Role="Inventory_Requisition_Type" EntitySet="Inventory_Requisition_Type" />
+      <End Role="Inventory_Requisitions" EntitySet="Inventory_Requisitions" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_Requisitions_Inventory_Stores" Association="Self.FK_Inventory_Requisitions_Inventory_Stores">
+      <End Role="Inventory_Stores" EntitySet="Inventory_Stores" />
+      <End Role="Inventory_Requisitions" EntitySet="Inventory_Requisitions" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_TypesAndStore_Inventory_Stores" Association="Self.FK_Inventory_TypesAndStore_Inventory_Stores">
+      <End Role="Inventory_Stores" EntitySet="Inventory_Stores" />
+      <End Role="Inventory_TypesAndStore" EntitySet="Inventory_TypesAndStore" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Inventory_TypesAndStore_Inventory_Types" Association="Self.FK_Inventory_TypesAndStore_Inventory_Types">
+      <End Role="Inventory_Types" EntitySet="Inventory_Types" />
+      <End Role="Inventory_TypesAndStore" EntitySet="Inventory_TypesAndStore" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

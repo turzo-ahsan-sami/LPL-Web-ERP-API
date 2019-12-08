@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="f72c7a47f2484735bfa8d1a77f1f2abb" Name="Diagram1">
+        <EntityTypeShape EntityType="DMModel.PrescriptionTarget" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DMModel.TerritoryMaster" Width="1.5" PointX="3.375" PointY="0.75" />
+        <EntityTypeShape EntityType="DMModel.Promo_Item_MainGroup" Width="1.5" PointX="5.375" PointY="2.875" />
+        <EntityTypeShape EntityType="DMModel.Promo_Item_SubGroup" Width="1.5" PointX="7.625" PointY="2.625" />
+        <EntityTypeShape EntityType="DMModel.Requisition_Promo" Width="1.5" PointX="9.875" PointY="1.875" />
+        <EntityTypeShape EntityType="DMModel.Requisition_Promo_Details" Width="1.5" PointX="12.125" PointY="1.125" />
+        <AssociationConnector Association="DMModel.FK_Promo_Item_SubGroup_Promo_Item_MainGroup" />
+        <AssociationConnector Association="DMModel.FK_Requisition_Promo_Promo_Item_SubGroup" />
+        <AssociationConnector Association="DMModel.FK_Requisition_Promo_Details_Requisition_Promo" />
+        <EntityTypeShape EntityType="DMModel.StoreMaster" Width="1.5" PointX="0.75" PointY="5.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

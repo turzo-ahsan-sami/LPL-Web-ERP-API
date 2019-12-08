@@ -1,0 +1,398 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F0191404-F7F1-40FF-A50A-BF6CB05F7723}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>WebERPAPI.DTO</RootNamespace>
+    <AssemblyName>WebERPAPI.DTO</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\WebERPAPI\bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Accounts\AllDepotExpenseAndCollection.cs" />
+    <Compile Include="Accounts\AllDepotExpenseSummary.cs" />
+    <Compile Include="Accounts\BillAmountDetails.cs" />
+    <Compile Include="Accounts\BillDetails.cs" />
+    <Compile Include="Accounts\BillNew.cs" />
+    <Compile Include="Accounts\BillReviewNew.cs" />
+    <Compile Include="Accounts\BillReviews.cs" />
+    <Compile Include="Accounts\BillReviewSummary.cs" />
+    <Compile Include="Accounts\BillsByUser.cs" />
+    <Compile Include="Accounts\BillSuppliers.cs" />
+    <Compile Include="Accounts\BillVerify.cs" />
+    <Compile Include="Accounts\Expense\AccountsDepotHeads.cs" />
+    <Compile Include="Accounts\Expense\AccountsExpenseData.cs" />
+    <Compile Include="Accounts\Expense\AccountsExpenseDate.cs" />
+    <Compile Include="Accounts\Expense\AccountsExpenseDetailEntry.cs" />
+    <Compile Include="Accounts\Expense\AccountsExpenseHeadEntry.cs" />
+    <Compile Include="Accounts\Expense\AccountsExpenseMasterEntry.cs" />
+    <Compile Include="Accounts\Expense\AccountsGroups.cs" />
+    <Compile Include="Accounts\Expense\AccountsHeadGroup.cs" />
+    <Compile Include="Accounts\Expense\AccountsHeadGroupList.cs" />
+    <Compile Include="Accounts\Expense\AccountsHeads.cs" />
+    <Compile Include="Accounts\Expense\DepotExpenseAndCollectionData.cs" />
+    <Compile Include="Accounts\Expense\DepotExpenseData.cs" />
+    <Compile Include="Accounts\Expense\DepotExpenseDetailEntry.cs" />
+    <Compile Include="Accounts\Expense\DepotExpenseHeadEntry.cs" />
+    <Compile Include="Accounts\Expense\DepotExpenseSummary.cs" />
+    <Compile Include="Accounts\JournalVoucher\VoucherMaster.cs" />
+    <Compile Include="Accounts\PurchaseOrderGRNDetails.cs" />
+    <Compile Include="Accounts\PurchaseOrderMaterials.cs" />
+    <Compile Include="Accounts\PurchaseOrdersForBillSubmit.cs" />
+    <Compile Include="Accounts\PurchaseOrderSuppliersForClose.cs" />
+    <Compile Include="Accounts\QuotationByToken.cs" />
+    <Compile Include="Accounts\SupplierMasterBills.cs" />
+    <Compile Include="Accounts\SupplierPendingMasterBillTotal.cs" />
+    <Compile Include="Accounts\SupplierTDS.cs" />
+    <Compile Include="ActionGroup.cs" />
+    <Compile Include="BaseEntity.cs" />
+    <Compile Include="BaseEntityDTO.cs" />
+    <Compile Include="CommonDataEntryClass.cs" />
+    <Compile Include="Employee\ActivityData.cs" />
+    <Compile Include="Employee\EmployeeAttendanceReport.cs" />
+    <Compile Include="Employee\EmployeeExam.cs" />
+    <Compile Include="Employee\EmployeeManualAttendanceDetails.cs" />
+    <Compile Include="Employee\EmployeesAttendanceDetails.cs" />
+    <Compile Include="Employee\EmployeesExamMarks.cs" />
+    <Compile Include="Employee\LastNotification.cs" />
+    <Compile Include="Employee\LoggedUserDetails.cs" />
+    <Compile Include="Employee\ManualAttendanceEmployee.cs" />
+    <Compile Include="Employee\ManualAttendanceEntry.cs" />
+    <Compile Include="Employee\MenuPrivilegedUser.cs" />
+    <Compile Include="Employee\SalesEmployeeHasNoUserAccount.cs" />
+    <Compile Include="Employee\SalesLocationEmployees.cs" />
+    <Compile Include="Employee\SalesManagerEmployee.cs" />
+    <Compile Include="Employee\UserBrowsingHistoryDetails.cs" />
+    <Compile Include="Employee\UserMenuBrowsingHistory.cs" />
+    <Compile Include="InventoryNonProduction\GRNDetailsNPDTO.cs" />
+    <Compile Include="InventoryNonProduction\GRNNewDTO.cs" />
+    <Compile Include="InventoryNonProduction\GRNNPDTO.cs" />
+    <Compile Include="InventoryNonProduction\GRNPendingNP.cs" />
+    <Compile Include="InventoryNonProduction\GRNStatusReportNPDTO.cs" />
+    <Compile Include="InventoryNonProduction\GRNVATChallansNPDTO.cs" />
+    <Compile Include="InventoryNonProduction\PurchaseOrderGRNsNPDTO.cs" />
+    <Compile Include="InventoryNonProduction\QRNNewDTO.cs" />
+    <Compile Include="InventoryNonProduction\UserStoreNewDTO.cs" />
+    <Compile Include="InventoryNonProduction\UserStoresDTO.cs" />
+    <Compile Include="Inventory\BillMaster.cs" />
+    <Compile Include="Inventory\Challan.cs" />
+    <Compile Include="Inventory\ChallanApprovalRequestList.cs" />
+    <Compile Include="Inventory\ComparativeStudyNP\ComparativeStudyForPurchaseNP.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyImport.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyImportApprovalData.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyImportInternalApprovalIndentor.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyImportInternalApprovalMaterials.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyImportMaterials.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyInternalApproval.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyInternalApprovalMaterials.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyInternalApprovalSupplier.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyLocal.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyLocalMaterial.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyMaterialSupplier.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyNewInternalApprovalMaterialDetails.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyReport.cs" />
+    <Compile Include="Inventory\ComparativeStudy\ComparativeStudyReviewedMaterials.cs" />
+    <Compile Include="Inventory\CSApprovalStep.cs" />
+    <Compile Include="Inventory\GRNDetailsByLC.cs" />
+    <Compile Include="Inventory\IntermaterialMaterialConversion.cs" />
+    <Compile Include="Inventory\InternalApprovalCSList.cs" />
+    <Compile Include="Inventory\InternalApprovalMaterialsForPurchaseOrder.cs" />
+    <Compile Include="Inventory\ItemGroupNew.cs" />
+    <Compile Include="Inventory\LC\LetterOfCreditEntry.cs" />
+    <Compile Include="Inventory\LC\LetterOfCreditList.cs" />
+    <Compile Include="Inventory\Location.cs" />
+    <Compile Include="Inventory\Material\BlockList\BlockListMaterialStatus.cs" />
+    <Compile Include="Inventory\Material\BlockList\BlockListMaterialStatusDetails.cs" />
+    <Compile Include="Inventory\Material\GRNByRequisition.cs" />
+    <Compile Include="Inventory\Material\GRNDetailsByRequisition.cs" />
+    <Compile Include="Inventory\Material\LatestGRNDetails.cs" />
+    <Compile Include="Inventory\Material\LatestPOAndGRN.cs" />
+    <Compile Include="Inventory\Material\LCDetails.cs" />
+    <Compile Include="Inventory\Material\LetterOfCredit.cs" />
+    <Compile Include="Inventory\Material\LetterOfCreditDetails.cs" />
+    <Compile Include="Inventory\Material\MaterialApprovedSourceDTO.cs" />
+    <Compile Include="Inventory\Material\MaterialApprovedSources.cs" />
+    <Compile Include="Inventory\Material\MaterialBatchStockVerification.cs" />
+    <Compile Include="Inventory\Material\MaterialBookingQuantity.cs" />
+    <Compile Include="Inventory\Material\MaterialFloorStock.cs" />
+    <Compile Include="Inventory\Material\MaterialFloorStockDetails.cs" />
+    <Compile Include="Inventory\Material\MaterialForDesignSubmit.cs" />
+    <Compile Include="Inventory\Material\MaterialGRNRequisition.cs" />
+    <Compile Include="Inventory\Material\MaterialImportPurchaseHistory.cs" />
+    <Compile Include="Inventory\Material\MaterialProductList.cs" />
+    <Compile Include="Inventory\Material\MaterialPurchaseEvents.cs" />
+    <Compile Include="Inventory\Material\MaterialPurchaseHistory.cs" />
+    <Compile Include="Inventory\Material\MaterialPurchaseTimeline.cs" />
+    <Compile Include="Inventory\Material\MaterialQuarantineQuantity.cs" />
+    <Compile Include="Inventory\Material\MaterialQuotations.cs" />
+    <Compile Include="Inventory\Material\MaterialRequisitionPending.cs" />
+    <Compile Include="Inventory\Material\MaterialRequisitionQuantity.cs" />
+    <Compile Include="Inventory\Material\MaterialRequisitionQuantityStatus.cs" />
+    <Compile Include="Inventory\Material\MaterialRetestQuantity.cs" />
+    <Compile Include="Inventory\Material\MaterialUpcomingExpiry.cs" />
+    <Compile Include="Inventory\Material\MaterialVersion.cs" />
+    <Compile Include="Inventory\Material\MaterialWorksheet.cs" />
+    <Compile Include="Inventory\Material\MaterialWorksheetProduct.cs" />
+    <Compile Include="Inventory\Material\ProductMaterialPendingPOOrLCQuantity.cs" />
+    <Compile Include="Inventory\Material\ProductMaterialStockAnalysis.cs" />
+    <Compile Include="Inventory\Material\PurchaseOrderDetailsByRequisition.cs" />
+    <Compile Include="Inventory\Material\PurchaseOrderImportNew.cs" />
+    <Compile Include="Inventory\Material\RequisitionBySearch.cs" />
+    <Compile Include="Inventory\Material\Search\LatestDataReportCS.cs" />
+    <Compile Include="Inventory\NewIntermediateMaterialConversion.cs" />
+    <Compile Include="Inventory\PartsAndMachineLogs.cs" />
+    <Compile Include="Inventory\Procurement\CS\ComparativeStudyDetailsNew.cs" />
+    <Compile Include="Inventory\Procurement\CS\ComparativeStudyListNP.cs" />
+    <Compile Include="Inventory\Procurement\CS\ComparativeStudySignaturesNP.cs" />
+    <Compile Include="Inventory\Procurement\InventoryItemNew.cs" />
+    <Compile Include="Inventory\Procurement\InventoryItems.cs" />
+    <Compile Include="Inventory\Procurement\InventoryItemSpecification.cs" />
+    <Compile Include="Inventory\Procurement\InventoryItemVersionNew.cs" />
+    <Compile Include="Inventory\Procurement\InventoryItemSpecifications.cs" />
+    <Compile Include="Inventory\Procurement\InventoryPrivilege.cs" />
+    <Compile Include="Inventory\Procurement\InventoryPrivilegeNew.cs" />
+    <Compile Include="Inventory\Procurement\InventoryRequisition.cs" />
+    <Compile Include="Inventory\Procurement\InventoryRequisitionDetails.cs" />
+    <Compile Include="Inventory\Procurement\InventoryRequisitionNew.cs" />
+    <Compile Include="Inventory\Procurement\InventoryRequisitionsForApproval.cs" />
+    <Compile Include="Inventory\Procurement\InventoryRequisitionSignatures.cs" />
+    <Compile Include="Inventory\Procurement\InventoryTypes.cs" />
+    <Compile Include="Inventory\Procurement\InventoryTypesAndStores.cs" />
+    <Compile Include="Inventory\Procurement\ItemSpecification.cs" />
+    <Compile Include="Inventory\Procurement\Quotation\QuotationDetailsNP.cs" />
+    <Compile Include="Inventory\Procurement\Quotation\QuotationInvitationSendDetails.cs" />
+    <Compile Include="Inventory\Procurement\Quotation\QuotationItemsNP.cs" />
+    <Compile Include="Inventory\Procurement\Quotation\QuotationsNonProduction.cs" />
+    <Compile Include="Inventory\Procurement\Quotation\QuotationSuppliersNP.cs" />
+    <Compile Include="Inventory\Procurement\Quotation\RequisitionNPPending.cs" />
+    <Compile Include="Inventory\Procurement\Quotation\RequisitionSuppliersNP.cs" />
+    <Compile Include="Inventory\Procurement\RequisitionBrands.cs" />
+    <Compile Include="Inventory\Procurement\RequistionSearchItems.cs" />
+    <Compile Include="Inventory\Procurement\SubGroupSpecification.cs" />
+    <Compile Include="Inventory\Procurement\SupplierNonProduction.cs" />
+    <Compile Include="Inventory\Procurement\UserMainGroup.cs" />
+    <Compile Include="Inventory\ProductBatchDetails.cs" />
+    <Compile Include="Inventory\ProductForecast.cs" />
+    <Compile Include="Inventory\ProductForecastNew.cs" />
+    <Compile Include="Inventory\ProductionPlanning.cs" />
+    <Compile Include="Inventory\ProductionScheduleProduct.cs" />
+    <Compile Include="Inventory\ProductionStatus.cs" />
+    <Compile Include="Inventory\ProductionTransferStatement.cs" />
+    <Compile Include="Inventory\ProductMaterialShortageReport.cs" />
+    <Compile Include="Inventory\ProductSampleStock.cs" />
+    <Compile Include="Inventory\ProformaInvoice\BankOfSupplierEntry.cs" />
+    <Compile Include="Inventory\ProformaInvoice\ProformaBlockList.cs" />
+    <Compile Include="Inventory\ProformaInvoice\ProformaBlockListApprovedMaterials.cs" />
+    <Compile Include="Inventory\ProformaInvoice\ProformaBlockListDetails.cs" />
+    <Compile Include="Inventory\ProformaInvoice\ProformaBlockListDetailsEntry.cs" />
+    <Compile Include="Inventory\ProformaInvoice\ProformaBlockListEntry.cs" />
+    <Compile Include="Inventory\ProformaInvoice\ProformaInvitations.cs" />
+    <Compile Include="Inventory\ProformaInvoice\ProformaInvoiceEntry.cs" />
+    <Compile Include="Inventory\ProformaInvoice\ProformaInvoiceInvite.cs" />
+    <Compile Include="Inventory\ProformaInvoice\ProformaInvoiceReceivedMaterials.cs" />
+    <Compile Include="Inventory\PurchaseOrdersNP\ComparativeStudyItemsForPurchaseOrderNP.cs" />
+    <Compile Include="Inventory\PurchaseOrdersNP\ComparativeStudySuppliersNP.cs" />
+    <Compile Include="Inventory\PurchaseOrdersNP\PurchaseOrderDetailsNew.cs" />
+    <Compile Include="Inventory\PurchaseOrdersNP\PurchaseOrderDetailsNP.cs" />
+    <Compile Include="Inventory\PurchaseOrdersNP\PurchaseOrderNPNew.cs" />
+    <Compile Include="Inventory\PurchaseOrdersNP\PurchaseOrderNPDTO.cs" />
+    <Compile Include="Inventory\PurchaseOrdersNP\PurchaseOrderSignaturesNPDTO.cs" />
+    <Compile Include="Inventory\PurchaseOrdersNP\PurchaseOrdersNPToVerifyDTO.cs" />
+    <Compile Include="Inventory\PurchaseOrderSupplier.cs" />
+    <Compile Include="Inventory\Purchase_Orders\PurchaseOrder.cs" />
+    <Compile Include="Inventory\Purchase_Orders\PurchaseOrderDetails.cs" />
+    <Compile Include="Inventory\Purchase_Orders\PurchaseOrderGRNDetailsReport.cs" />
+    <Compile Include="Inventory\Purchase_Orders\PurchaseOrderNew.cs" />
+    <Compile Include="Inventory\Purchase_Orders\PurchaseOrderQCPassReport.cs" />
+    <Compile Include="Inventory\Purchase_Orders\PurchaseOrders.cs" />
+    <Compile Include="Inventory\Purchase_Orders\PurchaseOrdersClosed.cs" />
+    <Compile Include="Inventory\Purchase_Orders\PurchaseOrdersForClose.cs" />
+    <Compile Include="Inventory\Purchase_Orders\PurchaseOrdersForVerification.cs" />
+    <Compile Include="Inventory\Purchase_Orders\PurchaseOrdersGRNDetails.cs" />
+    <Compile Include="Inventory\Quotation\ComparativeStudyImportQuotation.cs" />
+    <Compile Include="Inventory\Quotation\ComparativeStudyImportReport.cs" />
+    <Compile Include="Inventory\Quotation\ComparativeStudyImportSummary.cs" />
+    <Compile Include="Inventory\Quotation\ComparativeStudyLocalQuotation.cs" />
+    <Compile Include="Inventory\Quotation\ComparativeStudyLocalReport.cs" />
+    <Compile Include="Inventory\Quotation\Quotation.cs" />
+    <Compile Include="Inventory\Quotation\QuotationImportReceiveDetails.cs" />
+    <Compile Include="Inventory\Quotation\QuotationInvitationSentDetails.cs" />
+    <Compile Include="Inventory\Quotation\QuotationMaterialList.cs" />
+    <Compile Include="Inventory\Quotation\QuotationMaterialsForCS.cs" />
+    <Compile Include="Inventory\Quotation\QuotationReceive.cs" />
+    <Compile Include="Inventory\Quotation\QuotationsImport.cs" />
+    <Compile Include="Inventory\Requisitions\InventoryStores.cs" />
+    <Compile Include="Inventory\Requisitions\PPICNewRequisition.cs" />
+    <Compile Include="Inventory\Requisitions\Requisition.cs" />
+    <Compile Include="Inventory\Requisitions\RequisitionAllMaterialPurchaseStatus.cs" />
+    <Compile Include="Inventory\Requisitions\RequisitionCancel.cs" />
+    <Compile Include="Inventory\Requisitions\RequisitionCanceled.cs" />
+    <Compile Include="Inventory\Requisitions\RequisitionFollowUpList.cs" />
+    <Compile Include="Inventory\Requisitions\RequisitionFollowUpNew.cs" />
+    <Compile Include="Inventory\Requisitions\RequisitionQuantitySummary.cs" />
+    <Compile Include="Inventory\Requisitions\RequisitionStatusReport.cs" />
+    <Compile Include="Inventory\Requisitions\RequisitionUpdate.cs" />
+    <Compile Include="Inventory\Sample\SampleAllocationQuantity.cs" />
+    <Compile Include="Inventory\Sample\SampleDispatchQuantity.cs" />
+    <Compile Include="Inventory\ServiceBillDetails.cs" />
+    <Compile Include="Inventory\SupplierDesignSubmitNew.cs" />
+    <Compile Include="Inventory\SupplierList.cs" />
+    <Compile Include="Inventory\VacantLocation.cs" />
+    <Compile Include="Inventory\VendorQuotationEntry.cs" />
+    <Compile Include="IT\ApplicationMenu.cs" />
+    <Compile Include="IT\DBBackupValidation.cs" />
+    <Compile Include="IT\ErrorLogs.cs" />
+    <Compile Include="IT\MISCorrectionReport.cs" />
+    <Compile Include="IT\MISDatabaseInfo.cs" />
+    <Compile Include="IT\RequestStatistics.cs" />
+    <Compile Include="IT\ServerRunningQueries.cs" />
+    <Compile Include="Maintenance\EmailScheduler.cs" />
+    <Compile Include="Maintenance\LatestAPIRequest.cs" />
+    <Compile Include="Maintenance\Maintenance.cs" />
+    <Compile Include="Maintenance\UserActivitiesDetails.cs" />
+    <Compile Include="Maintenance\UserDeviceHistory.cs" />
+    <Compile Include="Notification\EmailRecipients.cs" />
+    <Compile Include="Notification\ErrorMessage.cs" />
+    <Compile Include="Others\ApplicationMenus.cs" />
+    <Compile Include="Others\AttendanceEmployee.cs" />
+    <Compile Include="Others\Brand.cs" />
+    <Compile Include="Others\Chemist.cs" />
+    <Compile Include="Others\DepotSalesClosing.cs" />
+    <Compile Include="Others\Employee.cs" />
+    <Compile Include="Others\ManualAttendance.cs" />
+    <Compile Include="Others\Menu.cs" />
+    <Compile Include="Others\MenuGroup.cs" />
+    <Compile Include="Others\PrescriptionSummary.cs" />
+    <Compile Include="Others\RegionWiseSales.cs" />
+    <Compile Include="Others\SalesOrder.cs" />
+    <Compile Include="Others\SearchTag.cs" />
+    <Compile Include="Others\SingleValueColumn.cs" />
+    <Compile Include="Others\TerritoryProduct.cs" />
+    <Compile Include="Others\TodaysSummary.cs" />
+    <Compile Include="Others\UserApplication.cs" />
+    <Compile Include="Others\UserPrivilege.cs" />
+    <Compile Include="Others\WebMenus.cs" />
+    <Compile Include="Others\Workstation.cs" />
+    <Compile Include="Others\ZoneWiseSales.cs" />
+    <Compile Include="ProductMarketMonitor\ZoneProductTargetQuantity.cs" />
+    <Compile Include="Product\Brands.cs" />
+    <Compile Include="Product\MaterialCategories.cs" />
+    <Compile Include="Product\MaterialFreeStock.cs" />
+    <Compile Include="Product\MaterialGRNDetails.cs" />
+    <Compile Include="Product\MaterialProduct.cs" />
+    <Compile Include="Product\MaterialRequisitions.cs" />
+    <Compile Include="Product\Materials.cs" />
+    <Compile Include="Product\MaterialShortageReport.cs" />
+    <Compile Include="Product\MaterialStockDetails.cs" />
+    <Compile Include="Product\MaterialTypes.cs" />
+    <Compile Include="Product\Product.cs" />
+    <Compile Include="Product\ProductDepoFreeStockReport.cs" />
+    <Compile Include="Product\ProductGrowthAverage.cs" />
+    <Compile Include="Product\ProductMapping.cs" />
+    <Compile Include="Product\ProductMaterial.cs" />
+    <Compile Include="Product\ProductMaterialFreeStock.cs" />
+    <Compile Include="Product\ProductStockDepo.cs" />
+    <Compile Include="Product\ProductTopSelling.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sales\AchievementWiseMPOSales.cs" />
+    <Compile Include="Sales\AchievementWiseMPOSalesReport.cs" />
+    <Compile Include="Sales\BrandProducts.cs" />
+    <Compile Include="Sales\BrandSalesComparison.cs" />
+    <Compile Include="Sales\BrandTopSelling.cs" />
+    <Compile Include="Sales\BrandWiseSalesAnalysis.cs" />
+    <Compile Include="Sales\BrandWiseZonalRankDetails.cs" />
+    <Compile Include="Sales\BrandWiseZonalSales.cs" />
+    <Compile Include="Sales\ChemistCreditSummary.cs" />
+    <Compile Include="Sales\CollectionAndDepositData.cs" />
+    <Compile Include="Sales\ConferenceProposal\ConferenceProposal.cs" />
+    <Compile Include="Sales\DailySalesAnalysis.cs" />
+    <Compile Include="Sales\DailySalesStatus.cs" />
+    <Compile Include="Sales\DepotCollection.cs" />
+    <Compile Include="Sales\DepotCollectionData.cs" />
+    <Compile Include="Sales\DepotDeposit.cs" />
+    <Compile Include="Sales\DepotTransitStatus.cs" />
+    <Compile Include="Sales\Depo\DepoSalesProductAllDepo.cs" />
+    <Compile Include="Sales\Depo\DepoSalesProductAllDepoLastWeek.cs" />
+    <Compile Include="Sales\Depo\DepoSalesProductWise.cs" />
+    <Compile Include="Sales\Depo\DepoSalesReport.cs" />
+    <Compile Include="Sales\Depo\DepoSalesStatistics.cs" />
+    <Compile Include="Sales\Depo\DepotCollection.cs" />
+    <Compile Include="Sales\DueList.cs" />
+    <Compile Include="Sales\EmployeeAssignedLocation.cs" />
+    <Compile Include="Sales\EmployeeSalesAnalysis.cs" />
+    <Compile Include="Sales\EmployeeSalesShortDetails.cs" />
+    <Compile Include="Sales\LastThreeMonthProducts.cs" />
+    <Compile Include="Sales\LocationWiseSalesTarget.cs" />
+    <Compile Include="Sales\MonthlySalesComparisonForAllLocations.cs" />
+    <Compile Include="Sales\MPOSalesData.cs" />
+    <Compile Include="Sales\NationalSalesAverage.cs" />
+    <Compile Include="Sales\ProductAnalysis.cs" />
+    <Compile Include="Sales\ProductDailySales.cs" />
+    <Compile Include="Sales\ProductDailySalesReport.cs" />
+    <Compile Include="Sales\ProductEmployeeWiseSales.cs" />
+    <Compile Include="Sales\ProductLastThreeMonthReport.cs" />
+    <Compile Include="Sales\ProductLastThreeMonthSales.cs" />
+    <Compile Include="Sales\ProductMonthlyWiseSalesAverage.cs" />
+    <Compile Include="Sales\ProductWeeklyWiseReport.cs" />
+    <Compile Include="Sales\ProductWiseSalesAnalysis.cs" />
+    <Compile Include="Sales\Rank\EmployeeBrandRank.cs" />
+    <Compile Include="Sales\RegionWiseSales.cs" />
+    <Compile Include="Sales\RemittanceConfirmation.cs" />
+    <Compile Include="Sales\ReportColumnType.cs" />
+    <Compile Include="Sales\Sales Due\SalesDueReport.cs" />
+    <Compile Include="Sales\Sales.cs" />
+    <Compile Include="Sales\SalesDueLocationWise.cs" />
+    <Compile Include="Sales\SalesGrowth.cs" />
+    <Compile Include="Sales\SalesLastTwoMonths.cs" />
+    <Compile Include="Sales\SalesReportWeekly.cs" />
+    <Compile Include="Sales\SalesSearch.cs" />
+    <Compile Include="Sales\Search\SalesReportNational.cs" />
+    <Compile Include="Sales\Search\SalesReportNationalByProduct.cs" />
+    <Compile Include="Sales\SyncInfo.cs" />
+    <Compile Include="Sales\TerritorySalesDifference.cs" />
+    <Compile Include="Sales\TopBrandWiseZonalGrowth.cs" />
+    <Compile Include="Sales\ZonalProductQuantity.cs" />
+    <Compile Include="User\ActiveUserMenu.cs" />
+    <Compile Include="User\ClientDetails.cs" />
+    <Compile Include="User\EmployeeInfo.cs" />
+    <Compile Include="User\NewUserDetails.cs" />
+    <Compile Include="User\NotificationModule.cs" />
+    <Compile Include="User\UserMenuPrivilegeDetails.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

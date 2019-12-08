@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="HRMSModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="HRMSEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Employees" EntityType="HRMSModel.Employee" />
+    <EntitySet Name="Employee_Uploads" EntityType="HRMSModel.Employee_Uploads" />
+    <EntitySet Name="Manual_Attendance_Employee" EntityType="HRMSModel.Manual_Attendance_Employee" />
+    <EntitySet Name="TermsAndConditions" EntityType="HRMSModel.TermsAndCondition" />
+    <EntitySet Name="Office_Attendance_Employee" EntityType="HRMSModel.Office_Attendance_Employee" />
+    <EntitySet Name="Employee_ExamMarks" EntityType="HRMSModel.Employee_ExamMarks" />
+    <EntitySet Name="Employee_Exams" EntityType="HRMSModel.Employee_Exams" />
+    <AssociationSet Name="FK_EmployeeExamMarks_EmployeeExam" Association="HRMSModel.FK_EmployeeExamMarks_EmployeeExam">
+      <End Role="Employee_Exams" EntitySet="Employee_Exams" />
+      <End Role="Employee_ExamMarks" EntitySet="Employee_ExamMarks" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Employee">
+    <Key>
+      <PropertyRef Name="EmployeeID" />
+    </Key>
+    <Property Name="EmployeeID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="CardNo" Type="Int32" />
+    <Property Name="Salutation" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="FName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="MName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="LName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="NickName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="FatherName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="MotherName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="DOB" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="BloodGroup" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Height" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Weight" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Nationality" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Religion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Sex" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MaritalStatus" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Telephone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Mobile" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PresentAddress" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="PermanentAddress" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="NationalIDNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EPersonName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="EPersonAddress" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="EPersonTelephone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CompanyID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Department" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SubDepartment" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Designation" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Location" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Zone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Region" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Area" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Territory" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DOJ" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="DOS" Type="DateTime" Precision="3" />
+    <Property Name="JoiningPosition" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="JoiningGrade" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AcademicAward" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="DrivingLicence" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Passport" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="VisitCountry" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="ExtraActivities" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="MajorIllness" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="SuperVisorID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ConfirmationDate" Type="DateTime" Precision="3" />
+    <Property Name="ConfirmationStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Certification" Type="Boolean" Nullable="false" />
+    <Property Name="LastAppDate" Type="DateTime" Precision="3" />
+    <Property Name="LastAppType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CostCenter" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="LeaveRuleID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MachineNameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Employee_Uploads">
+    <Key>
+      <PropertyRef Name="EmployeeID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="EmployeeID" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="SignatureFilename" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ProfileImagename" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Manual_Attendance_Employee">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="EmployeeCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="TermsAndCondition">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TermsAndConditions" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="Office_Attendance_Employee">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OfficeID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Employee_ExamMarks">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ExamID" Type="Int32" />
+    <Property Name="EmployeeID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AddedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Precision="3" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Employee_Exams" Relationship="HRMSModel.FK_EmployeeExamMarks_EmployeeExam" FromRole="Employee_ExamMarks" ToRole="Employee_Exams" />
+    <Property Name="PKETMarks" Type="Decimal" Precision="5" Scale="2" />
+    <Property Name="DetailingScore" Type="Decimal" Precision="5" Scale="2" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="Employee_Exams">
+    <Key>
+      <PropertyRef Name="ExamID" />
+    </Key>
+    <Property Name="ExamID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ExamName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ExamType" Type="Int32" />
+    <Property Name="ExamDate" Type="DateTime" Precision="3" />
+    <Property Name="ExamVenueID" Type="Int32" />
+    <Property Name="TotalMarks" Type="Decimal" Precision="5" Scale="2" />
+    <Property Name="PassMark" Type="Decimal" Precision="5" Scale="2" />
+    <Property Name="AddedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Employee_ExamMarks" Relationship="HRMSModel.FK_EmployeeExamMarks_EmployeeExam" FromRole="Employee_Exams" ToRole="Employee_ExamMarks" />
+    <Property Name="IsActive" Type="Boolean" />
+  </EntityType>
+  <Association Name="FK_EmployeeExamMarks_EmployeeExam">
+    <End Type="HRMSModel.Employee_Exams" Role="Employee_Exams" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="HRMSModel.Employee_ExamMarks" Role="Employee_ExamMarks" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employee_Exams">
+        <PropertyRef Name="ExamID" />
+      </Principal>
+      <Dependent Role="Employee_ExamMarks">
+        <PropertyRef Name="ExamID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

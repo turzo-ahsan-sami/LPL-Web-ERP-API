@@ -1,0 +1,1172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="InventoryModelStoreContainer" CdmEntityContainer="InventoryEntities">
+    <EntitySetMapping Name="Bill_GroupType">
+      <EntityTypeMapping TypeName="InventoryModel.Bill_GroupType">
+        <MappingFragment StoreEntitySet="Bill_GroupType">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="BillGroupName" ColumnName="BillGroupName" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Bill_Payment_Advance">
+      <EntityTypeMapping TypeName="InventoryModel.Bill_Payment_Advance">
+        <MappingFragment StoreEntitySet="Bill_Payment_Advance">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="AdvancePaymentCode" ColumnName="AdvancePaymentCode" />
+          <ScalarProperty Name="POID" ColumnName="POID" />
+          <ScalarProperty Name="BillGroupTypeID" ColumnName="BillGroupTypeID" />
+          <ScalarProperty Name="SupplierID" ColumnName="SupplierID" />
+          <ScalarProperty Name="POAmount" ColumnName="POAmount" />
+          <ScalarProperty Name="AdvancePercent" ColumnName="AdvancePercent" />
+          <ScalarProperty Name="AdvancePaymentAmount" ColumnName="AdvancePaymentAmount" />
+          <ScalarProperty Name="IsReceivedFromAccounts" ColumnName="IsReceivedFromAccounts" />
+          <ScalarProperty Name="IsUrgent" ColumnName="IsUrgent" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="ApprovedOn" ColumnName="ApprovedOn" />
+          <ScalarProperty Name="ApprovedBy" ColumnName="ApprovedBy" />
+          <ScalarProperty Name="ApprovalRemarks" ColumnName="ApprovalRemarks" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Bill_Payment_Details">
+      <EntityTypeMapping TypeName="InventoryModel.Bill_Payment_Details">
+        <MappingFragment StoreEntitySet="Bill_Payment_Details">
+          <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
+          <ScalarProperty Name="BillID" ColumnName="BillID" />
+          <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+          <ScalarProperty Name="PaymentTypeId" ColumnName="PaymentTypeId" />
+          <ScalarProperty Name="PaymentStatusId" ColumnName="PaymentStatusId" />
+          <ScalarProperty Name="BankID" ColumnName="BankID" />
+          <ScalarProperty Name="CheckNo" ColumnName="CheckNo" />
+          <ScalarProperty Name="BankBranchName" ColumnName="BankBranchName" />
+          <ScalarProperty Name="PaymentBy" ColumnName="PaymentBy" />
+          <ScalarProperty Name="PaymentAmount" ColumnName="PaymentAmount" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Bill_Payment_Status">
+      <EntityTypeMapping TypeName="InventoryModel.Bill_Payment_Status">
+        <MappingFragment StoreEntitySet="Bill_Payment_Status">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="BillStatusName" ColumnName="BillStatusName" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Bill_PaymentType">
+      <EntityTypeMapping TypeName="InventoryModel.Bill_PaymentType">
+        <MappingFragment StoreEntitySet="Bill_PaymentType">
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="PaymentTypeName" ColumnName="PaymentTypeName" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BillDetails">
+      <EntityTypeMapping TypeName="InventoryModel.BillDetail">
+        <MappingFragment StoreEntitySet="BillDetails">
+          <ScalarProperty Name="BillID" ColumnName="BillID" />
+          <ScalarProperty Name="ChallanID" ColumnName="ChallanID" />
+          <ScalarProperty Name="SLNo" ColumnName="SLNo" />
+          <ScalarProperty Name="POID" ColumnName="POID" />
+          <ScalarProperty Name="GRNID" ColumnName="GRNID" />
+          <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+          <ScalarProperty Name="BillQty" ColumnName="BillQty" />
+          <ScalarProperty Name="Rate" ColumnName="Rate" />
+          <ScalarProperty Name="BillAmount" ColumnName="BillAmount" />
+          <ScalarProperty Name="VatAmt" ColumnName="VatAmt" />
+          <ScalarProperty Name="AITAmt" ColumnName="AITAmt" />
+          <ScalarProperty Name="BillRemarks" ColumnName="BillRemarks" />
+          <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BillMasters">
+      <EntityTypeMapping TypeName="InventoryModel.BillMaster">
+        <MappingFragment StoreEntitySet="BillMaster">
+          <ScalarProperty Name="BillCorrectionRemarks" ColumnName="BillCorrectionRemarks" />
+          <ScalarProperty Name="BillID" ColumnName="BillID" />
+          <ScalarProperty Name="BillDate" ColumnName="BillDate" />
+          <ScalarProperty Name="SubmittedBy" ColumnName="SubmittedBy" />
+          <ScalarProperty Name="BillGroup" ColumnName="BillGroup" />
+          <ScalarProperty Name="SupplierID" ColumnName="SupplierID" />
+          <ScalarProperty Name="SupplierBillNo" ColumnName="SupplierBillNo" />
+          <ScalarProperty Name="SBillDate" ColumnName="SBillDate" />
+          <ScalarProperty Name="BillDescription" ColumnName="BillDescription" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="AccountsReceived" ColumnName="AccountsReceived" />
+          <ScalarProperty Name="AccountsReceiveDate" ColumnName="AccountsReceiveDate" />
+          <ScalarProperty Name="AccountsReceiveBy" ColumnName="AccountsReceiveBy" />
+          <ScalarProperty Name="AccountsRemarks" ColumnName="AccountsRemarks" />
+          <ScalarProperty Name="IsBillSettled" ColumnName="IsBillSettled" />
+          <ScalarProperty Name="BillSettledOn" ColumnName="BillSettledOn" />
+          <ScalarProperty Name="BillSettleRemarks" ColumnName="BillSettleRemarks" />
+          <ScalarProperty Name="BillSettledBy" ColumnName="BillSettledBy" />
+          <ScalarProperty Name="CarryingCharge" ColumnName="CarryingCharge" />
+          <ScalarProperty Name="LoadingCharge" ColumnName="LoadingCharge" />
+          <ScalarProperty Name="OtherCharge" ColumnName="OtherCharge" />
+          <ScalarProperty Name="AdvancePaid" ColumnName="AdvancePaid" />
+          <ScalarProperty Name="Transferred" ColumnName="Transferred" />
+          <ScalarProperty Name="HOTransferred" ColumnName="HOTransferred" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Comparative_Study">
+      <EntityTypeMapping TypeName="InventoryModel.Comparative_Study">
+        <MappingFragment StoreEntitySet="Comparative_Study">
+          <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+          <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+          <ScalarProperty Name="ReasonToCanceled" ColumnName="ReasonToCanceled" />
+          <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CSCode" ColumnName="CSCode" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="IsAccountsApproved" ColumnName="IsAccountsApproved" />
+          <ScalarProperty Name="IsMarketingGMVerified" ColumnName="IsMarketingGMVerified" />
+          <ScalarProperty Name="IsManagementApproved" ColumnName="IsManagementApproved" />
+          <ScalarProperty Name="IsReviewed" ColumnName="IsReviewed" />
+          <ScalarProperty Name="ReviewRemarks" ColumnName="ReviewRemarks" />
+          <ScalarProperty Name="ReviewedOn" ColumnName="ReviewedOn" />
+          <ScalarProperty Name="ReviewedByID" ColumnName="ReviewedByID" />
+          <ScalarProperty Name="AccountsApprovedOn" ColumnName="AccountsApprovedOn" />
+          <ScalarProperty Name="AccountsApprovalRemarks" ColumnName="AccountsApprovalRemarks" />
+          <ScalarProperty Name="AccountsApprovedByID" ColumnName="AccountsApprovedByID" />
+          <ScalarProperty Name="MarketingGMVerifiedOn" ColumnName="MarketingGMVerifiedOn" />
+          <ScalarProperty Name="MarketingGMVerifiedRemarks" ColumnName="MarketingGMVerifiedRemarks" />
+          <ScalarProperty Name="MarketingGMVerifiedByID" ColumnName="MarketingGMVerifiedByID" />
+          <ScalarProperty Name="ManagementApprovedOn" ColumnName="ManagementApprovedOn" />
+          <ScalarProperty Name="ManagementApprovedById" ColumnName="ManagementApprovedById" />
+          <ScalarProperty Name="ManagementApprovalRemarks" ColumnName="ManagementApprovalRemarks" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Comparative_Study_Details">
+      <EntityTypeMapping TypeName="InventoryModel.Comparative_Study_Details">
+        <MappingFragment StoreEntitySet="Comparative_Study_Details">
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="ManagementApprovalRemarks" ColumnName="ManagementApprovalRemarks" />
+          <ScalarProperty Name="ManagementApprovedById" ColumnName="ManagementApprovedById" />
+          <ScalarProperty Name="ManagementApprovedOn" ColumnName="ManagementApprovedOn" />
+          <ScalarProperty Name="MarketingGMVerifiedByID" ColumnName="MarketingGMVerifiedByID" />
+          <ScalarProperty Name="MarketingGMVerifiedRemarks" ColumnName="MarketingGMVerifiedRemarks" />
+          <ScalarProperty Name="MarketingGMVerifiedOn" ColumnName="MarketingGMVerifiedOn" />
+          <ScalarProperty Name="AccountsApprovedByID" ColumnName="AccountsApprovedByID" />
+          <ScalarProperty Name="AccountsApprovalRemarks" ColumnName="AccountsApprovalRemarks" />
+          <ScalarProperty Name="AccountsApprovedOn" ColumnName="AccountsApprovedOn" />
+          <ScalarProperty Name="ReviewedByID" ColumnName="ReviewedByID" />
+          <ScalarProperty Name="ReviewedOn" ColumnName="ReviewedOn" />
+          <ScalarProperty Name="ReviewRemarks" ColumnName="ReviewRemarks" />
+          <ScalarProperty Name="IsReviewed" ColumnName="IsReviewed" />
+          <ScalarProperty Name="IsManagementApproved" ColumnName="IsManagementApproved" />
+          <ScalarProperty Name="IsMarketingGMVerified" ColumnName="IsMarketingGMVerified" />
+          <ScalarProperty Name="IsAccountsApproved" ColumnName="IsAccountsApproved" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CSID" ColumnName="CSID" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Comparative_Study_Internal_Approval">
+      <EntityTypeMapping TypeName="InventoryModel.Comparative_Study_Internal_Approval">
+        <MappingFragment StoreEntitySet="Comparative_Study_Internal_Approval">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="InternalApprovalCode" ColumnName="InternalApprovalCode" />
+          <ScalarProperty Name="ReportDate" ColumnName="ReportDate" />
+          <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Comparative_Study_Internal_Approval_Details">
+      <EntityTypeMapping TypeName="InventoryModel.Comparative_Study_Internal_Approval_Details">
+        <MappingFragment StoreEntitySet="Comparative_Study_Internal_Approval_Details">
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="InternalApprovalID" ColumnName="InternalApprovalID" />
+          <ScalarProperty Name="CSID" ColumnName="CSID" />
+          <ScalarProperty Name="IsPurchaseOrderDone" ColumnName="IsPurchaseOrderDone" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GRNDetails">
+      <EntityTypeMapping TypeName="InventoryModel.GRNDetail">
+        <MappingFragment StoreEntitySet="GRNDetail">
+          <ScalarProperty Name="GRNID" ColumnName="GRNID" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="Qty" ColumnName="Qty" />
+          <ScalarProperty Name="UOM" ColumnName="UOM" />
+          <ScalarProperty Name="ReceiveQty" ColumnName="ReceiveQty" />
+          <ScalarProperty Name="Rate" ColumnName="Rate" />
+          <ScalarProperty Name="BatchNo" ColumnName="BatchNo" />
+          <ScalarProperty Name="MFGDate" ColumnName="MFGDate" />
+          <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+          <ScalarProperty Name="PackingInfo" ColumnName="PackingInfo" />
+          <ScalarProperty Name="Damage" ColumnName="Damage" />
+          <ScalarProperty Name="RoomNo" ColumnName="RoomNo" />
+          <ScalarProperty Name="RackNo" ColumnName="RackNo" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GRNMasters">
+      <EntityTypeMapping TypeName="InventoryModel.GRNMaster">
+        <MappingFragment StoreEntitySet="GRNMaster">
+          <ScalarProperty Name="GRNID" ColumnName="GRNID" />
+          <ScalarProperty Name="GRNDate" ColumnName="GRNDate" />
+          <ScalarProperty Name="ReceiveType" ColumnName="ReceiveType" />
+          <ScalarProperty Name="SupplierID" ColumnName="SupplierID" />
+          <ScalarProperty Name="POID" ColumnName="POID" />
+          <ScalarProperty Name="LCID" ColumnName="LCID" />
+          <ScalarProperty Name="ProjectCD" ColumnName="ProjectCD" />
+          <ScalarProperty Name="IssueID" ColumnName="IssueID" />
+          <ScalarProperty Name="QCPriority" ColumnName="QCPriority" />
+          <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+          <ScalarProperty Name="ApprovedBy" ColumnName="ApprovedBy" />
+          <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+          <ScalarProperty Name="ApproveComment" ColumnName="ApproveComment" />
+          <ScalarProperty Name="Source" ColumnName="Source" />
+          <ScalarProperty Name="StorageCondition" ColumnName="StorageCondition" />
+          <ScalarProperty Name="Indication" ColumnName="Indication" />
+          <ScalarProperty Name="NoofConRec" ColumnName="NoofConRec" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="ChallanNo" ColumnName="ChallanNo" />
+          <ScalarProperty Name="ChallanDate" ColumnName="ChallanDate" />
+          <ScalarProperty Name="CustomNo" ColumnName="CustomNo" />
+          <ScalarProperty Name="LocalBatchNo" ColumnName="LocalBatchNo" />
+          <ScalarProperty Name="BatchID" ColumnName="BatchID" />
+          <ScalarProperty Name="IsVatChallan" ColumnName="IsVatChallan" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="MachinenameIP" ColumnName="MachinenameIP" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LCs">
+      <EntityTypeMapping TypeName="InventoryModel.LC">
+        <MappingFragment StoreEntitySet="LC">
+          <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+          <ScalarProperty Name="ReasonToCancel" ColumnName="ReasonToCancel" />
+          <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+          <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+          <ScalarProperty Name="ClosedBy" ColumnName="ClosedBy" />
+          <ScalarProperty Name="ClosedRemarks" ColumnName="ClosedRemarks" />
+          <ScalarProperty Name="ClosedOn" ColumnName="ClosedOn" />
+          <ScalarProperty Name="IsClosed" ColumnName="IsClosed" />
+          <ScalarProperty Name="LCID" ColumnName="LCID" />
+          <ScalarProperty Name="LCNo" ColumnName="LCNo" />
+          <ScalarProperty Name="LCDate" ColumnName="LCDate" />
+          <ScalarProperty Name="LastShipDate" ColumnName="LastShipDate" />
+          <ScalarProperty Name="Currency" ColumnName="Currency" />
+          <ScalarProperty Name="ConvRate" ColumnName="ConvRate" />
+          <ScalarProperty Name="LCValue" ColumnName="LCValue" />
+          <ScalarProperty Name="ExpireDate" ColumnName="ExpireDate" />
+          <ScalarProperty Name="SupplierID" ColumnName="SupplierID" />
+          <ScalarProperty Name="BankID" ColumnName="BankID" />
+          <ScalarProperty Name="AdvisedBankID" ColumnName="AdvisedBankID" />
+          <ScalarProperty Name="IndenterID" ColumnName="IndenterID" />
+          <ScalarProperty Name="IndentNo" ColumnName="IndentNo" />
+          <ScalarProperty Name="InsuranceNo" ColumnName="InsuranceNo" />
+          <ScalarProperty Name="InsuranceDate" ColumnName="InsuranceDate" />
+          <ScalarProperty Name="InsuranceValue" ColumnName="InsuranceValue" />
+          <ScalarProperty Name="LCTT" ColumnName="LCTT" />
+          <ScalarProperty Name="IsLocked" ColumnName="IsLocked" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="MachinenameIP" ColumnName="MachinenameIP" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Materials">
+      <EntityTypeMapping TypeName="InventoryModel.Material">
+        <MappingFragment StoreEntitySet="Material">
+          <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="ProductType" ColumnName="ProductType" />
+          <ScalarProperty Name="ProductCategory" ColumnName="ProductCategory" />
+          <ScalarProperty Name="MaterialName" ColumnName="MaterialName" />
+          <ScalarProperty Name="MaterialGrade" ColumnName="MaterialGrade" />
+          <ScalarProperty Name="InventoryLocation" ColumnName="InventoryLocation" />
+          <ScalarProperty Name="Source" ColumnName="Source" />
+          <ScalarProperty Name="MSL" ColumnName="MSL" />
+          <ScalarProperty Name="MOQ" ColumnName="MOQ" />
+          <ScalarProperty Name="UOM" ColumnName="UOM" />
+          <ScalarProperty Name="PharmaRef" ColumnName="PharmaRef" />
+          <ScalarProperty Name="VendorLeadTime" ColumnName="VendorLeadTime" />
+          <ScalarProperty Name="BlockListLeadTime" ColumnName="BlockListLeadTime" />
+          <ScalarProperty Name="SCLeadTime" ColumnName="SCLeadTime" />
+          <ScalarProperty Name="QCLeadTime" ColumnName="QCLeadTime" />
+          <ScalarProperty Name="ReTestLeadTime" ColumnName="ReTestLeadTime" />
+          <ScalarProperty Name="ShortSpec" ColumnName="ShortSpec" />
+          <ScalarProperty Name="DefaultModeofShip" ColumnName="DefaultModeofShip" />
+          <ScalarProperty Name="RequisitionUOM" ColumnName="RequisitionUOM" />
+          <ScalarProperty Name="RUOMConvFac" ColumnName="RUOMConvFac" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="MachinenameIP" ColumnName="MachinenameIP" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="POReqs">
+      <EntityTypeMapping TypeName="InventoryModel.POReq">
+        <MappingFragment StoreEntitySet="POReq">
+          <ScalarProperty Name="SplittedRequisitionID" ColumnName="SplittedRequisitionID" />
+          <ScalarProperty Name="SplitRequisitionRemarks" ColumnName="SplitRequisitionRemarks" />
+          <ScalarProperty Name="IsRequisitionSplitted" ColumnName="IsRequisitionSplitted" />
+          <ScalarProperty Name="RequisitionID" ColumnName="RequisitionID" />
+          <ScalarProperty Name="ReqDate" ColumnName="ReqDate" />
+          <ScalarProperty Name="Raisedby" ColumnName="Raisedby" />
+          <ScalarProperty Name="MaterialGroup" ColumnName="MaterialGroup" />
+          <ScalarProperty Name="ReqFor" ColumnName="ReqFor" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="IsEmailSent" ColumnName="IsEmailSent" />
+          <ScalarProperty Name="EmailSentOn" ColumnName="EmailSentOn" />
+          <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+          <ScalarProperty Name="ApprovedBY" ColumnName="ApprovedBY" />
+          <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+          <ScalarProperty Name="ApprovedComment" ColumnName="ApprovedComment" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="MachinenameIP" ColumnName="MachinenameIP" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="IsPPICGenerated" ColumnName="IsPPICGenerated" />
+          <ScalarProperty Name="RequisitionPriorityStatusID" ColumnName="RequisitionPriorityStatusID" />
+          <ScalarProperty Name="IsClosed" ColumnName="IsClosed" />
+          <ScalarProperty Name="ClosedDate" ColumnName="ClosedDate" />
+          <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+          <ScalarProperty Name="ReasonToCancel" ColumnName="ReasonToCancel" />
+          <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+          <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="POReqDetails">
+      <EntityTypeMapping TypeName="InventoryModel.POReqDetail">
+        <MappingFragment StoreEntitySet="POReqDetail">
+          <ScalarProperty Name="BaseRequisitionQuantity" ColumnName="BaseRequisitionQuantity" />
+          <ScalarProperty Name="ModeOfShipment" ColumnName="ModeOfShipment" />
+          <ScalarProperty Name="MaterialGrade" ColumnName="MaterialGrade" />
+          <ScalarProperty Name="RequisitionID" ColumnName="RequisitionID" />
+          <ScalarProperty Name="SLNo" ColumnName="SLNo" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="VersionNo" ColumnName="VersionNo" />
+          <ScalarProperty Name="Qty" ColumnName="Qty" />
+          <ScalarProperty Name="DeliveryDate" ColumnName="DeliveryDate" />
+          <ScalarProperty Name="UOM" ColumnName="UOM" />
+          <ScalarProperty Name="LastStockQty" ColumnName="LastStockQty" />
+          <ScalarProperty Name="QuotationInvitationID" ColumnName="QuotationInvitationID" />
+          <ScalarProperty Name="LastReceivedDate" ColumnName="LastReceivedDate" />
+          <ScalarProperty Name="LastPurchaseRate" ColumnName="LastPurchaseRate" />
+          <ScalarProperty Name="IsClosed" ColumnName="IsClosed" />
+          <ScalarProperty Name="ClosedDate" ColumnName="ClosedDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PriorityStatus">
+      <EntityTypeMapping TypeName="InventoryModel.PriorityStatu">
+        <MappingFragment StoreEntitySet="PriorityStatus">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="PriorityStatusName" ColumnName="PriorityStatusName" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Quotation_Invitation_Details">
+      <EntityTypeMapping TypeName="InventoryModel.Quotation_Invitation_Details">
+        <MappingFragment StoreEntitySet="Quotation_Invitation_Details">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="QuotationInvitationID" ColumnName="QuotationInvitationID" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Quotation_Invitations">
+      <EntityTypeMapping TypeName="InventoryModel.Quotation_Invitations">
+        <MappingFragment StoreEntitySet="Quotation_Invitations">
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+          <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+          <ScalarProperty Name="ReasonToCanceled" ColumnName="ReasonToCanceled" />
+          <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="QuotationCode" ColumnName="QuotationCode" />
+          <ScalarProperty Name="SentByID" ColumnName="SentByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Quotation_Received">
+      <EntityTypeMapping TypeName="InventoryModel.Quotation_Received">
+        <MappingFragment StoreEntitySet="Quotation_Received">
+          <ScalarProperty Name="IsReceiveComplete" ColumnName="IsReceiveComplete" />
+          <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+          <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+          <ScalarProperty Name="ReasonToCanceled" ColumnName="ReasonToCanceled" />
+          <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="QuotationReceivedOn" ColumnName="QuotationReceivedOn" />
+          <ScalarProperty Name="ReceivedById" ColumnName="ReceivedById" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Quotation_Received_Details">
+      <EntityTypeMapping TypeName="InventoryModel.Quotation_Received_Details">
+        <MappingFragment StoreEntitySet="Quotation_Received_Details">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="QuotationInvitationID" ColumnName="QuotationInvitationID" />
+          <ScalarProperty Name="QuotationReceiveID" ColumnName="QuotationReceiveID" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="ReceivedQuantity" ColumnName="ReceivedQuantity" />
+          <ScalarProperty Name="ReceivedPrice" ColumnName="ReceivedPrice" />
+          <ScalarProperty Name="VendorRemarks" ColumnName="VendorRemarks" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Suppliers">
+      <EntityTypeMapping TypeName="InventoryModel.Supplier">
+        <MappingFragment StoreEntitySet="Supplier">
+          <ScalarProperty Name="SupplierID" ColumnName="SupplierID" />
+          <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="SupplierType" ColumnName="SupplierType" />
+          <ScalarProperty Name="SupplierCategory" ColumnName="SupplierCategory" />
+          <ScalarProperty Name="ContactPerson" ColumnName="ContactPerson" />
+          <ScalarProperty Name="Fax" ColumnName="Fax" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Country" ColumnName="Country" />
+          <ScalarProperty Name="Webaddress" ColumnName="Webaddress" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Supplier_Design_Submit">
+      <EntityTypeMapping TypeName="InventoryModel.Supplier_Design_Submit">
+        <MappingFragment StoreEntitySet="Supplier_Design_Submit">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="IsEmailSent" ColumnName="IsEmailSent" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Supplier_TDS">
+      <EntityTypeMapping TypeName="InventoryModel.Supplier_TDS">
+        <MappingFragment StoreEntitySet="Supplier_TDS">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="BillGroupID" ColumnName="BillGroupID" />
+          <ScalarProperty Name="TDSPercent" ColumnName="TDSPercent" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RequisitionFollowUps">
+      <EntityTypeMapping TypeName="InventoryModel.RequisitionFollowUp">
+        <MappingFragment StoreEntitySet="RequisitionFollowUp">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="ClosedBy" ColumnName="ClosedBy" />
+          <ScalarProperty Name="IsClosed" ColumnName="IsClosed" />
+          <ScalarProperty Name="IsUrgent" ColumnName="IsUrgent" />
+          <ScalarProperty Name="RequiredDate" ColumnName="RequiredDate" />
+          <ScalarProperty Name="ActualAvailableDate" ColumnName="ActualAvailableDate" />
+          <ScalarProperty Name="RemarksFromSCM" ColumnName="RemarksFromSCM" />
+          <ScalarProperty Name="TentativeAvailableDate" ColumnName="TentativeAvailableDate" />
+          <ScalarProperty Name="RemarksFromFactory" ColumnName="RemarksFromFactory" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="EntryDate" ColumnName="EntryDate" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="IntermediateMaterialConversions">
+      <EntityTypeMapping TypeName="InventoryModel.IntermediateMaterialConversion">
+        <MappingFragment StoreEntitySet="IntermediateMaterialConversion">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="MaterialCodeTo" ColumnName="MaterialCodeTo" />
+          <ScalarProperty Name="MaterialCodeFrom" ColumnName="MaterialCodeFrom" />
+          <ScalarProperty Name="ProductionLocationID" ColumnName="ProductionLocationID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DosageForms">
+      <EntityTypeMapping TypeName="InventoryModel.DosageForm">
+        <MappingFragment StoreEntitySet="DosageForm">
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="DosageFormName" ColumnName="DosageFormName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProductionLocations">
+      <EntityTypeMapping TypeName="InventoryModel.ProductionLocation">
+        <MappingFragment StoreEntitySet="ProductionLocation">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="LocationName" ColumnName="LocationName" />
+          <ScalarProperty Name="LocationCode" ColumnName="LocationCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProductionScheduleIgnoredMaterials">
+      <EntityTypeMapping TypeName="InventoryModel.ProductionScheduleIgnoredMaterial">
+        <MappingFragment StoreEntitySet="ProductionScheduleIgnoredMaterial">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BankInfoes">
+      <EntityTypeMapping TypeName="InventoryModel.BankInfo">
+        <MappingFragment StoreEntitySet="BankInfo">
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="Country" ColumnName="Country" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="BankName" ColumnName="BankName" />
+          <ScalarProperty Name="BankID" ColumnName="BankID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProductPriorities">
+      <EntityTypeMapping TypeName="InventoryModel.ProductPriority">
+        <MappingFragment StoreEntitySet="ProductPriority">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="PriorityIndex" ColumnName="PriorityIndex" />
+          <ScalarProperty Name="ProductPriorityCode" ColumnName="ProductPriorityCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProductProcesses">
+      <EntityTypeMapping TypeName="InventoryModel.ProductProcess">
+        <MappingFragment StoreEntitySet="ProductProcess">
+          <ScalarProperty Name="ContinuousBatchIPQC" ColumnName="ContinuousBatchIPQC" />
+          <ScalarProperty Name="StartBatchIPQC" ColumnName="StartBatchIPQC" />
+          <ScalarProperty Name="TimeUOM" ColumnName="TimeUOM" />
+          <ScalarProperty Name="ContinuousBatchTime" ColumnName="ContinuousBatchTime" />
+          <ScalarProperty Name="StartBatchTime" ColumnName="StartBatchTime" />
+          <ScalarProperty Name="SLNo" ColumnName="SLNo" />
+          <ScalarProperty Name="ProcessID" ColumnName="ProcessID" />
+          <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+          <ScalarProperty Name="BatchCategory" ColumnName="BatchCategory" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProcessDefs">
+      <EntityTypeMapping TypeName="InventoryModel.ProcessDef">
+        <MappingFragment StoreEntitySet="ProcessDef">
+          <ScalarProperty Name="MachineType" ColumnName="MachineType" />
+          <ScalarProperty Name="ProcessName" ColumnName="ProcessName" />
+          <ScalarProperty Name="ProcessID" ColumnName="ProcessID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Challan_Approval_Request">
+      <EntityTypeMapping TypeName="InventoryModel.Challan_Approval_Request">
+        <MappingFragment StoreEntitySet="Challan_Approval_Request">
+          <ScalarProperty Name="RequestedByID" ColumnName="RequestedByID" />
+          <ScalarProperty Name="RequestedOn" ColumnName="RequestedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Reason" ColumnName="Reason" />
+          <ScalarProperty Name="ChallanID" ColumnName="ChallanID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CodeMaps">
+      <EntityTypeMapping TypeName="InventoryModel.CodeMap">
+        <MappingFragment StoreEntitySet="CodeMap">
+          <ScalarProperty Name="SampleCode3" ColumnName="SampleCode3" />
+          <ScalarProperty Name="SampleCode2" ColumnName="SampleCode2" />
+          <ScalarProperty Name="SampleCode1" ColumnName="SampleCode1" />
+          <ScalarProperty Name="CommercialCode" ColumnName="CommercialCode" />
+          <ScalarProperty Name="BulkCode" ColumnName="BulkCode" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PODetails">
+      <EntityTypeMapping TypeName="InventoryModel.PODetail">
+        <MappingFragment StoreEntitySet="PODetail">
+          <ScalarProperty Name="TotalValue" ColumnName="TotalValue" />
+          <ScalarProperty Name="Discount" ColumnName="Discount" />
+          <ScalarProperty Name="Vat" ColumnName="Vat" />
+          <ScalarProperty Name="Rate" ColumnName="Rate" />
+          <ScalarProperty Name="Qty" ColumnName="Qty" />
+          <ScalarProperty Name="UOM" ColumnName="UOM" />
+          <ScalarProperty Name="CountryofOrigin" ColumnName="CountryofOrigin" />
+          <ScalarProperty Name="VersionNo" ColumnName="VersionNo" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="CSID" ColumnName="CSID" />
+          <ScalarProperty Name="RequisitionID" ColumnName="RequisitionID" />
+          <ScalarProperty Name="SLNo" ColumnName="SLNo" />
+          <ScalarProperty Name="POID" ColumnName="POID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Quotation_Invitation_Import_Details">
+      <EntityTypeMapping TypeName="InventoryModel.Quotation_Invitation_Import_Details">
+        <MappingFragment StoreEntitySet="Quotation_Invitation_Import_Details">
+          <ScalarProperty Name="ManufacturerCode" ColumnName="ManufacturerCode" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="InviteCPTRate" ColumnName="InviteCPTRate" />
+          <ScalarProperty Name="InviteFOBRate" ColumnName="InviteFOBRate" />
+          <ScalarProperty Name="ModeOfShipment" ColumnName="ModeOfShipment" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="LastDateOfQuotationSubmission" ColumnName="LastDateOfQuotationSubmission" />
+          <ScalarProperty Name="IndentorCode" ColumnName="IndentorCode" />
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="QuotationInvitationID" ColumnName="QuotationInvitationID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Quotation_Invitations_Import">
+      <EntityTypeMapping TypeName="InventoryModel.Quotation_Invitations_Import">
+        <MappingFragment StoreEntitySet="Quotation_Invitations_Import">
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+          <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+          <ScalarProperty Name="ReasonToCanceled" ColumnName="ReasonToCanceled" />
+          <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+          <ScalarProperty Name="MandatoryCheckList" ColumnName="MandatoryCheckList" />
+          <ScalarProperty Name="TermAndCondition" ColumnName="TermAndCondition" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="SentByID" ColumnName="SentByID" />
+          <ScalarProperty Name="QuotationCode" ColumnName="QuotationCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Currencies">
+      <EntityTypeMapping TypeName="InventoryModel.Currency">
+        <MappingFragment StoreEntitySet="Currency">
+          <ScalarProperty Name="CurrencyConversionRate" ColumnName="CurrencyConversionRate" />
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="CurrencyName" ColumnName="CurrencyName" />
+          <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Quotation_Received_Import">
+      <EntityTypeMapping TypeName="InventoryModel.Quotation_Received_Import">
+        <MappingFragment StoreEntitySet="Quotation_Received_Import">
+          <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+          <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+          <ScalarProperty Name="ReasonToCanceled" ColumnName="ReasonToCanceled" />
+          <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+          <ScalarProperty Name="IsReceiveComplete" ColumnName="IsReceiveComplete" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="ReceivedById" ColumnName="ReceivedById" />
+          <ScalarProperty Name="QuotationReceivedOn" ColumnName="QuotationReceivedOn" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Quotation_Received_Import_Details">
+      <EntityTypeMapping TypeName="InventoryModel.Quotation_Received_Import_Details">
+        <MappingFragment StoreEntitySet="Quotation_Received_Import_Details">
+          <ScalarProperty Name="ManufacturerCode" ColumnName="ManufacturerCode" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="CPTRate" ColumnName="CPTRate" />
+          <ScalarProperty Name="FOBRate" ColumnName="FOBRate" />
+          <ScalarProperty Name="CurrencyConversionRate" ColumnName="CurrencyConversionRate" />
+          <ScalarProperty Name="PackagingInfo" ColumnName="PackagingInfo" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="IndentorCode" ColumnName="IndentorCode" />
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+          <ScalarProperty Name="ModeOfShipment" ColumnName="ModeOfShipment" />
+          <ScalarProperty Name="VendorRemarks" ColumnName="VendorRemarks" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="QuotationReceiveID" ColumnName="QuotationReceiveID" />
+          <ScalarProperty Name="QuotationInvitationID" ColumnName="QuotationInvitationID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Comparative_Study_Import">
+      <EntityTypeMapping TypeName="InventoryModel.Comparative_Study_Import">
+        <MappingFragment StoreEntitySet="Comparative_Study_Import">
+          <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+          <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+          <ScalarProperty Name="ReasonToCanceled" ColumnName="ReasonToCanceled" />
+          <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="ManagementApprovalRemarks" ColumnName="ManagementApprovalRemarks" />
+          <ScalarProperty Name="ManagementApprovedById" ColumnName="ManagementApprovedById" />
+          <ScalarProperty Name="ManagementApprovedOn" ColumnName="ManagementApprovedOn" />
+          <ScalarProperty Name="MarketingGMVerifiedByID" ColumnName="MarketingGMVerifiedByID" />
+          <ScalarProperty Name="MarketingGMVerifiedRemarks" ColumnName="MarketingGMVerifiedRemarks" />
+          <ScalarProperty Name="MarketingGMVerifiedOn" ColumnName="MarketingGMVerifiedOn" />
+          <ScalarProperty Name="AccountsApprovedByID" ColumnName="AccountsApprovedByID" />
+          <ScalarProperty Name="AccountsApprovalRemarks" ColumnName="AccountsApprovalRemarks" />
+          <ScalarProperty Name="AccountsApprovedOn" ColumnName="AccountsApprovedOn" />
+          <ScalarProperty Name="ReviewedByID" ColumnName="ReviewedByID" />
+          <ScalarProperty Name="ReviewedOn" ColumnName="ReviewedOn" />
+          <ScalarProperty Name="ReviewRemarks" ColumnName="ReviewRemarks" />
+          <ScalarProperty Name="IsReviewed" ColumnName="IsReviewed" />
+          <ScalarProperty Name="IsManagementApproved" ColumnName="IsManagementApproved" />
+          <ScalarProperty Name="IsMarketingGMVerified" ColumnName="IsMarketingGMVerified" />
+          <ScalarProperty Name="IsAccountsApproved" ColumnName="IsAccountsApproved" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="CSCode" ColumnName="CSCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Comparative_Study_Import_Details">
+      <EntityTypeMapping TypeName="InventoryModel.Comparative_Study_Import_Details">
+        <MappingFragment StoreEntitySet="Comparative_Study_Import_Details">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="ManagementApprovalRemarks" ColumnName="ManagementApprovalRemarks" />
+          <ScalarProperty Name="ManagementApprovedById" ColumnName="ManagementApprovedById" />
+          <ScalarProperty Name="ManagementApprovedOn" ColumnName="ManagementApprovedOn" />
+          <ScalarProperty Name="MarketingGMVerifiedByID" ColumnName="MarketingGMVerifiedByID" />
+          <ScalarProperty Name="MarketingGMVerifiedRemarks" ColumnName="MarketingGMVerifiedRemarks" />
+          <ScalarProperty Name="MarketingGMVerifiedOn" ColumnName="MarketingGMVerifiedOn" />
+          <ScalarProperty Name="AccountsApprovedByID" ColumnName="AccountsApprovedByID" />
+          <ScalarProperty Name="AccountsApprovalRemarks" ColumnName="AccountsApprovalRemarks" />
+          <ScalarProperty Name="AccountsApprovedOn" ColumnName="AccountsApprovedOn" />
+          <ScalarProperty Name="ReviewedByID" ColumnName="ReviewedByID" />
+          <ScalarProperty Name="ReviewedOn" ColumnName="ReviewedOn" />
+          <ScalarProperty Name="ReviewRemarks" ColumnName="ReviewRemarks" />
+          <ScalarProperty Name="IsReviewed" ColumnName="IsReviewed" />
+          <ScalarProperty Name="IsManagementApproved" ColumnName="IsManagementApproved" />
+          <ScalarProperty Name="IsMarketingGMVerified" ColumnName="IsMarketingGMVerified" />
+          <ScalarProperty Name="IsAccountsApproved" ColumnName="IsAccountsApproved" />
+          <ScalarProperty Name="ManufacturerCode" ColumnName="ManufacturerCode" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="DeliveryMode" ColumnName="DeliveryMode" />
+          <ScalarProperty Name="CurrencyConversionRate" ColumnName="CurrencyConversionRate" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="ModeOfShipment" ColumnName="ModeOfShipment" />
+          <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+          <ScalarProperty Name="Rate" ColumnName="Rate" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="IndentorCode" ColumnName="IndentorCode" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="CSID" ColumnName="CSID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Comparative_Study_Import_InternalApproval">
+      <EntityTypeMapping TypeName="InventoryModel.Comparative_Study_Import_InternalApproval">
+        <MappingFragment StoreEntitySet="Comparative_Study_Import_InternalApproval">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+          <ScalarProperty Name="ReportDate" ColumnName="ReportDate" />
+          <ScalarProperty Name="InternalApprovalCode" ColumnName="InternalApprovalCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Comparative_Study_Import_InternalApproval_Details">
+      <EntityTypeMapping TypeName="InventoryModel.Comparative_Study_Import_InternalApproval_Details">
+        <MappingFragment StoreEntitySet="Comparative_Study_Import_InternalApproval_Details">
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="IsPurchaseOrderDone" ColumnName="IsPurchaseOrderDone" />
+          <ScalarProperty Name="CSID" ColumnName="CSID" />
+          <ScalarProperty Name="InternalApprovalID" ColumnName="InternalApprovalID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProformaInvoice_Invitation">
+      <EntityTypeMapping TypeName="InventoryModel.ProformaInvoice_Invitation">
+        <MappingFragment StoreEntitySet="ProformaInvoice_Invitation">
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="PICode" ColumnName="PICode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProformaInvoice_Invitation_Details">
+      <EntityTypeMapping TypeName="InventoryModel.ProformaInvoice_Invitation_Details">
+        <MappingFragment StoreEntitySet="ProformaInvoice_Invitation_Details">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="CSID" ColumnName="CSID" />
+          <ScalarProperty Name="PIID" ColumnName="PIID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProformaInvoices">
+      <EntityTypeMapping TypeName="InventoryModel.ProformaInvoice">
+        <MappingFragment StoreEntitySet="ProformaInvoice">
+          <ScalarProperty Name="PortOfShipment" ColumnName="PortOfShipment" />
+          <ScalarProperty Name="DeliveryTerm" ColumnName="DeliveryTerm" />
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="Delivery" ColumnName="Delivery" />
+          <ScalarProperty Name="Payment" ColumnName="Payment" />
+          <ScalarProperty Name="DocumentsForExporter" ColumnName="DocumentsForExporter" />
+          <ScalarProperty Name="ShelfLife" ColumnName="ShelfLife" />
+          <ScalarProperty Name="PartShipment" ColumnName="PartShipment" />
+          <ScalarProperty Name="TransShipment" ColumnName="TransShipment" />
+          <ScalarProperty Name="PackingInfo" ColumnName="PackingInfo" />
+          <ScalarProperty Name="OriginOfGoods" ColumnName="OriginOfGoods" />
+          <ScalarProperty Name="RevisedDate" ColumnName="RevisedDate" />
+          <ScalarProperty Name="PINumber" ColumnName="PINumber" />
+          <ScalarProperty Name="PICode" ColumnName="PICode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProformaInvoice_Details">
+      <EntityTypeMapping TypeName="InventoryModel.ProformaInvoice_Details">
+        <MappingFragment StoreEntitySet="ProformaInvoice_Details">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="ModeOfShipment" ColumnName="ModeOfShipment" />
+          <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+          <ScalarProperty Name="Rate" ColumnName="Rate" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="HSCode" ColumnName="HSCode" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="CSID" ColumnName="CSID" />
+          <ScalarProperty Name="PIID" ColumnName="PIID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Proforma_BlockList">
+      <EntityTypeMapping TypeName="InventoryModel.Proforma_BlockList">
+        <MappingFragment StoreEntitySet="Proforma_BlockList">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+          <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+          <ScalarProperty Name="ApprovedOn" ColumnName="ApprovedOn" />
+          <ScalarProperty Name="ApprovedReferenceNumber" ColumnName="ApprovedReferenceNumber" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="ProductExecutiveID" ColumnName="ProductExecutiveID" />
+          <ScalarProperty Name="FinancialYearEnd" ColumnName="FinancialYearEnd" />
+          <ScalarProperty Name="FinancialYearStart" ColumnName="FinancialYearStart" />
+          <ScalarProperty Name="SubmissionDate" ColumnName="SubmissionDate" />
+          <ScalarProperty Name="ReferenceCode" ColumnName="ReferenceCode" />
+          <ScalarProperty Name="BlockListCode" ColumnName="BlockListCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Proforma_BlockList_Details">
+      <EntityTypeMapping TypeName="InventoryModel.Proforma_BlockList_Details">
+        <MappingFragment StoreEntitySet="Proforma_BlockList_Details">
+          <ScalarProperty Name="ModeOfShipment" ColumnName="ModeOfShipment" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="CurrentYearApprovedQuantity" ColumnName="CurrentYearApprovedQuantity" />
+          <ScalarProperty Name="LastYearFinishGoodQuantity" ColumnName="LastYearFinishGoodQuantity" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="DMLInclude" ColumnName="DMLInclude" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="UOM" ColumnName="UOM" />
+          <ScalarProperty Name="CountryName" ColumnName="CountryName" />
+          <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CurrentYearImportQuantity" ColumnName="CurrentYearImportQuantity" />
+          <ScalarProperty Name="LastYearImportQuantity" ColumnName="LastYearImportQuantity" />
+          <ScalarProperty Name="FinishGoodProductName" ColumnName="FinishGoodProductName" />
+          <ScalarProperty Name="CurrencyConversionRate" ColumnName="CurrencyConversionRate" />
+          <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="ManufacturerCode" ColumnName="ManufacturerCode" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="BlockListID" ColumnName="BlockListID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BankOfSuppliers">
+      <EntityTypeMapping TypeName="InventoryModel.BankOfSupplier">
+        <MappingFragment StoreEntitySet="BankOfSupplier">
+          <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="WebSite" ColumnName="WebSite" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Country" ColumnName="Country" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="BranchName" ColumnName="BranchName" />
+          <ScalarProperty Name="SwiftCode" ColumnName="SwiftCode" />
+          <ScalarProperty Name="BankName" ColumnName="BankName" />
+          <ScalarProperty Name="ShortName" ColumnName="ShortName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MaterialSourceApprovals">
+      <EntityTypeMapping TypeName="InventoryModel.MaterialSourceApproval">
+        <MappingFragment StoreEntitySet="MaterialSourceApproval">
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="IsInActive" ColumnName="IsInActive" />
+          <ScalarProperty Name="MRemarks" ColumnName="MRemarks" />
+          <ScalarProperty Name="ManufacturerID" ColumnName="ManufacturerID" />
+          <ScalarProperty Name="IRemarks" ColumnName="IRemarks" />
+          <ScalarProperty Name="IndentorID" ColumnName="IndentorID" />
+          <ScalarProperty Name="SRemarks" ColumnName="SRemarks" />
+          <ScalarProperty Name="SupplierID" ColumnName="SupplierID" />
+          <ScalarProperty Name="MaterialName" ColumnName="MaterialName" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="SLNo" ColumnName="SLNo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LCDetails">
+      <EntityTypeMapping TypeName="InventoryModel.LCDetail">
+        <MappingFragment StoreEntitySet="LCDetail">
+          <ScalarProperty Name="RTConvRate" ColumnName="RTConvRate" />
+          <ScalarProperty Name="ArrivalDate" ColumnName="ArrivalDate" />
+          <ScalarProperty Name="ShipmentDate" ColumnName="ShipmentDate" />
+          <ScalarProperty Name="ShipMode" ColumnName="ShipMode" />
+          <ScalarProperty Name="ManufacturerID" ColumnName="ManufacturerID" />
+          <ScalarProperty Name="CountryOfOrigin" ColumnName="CountryOfOrigin" />
+          <ScalarProperty Name="TotalValue" ColumnName="TotalValue" />
+          <ScalarProperty Name="Rate" ColumnName="Rate" />
+          <ScalarProperty Name="Qty" ColumnName="Qty" />
+          <ScalarProperty Name="UOM" ColumnName="UOM" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="BlockListRefNo" ColumnName="BlockListRefNo" />
+          <ScalarProperty Name="CSID" ColumnName="CSID" />
+          <ScalarProperty Name="RequisitionID" ColumnName="RequisitionID" />
+          <ScalarProperty Name="ProjectCD" ColumnName="ProjectCD" />
+          <ScalarProperty Name="LCID" ColumnName="LCID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PartsAndMachineAccessoriesLogs">
+      <EntityTypeMapping TypeName="InventoryModel.PartsAndMachineAccessoriesLog">
+        <MappingFragment StoreEntitySet="PartsAndMachineAccessoriesLog">
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="LCValue" ColumnName="LCValue" />
+          <ScalarProperty Name="LCDate" ColumnName="LCDate" />
+          <ScalarProperty Name="LCNo" ColumnName="LCNo" />
+          <ScalarProperty Name="ProformaInvoiceDate" ColumnName="ProformaInvoiceDate" />
+          <ScalarProperty Name="ProformaInvoiceNumber" ColumnName="ProformaInvoiceNumber" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PromoItems">
+      <EntityTypeMapping TypeName="InventoryModel.PromoItem">
+        <MappingFragment StoreEntitySet="PromoItems">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="LeadTime" ColumnName="LeadTime" />
+          <ScalarProperty Name="Specification" ColumnName="Specification" />
+          <ScalarProperty Name="PackSize" ColumnName="PackSize" />
+          <ScalarProperty Name="UOM" ColumnName="UOM" />
+          <ScalarProperty Name="ItemName" ColumnName="ItemName" />
+          <ScalarProperty Name="SubGroupID" ColumnName="SubGroupID" />
+          <ScalarProperty Name="PromoCode" ColumnName="PromoCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Comparative_Study_Remarks">
+      <EntityTypeMapping TypeName="InventoryModel.Comparative_Study_Remarks">
+        <MappingFragment StoreEntitySet="Comparative_Study_Remarks">
+          <ScalarProperty Name="IsImportant" ColumnName="IsImportant" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="IsSeen" ColumnName="IsSeen" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="CSID" ColumnName="CSID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Inventory_MainGroup_Suppliers">
+      <EntityTypeMapping TypeName="InventoryModel.Inventory_MainGroup_Suppliers">
+        <MappingFragment StoreEntitySet="Inventory_MainGroup_Suppliers">
+          <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="ManufacturerCode" ColumnName="ManufacturerCode" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+          <ScalarProperty Name="MainGroupID" ColumnName="MainGroupID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="POMasters">
+      <EntityTypeMapping TypeName="InventoryModel.POMaster">
+        <MappingFragment StoreEntitySet="POMaster">
+          <ScalarProperty Name="VerifiedRemarks" ColumnName="VerifiedRemarks" />
+          <ScalarProperty Name="VerifiedBy" ColumnName="VerifiedBy" />
+          <ScalarProperty Name="VerifiedOn" ColumnName="VerifiedOn" />
+          <ScalarProperty Name="IsVerified" ColumnName="IsVerified" />
+          <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+          <ScalarProperty Name="POCanceledReason" ColumnName="POCanceledReason" />
+          <ScalarProperty Name="POCanceledOn" ColumnName="POCanceledOn" />
+          <ScalarProperty Name="IsPOCanceled" ColumnName="IsPOCanceled" />
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="MachinenameIP" ColumnName="MachinenameIP" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="POClosedRemarks" ColumnName="POClosedRemarks" />
+          <ScalarProperty Name="POClosedOn" ColumnName="POClosedOn" />
+          <ScalarProperty Name="POClosedBy" ColumnName="POClosedBy" />
+          <ScalarProperty Name="IsPOClosed" ColumnName="IsPOClosed" />
+          <ScalarProperty Name="ApproveComment" ColumnName="ApproveComment" />
+          <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+          <ScalarProperty Name="ApprovedBy" ColumnName="ApprovedBy" />
+          <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+          <ScalarProperty Name="Currency" ColumnName="Currency" />
+          <ScalarProperty Name="TermsConditions" ColumnName="TermsConditions" />
+          <ScalarProperty Name="ModeofPayment" ColumnName="ModeofPayment" />
+          <ScalarProperty Name="DeliveryDate" ColumnName="DeliveryDate" />
+          <ScalarProperty Name="RequiredDate" ColumnName="RequiredDate" />
+          <ScalarProperty Name="RequiredFor" ColumnName="RequiredFor" />
+          <ScalarProperty Name="Subject" ColumnName="Subject" />
+          <ScalarProperty Name="ManufacturerID" ColumnName="ManufacturerID" />
+          <ScalarProperty Name="SupplierID" ColumnName="SupplierID" />
+          <ScalarProperty Name="PODate" ColumnName="PODate" />
+          <ScalarProperty Name="POID" ColumnName="POID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

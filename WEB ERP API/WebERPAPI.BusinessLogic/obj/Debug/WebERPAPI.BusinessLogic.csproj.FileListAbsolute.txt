@@ -1,0 +1,8 @@
+C:\PROJECT\WEB ERP API\WebERPAPI\bin\WebERPAPI.BusinessLogic.dll.config
+C:\PROJECT\WEB ERP API\WebERPAPI\bin\WebERPAPI.BusinessLogic.dll
+C:\PROJECT\WEB ERP API\WebERPAPI\bin\WebERPAPI.BusinessLogic.pdb
+C:\PROJECT\WEB ERP API\WebERPAPI.BusinessLogic\obj\Debug\WebERPAPI.BusinessLogic.csprojAssemblyReference.cache
+C:\PROJECT\WEB ERP API\WebERPAPI.BusinessLogic\obj\Debug\WebERPAPI.BusinessLogic.csproj.CoreCompileInputs.cache
+C:\PROJECT\WEB ERP API\WebERPAPI.BusinessLogic\obj\Debug\WebERPAPI.BusinessLogic.csproj.CopyComplete
+C:\PROJECT\WEB ERP API\WebERPAPI.BusinessLogic\obj\Debug\WebERPAPI.BusinessLogic.dll
+C:\PROJECT\WEB ERP API\WebERPAPI.BusinessLogic\obj\Debug\WebERPAPI.BusinessLogic.pdb

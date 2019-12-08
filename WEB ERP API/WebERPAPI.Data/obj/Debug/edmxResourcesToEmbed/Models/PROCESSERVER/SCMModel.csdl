@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="InventoryModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="SCMEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="LetterOfCredits" EntityType="InventoryModel.LetterOfCredit" />
+    <EntitySet Name="LetterOfCredits_Details" EntityType="InventoryModel.LetterOfCredits_Details" />
+    <AssociationSet Name="FK_LetterOfCredit_Details_LetterOfCredit" Association="InventoryModel.FK_LetterOfCredit_Details_LetterOfCredit">
+      <End Role="LetterOfCredit" EntitySet="LetterOfCredits" />
+      <End Role="LetterOfCredits_Details" EntitySet="LetterOfCredits_Details" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="LetterOfCredit">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LCCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="LCNumber" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="LCDate" Type="DateTime" Precision="0" />
+    <Property Name="LastShipmentDate" Type="DateTime" Precision="0" />
+    <Property Name="ExpireDate" Type="DateTime" Precision="0" />
+    <Property Name="CurrencyConversionRate" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="BankID" Type="Int32" />
+    <Property Name="AdvisoryBankID" Type="Int32" />
+    <Property Name="PreLCDate" Type="DateTime" Precision="0" />
+    <Property Name="InsuranceDate" Type="DateTime" Precision="0" />
+    <Property Name="InsuranceNumber" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="InsuranceValue" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Margin" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="LCType" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="CreditFacility" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IRCNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LCAFormNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InsuranceCoverNote" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="IsBankApproved" Type="Boolean" />
+    <Property Name="ApprovedOn" Type="DateTime" Precision="0" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsCanceled" Type="Boolean" />
+    <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledReason" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="LetterOfCredits_Details" Relationship="InventoryModel.FK_LetterOfCredit_Details_LetterOfCredit" FromRole="LetterOfCredit" ToRole="LetterOfCredits_Details" />
+  </EntityType>
+  <EntityType Name="LetterOfCredits_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LCID" Type="Int32" />
+    <Property Name="PIID" Type="Int32" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="IndentorCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManufacturerCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Quantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="Rate" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="CurrencyID" Type="Int32" />
+    <Property Name="ModeOfShipment" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="LetterOfCredit" Relationship="InventoryModel.FK_LetterOfCredit_Details_LetterOfCredit" FromRole="LetterOfCredits_Details" ToRole="LetterOfCredit" />
+  </EntityType>
+  <Association Name="FK_LetterOfCredit_Details_LetterOfCredit">
+    <End Type="InventoryModel.LetterOfCredit" Role="LetterOfCredit" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="InventoryModel.LetterOfCredits_Details" Role="LetterOfCredits_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LetterOfCredit">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="LetterOfCredits_Details">
+        <PropertyRef Name="LCID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

@@ -1,0 +1,459 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="SystemManagerModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Application">
+    <Key>
+      <PropertyRef Name="ApplicationID" />
+    </Key>
+    <Property Name="ApplicationID" Type="Int32" Nullable="false" />
+    <Property Name="ApplicationName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ApplicationDescription" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsDefault" Type="Boolean" Nullable="false" />
+    <Property Name="ApplicationLogo" Type="Binary" MaxLength="Max" FixedLength="false" />
+    <Property Name="ApplicationLogoPath" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="SequenceNo" Type="Int32" Nullable="false" />
+    <Property Name="Location" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MachineNameIP" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="AddedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="ApplicationUser">
+    <Key>
+      <PropertyRef Name="ApplicationID" />
+      <PropertyRef Name="UserCode" />
+    </Key>
+    <Property Name="ApplicationID" Type="Int32" Nullable="false" />
+    <Property Name="UserCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="IsDefault" Type="Boolean" />
+    <NavigationProperty Name="tblUser" Relationship="SystemManagerModel.FK_ApplicationUser_tblUser" FromRole="ApplicationUser" ToRole="tblUser" />
+  </EntityType>
+  <EntityType Name="Menu">
+    <Key>
+      <PropertyRef Name="MenuID" />
+    </Key>
+    <Property Name="MenuID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ValueMember" Type="Int32" />
+    <Property Name="DisplayMember" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ParentID" Type="Int32" />
+    <Property Name="IsVisible" Type="Boolean" Nullable="false" />
+    <Property Name="Type" Type="Int32" />
+    <Property Name="UDID" Type="Boolean" Nullable="false" />
+    <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="FormName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MenuType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MenuSequence" Type="Int32" Nullable="false" />
+    <Property Name="DataType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RestrictionLimit" Type="Int32" />
+    <Property Name="Assembly" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="NameSpace" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="MethodName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="IsAdminOnly" Type="Boolean" Nullable="false" />
+    <Property Name="ParameterSQL" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="IsSP" Type="Boolean" Nullable="false" />
+    <Property Name="ResourcePath" Type="String" MaxLength="4000" FixedLength="false" Unicode="false" />
+    <Property Name="FileName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="AttachReport" Type="Boolean" Nullable="false" />
+    <Property Name="DefaultReport" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ChartType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ReportSourceName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CrossTab" Type="Boolean" />
+    <Property Name="ColumnData" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LineData" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TitleBottom" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="TitleTop" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="TitleRight" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="TitleLeft" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="LegendVisible" Type="Boolean" Nullable="false" />
+    <Property Name="YExtent" Type="Int32" />
+    <Property Name="Y2Extent" Type="Int32" />
+    <Property Name="XExtent" Type="Int32" />
+    <Property Name="RowLabelsColumn" Type="Int32" />
+    <Property Name="ReportType" Type="Int32" Nullable="false" />
+    <Property Name="ExcludeColumns" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="IsWebMenu" Type="Boolean" Nullable="false" />
+    <Property Name="Route" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Location" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MachineNameIP" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="AddedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="UserLocation">
+    <Key>
+      <PropertyRef Name="UserCode" />
+      <PropertyRef Name="LocationID" />
+    </Key>
+    <Property Name="UserCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="LocationID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="IsDefault" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="tblUser" Relationship="SystemManagerModel.FK_UserLocation_tblUser" FromRole="UserLocation" ToRole="tblUser" />
+  </EntityType>
+  <EntityType Name="Web_Menus">
+    <Key>
+      <PropertyRef Name="MenuID" />
+    </Key>
+    <Property Name="MenuID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MenuName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ParentMenuId" Type="Int32" />
+    <Property Name="OrderId" Type="Int32" />
+    <Property Name="Route" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="ShowingStatus" Type="Boolean" />
+    <Property Name="CreatedById" Type="Int32" />
+    <Property Name="Createdon" Type="DateTime" Precision="0" />
+    <Property Name="UpdatedById" Type="Int32" />
+    <Property Name="Updatedon" Type="DateTime" Precision="0" />
+    <NavigationProperty Name="Web_UserPrivileges" Relationship="Self.FK_Web_UserPrivileges_Web_Menus" FromRole="Web_Menus" ToRole="Web_UserPrivileges" />
+    <Property Name="IsNonPrivilegedMenu" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="Web_UserPrivileges">
+    <Key>
+      <PropertyRef Name="PrivilegeId" />
+    </Key>
+    <Property Name="PrivilegeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="MenuId" Type="Int32" />
+    <Property Name="HasInsert" Type="Boolean" />
+    <Property Name="HasUpdate" Type="Boolean" />
+    <Property Name="HasDelete" Type="Boolean" />
+    <Property Name="HasPrint" Type="Boolean" />
+    <Property Name="HasFullAccess" Type="Boolean" />
+    <Property Name="UpdatedById" Type="Int32" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="0" />
+    <NavigationProperty Name="Web_Menus" Relationship="Self.FK_Web_UserPrivileges_Web_Menus" FromRole="Web_UserPrivileges" ToRole="Web_Menus" />
+    <Property Name="IsVisited" Type="Boolean" />
+    <Property Name="HasView" Type="Boolean" />
+    <Property Name="HasReview" Type="Boolean" />
+    <Property Name="HasVerify" Type="Boolean" />
+    <Property Name="HasApprove" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="v_ApplicationMenus">
+    <Key>
+      <PropertyRef Name="ApplicationID" />
+      <PropertyRef Name="ApplicationName" />
+      <PropertyRef Name="IsDefault" />
+      <PropertyRef Name="SequenceNo" />
+      <PropertyRef Name="Location" />
+      <PropertyRef Name="MachineNameIP" />
+      <PropertyRef Name="Transfered" />
+      <PropertyRef Name="HOTransfered" />
+      <PropertyRef Name="MenuID" />
+      <PropertyRef Name="IsVisible" />
+      <PropertyRef Name="UDID" />
+      <PropertyRef Name="MenuType" />
+      <PropertyRef Name="MenuSequence" />
+      <PropertyRef Name="IsAdminOnly" />
+      <PropertyRef Name="IsSP" />
+      <PropertyRef Name="AttachReport" />
+      <PropertyRef Name="LegendVisible" />
+      <PropertyRef Name="ReportType" />
+      <PropertyRef Name="IsWebMenu" />
+      <PropertyRef Name="MenuTransfered" />
+      <PropertyRef Name="MenuHOTransfered" />
+    </Key>
+    <Property Name="ApplicationID" Type="Int32" Nullable="false" />
+    <Property Name="ApplicationName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ApplicationDescription" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsDefault" Type="Boolean" Nullable="false" />
+    <Property Name="ApplicationLogo" Type="Binary" MaxLength="Max" FixedLength="false" />
+    <Property Name="ApplicationLogoPath" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="SequenceNo" Type="Int32" Nullable="false" />
+    <Property Name="Location" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MachineNameIP" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="MenuID" Type="Int32" Nullable="false" />
+    <Property Name="ValueMember" Type="Int32" />
+    <Property Name="DisplayMember" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ParentID" Type="Int32" />
+    <Property Name="IsVisible" Type="Boolean" Nullable="false" />
+    <Property Name="Type" Type="Int32" />
+    <Property Name="UDID" Type="Boolean" Nullable="false" />
+    <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="FormName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MenuType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MenuSequence" Type="Int32" Nullable="false" />
+    <Property Name="DataType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RestrictionLimit" Type="Int32" />
+    <Property Name="Assembly" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="NameSpace" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="MethodName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="IsAdminOnly" Type="Boolean" Nullable="false" />
+    <Property Name="ParameterSQL" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="IsSP" Type="Boolean" Nullable="false" />
+    <Property Name="ResourcePath" Type="String" MaxLength="4000" FixedLength="false" Unicode="false" />
+    <Property Name="FileName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="AttachReport" Type="Boolean" Nullable="false" />
+    <Property Name="DefaultReport" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ChartType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ReportSourceName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CrossTab" Type="Boolean" />
+    <Property Name="ColumnData" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LineData" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TitleBottom" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="TitleTop" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="TitleRight" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="TitleLeft" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="LegendVisible" Type="Boolean" Nullable="false" />
+    <Property Name="YExtent" Type="Int32" />
+    <Property Name="Y2Extent" Type="Int32" />
+    <Property Name="XExtent" Type="Int32" />
+    <Property Name="RowLabelsColumn" Type="Int32" />
+    <Property Name="ReportType" Type="Int32" Nullable="false" />
+    <Property Name="ExcludeColumns" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="IsWebMenu" Type="Boolean" Nullable="false" />
+    <Property Name="MenuTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="MenuHOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="MenuLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Route" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <Association Name="FK_Web_UserPrivileges_Web_Menus">
+    <End Role="Web_Menus" Type="Self.Web_Menus" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Web_UserPrivileges" Type="Self.Web_UserPrivileges" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Web_Menus">
+        <PropertyRef Name="MenuID" />
+      </Principal>
+      <Dependent Role="Web_UserPrivileges">
+        <PropertyRef Name="MenuId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="SystemManagerEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Applications" EntityType="Self.Application" />
+    <EntitySet Name="ApplicationUsers" EntityType="Self.ApplicationUser" />
+    <EntitySet Name="Menus" EntityType="Self.Menu" />
+    <EntitySet Name="UserLocations" EntityType="Self.UserLocation" />
+    <EntitySet Name="Web_Menus" EntityType="Self.Web_Menus" />
+    <EntitySet Name="Web_UserPrivileges" EntityType="Self.Web_UserPrivileges" />
+    <EntitySet Name="v_ApplicationMenus" EntityType="Self.v_ApplicationMenus" />
+    <AssociationSet Name="FK_Web_UserPrivileges_Web_Menus" Association="Self.FK_Web_UserPrivileges_Web_Menus">
+      <End Role="Web_Menus" EntitySet="Web_Menus" />
+      <End Role="Web_UserPrivileges" EntitySet="Web_UserPrivileges" />
+    </AssociationSet>
+    <EntitySet Name="v_WebApplicationMenus" EntityType="SystemManagerModel.v_WebApplicationMenus" />
+    <EntitySet Name="Locations" EntityType="SystemManagerModel.Location" />
+    <EntitySet Name="tblUsers" EntityType="SystemManagerModel.tblUser" />
+    <AssociationSet Name="FK_ApplicationUser_tblUser" Association="SystemManagerModel.FK_ApplicationUser_tblUser">
+      <End Role="tblUser" EntitySet="tblUsers" />
+      <End Role="ApplicationUser" EntitySet="ApplicationUsers" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserLocation_tblUser" Association="SystemManagerModel.FK_UserLocation_tblUser">
+      <End Role="tblUser" EntitySet="tblUsers" />
+      <End Role="UserLocation" EntitySet="UserLocations" />
+    </AssociationSet>
+    <EntitySet Name="Web_UserFavoriteMenus" EntityType="SystemManagerModel.Web_UserFavoriteMenus" />
+    <EntitySet Name="PasswordRegistries" EntityType="SystemManagerModel.PasswordRegistry" />
+    <EntitySet Name="PasswordRegistry_PasswordType" EntityType="SystemManagerModel.PasswordRegistry_PasswordType" />
+    <EntitySet Name="PasswordRegistry_SharedWith" EntityType="SystemManagerModel.PasswordRegistry_SharedWith" />
+    <AssociationSet Name="FK_PasswordRegistry_PasswordRegistry_PasswordType" Association="SystemManagerModel.FK_PasswordRegistry_PasswordRegistry_PasswordType">
+      <End Role="PasswordRegistry_PasswordType" EntitySet="PasswordRegistry_PasswordType" />
+      <End Role="PasswordRegistry" EntitySet="PasswordRegistries" />
+    </AssociationSet>
+    <EntitySet Name="Notifications" EntityType="SystemManagerModel.Notification" />
+    <EntitySet Name="Web_UserLogDetails" EntityType="SystemManagerModel.Web_UserLogDetails" />
+    <EntitySet Name="WebTokenManagers" EntityType="SystemManagerModel.WebTokenManager" />
+    <EntitySet Name="Web_Applications" EntityType="SystemManagerModel.Web_Applications" />
+  </EntityContainer>
+  <EntityType Name="v_WebApplicationMenus">
+    <Key>
+      <PropertyRef Name="MenuID" />
+    </Key>
+    <Property Name="ApplicationId" Type="Int32" />
+    <Property Name="MenuID" Type="Int32" Nullable="false" />
+    <Property Name="MenuName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ParentMenuId" Type="Int32" />
+    <Property Name="OrderId" Type="Int32" />
+    <Property Name="Route" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Createdby" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="IsNonPrivilegedMenu" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="Location">
+    <Key>
+      <PropertyRef Name="LocationID" />
+    </Key>
+    <Property Name="LocationID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LocationName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="LocationType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsCurrent" Type="Boolean" Nullable="false" />
+    <Property Name="Location1" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MachineNameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="AddedBy" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="tblUser">
+    <Key>
+      <PropertyRef Name="UserCode" />
+    </Key>
+    <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Name" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="UserName" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Password" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsAdmin" Type="Boolean" Nullable="false" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <Property Name="IsLoggedIn" Type="Boolean" Nullable="false" />
+    <Property Name="LogonTime" Type="DateTime" Precision="3" />
+    <Property Name="EmployeeCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="UserTypeId" Type="Int32" />
+    <Property Name="IsInternal" Type="Boolean" />
+    <Property Name="DefaultLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Signature" Type="Binary" MaxLength="Max" FixedLength="false" />
+    <Property Name="AddedBy" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <Property Name="IsWebAppAllowed" Type="Boolean" Nullable="false" />
+    <Property Name="EmailPassword" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="ApplicationUsers" Relationship="SystemManagerModel.FK_ApplicationUser_tblUser" FromRole="tblUser" ToRole="ApplicationUser" />
+    <NavigationProperty Name="UserLocations" Relationship="SystemManagerModel.FK_UserLocation_tblUser" FromRole="tblUser" ToRole="UserLocation" />
+  </EntityType>
+  <Association Name="FK_ApplicationUser_tblUser">
+    <End Type="SystemManagerModel.tblUser" Role="tblUser" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="SystemManagerModel.ApplicationUser" Role="ApplicationUser" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tblUser">
+        <PropertyRef Name="UserCode" />
+      </Principal>
+      <Dependent Role="ApplicationUser">
+        <PropertyRef Name="UserCode" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UserLocation_tblUser">
+    <End Type="SystemManagerModel.tblUser" Role="tblUser" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="SystemManagerModel.UserLocation" Role="UserLocation" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tblUser">
+        <PropertyRef Name="UserCode" />
+      </Principal>
+      <Dependent Role="UserLocation">
+        <PropertyRef Name="UserCode" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Web_UserFavoriteMenus">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserID" Type="Int32" />
+    <Property Name="MenuID" Type="Int32" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="PasswordRegistry">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserID" Type="Int32" />
+    <Property Name="UserPassword" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="PasswordTypeID" Type="Int32" />
+    <Property Name="IsShareable" Type="Boolean" />
+    <Property Name="Remarks" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="PasswordRegistry_PasswordType" Relationship="SystemManagerModel.FK_PasswordRegistry_PasswordRegistry_PasswordType" FromRole="PasswordRegistry" ToRole="PasswordRegistry_PasswordType" />
+  </EntityType>
+  <EntityType Name="PasswordRegistry_PasswordType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PasswordTypeName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UserID" Type="Int32" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="PasswordRegistries" Relationship="SystemManagerModel.FK_PasswordRegistry_PasswordRegistry_PasswordType" FromRole="PasswordRegistry_PasswordType" ToRole="PasswordRegistry" />
+  </EntityType>
+  <EntityType Name="PasswordRegistry_SharedWith">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PasswordRegistryID" Type="Int32" />
+    <Property Name="UserID" Type="Int32" />
+  </EntityType>
+  <Association Name="FK_PasswordRegistry_PasswordRegistry_PasswordType">
+    <End Type="SystemManagerModel.PasswordRegistry_PasswordType" Role="PasswordRegistry_PasswordType" Multiplicity="0..1" />
+    <End Type="SystemManagerModel.PasswordRegistry" Role="PasswordRegistry" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PasswordRegistry_PasswordType">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PasswordRegistry">
+        <PropertyRef Name="PasswordTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Notification">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Message" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="RecepientUserID" Type="Int32" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="SeenOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedByID" Type="Int32" />
+  </EntityType>
+  <EntityType Name="Web_UserLogDetails">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserID" Type="Int32" />
+    <Property Name="Logtime" Type="DateTime" Precision="3" />
+    <Property Name="IPAddress" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="GUID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DeviceDetails" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="LocationDetails" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="WebTokenManager">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Token" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="QuotationCode" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="POCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="OtherCode" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="ExpiredOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Web_Applications">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ApplicationName" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="ApplicationDescription" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="ShortName" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="OrderNo" Type="Int32" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+</Schema>

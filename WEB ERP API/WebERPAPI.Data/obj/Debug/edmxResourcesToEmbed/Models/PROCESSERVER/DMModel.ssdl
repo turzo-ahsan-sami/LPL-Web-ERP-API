@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="DMModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="PrescriptionTarget">
+    <Key>
+      <PropertyRef Name="YearNo" />
+      <PropertyRef Name="MonthNo" />
+      <PropertyRef Name="WorkAreaID" />
+    </Key>
+    <Property Name="YearNo" Type="int" Nullable="false" />
+    <Property Name="MonthNo" Type="int" Nullable="false" />
+    <Property Name="MonthName" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="WorkAreaType" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="WorkAreaID" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="WorkAreaName" Type="varchar" MaxLength="500" />
+    <Property Name="EmployeeID" Type="varchar" MaxLength="20" />
+    <Property Name="EmployeeName" Type="varchar" MaxLength="200" />
+    <Property Name="Designation" Type="varchar" MaxLength="100" />
+    <Property Name="MobileNo" Type="varchar" MaxLength="50" />
+    <Property Name="DOJ" Type="datetime" />
+    <Property Name="TargetQty" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="20" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Promo_Item_MainGroup">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="GroupName" Type="varchar" MaxLength="50" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Promo_Item_SubGroup">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MainGroupID" Type="int" Nullable="false" />
+    <Property Name="GroupName" Type="varchar" MaxLength="50" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Requisition_Promo">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RequisitionCode" Type="varchar" MaxLength="25" />
+    <Property Name="PromoYearNo" Type="int" />
+    <Property Name="PromoMonthNo" Type="int" />
+    <Property Name="ItemSubGroupId" Type="int" />
+    <Property Name="TermsAndCondition" Type="varchar" MaxLength="1500" />
+    <Property Name="IsVerified" Type="bit" />
+    <Property Name="VerifiedByID" Type="varchar" MaxLength="15" />
+    <Property Name="VerifiedOn" Type="datetime" />
+    <Property Name="IsApproved" Type="bit" />
+    <Property Name="ApprovedByID" Type="varchar" MaxLength="15" />
+    <Property Name="ApprovedOn" Type="datetime" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+  </EntityType>
+  <EntityType Name="Requisition_Promo_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RequisitionID" Type="int" />
+    <Property Name="MaterialCode" Type="varchar" MaxLength="15" />
+    <Property Name="Quantity" Type="decimal" Precision="18" Scale="4" />
+    <Property Name="DeliveryDate" Type="datetime" />
+    <Property Name="Remarks" Type="varchar" MaxLength="250" />
+    <Property Name="PaperQuality" Type="varchar" MaxLength="250" />
+    <Property Name="PaperSize" Type="varchar" MaxLength="250" />
+    <Property Name="Printing" Type="varchar" MaxLength="250" />
+    <Property Name="Lamination" Type="varchar" MaxLength="250" />
+    <Property Name="PaperCover" Type="varchar" MaxLength="250" />
+    <Property Name="PSizeCover" Type="varchar" MaxLength="250" />
+    <Property Name="PrintingCover" Type="varchar" MaxLength="250" />
+    <Property Name="PaperInner" Type="varchar" MaxLength="250" />
+    <Property Name="NoOfLeafs" Type="varchar" MaxLength="250" />
+    <Property Name="LeafSize" Type="varchar" MaxLength="250" />
+    <Property Name="LeafPaper" Type="varchar" MaxLength="250" />
+    <Property Name="BindingType" Type="varchar" MaxLength="250" />
+    <Property Name="BindingPosition" Type="varchar" MaxLength="250" />
+    <Property Name="Creasing" Type="varchar" MaxLength="250" />
+    <Property Name="Perforation" Type="varchar" MaxLength="250" />
+    <Property Name="Position" Type="varchar" MaxLength="250" />
+    <Property Name="OtherSpecification" Type="varchar" MaxLength="250" />
+  </EntityType>
+  <EntityType Name="StoreMaster">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StoreName" Type="varchar" MaxLength="150" />
+    <Property Name="OfficeLocationID" Type="int" />
+    <Property Name="Remarks" Type="varchar" MaxLength="500" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="TerritoryMaster">
+    <Key>
+      <PropertyRef Name="TerritoryID" />
+    </Key>
+    <Property Name="TerritoryID" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="AreaID" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="TerritoryName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="EmployeeID" Type="varchar" MaxLength="20" />
+    <Property Name="TeamCode" Type="varchar" MaxLength="10" />
+    <Property Name="STPercent" Type="numeric" Precision="18" Scale="3" Nullable="false" />
+    <Property Name="STValue" Type="numeric" Precision="18" Scale="3" Nullable="false" />
+    <Property Name="SampleCategory" Type="varchar" MaxLength="100" />
+    <Property Name="IsInActive" Type="bit" Nullable="false" />
+    <Property Name="Location" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="MachineNameIP" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="Transfered" Type="bit" Nullable="false" />
+    <Property Name="HOTransfered" Type="bit" Nullable="false" />
+    <Property Name="Addedby" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="Updatedby" Type="varchar" MaxLength="50" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <Association Name="FK_Promo_Item_SubGroup_Promo_Item_MainGroup">
+    <End Role="Promo_Item_MainGroup" Type="Self.Promo_Item_MainGroup" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Promo_Item_SubGroup" Type="Self.Promo_Item_SubGroup" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Promo_Item_MainGroup">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Promo_Item_SubGroup">
+        <PropertyRef Name="MainGroupID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Requisition_Promo_Details_Requisition_Promo">
+    <End Role="Requisition_Promo" Type="Self.Requisition_Promo" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Requisition_Promo_Details" Type="Self.Requisition_Promo_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Requisition_Promo">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Requisition_Promo_Details">
+        <PropertyRef Name="RequisitionID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Requisition_Promo_Promo_Item_SubGroup">
+    <End Role="Promo_Item_SubGroup" Type="Self.Promo_Item_SubGroup" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Requisition_Promo" Type="Self.Requisition_Promo" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Promo_Item_SubGroup">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Requisition_Promo">
+        <PropertyRef Name="ItemSubGroupId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="DMModelStoreContainer">
+    <EntitySet Name="PrescriptionTarget" EntityType="Self.PrescriptionTarget" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Promo_Item_MainGroup" EntityType="Self.Promo_Item_MainGroup" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Promo_Item_SubGroup" EntityType="Self.Promo_Item_SubGroup" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Requisition_Promo" EntityType="Self.Requisition_Promo" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Requisition_Promo_Details" EntityType="Self.Requisition_Promo_Details" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StoreMaster" EntityType="Self.StoreMaster" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TerritoryMaster" EntityType="Self.TerritoryMaster" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Promo_Item_SubGroup_Promo_Item_MainGroup" Association="Self.FK_Promo_Item_SubGroup_Promo_Item_MainGroup">
+      <End Role="Promo_Item_MainGroup" EntitySet="Promo_Item_MainGroup" />
+      <End Role="Promo_Item_SubGroup" EntitySet="Promo_Item_SubGroup" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Requisition_Promo_Details_Requisition_Promo" Association="Self.FK_Requisition_Promo_Details_Requisition_Promo">
+      <End Role="Requisition_Promo" EntitySet="Requisition_Promo" />
+      <End Role="Requisition_Promo_Details" EntitySet="Requisition_Promo_Details" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Requisition_Promo_Promo_Item_SubGroup" Association="Self.FK_Requisition_Promo_Promo_Item_SubGroup">
+      <End Role="Promo_Item_SubGroup" EntitySet="Promo_Item_SubGroup" />
+      <End Role="Requisition_Promo" EntitySet="Requisition_Promo" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

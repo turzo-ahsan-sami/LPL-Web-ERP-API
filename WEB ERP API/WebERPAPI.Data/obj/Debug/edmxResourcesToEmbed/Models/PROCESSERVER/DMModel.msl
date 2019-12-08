@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="DMModelStoreContainer" CdmEntityContainer="DMEntities">
+    <EntitySetMapping Name="PrescriptionTargets">
+      <EntityTypeMapping TypeName="DMModel.PrescriptionTarget">
+        <MappingFragment StoreEntitySet="PrescriptionTarget">
+          <ScalarProperty Name="YearNo" ColumnName="YearNo" />
+          <ScalarProperty Name="MonthNo" ColumnName="MonthNo" />
+          <ScalarProperty Name="MonthName" ColumnName="MonthName" />
+          <ScalarProperty Name="WorkAreaType" ColumnName="WorkAreaType" />
+          <ScalarProperty Name="WorkAreaID" ColumnName="WorkAreaID" />
+          <ScalarProperty Name="WorkAreaName" ColumnName="WorkAreaName" />
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+          <ScalarProperty Name="Designation" ColumnName="Designation" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="DOJ" ColumnName="DOJ" />
+          <ScalarProperty Name="TargetQty" ColumnName="TargetQty" />
+          <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TerritoryMasters">
+      <EntityTypeMapping TypeName="DMModel.TerritoryMaster">
+        <MappingFragment StoreEntitySet="TerritoryMaster">
+          <ScalarProperty Name="DateUpdated" ColumnName="DateUpdated" />
+          <ScalarProperty Name="Updatedby" ColumnName="Updatedby" />
+          <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+          <ScalarProperty Name="Addedby" ColumnName="Addedby" />
+          <ScalarProperty Name="HOTransfered" ColumnName="HOTransfered" />
+          <ScalarProperty Name="Transfered" ColumnName="Transfered" />
+          <ScalarProperty Name="MachineNameIP" ColumnName="MachineNameIP" />
+          <ScalarProperty Name="Location" ColumnName="Location" />
+          <ScalarProperty Name="IsInActive" ColumnName="IsInActive" />
+          <ScalarProperty Name="SampleCategory" ColumnName="SampleCategory" />
+          <ScalarProperty Name="STValue" ColumnName="STValue" />
+          <ScalarProperty Name="STPercent" ColumnName="STPercent" />
+          <ScalarProperty Name="TeamCode" ColumnName="TeamCode" />
+          <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+          <ScalarProperty Name="TerritoryName" ColumnName="TerritoryName" />
+          <ScalarProperty Name="AreaID" ColumnName="AreaID" />
+          <ScalarProperty Name="TerritoryID" ColumnName="TerritoryID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Promo_Item_MainGroup">
+      <EntityTypeMapping TypeName="DMModel.Promo_Item_MainGroup">
+        <MappingFragment StoreEntitySet="Promo_Item_MainGroup">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Promo_Item_SubGroup">
+      <EntityTypeMapping TypeName="DMModel.Promo_Item_SubGroup">
+        <MappingFragment StoreEntitySet="Promo_Item_SubGroup">
+          <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+          <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+          <ScalarProperty Name="MainGroupID" ColumnName="MainGroupID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Requisition_Promo">
+      <EntityTypeMapping TypeName="DMModel.Requisition_Promo">
+        <MappingFragment StoreEntitySet="Requisition_Promo">
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="ApprovedOn" ColumnName="ApprovedOn" />
+          <ScalarProperty Name="ApprovedByID" ColumnName="ApprovedByID" />
+          <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+          <ScalarProperty Name="VerifiedOn" ColumnName="VerifiedOn" />
+          <ScalarProperty Name="VerifiedByID" ColumnName="VerifiedByID" />
+          <ScalarProperty Name="IsVerified" ColumnName="IsVerified" />
+          <ScalarProperty Name="TermsAndCondition" ColumnName="TermsAndCondition" />
+          <ScalarProperty Name="ItemSubGroupId" ColumnName="ItemSubGroupId" />
+          <ScalarProperty Name="PromoMonthNo" ColumnName="PromoMonthNo" />
+          <ScalarProperty Name="PromoYearNo" ColumnName="PromoYearNo" />
+          <ScalarProperty Name="RequisitionCode" ColumnName="RequisitionCode" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Requisition_Promo_Details">
+      <EntityTypeMapping TypeName="DMModel.Requisition_Promo_Details">
+        <MappingFragment StoreEntitySet="Requisition_Promo_Details">
+          <ScalarProperty Name="OtherSpecification" ColumnName="OtherSpecification" />
+          <ScalarProperty Name="Position" ColumnName="Position" />
+          <ScalarProperty Name="Perforation" ColumnName="Perforation" />
+          <ScalarProperty Name="Creasing" ColumnName="Creasing" />
+          <ScalarProperty Name="BindingPosition" ColumnName="BindingPosition" />
+          <ScalarProperty Name="BindingType" ColumnName="BindingType" />
+          <ScalarProperty Name="LeafPaper" ColumnName="LeafPaper" />
+          <ScalarProperty Name="LeafSize" ColumnName="LeafSize" />
+          <ScalarProperty Name="NoOfLeafs" ColumnName="NoOfLeafs" />
+          <ScalarProperty Name="PaperInner" ColumnName="PaperInner" />
+          <ScalarProperty Name="PrintingCover" ColumnName="PrintingCover" />
+          <ScalarProperty Name="PSizeCover" ColumnName="PSizeCover" />
+          <ScalarProperty Name="PaperCover" ColumnName="PaperCover" />
+          <ScalarProperty Name="Lamination" ColumnName="Lamination" />
+          <ScalarProperty Name="Printing" ColumnName="Printing" />
+          <ScalarProperty Name="PaperSize" ColumnName="PaperSize" />
+          <ScalarProperty Name="PaperQuality" ColumnName="PaperQuality" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="DeliveryDate" ColumnName="DeliveryDate" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="MaterialCode" ColumnName="MaterialCode" />
+          <ScalarProperty Name="RequisitionID" ColumnName="RequisitionID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StoreMasters">
+      <EntityTypeMapping TypeName="DMModel.StoreMaster">
+        <MappingFragment StoreEntitySet="StoreMaster">
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="OfficeLocationID" ColumnName="OfficeLocationID" />
+          <ScalarProperty Name="StoreName" ColumnName="StoreName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

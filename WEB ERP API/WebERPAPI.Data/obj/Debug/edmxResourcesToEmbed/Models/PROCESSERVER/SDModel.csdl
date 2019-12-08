@@ -1,0 +1,166 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="SDModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="bak_VWTargetInfo">
+    <Key>
+      <PropertyRef Name="Year" />
+      <PropertyRef Name="Month" />
+      <PropertyRef Name="TerritoryID" />
+      <PropertyRef Name="ProductID" />
+    </Key>
+    <Property Name="Year" Type="Int32" Nullable="false" />
+    <Property Name="Month" Type="Int32" Nullable="false" />
+    <Property Name="TerritoryID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="TerritoryName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="EmployeeID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Designation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProductID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="productName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="PackSize" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="TradePrice" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TargetQty" Type="Int32" />
+    <Property Name="AreaID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AreaName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ASMID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ASMName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RegionID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RegionName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="RSMID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RSMName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityContainer Name="SDEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="bak_VWTargetInfo" EntityType="Self.bak_VWTargetInfo" />
+    <EntitySet Name="SalesOrders" EntityType="SDModel.SalesOrder" />
+    <EntitySet Name="Sales_Return_detail" EntityType="SDModel.Sales_Return_detail" />
+    <EntitySet Name="Conference_Proposal" EntityType="SDModel.Conference_Proposal" />
+    <EntitySet Name="LabaidChemistLocations" EntityType="SDModel.LabaidChemistLocation" />
+  </EntityContainer>
+  <EntityType Name="SalesOrder">
+    <Key>
+      <PropertyRef Name="OrderNo" />
+    </Key>
+    <Property Name="OrderNo" Type="Int32" Nullable="false" />
+    <Property Name="ChemistID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="OrderDate" Type="DateTime" Precision="3" />
+    <Property Name="DeliveryDate" Type="DateTime" Precision="3" />
+    <Property Name="DeliveryShift" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MobileNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="InvoiceDate" Type="DateTime" Precision="3" />
+    <Property Name="InvoiceType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DepoID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DAID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="FileName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsApproved" Type="Boolean" Nullable="false" />
+    <Property Name="IsProblem" Type="Boolean" Nullable="false" />
+    <Property Name="Error" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsLocked" Type="Boolean" Nullable="false" />
+    <Property Name="Location" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MachineNameIP" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Sales_Return_detail">
+    <Key>
+      <PropertyRef Name="InvoiceDate" />
+      <PropertyRef Name="ChemistID" />
+      <PropertyRef Name="InvoiceType" />
+      <PropertyRef Name="InvoiceID" />
+      <PropertyRef Name="ProductID" />
+      <PropertyRef Name="BrandName" />
+      <PropertyRef Name="PackSize" />
+      <PropertyRef Name="Tradeprice" />
+      <PropertyRef Name="Vat" />
+      <PropertyRef Name="Transfered" />
+    </Key>
+    <Property Name="InvoiceDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ChemistID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ChemistName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="ChemistAddress" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="DAID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DepotID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InvoiceType" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Receivable" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="InvoiceID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProductID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BrandName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="PackSize" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Tradeprice" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="Vat" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="orderQuantity" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TransitQty" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TransitBonus" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="SoldQty" Type="Decimal" Precision="10" Scale="2" />
+    <Property Name="SBonusQty" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="ReturnQuantity" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="BonusReturnQty" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="SID_DAmount" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="STotalTP" Type="Decimal" Precision="37" Scale="4" />
+    <Property Name="STotalVat" Type="Decimal" Precision="37" Scale="4" />
+    <Property Name="PD" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="TerritoryID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TerritoryName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AreaID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AreaName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RegionID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RegionName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="ccReturnQty" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="ccReturnTP" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="ccReturnVat" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="ccReturnDiscount" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Conference_Proposal">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MPOID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="TypeOfCP" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="EventDate" Type="DateTime" Precision="0" />
+    <Property Name="InstituteName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="VenueName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="ConferenceDate" Type="DateTime" Precision="0" />
+    <Property Name="TotalParticipantDoctors" Type="Int32" />
+    <Property Name="ConferenceTopics" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="VenueCharge" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="PerPersonFoodCharge" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="OtherChargeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="OtherCharge" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="IsPresentationSlideRequired" Type="Boolean" />
+    <Property Name="ExpectedOutcome" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="PCOrRPMPerticipants" Type="Int32" />
+    <Property Name="DoctorCumChemistPerticipants" Type="Int32" />
+    <Property Name="InHousePerticipants" Type="Int32" />
+    <Property Name="CPCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <Property Name="HasGiftItem" Type="Boolean" />
+    <Property Name="HasPrintedMaterials" Type="Boolean" />
+    <Property Name="IsZMApproved" Type="Boolean" />
+    <Property Name="ZMApprovedOn" Type="DateTime" Precision="0" />
+    <Property Name="IsGMApproved" Type="Boolean" />
+    <Property Name="GMApprovedOn" Type="DateTime" Precision="0" />
+    <Property Name="IsPMDManagerApproved" Type="Boolean" />
+    <Property Name="PMDManagerApprovedOn" Type="DateTime" Precision="0" />
+  </EntityType>
+  <EntityType Name="LabaidChemistLocation">
+    <Key>
+      <PropertyRef Name="ID" />
+      <PropertyRef Name="ChemistID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ChemistID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Location" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+</Schema>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e69095b64c1746429c471192cbbe58b6" Name="Diagram1">
+        <EntityTypeShape EntityType="NonProductionCSModel.Bill_PaymentType" Width="1.5" PointX="2.75" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="NonProductionCSModel.Inventory_Quotation_Invitation_Details" Width="1.5" PointX="3" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="NonProductionCSModel.Inventory_Quotation_Invitations" Width="1.5" PointX="0.75" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="NonProductionCSModel.Inventory_Quotation_Received" Width="1.5" PointX="3.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="NonProductionCSModel.Inventory_Quotation_Received_Details" Width="1.5" PointX="6" PointY="4.125" IsExpanded="true" />
+        <AssociationConnector Association="NonProductionCSModel.FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Received" ManuallyRouted="false" />
+        <AssociationConnector Association="NonProductionCSModel.FK_Inventory_Quotation_Invitation_Details_Inventory_Quotation_Invitations1" />
+        <AssociationConnector Association="NonProductionCSModel.FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Invitations1" />
+        <EntityTypeShape EntityType="NonProductionCSModel.Inventory_Comparative_Study" Width="1.5" PointX="8.375" PointY="1.125" />
+        <EntityTypeShape EntityType="NonProductionCSModel.Inventory_Comparative_Study_Details" Width="1.5" PointX="10.625" PointY="2.625" />
+        <AssociationConnector Association="NonProductionCSModel.FK_Inventory_Comparative_Study_Details_Inventory_Comparative_Study" />
+        <EntityTypeShape EntityType="NonProductionCSModel.Inventory_Purchase_Order_Detail" Width="1.5" PointX="10.625" PointY="11.25" />
+        <EntityTypeShape EntityType="NonProductionCSModel.Inventory_Purchase_Orders" Width="1.5" PointX="8.375" PointY="9.25" />
+        <AssociationConnector Association="NonProductionCSModel.FK_Inventory_Purchase_Order_Detail_Inventory_Purchase_Orders" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

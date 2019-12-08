@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="InventoryModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="LetterOfCredits">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="LCCode" Type="varchar" MaxLength="15" />
+    <Property Name="LCNumber" Type="varchar" MaxLength="25" />
+    <Property Name="LCDate" Type="date" />
+    <Property Name="LastShipmentDate" Type="date" />
+    <Property Name="ExpireDate" Type="date" />
+    <Property Name="CurrencyConversionRate" Type="decimal" Precision="18" Scale="4" />
+    <Property Name="BankID" Type="int" />
+    <Property Name="AdvisoryBankID" Type="int" />
+    <Property Name="PreLCDate" Type="date" />
+    <Property Name="InsuranceDate" Type="date" />
+    <Property Name="InsuranceNumber" Type="varchar" MaxLength="25" />
+    <Property Name="InsuranceValue" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="Margin" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="LCType" Type="varchar" MaxLength="10" />
+    <Property Name="CreditFacility" Type="varchar" MaxLength="50" />
+    <Property Name="IRCNumber" Type="varchar" MaxLength="50" />
+    <Property Name="LCAFormNo" Type="varchar" MaxLength="50" />
+    <Property Name="InsuranceCoverNote" Type="varchar" MaxLength="500" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="IsBankApproved" Type="bit" />
+    <Property Name="ApprovedOn" Type="date" />
+    <Property Name="Remarks" Type="varchar" MaxLength="500" />
+    <Property Name="IsCanceled" Type="bit" />
+    <Property Name="CanceledBy" Type="varchar" MaxLength="15" />
+    <Property Name="CanceledReason" Type="varchar" MaxLength="500" />
+    <Property Name="CanceledOn" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="LetterOfCredits_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="LCID" Type="int" />
+    <Property Name="PIID" Type="int" />
+    <Property Name="RequisitionCode" Type="varchar" MaxLength="15" />
+    <Property Name="MaterialCode" Type="varchar" MaxLength="15" />
+    <Property Name="IndentorCode" Type="varchar" MaxLength="15" />
+    <Property Name="SupplierCode" Type="varchar" MaxLength="15" />
+    <Property Name="ManufacturerCode" Type="varchar" MaxLength="15" />
+    <Property Name="Quantity" Type="decimal" Precision="18" Scale="4" />
+    <Property Name="Rate" Type="decimal" Precision="18" Scale="4" />
+    <Property Name="CurrencyID" Type="int" />
+    <Property Name="ModeOfShipment" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <Association Name="FK_LetterOfCredit_Details_LetterOfCredit">
+    <End Role="LetterOfCredits" Type="Self.LetterOfCredits" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="LetterOfCredits_Details" Type="Self.LetterOfCredits_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LetterOfCredits">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="LetterOfCredits_Details">
+        <PropertyRef Name="LCID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="InventoryModelStoreContainer">
+    <EntitySet Name="LetterOfCredits" EntityType="Self.LetterOfCredits" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LetterOfCredits_Details" EntityType="Self.LetterOfCredits_Details" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_LetterOfCredit_Details_LetterOfCredit" Association="Self.FK_LetterOfCredit_Details_LetterOfCredit">
+      <End Role="LetterOfCredits" EntitySet="LetterOfCredits" />
+      <End Role="LetterOfCredits_Details" EntitySet="LetterOfCredits_Details" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

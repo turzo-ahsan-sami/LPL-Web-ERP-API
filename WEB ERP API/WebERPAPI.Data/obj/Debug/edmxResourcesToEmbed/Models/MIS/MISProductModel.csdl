@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="MISProductModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Brand_Products">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BrandId" Type="Int32" />
+    <Property Name="ProductID" Type="Int32" />
+    <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProductName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="PackSize" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Brand" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Brand">
+    <Key>
+      <PropertyRef Name="BrandId" />
+    </Key>
+    <Property Name="BrandId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BrandName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ShowingStatus" Type="Boolean" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CategoryName" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+    <Property Name="IsTopBrand" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="Product_Sample">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BrandId" Type="Int32" />
+    <Property Name="ProductID" Type="Int32" />
+    <Property Name="ProductCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="SampleId" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityContainer Name="MISProductEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Brand_Products" EntityType="Self.Brand_Products" />
+    <EntitySet Name="Brands" EntityType="Self.Brand" />
+    <EntitySet Name="Product_Sample" EntityType="Self.Product_Sample" />
+  </EntityContainer>
+</Schema>

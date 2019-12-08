@@ -1,0 +1,549 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="GRNStockModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Inventory_GRN">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GRNCode" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="SupplierCode" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="POID" Type="int" Nullable="false" />
+          <Property Name="ChallanNumber" Type="varchar" MaxLength="25" />
+          <Property Name="ChallanDate" Type="datetime" />
+          <Property Name="MainGroupID" Type="int" Nullable="false" />
+          <Property Name="StoreID" Type="int" Nullable="false" />
+          <Property Name="VATChallanNumber" Type="varchar" MaxLength="50" />
+          <Property Name="VATChallanDate" Type="datetime" />
+          <Property Name="IsVDSAllowed" Type="bit" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="Remarks" Type="varchar" MaxLength="500" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Inventory_GRN_Items">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GRNID" Type="int" Nullable="false" />
+          <Property Name="OrderNumber" Type="int" />
+          <Property Name="POID" Type="int" Nullable="false" />
+          <Property Name="ItemID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="Rate" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Inventory_Item_UsageTypes">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ItemUsageType" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Inventory_QRN">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GRNID" Type="int" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Inventory_QRN_Items">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="QRNID" Type="int" Nullable="false" />
+          <Property Name="ItemID" Type="int" Nullable="false" />
+          <Property Name="OrderNumber" Type="int" />
+          <Property Name="PassedQuantity" Type="decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="RejectedQuantity" Type="decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Inventory_Stock">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StoreID" Type="int" Nullable="false" />
+          <Property Name="ItemID" Type="int" Nullable="false" />
+          <Property Name="LastQRNID" Type="int" />
+          <Property Name="LastStockQuantity" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="Quantity" Type="decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="StockUpdateTypeID" Type="int" Nullable="false" />
+          <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Inventory_Stock_ChangeLogs">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StoreID" Type="int" Nullable="false" />
+          <Property Name="ItemID" Type="int" Nullable="false" />
+          <Property Name="StockUpdateTypeID" Type="int" Nullable="false" />
+          <Property Name="LastStockQuantity" Type="decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="StockInQuantity" Type="decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="CurrentStockQuantity" Type="decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Inventory_UserStores">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmployeeCode" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="StoreID" Type="int" Nullable="false" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_Inventory_GRN_Items_Inventory_GRN">
+          <End Role="Inventory_GRN" Type="Self.Inventory_GRN" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Inventory_GRN_Items" Type="Self.Inventory_GRN_Items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_GRN">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_GRN_Items">
+              <PropertyRef Name="GRNID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inventory_QRN_Inventory_GRN">
+          <End Role="Inventory_GRN" Type="Self.Inventory_GRN" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Inventory_QRN" Type="Self.Inventory_QRN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_GRN">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_QRN">
+              <PropertyRef Name="GRNID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inventory_QRN_Items_Inventory_QRN">
+          <End Role="Inventory_QRN" Type="Self.Inventory_QRN" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Inventory_QRN_Items" Type="Self.Inventory_QRN_Items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_QRN">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_QRN_Items">
+              <PropertyRef Name="QRNID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="GRNStockModelStoreContainer">
+          <EntitySet Name="Inventory_GRN" EntityType="Self.Inventory_GRN" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_GRN_Items" EntityType="Self.Inventory_GRN_Items" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_Item_UsageTypes" EntityType="Self.Inventory_Item_UsageTypes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_QRN" EntityType="Self.Inventory_QRN" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_QRN_Items" EntityType="Self.Inventory_QRN_Items" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_Stock" EntityType="Self.Inventory_Stock" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_Stock_ChangeLogs" EntityType="Self.Inventory_Stock_ChangeLogs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_UserStores" EntityType="Self.Inventory_UserStores" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Inventory_GRN_Items_Inventory_GRN" Association="Self.FK_Inventory_GRN_Items_Inventory_GRN">
+            <End Role="Inventory_GRN" EntitySet="Inventory_GRN" />
+            <End Role="Inventory_GRN_Items" EntitySet="Inventory_GRN_Items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_QRN_Inventory_GRN" Association="Self.FK_Inventory_QRN_Inventory_GRN">
+            <End Role="Inventory_GRN" EntitySet="Inventory_GRN" />
+            <End Role="Inventory_QRN" EntitySet="Inventory_QRN" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_QRN_Items_Inventory_QRN" Association="Self.FK_Inventory_QRN_Items_Inventory_QRN">
+            <End Role="Inventory_QRN" EntitySet="Inventory_QRN" />
+            <End Role="Inventory_QRN_Items" EntitySet="Inventory_QRN_Items" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GRNStockModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Inventory_Stock">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StoreID" Type="Int32" Nullable="false" />
+          <Property Name="ItemID" Type="Int32" Nullable="false" />
+          <Property Name="LastQRNID" Type="Int32" />
+          <Property Name="LastStockQuantity" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="Quantity" Type="Decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="StockUpdateTypeID" Type="Int32" Nullable="false" />
+          <Property Name="CreatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Inventory_Stock_ChangeLogs">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StoreID" Type="Int32" Nullable="false" />
+          <Property Name="ItemID" Type="Int32" Nullable="false" />
+          <Property Name="StockUpdateTypeID" Type="Int32" Nullable="false" />
+          <Property Name="LastStockQuantity" Type="Decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="StockInQuantity" Type="Decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="CurrentStockQuantity" Type="Decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="CreatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="GRNStockEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Inventory_Stock" EntityType="Self.Inventory_Stock" />
+          <EntitySet Name="Inventory_Stock_ChangeLogs" EntityType="Self.Inventory_Stock_ChangeLogs" />
+          <EntitySet Name="Inventory_GRN_Items" EntityType="GRNStockModel.Inventory_GRN_Items" />
+          <EntitySet Name="Inventory_QRN" EntityType="GRNStockModel.Inventory_QRN" />
+          <EntitySet Name="Inventory_QRN_Items" EntityType="GRNStockModel.Inventory_QRN_Items" />
+          <AssociationSet Name="FK_Inventory_QRN_Items_Inventory_QRN" Association="GRNStockModel.FK_Inventory_QRN_Items_Inventory_QRN">
+            <End Role="Inventory_QRN" EntitySet="Inventory_QRN" />
+            <End Role="Inventory_QRN_Items" EntitySet="Inventory_QRN_Items" />
+          </AssociationSet>
+          <EntitySet Name="Inventory_UserStores" EntityType="GRNStockModel.Inventory_UserStores" />
+          <EntitySet Name="Inventory_GRN" EntityType="GRNStockModel.Inventory_GRN" />
+          <EntitySet Name="Inventory_Item_UsageTypes" EntityType="GRNStockModel.Inventory_Item_UsageTypes" />
+          <AssociationSet Name="FK_Inventory_GRN_Items_Inventory_GRN" Association="GRNStockModel.FK_Inventory_GRN_Items_Inventory_GRN">
+            <End Role="Inventory_GRN" EntitySet="Inventory_GRN" />
+            <End Role="Inventory_GRN_Items" EntitySet="Inventory_GRN_Items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_QRN_Inventory_GRN" Association="GRNStockModel.FK_Inventory_QRN_Inventory_GRN">
+            <End Role="Inventory_GRN" EntitySet="Inventory_GRN" />
+            <End Role="Inventory_QRN" EntitySet="Inventory_QRN" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Inventory_GRN_Items">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRNID" Type="Int32" Nullable="false" />
+          <Property Name="OrderNumber" Type="Int32" />
+          <Property Name="ItemID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Decimal" Nullable="false" Precision="18" Scale="4" />
+          <Property Name="Rate" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedByID" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+          <Property Name="POID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Inventory_GRN" Relationship="GRNStockModel.FK_Inventory_GRN_Items_Inventory_GRN" FromRole="Inventory_GRN_Items" ToRole="Inventory_GRN" />
+        </EntityType>
+        <EntityType Name="Inventory_QRN">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRNID" Type="Int32" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Inventory_QRN_Items" Relationship="GRNStockModel.FK_Inventory_QRN_Items_Inventory_QRN" FromRole="Inventory_QRN" ToRole="Inventory_QRN_Items" />
+          <NavigationProperty Name="Inventory_GRN" Relationship="GRNStockModel.FK_Inventory_QRN_Inventory_GRN" FromRole="Inventory_QRN" ToRole="Inventory_GRN" />
+        </EntityType>
+        <EntityType Name="Inventory_QRN_Items">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="QRNID" Type="Int32" Nullable="false" />
+          <Property Name="OrderNumber" Type="Int32" />
+          <Property Name="ItemID" Type="Int32" Nullable="false" />
+          <Property Name="PassedQuantity" Type="Decimal" Nullable="false" Precision="18" Scale="4" />
+          <Property Name="RejectedQuantity" Type="Decimal" Nullable="false" Precision="18" Scale="4" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedByID" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Inventory_QRN" Relationship="GRNStockModel.FK_Inventory_QRN_Items_Inventory_QRN" FromRole="Inventory_QRN_Items" ToRole="Inventory_QRN" />
+        </EntityType>
+        <Association Name="FK_Inventory_QRN_Items_Inventory_QRN">
+          <End Type="GRNStockModel.Inventory_QRN" Role="Inventory_QRN" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="GRNStockModel.Inventory_QRN_Items" Role="Inventory_QRN_Items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_QRN">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_QRN_Items">
+              <PropertyRef Name="QRNID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Inventory_UserStores">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmployeeCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="StoreID" Type="Int32" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedByID" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Inventory_GRN">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRNCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="SupplierCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="POID" Type="Int32" Nullable="false" />
+          <Property Name="ChallanNumber" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="ChallanDate" Type="DateTime" Precision="3" />
+          <Property Name="MainGroupID" Type="Int32" Nullable="false" />
+          <Property Name="StoreID" Type="Int32" Nullable="false" />
+          <Property Name="VATChallanNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="VATChallanDate" Type="DateTime" Precision="3" />
+          <Property Name="IsVDSAllowed" Type="Boolean" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Inventory_GRN_Items" Relationship="GRNStockModel.FK_Inventory_GRN_Items_Inventory_GRN" FromRole="Inventory_GRN" ToRole="Inventory_GRN_Items" />
+          <NavigationProperty Name="Inventory_QRN" Relationship="GRNStockModel.FK_Inventory_QRN_Inventory_GRN" FromRole="Inventory_GRN" ToRole="Inventory_QRN" />
+        </EntityType>
+        <EntityType Name="Inventory_Item_UsageTypes">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ItemUsageType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedByID" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+        </EntityType>
+        <Association Name="FK_Inventory_GRN_Items_Inventory_GRN">
+          <End Type="GRNStockModel.Inventory_GRN" Role="Inventory_GRN" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="GRNStockModel.Inventory_GRN_Items" Role="Inventory_GRN_Items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_GRN">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_GRN_Items">
+              <PropertyRef Name="GRNID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inventory_QRN_Inventory_GRN">
+          <End Type="GRNStockModel.Inventory_GRN" Role="Inventory_GRN" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="GRNStockModel.Inventory_QRN" Role="Inventory_QRN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_GRN">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_QRN">
+              <PropertyRef Name="GRNID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GRNStockModelStoreContainer" CdmEntityContainer="GRNStockEntities">
+          <EntitySetMapping Name="Inventory_Stock">
+            <EntityTypeMapping TypeName="GRNStockModel.Inventory_Stock">
+              <MappingFragment StoreEntitySet="Inventory_Stock">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="StoreID" ColumnName="StoreID" />
+                <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+                <ScalarProperty Name="LastQRNID" ColumnName="LastQRNID" />
+                <ScalarProperty Name="LastStockQuantity" ColumnName="LastStockQuantity" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="StockUpdateTypeID" ColumnName="StockUpdateTypeID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_Stock_ChangeLogs">
+            <EntityTypeMapping TypeName="GRNStockModel.Inventory_Stock_ChangeLogs">
+              <MappingFragment StoreEntitySet="Inventory_Stock_ChangeLogs">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="StoreID" ColumnName="StoreID" />
+                <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+                <ScalarProperty Name="StockUpdateTypeID" ColumnName="StockUpdateTypeID" />
+                <ScalarProperty Name="LastStockQuantity" ColumnName="LastStockQuantity" />
+                <ScalarProperty Name="StockInQuantity" ColumnName="StockInQuantity" />
+                <ScalarProperty Name="CurrentStockQuantity" ColumnName="CurrentStockQuantity" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_GRN_Items">
+            <EntityTypeMapping TypeName="GRNStockModel.Inventory_GRN_Items">
+              <MappingFragment StoreEntitySet="Inventory_GRN_Items">
+                <ScalarProperty Name="POID" ColumnName="POID" />
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Rate" ColumnName="Rate" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+                <ScalarProperty Name="OrderNumber" ColumnName="OrderNumber" />
+                <ScalarProperty Name="GRNID" ColumnName="GRNID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_QRN">
+            <EntityTypeMapping TypeName="GRNStockModel.Inventory_QRN">
+              <MappingFragment StoreEntitySet="Inventory_QRN">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="GRNID" ColumnName="GRNID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_QRN_Items">
+            <EntityTypeMapping TypeName="GRNStockModel.Inventory_QRN_Items">
+              <MappingFragment StoreEntitySet="Inventory_QRN_Items">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="RejectedQuantity" ColumnName="RejectedQuantity" />
+                <ScalarProperty Name="PassedQuantity" ColumnName="PassedQuantity" />
+                <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+                <ScalarProperty Name="OrderNumber" ColumnName="OrderNumber" />
+                <ScalarProperty Name="QRNID" ColumnName="QRNID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_UserStores">
+            <EntityTypeMapping TypeName="GRNStockModel.Inventory_UserStores">
+              <MappingFragment StoreEntitySet="Inventory_UserStores">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="StoreID" ColumnName="StoreID" />
+                <ScalarProperty Name="EmployeeCode" ColumnName="EmployeeCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_GRN">
+            <EntityTypeMapping TypeName="GRNStockModel.Inventory_GRN">
+              <MappingFragment StoreEntitySet="Inventory_GRN">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="IsVDSAllowed" ColumnName="IsVDSAllowed" />
+                <ScalarProperty Name="VATChallanDate" ColumnName="VATChallanDate" />
+                <ScalarProperty Name="VATChallanNumber" ColumnName="VATChallanNumber" />
+                <ScalarProperty Name="StoreID" ColumnName="StoreID" />
+                <ScalarProperty Name="MainGroupID" ColumnName="MainGroupID" />
+                <ScalarProperty Name="ChallanDate" ColumnName="ChallanDate" />
+                <ScalarProperty Name="ChallanNumber" ColumnName="ChallanNumber" />
+                <ScalarProperty Name="POID" ColumnName="POID" />
+                <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+                <ScalarProperty Name="GRNCode" ColumnName="GRNCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_Item_UsageTypes">
+            <EntityTypeMapping TypeName="GRNStockModel.Inventory_Item_UsageTypes">
+              <MappingFragment StoreEntitySet="Inventory_Item_UsageTypes">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="ItemUsageType" ColumnName="ItemUsageType" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

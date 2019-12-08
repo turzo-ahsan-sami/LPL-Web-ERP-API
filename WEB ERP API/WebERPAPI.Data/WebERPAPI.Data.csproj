@@ -1,0 +1,1338 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.3.0\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.3.0\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{957DCDB8-090D-47ED-BCBF-7DA6C4E4EBB5}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>WebERPAPI.Data</RootNamespace>
+    <AssemblyName>WebERPAPI.Data</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\WebERPAPI\bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\LabaidMIS\bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AutoMapper, Version=9.0.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.9.0.0\lib\net461\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.3.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.3.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="LPLERP.Common">
+      <HintPath>..\WebERPAPI\bin\LPLERP.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BusinessLogic\ProductionPlanning.cs" />
+    <Compile Include="ErrorManagement.cs" />
+    <Compile Include="GenericRepository\GRNStockRepositories.cs" />
+    <Compile Include="GenericRepository\NonProductionRepository.cs" />
+    <Compile Include="GenericRepository\GenericRepository.cs" />
+    <Compile Include="GenericRepository\IGenericRepository.cs" />
+    <Compile Include="Models\MIS\AreaMaster.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Brand.cs">
+      <DependentUpon>MISProductModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Brand_Products.cs">
+      <DependentUpon>MISProductModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\EmailSchedule.cs">
+      <DependentUpon>MaintenanceModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\EmailSchedule_Recepient.cs">
+      <DependentUpon>MaintenanceModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\EmailSchedule_Schedule.cs">
+      <DependentUpon>MaintenanceModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Employees.cs">
+      <DependentUpon>ProductionPlanningModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Employee_Department.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\ErrorLog.cs">
+      <DependentUpon>MaintenanceModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Inventory_PPIC_ProductionSchedule.cs">
+      <DependentUpon>ProductionPlanningModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Inventory_PPIC_ProductionSchedule_Details.cs">
+      <DependentUpon>ProductionPlanningModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Inventory_ProductionPlanning_BatchSchedule.cs">
+      <DependentUpon>ProductionPlanningModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Inventory_ProductionPlanning_BatchSchedule_Details.cs">
+      <DependentUpon>ProductionPlanningModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\MaintenanceModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MaintenanceModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\MaintenanceModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MaintenanceModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\MaintenanceModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MaintenanceModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Material_Profile.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Material_PurchaseTimeline.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Material_Shortage.cs">
+      <DependentUpon>ProductionPlanningModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\MISProductModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MISProductModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\MISProductModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MISProductModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\MISProductModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MISProductModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\OAMaster.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Product.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Products.cs">
+      <DependentUpon>ProductionPlanningModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Product_Sample.cs">
+      <DependentUpon>MISProductModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\RegionMaster.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\SalesAverage_Daily.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\TerritoryMaster.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\User_Activities.cs">
+      <DependentUpon>MaintenanceModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\User_Activities_Modules.cs">
+      <DependentUpon>MaintenanceModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\ZoneMaster.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\AccountsExpenseDetail.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\AccountsExpenseHead.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\AccountsExpenseHeadGroup.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\AccountsExpenseMaster.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\AITVat.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Application.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ApplicationUser.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\bak_VWTargetInfo.cs">
+      <DependentUpon>SDModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\BOMMaster.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\BrandWiseYearlyComparison.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\DepotAndSalesLocationMapping.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\BankInfo.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\BankOfSupplier.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\BillDetail.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\BillMaster.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\BillTran.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Bill_GroupType.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Bill_PaymentType.cs">
+      <DependentUpon>NonProductionCSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Bill_Payment_Advance.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Bill_Payment_Details.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Bill_Payment_Status.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Bill_Review.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Bill_Review_AccountHeads.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Challan_Approval_Request.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\CodeMap.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Comparative_Study.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Comparative_Study_Details.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Comparative_Study_Import.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Comparative_Study_Import_Details.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Comparative_Study_Import_InternalApproval.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Comparative_Study_Import_InternalApproval_Details.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Comparative_Study_Internal_Approval.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Comparative_Study_Internal_Approval_Details.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Comparative_Study_Remarks.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Conference_Proposal.cs">
+      <DependentUpon>SDModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Currency.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\DatabaseBackupLog.cs">
+      <DependentUpon>DBServerMaintenanceModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\DatabaseBackup_Config.cs">
+      <DependentUpon>DBServerMaintenanceModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\DBServerMaintenanceModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DBServerMaintenanceModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\DBServerMaintenanceModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DBServerMaintenanceModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\DBServerMaintenanceModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DBServerMaintenanceModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\DepotExpenseDetail.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\DepotExpenseHead.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\DepotExpenseMaster.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\DMModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DMModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\DMModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\DMModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DMModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\DosageForm.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Employee.cs">
+      <DependentUpon>HRMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Employee_ExamMarks.cs">
+      <DependentUpon>HRMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Employee_Exams.cs">
+      <DependentUpon>HRMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Employee_Uploads.cs">
+      <DependentUpon>HRMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\FMModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FMModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\FMModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\FMModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FMModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\GRNDetail.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\GRNMaster.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\GRNStockModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GRNStockModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\GRNStockModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GRNStockModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\GRNStockModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GRNStockModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\GRNTran.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\HRMSModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HRMSModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\HRMSModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HRMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\HRMSModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HRMSModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Inventory_ProductionPlanning_Details.cs">
+      <DependentUpon>ProductionPlanningModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Inventory_ProductionPlanning_Master.cs">
+      <DependentUpon>ProductionPlanningModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Inventory_ProductionPlanning_MaterialDetails.cs">
+      <DependentUpon>ProductionPlanningModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\IntermediateMaterialConversion.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\InventoryModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>InventoryModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\InventoryModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\InventoryModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>InventoryModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Comparative_Study.cs">
+      <DependentUpon>NonProductionCSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Comparative_Study_Details.cs">
+      <DependentUpon>NonProductionCSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_GRN.cs">
+      <DependentUpon>GRNStockModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_GRN_Items.cs">
+      <DependentUpon>GRNStockModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Items.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Item_MainGroup.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Item_Specification.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Item_SubGroup.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Item_SubGroup_Specifications.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Item_UsageTypes.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Item_Versions.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Item_Version_Details.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Item_Version_State.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_MainGroup_Suppliers.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_MainGroup_Users.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Purchase_Orders.cs">
+      <DependentUpon>NonProductionCSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Purchase_Order_Detail.cs">
+      <DependentUpon>NonProductionCSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_QRN.cs">
+      <DependentUpon>GRNStockModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_QRN_Items.cs">
+      <DependentUpon>GRNStockModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Quotation_Invitations.cs">
+      <DependentUpon>NonProductionCSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Quotation_Invitation_Details.cs">
+      <DependentUpon>NonProductionCSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Quotation_Received.cs">
+      <DependentUpon>NonProductionCSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Quotation_Received_Details.cs">
+      <DependentUpon>NonProductionCSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Requisitions.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Requisition_For_Brands.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Requisition_For_Months.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Requisition_Items.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Requisition_Type.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Stock.cs">
+      <DependentUpon>GRNStockModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Stock_ChangeLogs.cs">
+      <DependentUpon>GRNStockModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Stores.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_Types.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_TypesAndStore.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Inventory_UserStores.cs">
+      <DependentUpon>GRNStockModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\LabaidChemistLocation.cs">
+      <DependentUpon>SDModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\LC.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\LCDetail.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\LetterOfCredit.cs">
+      <DependentUpon>SCMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\LetterOfCredits_Details.cs">
+      <DependentUpon>SCMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Location.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\Location.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\LocationType.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\LocationWiseSale.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Manual_Attendance_Employee.cs">
+      <DependentUpon>HRMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Material.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\MaterialSourceApproval.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Menu.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\MenuModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MenuModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\MenuModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\MenuModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MenuModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\MISModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MISModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\MISModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\MISModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MISModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\NonProductionCSModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NonProductionCSModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\NonProductionCSModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NonProductionCSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\NonProductionCSModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NonProductionCSModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Notification.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Office_Attendance_Employee.cs">
+      <DependentUpon>HRMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\PartsAndMachineAccessoriesLog.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\PasswordRegistry.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\PasswordRegistry_PasswordType.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\PasswordRegistry_SharedWith.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\PODetail.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\POMaster.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\POReq.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\POReqDetail.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\PrescriptionTarget.cs">
+      <DependentUpon>DMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\ProductionPlanningModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ProductionPlanningModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\ProductionPlanningModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ProductionPlanningModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\ProductionPlanningModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ProductionPlanningModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\PriorityStatu.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProcessDef.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProcurementModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ProcurementModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProcurementModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProcurementModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ProcurementModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProductionLocation.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProductionScheduleIgnoredMaterial.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProductModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ProductModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProductModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProductModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ProductModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\ProductWiseYearlyComparison.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProductPriority.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProductProcess.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Product_Forecast_Quantity.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Product_Forecast_Sample_Quantity.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\ReportColumnType.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\ReportDurationType.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProformaInvoice.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProformaInvoice_Details.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProformaInvoice_Invitation.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\ProformaInvoice_Invitation_Details.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Proforma_BlockList.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Proforma_BlockList_Details.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\PromoItem.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Promo_Item_MainGroup.cs">
+      <DependentUpon>DMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Promo_Item_SubGroup.cs">
+      <DependentUpon>DMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Quotation_Invitations.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Quotation_Invitations_Import.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Quotation_Invitation_Details.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Quotation_Invitation_Import_Details.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Quotation_Received.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Quotation_Received_Details.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Quotation_Received_Import.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Quotation_Received_Import_Details.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\RequisitionFollowUp.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Requisition_Promo.cs">
+      <DependentUpon>DMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Requisition_Promo_Details.cs">
+      <DependentUpon>DMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\SalesOrder.cs">
+      <DependentUpon>SDModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\SalesTarget.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Sales_Return_detail.cs">
+      <DependentUpon>SDModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\SCMModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SCMModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\SCMModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SCMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\SCMModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SCMModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\SDModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SDModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\SDModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SDModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\SDModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SDModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\SyncEventLog.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\StoreMaster.cs">
+      <DependentUpon>DMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Supplier.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\SupplierDesign_StatusReport.cs">
+      <DependentUpon>SupplierModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\SupplierDesign_StatusReport_Message.cs">
+      <DependentUpon>SupplierModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\SupplierModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SupplierModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\SupplierModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SupplierModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\SupplierModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SupplierModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Supplier_Design_Submit.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Supplier_TDS.cs">
+      <DependentUpon>InventoryModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\tblUser.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\TermsAndCondition.cs">
+      <DependentUpon>HRMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\TerritoryMaster.cs">
+      <DependentUpon>DMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\UnitOfMeasurement.cs">
+      <DependentUpon>ProcurementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\UserLocation.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Voucher_Detail.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Voucher_Master.cs">
+      <DependentUpon>FMModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\v_ApplicationMenus.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\v_WebApplicationMenus.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\WebTokenManager.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Web_Applications.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Web_Menus.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Web_UserFavoriteMenus.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Web_UserLogDetails.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PROCESSERVER\Web_UserPrivileges.cs">
+      <DependentUpon>MenuModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MIS\ZoneWiseSale.cs">
+      <DependentUpon>MISModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Interfaces\IBillMasterRepositories.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repository\Accounts\AccountsExpenseRepositories.cs" />
+    <Compile Include="Repository\Accounts\DepotExpenseRepositories.cs" />
+    <Compile Include="Repository\Accounts\JournalVoucherRepositories.cs" />
+    <Compile Include="Repository\HRMS\AttendanceRepositories.cs" />
+    <Compile Include="Interfaces\IMenuRepositories.cs" />
+    <Compile Include="Repository\InventoryNonProduction\ComparativeStudyNPRepositories.cs" />
+    <Compile Include="Repository\InventoryNonProduction\GRNNPRepositories.cs" />
+    <Compile Include="Repository\InventoryNonProduction\PurchaseOrdersNPRepositories.cs" />
+    <Compile Include="Repository\InventoryNonProduction\QuotationNPRepositories.cs" />
+    <Compile Include="Repository\InventoryNonProduction\RequisitionNPRepositories.cs" />
+    <Compile Include="Repository\Inventory\ComparativeStudy\ComparativeStudyImportRepositories.cs" />
+    <Compile Include="Repository\Inventory\ComparativeStudy\ComparativeStudyRepositories.cs" />
+    <Compile Include="Repository\Inventory\ComparativeStudy\PurchaseOrderRepositories.cs" />
+    <Compile Include="Repository\Inventory\GRNRepositories.cs" />
+    <Compile Include="Repository\InventoryNonProduction\InventorySettingsRepositories.cs" />
+    <Compile Include="Repository\Inventory\LCRepositories.cs" />
+    <Compile Include="Repository\Inventory\Materials\BlockListRepositories.cs" />
+    <Compile Include="Repository\Inventory\Materials\MaterialIntermediateStock.cs" />
+    <Compile Include="Repository\Inventory\Product\BrandRepositories.cs" />
+    <Compile Include="Repository\Depo\DepotLocationRepositories.cs" />
+    <Compile Include="Repository\Depo\DepotSalesClosingRepositories.cs" />
+    <Compile Include="Interfaces\IDepotLocationRepositories.cs" />
+    <Compile Include="Interfaces\IDepotSalesClosingRepositories.cs" />
+    <Compile Include="Repository\HRMS\EmployeeRepositories.cs" />
+    <Compile Include="Repository\Accounts\BillMasterRepositories.cs" />
+    <Compile Include="Interfaces\IEmployeeRepositories.cs" />
+    <Compile Include="Repository\HRMS\IAttendanceRepositories.cs" />
+    <Compile Include="Interfaces\IBrandRepositories.cs" />
+    <Compile Include="Repository\Inventory\ChallanRepositories.cs" />
+    <Compile Include="Interfaces\IMaterialRepositories.cs" />
+    <Compile Include="Interfaces\IProductRepositories.cs" />
+    <Compile Include="Interfaces\IChallanRepositories.cs" />
+    <Compile Include="Interfaces\IProductionPlanningRepositories.cs" />
+    <Compile Include="Interfaces\IQuotationRepositories.cs" />
+    <Compile Include="Interfaces\IRequisitionRepositories.cs" />
+    <Compile Include="Interfaces\ISupplierRepositories.cs" />
+    <Compile Include="Repository\Inventory\Materials\MaterialRepositories.cs" />
+    <Compile Include="Repository\Inventory\ProductionPlanningRepositories.cs" />
+    <Compile Include="Repository\Inventory\Product\SampleRepositories.cs" />
+    <Compile Include="Repository\Inventory\ProformaInvoiceRepositories.cs" />
+    <Compile Include="Repository\Inventory\QuotationImportRepositories.cs" />
+    <Compile Include="Repository\Inventory\QuotationLocalRepositories.cs" />
+    <Compile Include="Repository\Inventory\RequisitionRepositories.cs" />
+    <Compile Include="Repository\Inventory\SupplierRepositories.cs" />
+    <Compile Include="Interfaces\IProductWiseSalesRepositories.cs" />
+    <Compile Include="Interfaces\IRegionRepositories.cs" />
+    <Compile Include="Repository\IT\ITRepositories.cs" />
+    <Compile Include="Repository\IT\MISAgentRepositories.cs" />
+    <Compile Include="Repository\IT\UtilityRepositories.cs" />
+    <Compile Include="Interfaces\ILocationRepositories.cs" />
+    <Compile Include="Repository\LocationRepo\LocationRepositories.cs" />
+    <Compile Include="Repository\Maintenance\DBServerMaintenanceRepositories.cs" />
+    <Compile Include="Repository\Maintenance\EmailSchedulerRepositories.cs" />
+    <Compile Include="Repository\Maintenance\LogRepositories.cs" />
+    <Compile Include="Repository\Maintenance\MaintenanceRepositories.cs" />
+    <Compile Include="Repository\NotificationRepos\EmailContentRepositories.cs" />
+    <Compile Include="Repository\NotificationRepos\EmailRepositories.cs" />
+    <Compile Include="Repository\SalesReportRepos\DepotCollectionRepositories.cs" />
+    <Compile Include="Repository\SalesReportRepos\DueListSummaryRepositories.cs" />
+    <Compile Include="Repository\Sales\ConferenceProposalRepositories.cs" />
+    <Compile Include="Repository\Sales\DepoSalesRepositories.cs" />
+    <Compile Include="Repository\Sales\ProductAnalysisRepositories.cs" />
+    <Compile Include="Repository\Sales\SalesRankRepositories.cs" />
+    <Compile Include="Repository\SearchRepositories.cs" />
+    <Compile Include="Repository\User\MenuRepositories.cs" />
+    <Compile Include="Repository\User\ProductWiseSalesRepositories.cs" />
+    <Compile Include="Repository\Inventory\Product\ProductRepositories.cs" />
+    <Compile Include="Repository\LocationRepo\RegionRepositories.cs" />
+    <Compile Include="Repository\RegisterRepo.cs" />
+    <Compile Include="Repository\Sales\SalesOrderRepositories.cs" />
+    <Compile Include="Repository\Sales\SalesReportRepositories.cs" />
+    <Compile Include="Interfaces\IEmployeeWiseSalesAnalysisRepositories.cs" />
+    <Compile Include="Interfaces\IProductMarketMonitorRepositories.cs" />
+    <Compile Include="Interfaces\IRegionWiseSalesRepositories.cs" />
+    <Compile Include="Repository\SalesReportRepos\ProductMarketMonitorRepositories.cs" />
+    <Compile Include="Repository\SalesReportRepos\RegionWiseSalesRepositories.cs" />
+    <Compile Include="Repository\SalesReportRepos\EmployeeWiseSalesAnalysisRepositories.cs" />
+    <Compile Include="Repository\Sales\BrandWiseSalesRepositories.cs" />
+    <Compile Include="Repository\Sales\DailySalesRepositories.cs" />
+    <Compile Include="Repository\Sales\DepotRepositories.cs" />
+    <Compile Include="Repository\Sales\EmployeeSalesRepositories.cs" />
+    <Compile Include="Interfaces\IBrandWiseSalesRepositories.cs" />
+    <Compile Include="Interfaces\IDailySalesRepositories.cs" />
+    <Compile Include="Interfaces\IDepotRepositories.cs" />
+    <Compile Include="Interfaces\IEmployeeSalesRepositories.cs" />
+    <Compile Include="Interfaces\IProductSalesRepositories.cs" />
+    <Compile Include="Interfaces\IRemittanceRepositories.cs" />
+    <Compile Include="Interfaces\ISalesLocationRepositories.cs" />
+    <Compile Include="Interfaces\ISalesRepositories.cs" />
+    <Compile Include="Interfaces\ISalesSearchReositories.cs" />
+    <Compile Include="Repository\Sales\RemittanceRepositories.cs" />
+    <Compile Include="Repository\Sales\ProductSalesRepositories.cs" />
+    <Compile Include="Repository\Sales\SalesLocationRepositories.cs" />
+    <Compile Include="Repository\Sales\SalesRepositories.cs" />
+    <Compile Include="Repository\Sales\SalesSearchReositories.cs" />
+    <Compile Include="Repository\LocationRepo\TerritoryRepositories.cs" />
+    <Compile Include="Interfaces\IUserRepositories.cs" />
+    <Compile Include="Repository\User\LPLMailer.cs" />
+    <Compile Include="Repository\User\PasswordRegistryRepositories.cs" />
+    <Compile Include="Repository\User\UserActivitiesLogger.cs" />
+    <Compile Include="Repository\User\UserRepositories.cs" />
+    <Compile Include="Repository\WebTokenRepositories.cs" />
+    <Compile Include="Repository\WorkstationRepositories.cs" />
+    <Compile Include="Repository\LocationRepo\ZoneRepositories.cs" />
+    <Compile Include="Repository\LocationRepo\ZoneWiseSalesRepositories.cs" />
+    <Compile Include="Validation\EmployeeExamValidation.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <EntityDeploy Include="Models\PROCESSERVER\DMModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>DMModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="Models\MIS\MaintenanceModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>MaintenanceModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\MIS\MaintenanceModel.edmx.diagram">
+      <DependentUpon>MaintenanceModel.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Models\MIS\MISProductModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>MISProductModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\MIS\MISProductModel.edmx.diagram">
+      <DependentUpon>MISProductModel.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Models\PROCESSERVER\DBServerMaintenanceModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>DBServerMaintenanceModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\PROCESSERVER\DBServerMaintenanceModel.edmx.diagram">
+      <DependentUpon>DBServerMaintenanceModel.edmx</DependentUpon>
+    </None>
+    <None Include="Models\PROCESSERVER\DMModel.edmx.diagram">
+      <DependentUpon>DMModel.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Models\PROCESSERVER\MenuModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>MenuModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="Models\PROCESSERVER\HRMSModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>HRMSModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="Models\PROCESSERVER\FMModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>FMModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\PROCESSERVER\FMModel.edmx.diagram">
+      <DependentUpon>FMModel.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Models\PROCESSERVER\GRNStockModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>GRNStockModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\PROCESSERVER\GRNStockModel.edmx.diagram">
+      <DependentUpon>GRNStockModel.edmx</DependentUpon>
+    </None>
+    <None Include="Models\PROCESSERVER\HRMSModel.edmx.diagram">
+      <DependentUpon>HRMSModel.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Models\PROCESSERVER\InventoryModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>InventoryModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\PROCESSERVER\InventoryModel.edmx.diagram">
+      <DependentUpon>InventoryModel.edmx</DependentUpon>
+    </None>
+    <None Include="Models\PROCESSERVER\MenuModel.edmx.diagram">
+      <DependentUpon>MenuModel.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Models\MIS\MISModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>MISModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\MIS\MISModel.edmx.diagram">
+      <DependentUpon>MISModel.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Models\PROCESSERVER\SDModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>SDModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="Models\PROCESSERVER\ProductModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ProductModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="Models\MIS\ProductionPlanningModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ProductionPlanningModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\MIS\ProductionPlanningModel.edmx.diagram">
+      <DependentUpon>ProductionPlanningModel.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Models\PROCESSERVER\ProcurementModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ProcurementModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="Models\PROCESSERVER\NonProductionCSModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>NonProductionCSModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\PROCESSERVER\NonProductionCSModel.edmx.diagram">
+      <DependentUpon>NonProductionCSModel.edmx</DependentUpon>
+    </None>
+    <None Include="Models\PROCESSERVER\ProcurementModel.edmx.diagram">
+      <DependentUpon>ProcurementModel.edmx</DependentUpon>
+    </None>
+    <None Include="Models\PROCESSERVER\ProductModel.edmx.diagram">
+      <DependentUpon>ProductModel.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Models\PROCESSERVER\SCMModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>SCMModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\PROCESSERVER\SCMModel.edmx.diagram">
+      <DependentUpon>SCMModel.edmx</DependentUpon>
+    </None>
+    <None Include="Models\PROCESSERVER\SDModel.edmx.diagram">
+      <DependentUpon>SDModel.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Models\PROCESSERVER\SupplierModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>SupplierModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\PROCESSERVER\SupplierModel.edmx.diagram">
+      <DependentUpon>SupplierModel.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WebERPAPI.DTO\WebERPAPI.DTO.csproj">
+      <Project>{f0191404-f7f1-40ff-a50a-bf6cb05f7723}</Project>
+      <Name>WebERPAPI.DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WebERPAPI.Library\WebERPAPI.Library.csproj">
+      <Project>{a9cc2959-09e2-4b04-84e2-39323cb693e2}</Project>
+      <Name>WebERPAPI.Library</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Models\MIS\MaintenanceModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MaintenanceModel.edmx</DependentUpon>
+      <LastGenOutput>MaintenanceModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\MIS\MaintenanceModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MaintenanceModel.edmx</DependentUpon>
+      <LastGenOutput>MaintenanceModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\MIS\MISProductModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MISProductModel.edmx</DependentUpon>
+      <LastGenOutput>MISProductModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\MIS\MISProductModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MISProductModel.edmx</DependentUpon>
+      <LastGenOutput>MISProductModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\DBServerMaintenanceModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DBServerMaintenanceModel.edmx</DependentUpon>
+      <LastGenOutput>DBServerMaintenanceModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\DBServerMaintenanceModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DBServerMaintenanceModel.edmx</DependentUpon>
+      <LastGenOutput>DBServerMaintenanceModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\DMModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DMModel.edmx</DependentUpon>
+      <LastGenOutput>DMModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\DMModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DMModel.edmx</DependentUpon>
+      <LastGenOutput>DMModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\FMModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>FMModel.edmx</DependentUpon>
+      <LastGenOutput>FMModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\FMModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>FMModel.edmx</DependentUpon>
+      <LastGenOutput>FMModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\GRNStockModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>GRNStockModel.edmx</DependentUpon>
+      <LastGenOutput>GRNStockModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\GRNStockModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>GRNStockModel.edmx</DependentUpon>
+      <LastGenOutput>GRNStockModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\HRMSModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>HRMSModel.edmx</DependentUpon>
+      <LastGenOutput>HRMSModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\HRMSModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>HRMSModel.edmx</DependentUpon>
+      <LastGenOutput>HRMSModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\InventoryModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>InventoryModel.edmx</DependentUpon>
+      <LastGenOutput>InventoryModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\InventoryModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>InventoryModel.edmx</DependentUpon>
+      <LastGenOutput>InventoryModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\MenuModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MenuModel.edmx</DependentUpon>
+      <LastGenOutput>MenuModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\MenuModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MenuModel.edmx</DependentUpon>
+      <LastGenOutput>MenuModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\MIS\MISModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MISModel.edmx</DependentUpon>
+      <LastGenOutput>MISModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\MIS\MISModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MISModel.edmx</DependentUpon>
+      <LastGenOutput>MISModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\MIS\ProductionPlanningModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ProductionPlanningModel.edmx</DependentUpon>
+      <LastGenOutput>ProductionPlanningModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\MIS\ProductionPlanningModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ProductionPlanningModel.edmx</DependentUpon>
+      <LastGenOutput>ProductionPlanningModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\NonProductionCSModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>NonProductionCSModel.edmx</DependentUpon>
+      <LastGenOutput>NonProductionCSModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\NonProductionCSModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>NonProductionCSModel.edmx</DependentUpon>
+      <LastGenOutput>NonProductionCSModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\ProcurementModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ProcurementModel.edmx</DependentUpon>
+      <LastGenOutput>ProcurementModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\ProcurementModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ProcurementModel.edmx</DependentUpon>
+      <LastGenOutput>ProcurementModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\ProductModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ProductModel.edmx</DependentUpon>
+      <LastGenOutput>ProductModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\ProductModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ProductModel.edmx</DependentUpon>
+      <LastGenOutput>ProductModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\SCMModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>SCMModel.edmx</DependentUpon>
+      <LastGenOutput>SCMModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\SCMModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>SCMModel.edmx</DependentUpon>
+      <LastGenOutput>SCMModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\SDModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>SDModel.edmx</DependentUpon>
+      <LastGenOutput>SDModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\SDModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>SDModel.edmx</DependentUpon>
+      <LastGenOutput>SDModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\SupplierModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>SupplierModel.edmx</DependentUpon>
+      <LastGenOutput>SupplierModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\PROCESSERVER\SupplierModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>SupplierModel.edmx</DependentUpon>
+      <LastGenOutput>SupplierModel.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.3.0\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.3.0\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.3.0\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.3.0\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.3.0\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.3.0\build\EntityFramework.targets')" />
+</Project>

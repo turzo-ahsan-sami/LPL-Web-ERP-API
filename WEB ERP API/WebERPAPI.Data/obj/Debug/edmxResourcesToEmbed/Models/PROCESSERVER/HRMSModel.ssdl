@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="HRMSModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Employee">
+    <Key>
+      <PropertyRef Name="EmployeeID" />
+    </Key>
+    <Property Name="EmployeeID" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="CardNo" Type="int" />
+    <Property Name="Salutation" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="FName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="MName" Type="varchar" MaxLength="100" />
+    <Property Name="LName" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="NickName" Type="varchar" MaxLength="50" />
+    <Property Name="EmployeeName" Type="varchar" MaxLength="100" />
+    <Property Name="FatherName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="MotherName" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="DOB" Type="datetime" Nullable="false" />
+    <Property Name="BloodGroup" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Height" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Weight" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Nationality" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Religion" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Sex" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="MaritalStatus" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Telephone" Type="varchar" MaxLength="50" />
+    <Property Name="Mobile" Type="varchar" MaxLength="50" />
+    <Property Name="Email" Type="varchar" MaxLength="50" />
+    <Property Name="PresentAddress" Type="varchar" MaxLength="500" Nullable="false" />
+    <Property Name="PermanentAddress" Type="varchar" MaxLength="500" Nullable="false" />
+    <Property Name="NationalIDNo" Type="varchar" MaxLength="50" />
+    <Property Name="EPersonName" Type="varchar" MaxLength="100" />
+    <Property Name="EPersonAddress" Type="varchar" MaxLength="500" />
+    <Property Name="EPersonTelephone" Type="varchar" MaxLength="50" />
+    <Property Name="EmployeeStatus" Type="varchar" MaxLength="50" />
+    <Property Name="EmployeeType" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="CompanyID" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="Department" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="SubDepartment" Type="varchar" MaxLength="50" />
+    <Property Name="Designation" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Location" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="Zone" Type="varchar" MaxLength="50" />
+    <Property Name="Region" Type="varchar" MaxLength="50" />
+    <Property Name="Area" Type="varchar" MaxLength="50" />
+    <Property Name="Territory" Type="varchar" MaxLength="50" />
+    <Property Name="DOJ" Type="datetime" Nullable="false" />
+    <Property Name="DOS" Type="datetime" />
+    <Property Name="JoiningPosition" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="JoiningGrade" Type="varchar" MaxLength="50" />
+    <Property Name="AcademicAward" Type="varchar" MaxLength="1000" />
+    <Property Name="DrivingLicence" Type="varchar" MaxLength="100" />
+    <Property Name="Passport" Type="varchar" MaxLength="20" />
+    <Property Name="VisitCountry" Type="varchar" MaxLength="1000" />
+    <Property Name="ExtraActivities" Type="varchar" MaxLength="1000" />
+    <Property Name="MajorIllness" Type="varchar" MaxLength="1000" />
+    <Property Name="SuperVisorID" Type="varchar" MaxLength="50" />
+    <Property Name="ConfirmationDate" Type="datetime" />
+    <Property Name="ConfirmationStatus" Type="varchar" MaxLength="50" />
+    <Property Name="Certification" Type="bit" Nullable="false" />
+    <Property Name="LastAppDate" Type="datetime" />
+    <Property Name="LastAppType" Type="varchar" MaxLength="50" />
+    <Property Name="CostCenter" Type="varchar" MaxLength="50" />
+    <Property Name="Remarks" Type="varchar" MaxLength="500" />
+    <Property Name="LeaveRuleID" Type="varchar" MaxLength="50" />
+    <Property Name="MachineNameIP" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="Transfered" Type="bit" Nullable="false" />
+    <Property Name="HOTransfered" Type="bit" Nullable="false" />
+    <Property Name="Addedby" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="DateAdded" Type="datetime" Nullable="false" />
+    <Property Name="Updatedby" Type="varchar" MaxLength="20" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Employee_ExamMarks">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ExamID" Type="int" />
+    <Property Name="EmployeeID" Type="varchar" MaxLength="50" />
+    <Property Name="PKETMarks" Type="numeric" Precision="5" Scale="2" />
+    <Property Name="DetailingScore" Type="numeric" Precision="5" Scale="2" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="50" />
+    <Property Name="DateAdded" Type="datetime" />
+    <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Employee_Exams">
+    <Key>
+      <PropertyRef Name="ExamID" />
+    </Key>
+    <Property Name="ExamID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ExamName" Type="varchar" MaxLength="100" />
+    <Property Name="ExamType" Type="int" />
+    <Property Name="ExamDate" Type="datetime" />
+    <Property Name="ExamVenueID" Type="int" />
+    <Property Name="TotalMarks" Type="numeric" Precision="5" Scale="2" />
+    <Property Name="PassMark" Type="numeric" Precision="5" Scale="2" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="AddedBy" Type="varchar" MaxLength="50" />
+    <Property Name="DateAdded" Type="datetime" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="50" />
+    <Property Name="DateUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Employee_Uploads">
+    <Key>
+      <PropertyRef Name="EmployeeID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="EmployeeID" Type="varchar" MaxLength="25" Nullable="false" />
+    <Property Name="SignatureFilename" Type="varchar" MaxLength="100" />
+    <Property Name="ProfileImagename" Type="varchar" MaxLength="100" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Manual_Attendance_Employee">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="EmployeeCode" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedOn" Type="datetime" />
+    <Property Name="UpdatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="UpdatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Office_Attendance_Employee">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="OfficeID" Type="varchar" MaxLength="15" />
+    <Property Name="EmployeeCode" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="TermsAndConditions">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TermsAndConditions" Type="nvarchar(max)" />
+  </EntityType>
+  <Association Name="FK_Employee_ExamMarks_Employee_Exams">
+    <End Role="Employee_Exams" Type="Self.Employee_Exams" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Employee_ExamMarks" Type="Self.Employee_ExamMarks" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employee_Exams">
+        <PropertyRef Name="ExamID" />
+      </Principal>
+      <Dependent Role="Employee_ExamMarks">
+        <PropertyRef Name="ExamID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="HRMSModelStoreContainer">
+    <EntitySet Name="Employee" EntityType="Self.Employee" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Employee_ExamMarks" EntityType="Self.Employee_ExamMarks" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Employee_Exams" EntityType="Self.Employee_Exams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Employee_Uploads" EntityType="Self.Employee_Uploads" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Manual_Attendance_Employee" EntityType="Self.Manual_Attendance_Employee" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Office_Attendance_Employee" EntityType="Self.Office_Attendance_Employee" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TermsAndConditions" EntityType="Self.TermsAndConditions" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Employee_ExamMarks_Employee_Exams" Association="Self.FK_Employee_ExamMarks_Employee_Exams">
+      <End Role="Employee_Exams" EntitySet="Employee_Exams" />
+      <End Role="Employee_ExamMarks" EntitySet="Employee_ExamMarks" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

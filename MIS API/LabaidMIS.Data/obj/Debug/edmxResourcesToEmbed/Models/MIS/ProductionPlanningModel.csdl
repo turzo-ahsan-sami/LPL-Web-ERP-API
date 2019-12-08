@@ -1,0 +1,347 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="MISModel2" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="ProductionPlanningEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Inventory_ProductionPlanning_Master" EntityType="MISModel2.Inventory_ProductionPlanning_Master" />
+    <EntitySet Name="Inventory_ProductionPlanning_MaterialDetails" EntityType="MISModel2.Inventory_ProductionPlanning_MaterialDetails" />
+    <EntitySet Name="Inventory_ProductionPlanning_Details" EntityType="MISModel2.Inventory_ProductionPlanning_Details" />
+    <AssociationSet Name="FK_Inventory_ProductionPlanning_MaterialDetails_Inventory_ProductionPlanning_Details" Association="MISModel2.FK_Inventory_ProductionPlanning_MaterialDetails_Inventory_ProductionPlanning_Details">
+      <End Role="Inventory_ProductionPlanning_Details" EntitySet="Inventory_ProductionPlanning_Details" />
+      <End Role="Inventory_ProductionPlanning_MaterialDetails" EntitySet="Inventory_ProductionPlanning_MaterialDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ProductionPlanning_Details_ProductionPlanning_Master" Association="MISModel2.FK_ProductionPlanning_Details_ProductionPlanning_Master">
+      <End Role="Inventory_ProductionPlanning_Master" EntitySet="Inventory_ProductionPlanning_Master" />
+      <End Role="Inventory_ProductionPlanning_Details" EntitySet="Inventory_ProductionPlanning_Details" />
+    </AssociationSet>
+    <EntitySet Name="Employees" EntityType="MISModel2.Employees" />
+    <EntitySet Name="Inventory_ProductionPlanning_BatchSchedule_Details" EntityType="MISModel2.Inventory_ProductionPlanning_BatchSchedule_Details" />
+    <EntitySet Name="Inventory_ProductionPlanning_BatchSchedule" EntityType="MISModel2.Inventory_ProductionPlanning_BatchSchedule" />
+    <AssociationSet Name="FK_Inventory_ProductionPlanning_BatchSchedule_Details_Inventory_ProductionPlanning_BatchSchedule" Association="MISModel2.FK_Inventory_ProductionPlanning_BatchSchedule_Details_Inventory_ProductionPlanning_BatchSchedule">
+      <End Role="Inventory_ProductionPlanning_BatchSchedule" EntitySet="Inventory_ProductionPlanning_BatchSchedule" />
+      <End Role="Inventory_ProductionPlanning_BatchSchedule_Details" EntitySet="Inventory_ProductionPlanning_BatchSchedule_Details" />
+    </AssociationSet>
+    <EntitySet Name="Material_Shortage" EntityType="MISModel2.Material_Shortage" />
+    <EntitySet Name="Inventory_PPIC_ProductionSchedule" EntityType="MISModel2.Inventory_PPIC_ProductionSchedule" />
+    <EntitySet Name="Inventory_PPIC_ProductionSchedule_Details" EntityType="MISModel2.Inventory_PPIC_ProductionSchedule_Details" />
+    <AssociationSet Name="FK_Inventory_PPIC_ProductionSchedule_Details_Inventory_PPIC_ProductionSchedule" Association="MISModel2.FK_Inventory_PPIC_ProductionSchedule_Details_Inventory_PPIC_ProductionSchedule">
+      <End Role="Inventory_PPIC_ProductionSchedule" EntitySet="Inventory_PPIC_ProductionSchedule" />
+      <End Role="Inventory_PPIC_ProductionSchedule_Details" EntitySet="Inventory_PPIC_ProductionSchedule_Details" />
+    </AssociationSet>
+    <EntitySet Name="Products" EntityType="MISModel2.Products" />
+  </EntityContainer>
+  <EntityType Name="Inventory_ProductionPlanning_Master">
+    <Key>
+      <PropertyRef Name="MPSID" />
+    </Key>
+    <Property Name="MPSID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MPSCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ScheduleDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="BatchInProgress" Type="Int32" Nullable="false" />
+    <Property Name="TotalBatchRequired" Type="Int32" Nullable="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedById" Type="Int32" Nullable="false" />
+    <Property Name="ShortagePercent" Type="Decimal" Precision="18" Scale="2" />
+    <NavigationProperty Name="Inventory_ProductionPlanning_Details" Relationship="MISModel2.FK_ProductionPlanning_Details_ProductionPlanning_Master" FromRole="Inventory_ProductionPlanning_Master" ToRole="Inventory_ProductionPlanning_Details" />
+    <Property Name="YearNo" Type="Int32" />
+    <Property Name="MonthNo" Type="Int32" />
+  </EntityType>
+  <EntityType Name="Inventory_ProductionPlanning_MaterialDetails">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DetailsID" Type="Int32" Nullable="false" />
+    <Property Name="ProductID" Type="Int32" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="TotalBatchQuantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="FreeStock" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="RequisitionQuantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="BookingQuantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="QuarantineQuantity" Type="Decimal" Precision="18" Scale="4" />
+    <NavigationProperty Name="Inventory_ProductionPlanning_Details" Relationship="MISModel2.FK_Inventory_ProductionPlanning_MaterialDetails_Inventory_ProductionPlanning_Details" FromRole="Inventory_ProductionPlanning_MaterialDetails" ToRole="Inventory_ProductionPlanning_Details" />
+  </EntityType>
+  <EntityType Name="Inventory_ProductionPlanning_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MPSID" Type="Int32" Nullable="false" />
+    <Property Name="ProductID" Type="Int32" Nullable="false" />
+    <Property Name="BatchUnitQuantity" Type="Int32" />
+    <Property Name="DayCoverForecast" Type="Int32" />
+    <Property Name="DayCoverSale" Type="Int32" />
+    <Property Name="ForecastMonth1CommercialQty" Type="Int32" />
+    <Property Name="ForecastMonth1SampleQty" Type="Int32" />
+    <Property Name="ForecastMonth2CommercialQty" Type="Int32" />
+    <Property Name="ForecastMonth2SampleQty" Type="Int32" />
+    <Property Name="ForecastCurrentMonthCommercialQty" Type="Int32" />
+    <Property Name="ForecastCurrentMonthSampleQty" Type="Int32" />
+    <Property Name="ForecastMonth3SampleQty" Type="Int32" />
+    <Property Name="ForecastMonth3CommercialQty" Type="Int32" />
+    <Property Name="LastMonthSalesQty" Type="Int32" />
+    <Property Name="NoOfBatchRequired" Type="Int32" />
+    <Property Name="NoOfBatchRequiredOutput" Type="Int32" />
+    <Property Name="SalesUptoQty" Type="Int32" />
+    <Property Name="TotalBatchInProgress" Type="Int32" />
+    <Property Name="TotalBatchOutputInProgress" Type="Int32" />
+    <Property Name="TotalFreeStock" Type="Int32" />
+    <Property Name="TotalInProgress" Type="Int32" />
+    <Property Name="TotalQuantityDayCoverForecast" Type="Int32" />
+    <Property Name="TotalQuantityDayCoverSale" Type="Int32" />
+    <Property Name="TwoMonthsAgoSalesQty" Type="Int32" />
+    <NavigationProperty Name="Inventory_ProductionPlanning_MaterialDetails" Relationship="MISModel2.FK_Inventory_ProductionPlanning_MaterialDetails_Inventory_ProductionPlanning_Details" FromRole="Inventory_ProductionPlanning_Details" ToRole="Inventory_ProductionPlanning_MaterialDetails" />
+    <NavigationProperty Name="Inventory_ProductionPlanning_Master" Relationship="MISModel2.FK_ProductionPlanning_Details_ProductionPlanning_Master" FromRole="Inventory_ProductionPlanning_Details" ToRole="Inventory_ProductionPlanning_Master" />
+  </EntityType>
+  <Association Name="FK_Inventory_ProductionPlanning_MaterialDetails_Inventory_ProductionPlanning_Details">
+    <End Type="MISModel2.Inventory_ProductionPlanning_Details" Role="Inventory_ProductionPlanning_Details" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="MISModel2.Inventory_ProductionPlanning_MaterialDetails" Role="Inventory_ProductionPlanning_MaterialDetails" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_ProductionPlanning_Details">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_ProductionPlanning_MaterialDetails">
+        <PropertyRef Name="DetailsID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ProductionPlanning_Details_ProductionPlanning_Master">
+    <End Type="MISModel2.Inventory_ProductionPlanning_Master" Role="Inventory_ProductionPlanning_Master" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="MISModel2.Inventory_ProductionPlanning_Details" Role="Inventory_ProductionPlanning_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_ProductionPlanning_Master">
+        <PropertyRef Name="MPSID" />
+      </Principal>
+      <Dependent Role="Inventory_ProductionPlanning_Details">
+        <PropertyRef Name="MPSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Employees">
+    <Key>
+      <PropertyRef Name="EmployeeID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserID" Type="Int32" />
+    <Property Name="EmployeeID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="CardNo" Type="Int32" />
+    <Property Name="Salutation" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="FName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="MName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="LName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="NickName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="FatherName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="MotherName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="DOB" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="JoiningPosition" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="JoiningPositionID" Type="Int32" />
+    <Property Name="EmployeePositionID" Type="Int32" />
+    <Property Name="BloodGroup" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Height" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Weight" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Nationality" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Religion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Sex" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MaritalStatus" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Telephone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Mobile" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PresentAddress" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="PermanentAddress" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="NationalIDNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EPersonName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="EPersonAddress" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="EPersonTelephone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="EmployeeType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CompanyID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Department" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SubDepartment" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Designation" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Location" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Zone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Region" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Area" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Territory" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DOJ" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="DOS" Type="DateTime" Precision="3" />
+    <Property Name="JoiningGrade" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AcademicAward" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="DrivingLicence" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Passport" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="VisitCountry" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="ExtraActivities" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="MajorIllness" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="SuperVisorID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ConfirmationDate" Type="DateTime" Precision="3" />
+    <Property Name="ConfirmationStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Certification" Type="Boolean" Nullable="false" />
+    <Property Name="LastAppDate" Type="DateTime" Precision="3" />
+    <Property Name="LastAppType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CostCenter" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="LeaveRuleID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MachineNameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="Inventory_ProductionPlanning_BatchSchedule_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ScheduleID" Type="Int32" />
+    <Property Name="ProductID" Type="Int32" />
+    <Property Name="BatchScheduleDate" Type="DateTime" Precision="0" />
+    <Property Name="TotalBatchQuantity" Type="Int32" />
+    <NavigationProperty Name="Inventory_ProductionPlanning_BatchSchedule" Relationship="MISModel2.FK_Inventory_ProductionPlanning_BatchSchedule_Details_Inventory_ProductionPlanning_BatchSchedule" FromRole="Inventory_ProductionPlanning_BatchSchedule_Details" ToRole="Inventory_ProductionPlanning_BatchSchedule" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="0" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdateRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="Inventory_ProductionPlanning_BatchSchedule">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ScheduleCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ScheduleDate" Type="DateTime" Precision="0" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Inventory_ProductionPlanning_BatchSchedule_Details" Relationship="MISModel2.FK_Inventory_ProductionPlanning_BatchSchedule_Details_Inventory_ProductionPlanning_BatchSchedule" FromRole="Inventory_ProductionPlanning_BatchSchedule" ToRole="Inventory_ProductionPlanning_BatchSchedule_Details" />
+    <Property Name="MPSID" Type="Int32" />
+  </EntityType>
+  <Association Name="FK_Inventory_ProductionPlanning_BatchSchedule_Details_Inventory_ProductionPlanning_BatchSchedule">
+    <End Type="MISModel2.Inventory_ProductionPlanning_BatchSchedule" Role="Inventory_ProductionPlanning_BatchSchedule" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="MISModel2.Inventory_ProductionPlanning_BatchSchedule_Details" Role="Inventory_ProductionPlanning_BatchSchedule_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_ProductionPlanning_BatchSchedule">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_ProductionPlanning_BatchSchedule_Details">
+        <PropertyRef Name="ScheduleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Material_Shortage">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaterialCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="YearNo" Type="Int32" />
+    <Property Name="MonthNo" Type="Int32" />
+    <Property Name="FreeStockOnReportDate" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="FreeStockAfterBatch" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="BookingQuantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="QuarantineQuantity" Type="Decimal" Precision="18" Scale="4" />
+  </EntityType>
+  <EntityType Name="Inventory_PPIC_ProductionSchedule">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MPSID" Type="Int32" />
+    <Property Name="ScheduleCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="YearNo" Type="Int32" />
+    <Property Name="MonthNo" Type="Int32" />
+    <Property Name="ScheduleNo" Type="Int32" />
+    <Property Name="ScheduleStartDate" Type="DateTime" Precision="0" />
+    <Property Name="ScheduleEndDate" Type="DateTime" Precision="0" />
+    <Property Name="Remarks" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Inventory_PPIC_ProductionSchedule_Details" Relationship="MISModel2.FK_Inventory_PPIC_ProductionSchedule_Details_Inventory_PPIC_ProductionSchedule" FromRole="Inventory_PPIC_ProductionSchedule" ToRole="Inventory_PPIC_ProductionSchedule_Details" />
+    <Property Name="MPSBatchScheduleID" Type="Int32" />
+    <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Inventory_PPIC_ProductionSchedule_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProductScheduleID" Type="Int32" />
+    <Property Name="ProductID" Type="Int32" />
+    <Property Name="TotalBatch" Type="Int32" />
+    <Property Name="BatchPriority" Type="Int32" />
+    <Property Name="Remarks" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Inventory_PPIC_ProductionSchedule" Relationship="MISModel2.FK_Inventory_PPIC_ProductionSchedule_Details_Inventory_PPIC_ProductionSchedule" FromRole="Inventory_PPIC_ProductionSchedule_Details" ToRole="Inventory_PPIC_ProductionSchedule" />
+  </EntityType>
+  <Association Name="FK_Inventory_PPIC_ProductionSchedule_Details_Inventory_PPIC_ProductionSchedule">
+    <End Type="MISModel2.Inventory_PPIC_ProductionSchedule" Role="Inventory_PPIC_ProductionSchedule" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="MISModel2.Inventory_PPIC_ProductionSchedule_Details" Role="Inventory_PPIC_ProductionSchedule_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Inventory_PPIC_ProductionSchedule">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Inventory_PPIC_ProductionSchedule_Details">
+        <PropertyRef Name="ProductScheduleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Products">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProductionLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CompanyID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProductName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="ProductType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProductPriorityID" Type="Int32" />
+    <Property Name="ProductForm" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DosageForm" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="GenericName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="DarNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PackSize" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UOM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="SalesCode" Type="String" MaxLength="4" FixedLength="false" Unicode="false" />
+    <Property Name="PPS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="SPS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="MPS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Strength" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="TP" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Vat" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="VatPayable" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="MRP" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="ShelfMonth" Type="Int32" />
+    <Property Name="ShelfYear" Type="Int32" />
+    <Property Name="ProductionLeadTime" Type="Int32" />
+    <Property Name="QALeadTime" Type="Int32" />
+    <Property Name="QAValidLeadTime" Type="Int32" />
+    <Property Name="QAComLeadTime" Type="Int32" />
+    <Property Name="QATenBatchLeadTime" Type="Int32" />
+    <Property Name="QAReleaseValidLeadTime" Type="Int32" />
+    <Property Name="QAReleaseComLeadTime" Type="Int32" />
+    <Property Name="Location" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="MachinenameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="ShowingStatus" Type="Boolean" />
+    <Property Name="Addedby" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+  </EntityType>
+</Schema>

@@ -1,0 +1,13 @@
+﻿using System;
+
+namespace WebERPAPI.DTO.Product
+{
+    public partial class Brands
+    {
+        public int BrandId { get; set; }
+        public string BrandName { get; set; }
+
+        public string CategoryName { get; set; }
+        public Nullable<bool> IsTopBrand { get; set; }
+    }
+}

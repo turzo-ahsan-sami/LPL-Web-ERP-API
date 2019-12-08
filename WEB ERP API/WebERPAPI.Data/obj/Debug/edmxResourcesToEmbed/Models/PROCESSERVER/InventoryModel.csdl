@@ -1,0 +1,1610 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="InventoryModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Bill_GroupType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BillGroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Bill_Payment_Advance">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AdvancePaymentCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="POID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="BillGroupTypeID" Type="Int32" />
+    <Property Name="SupplierID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="POAmount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="AdvancePercent" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="AdvancePaymentAmount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="IsReceivedFromAccounts" Type="Boolean" />
+    <Property Name="IsUrgent" Type="Boolean" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="ApprovedOn" Type="DateTime" Precision="3" />
+    <Property Name="ApprovedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ApprovalRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="Bill_Payment_Details">
+    <Key>
+      <PropertyRef Name="PaymentID" />
+    </Key>
+    <Property Name="PaymentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BillID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="PaymentDate" Type="DateTime" Precision="3" />
+    <Property Name="PaymentTypeId" Type="Int32" />
+    <Property Name="PaymentStatusId" Type="Int32" />
+    <Property Name="BankID" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="CheckNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BankBranchName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="PaymentBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="PaymentAmount" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Bill_Payment_Status">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BillStatusName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="0" />
+  </EntityType>
+  <EntityType Name="Bill_PaymentType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="PaymentTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="BillDetail">
+    <Key>
+      <PropertyRef Name="BillID" />
+      <PropertyRef Name="ChallanID" />
+      <PropertyRef Name="SLNo" />
+    </Key>
+    <Property Name="BillID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ChallanID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="SLNo" Type="Int32" Nullable="false" />
+    <Property Name="POID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="GRNID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ItemID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BillQty" Type="Decimal" Precision="18" Scale="4" Nullable="false" />
+    <Property Name="Rate" Type="Decimal" Precision="18" Scale="4" Nullable="false" />
+    <Property Name="BillAmount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="VatAmt" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="AITAmt" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="BillRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="AddedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="BillMaster" Relationship="Self.FK_BillDetails_BillMaster" FromRole="BillDetails" ToRole="BillMaster" />
+  </EntityType>
+  <EntityType Name="BillMaster">
+    <Key>
+      <PropertyRef Name="BillID" />
+    </Key>
+    <Property Name="BillID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="BillDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="SubmittedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="BillGroup" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="SupplierID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="SupplierBillNo" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="SBillDate" Type="DateTime" Precision="3" />
+    <Property Name="BillDescription" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="AccountsReceived" Type="Boolean" Nullable="false" />
+    <Property Name="AccountsReceiveDate" Type="DateTime" Precision="3" />
+    <Property Name="AccountsReceiveBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="AccountsRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsBillSettled" Type="Boolean" />
+    <Property Name="BillSettledOn" Type="DateTime" Precision="3" />
+    <Property Name="BillSettleRemarks" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="BillSettledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CarryingCharge" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="LoadingCharge" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="OtherCharge" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="AdvancePaid" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Transferred" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransferred" Type="Boolean" Nullable="false" />
+    <Property Name="Location" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MachineNameIP" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="AddedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="BillDetails" Relationship="Self.FK_BillDetails_BillMaster" FromRole="BillMaster" ToRole="BillDetails" />
+    <Property Name="BillCorrectionRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="Comparative_Study">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CSCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsAccountsApproved" Type="Boolean" />
+    <Property Name="IsMarketingGMVerified" Type="Boolean" />
+    <Property Name="IsManagementApproved" Type="Boolean" />
+    <Property Name="IsReviewed" Type="Boolean" />
+    <Property Name="ReviewRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="ReviewedOn" Type="DateTime" Precision="3" />
+    <Property Name="ReviewedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="AccountsApprovedOn" Type="DateTime" Precision="3" />
+    <Property Name="AccountsApprovalRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="AccountsApprovedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MarketingGMVerifiedOn" Type="DateTime" Precision="3" />
+    <Property Name="MarketingGMVerifiedRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="MarketingGMVerifiedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManagementApprovedOn" Type="DateTime" Precision="3" />
+    <Property Name="ManagementApprovedById" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManagementApprovalRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Comparative_Study_Details" Relationship="Self.FK_Comparative_Study_Details_Comparative_Study" FromRole="Comparative_Study" ToRole="Comparative_Study_Details" />
+    <Property Name="IsCanceled" Type="Boolean" />
+    <Property Name="ReasonToCanceled" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Comparative_Study_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CSID" Type="Int32" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Quantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="Price" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="Remarks" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Comparative_Study" Relationship="Self.FK_Comparative_Study_Details_Comparative_Study" FromRole="Comparative_Study_Details" ToRole="Comparative_Study" />
+    <Property Name="IsAccountsApproved" Type="Boolean" />
+    <Property Name="IsMarketingGMVerified" Type="Boolean" />
+    <Property Name="IsManagementApproved" Type="Boolean" />
+    <Property Name="IsReviewed" Type="Boolean" />
+    <Property Name="ReviewRemarks" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+    <Property Name="ReviewedOn" Type="DateTime" Precision="3" />
+    <Property Name="ReviewedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="AccountsApprovedOn" Type="DateTime" Precision="3" />
+    <Property Name="AccountsApprovalRemarks" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+    <Property Name="AccountsApprovedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MarketingGMVerifiedOn" Type="DateTime" Precision="3" />
+    <Property Name="MarketingGMVerifiedRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="MarketingGMVerifiedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManagementApprovedOn" Type="DateTime" Precision="3" />
+    <Property Name="ManagementApprovedById" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManagementApprovalRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="Comparative_Study_Internal_Approval">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="InternalApprovalCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ReportDate" Type="DateTime" Precision="0" />
+    <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="0" />
+    <NavigationProperty Name="Comparative_Study_Internal_Approval_Details" Relationship="Self.FK_Comparative_Study_Internal_Approval_Details_Comparative_Study_Internal_Approval" FromRole="Comparative_Study_Internal_Approval" ToRole="Comparative_Study_Internal_Approval_Details" />
+  </EntityType>
+  <EntityType Name="Comparative_Study_Internal_Approval_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="InternalApprovalID" Type="Int32" Nullable="false" />
+    <Property Name="CSID" Type="Int32" Nullable="false" />
+    <Property Name="IsPurchaseOrderDone" Type="Boolean" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Comparative_Study_Internal_Approval" Relationship="Self.FK_Comparative_Study_Internal_Approval_Details_Comparative_Study_Internal_Approval" FromRole="Comparative_Study_Internal_Approval_Details" ToRole="Comparative_Study_Internal_Approval" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="GRNDetail">
+    <Key>
+      <PropertyRef Name="GRNID" />
+    </Key>
+    <Property Name="GRNID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MaterialCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Qty" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="UOM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ReceiveQty" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Rate" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="BatchNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MFGDate" Type="DateTime" Precision="3" />
+    <Property Name="ExpiryDate" Type="DateTime" Precision="3" />
+    <Property Name="PackingInfo" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="Damage" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="RoomNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="RackNo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="GRNMaster" Relationship="Self.FK_GRNDetail_GRNMaster" FromRole="GRNDetail" ToRole="GRNMaster" />
+  </EntityType>
+  <EntityType Name="GRNMaster">
+    <Key>
+      <PropertyRef Name="GRNID" />
+    </Key>
+    <Property Name="GRNID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="GRNDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ReceiveType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="SupplierID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="POID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="LCID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ProjectCD" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IssueID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="QCPriority" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsApproved" Type="Boolean" Nullable="false" />
+    <Property Name="ApprovedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+    <Property Name="ApproveComment" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="Source" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="StorageCondition" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="Indication" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="NoofConRec" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Status" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="ChallanNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ChallanDate" Type="DateTime" Precision="3" />
+    <Property Name="CustomNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LocalBatchNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BatchID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsVatChallan" Type="Boolean" Nullable="false" />
+    <Property Name="Location" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MachinenameIP" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="GRNDetail" Relationship="Self.FK_GRNDetail_GRNMaster" FromRole="GRNMaster" ToRole="GRNDetail" />
+  </EntityType>
+  <EntityType Name="LC">
+    <Key>
+      <PropertyRef Name="LCID" />
+    </Key>
+    <Property Name="LCID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="LCNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="LCDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="LastShipDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Currency" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ConvRate" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="LCValue" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="ExpireDate" Type="DateTime" Precision="3" />
+    <Property Name="SupplierID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="BankID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="AdvisedBankID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IndenterID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="IndentNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InsuranceNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="InsuranceDate" Type="DateTime" Precision="3" />
+    <Property Name="InsuranceValue" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="LCTT" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsLocked" Type="Boolean" Nullable="false" />
+    <Property Name="Location" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MachinenameIP" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Supplier" Relationship="Self.FK_LC_Suppler" FromRole="LC" ToRole="Supplier" />
+    <Property Name="IsClosed" Type="Boolean" />
+    <Property Name="ClosedOn" Type="DateTime" Precision="3" />
+    <Property Name="ClosedRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="ClosedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="IsCanceled" Type="Boolean" />
+    <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+    <Property Name="ReasonToCancel" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="LCDetails" Relationship="InventoryModel.FK_LC_LCDetail" FromRole="LC" ToRole="LCDetail" />
+  </EntityType>
+  <EntityType Name="Material">
+    <Key>
+      <PropertyRef Name="MaterialCode" />
+    </Key>
+    <Property Name="CompanyID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MaterialCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ProductType" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ProductCategory" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialName" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialGrade" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="InventoryLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Source" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="MSL" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="MOQ" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="UOM" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="PharmaRef" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="VendorLeadTime" Type="Int32" />
+    <Property Name="BlockListLeadTime" Type="Int32" />
+    <Property Name="SCLeadTime" Type="Int32" />
+    <Property Name="QCLeadTime" Type="Int32" />
+    <Property Name="ReTestLeadTime" Type="Int32" />
+    <Property Name="ShortSpec" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+    <Property Name="DefaultModeofShip" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RequisitionUOM" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RUOMConvFac" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="Location" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="MachinenameIP" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" />
+    <Property Name="HOTransfered" Type="Boolean" />
+    <Property Name="Addedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="POReqDetails" Relationship="Self.FK_POReqDetail_Material" FromRole="Material" ToRole="POReqDetail" />
+    <NavigationProperty Name="PODetails" Relationship="InventoryModel.FK_PODetail_Material" FromRole="Material" ToRole="PODetail" />
+  </EntityType>
+  <EntityType Name="POReq">
+    <Key>
+      <PropertyRef Name="RequisitionID" />
+    </Key>
+    <Property Name="RequisitionID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ReqDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Raisedby" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MaterialGroup" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="ReqFor" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsEmailSent" Type="Boolean" />
+    <Property Name="EmailSentOn" Type="DateTime" Precision="3" />
+    <Property Name="IsApproved" Type="Boolean" Nullable="false" />
+    <Property Name="ApprovedBY" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+    <Property Name="ApprovedComment" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Location" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MachinenameIP" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <Property Name="IsPPICGenerated" Type="Boolean" />
+    <Property Name="RequisitionPriorityStatusID" Type="Byte" />
+    <Property Name="IsClosed" Type="Boolean" />
+    <Property Name="ClosedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsCanceled" Type="Boolean" />
+    <Property Name="ReasonToCancel" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+    <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="POReqDetails" Relationship="Self.FK_POReqDetail_POReq" FromRole="POReq" ToRole="POReqDetail" />
+    <NavigationProperty Name="PODetails" Relationship="InventoryModel.FK_PODetail_POReq" FromRole="POReq" ToRole="PODetail" />
+    <Property Name="IsRequisitionSplitted" Type="Boolean" />
+    <Property Name="SplitRequisitionRemarks" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="SplittedRequisitionID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="POReqDetail">
+    <Key>
+      <PropertyRef Name="RequisitionID" />
+      <PropertyRef Name="SLNo" />
+    </Key>
+    <Property Name="RequisitionID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="SLNo" Type="Int32" Nullable="false" />
+    <Property Name="MaterialCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="VersionNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Qty" Type="Decimal" Precision="18" Scale="3" Nullable="false" />
+    <Property Name="DeliveryDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UOM" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="LastStockQty" Type="Decimal" Precision="18" Scale="3" Nullable="false" />
+    <Property Name="QuotationInvitationID" Type="Int32" />
+    <Property Name="LastReceivedDate" Type="DateTime" Precision="3" />
+    <Property Name="LastPurchaseRate" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="IsClosed" Type="Boolean" />
+    <Property Name="ClosedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Material" Relationship="Self.FK_POReqDetail_Material" FromRole="POReqDetail" ToRole="Material" />
+    <NavigationProperty Name="POReq" Relationship="Self.FK_POReqDetail_POReq" FromRole="POReqDetail" ToRole="POReq" />
+    <Property Name="MaterialGrade" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ModeOfShipment" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="BaseRequisitionQuantity" Type="Decimal" Precision="18" Scale="4" />
+  </EntityType>
+  <EntityType Name="PriorityStatu">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PriorityStatusName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Quotation_Invitation_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="QuotationInvitationID" Type="Int32" Nullable="false" />
+    <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Quotation_Invitations" Relationship="Self.FK_Quotation_Invitation_Details_Quotation_Invitations" FromRole="Quotation_Invitation_Details" ToRole="Quotation_Invitations" />
+  </EntityType>
+  <EntityType Name="Quotation_Invitations">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="QuotationCode" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="SentByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Quotation_Invitation_Details" Relationship="Self.FK_Quotation_Invitation_Details_Quotation_Invitations" FromRole="Quotation_Invitations" ToRole="Quotation_Invitation_Details" />
+    <Property Name="IsCanceled" Type="Boolean" />
+    <Property Name="ReasonToCanceled" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="Quotation_Received">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="QuotationReceivedOn" Type="DateTime" Precision="3" />
+    <Property Name="ReceivedById" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Quotation_Received_Details" Relationship="Self.FK_Quotation_Received_Details_Quotation_Received" FromRole="Quotation_Received" ToRole="Quotation_Received_Details" />
+    <Property Name="IsCanceled" Type="Boolean" />
+    <Property Name="ReasonToCanceled" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+    <Property Name="IsReceiveComplete" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="Quotation_Received_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="QuotationInvitationID" Type="Int32" />
+    <Property Name="QuotationReceiveID" Type="Int32" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ReceivedQuantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="ReceivedPrice" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="VendorRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Quotation_Received" Relationship="Self.FK_Quotation_Received_Details_Quotation_Received" FromRole="Quotation_Received_Details" ToRole="Quotation_Received" />
+  </EntityType>
+  <EntityType Name="Supplier">
+    <Key>
+      <PropertyRef Name="SupplierID" />
+    </Key>
+    <Property Name="SupplierID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="SupplierName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="SupplierType" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="SupplierCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ContactPerson" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="Fax" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Phone" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Country" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="Webaddress" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+    <Property Name="Location" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MachineNameIP" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="LCs" Relationship="Self.FK_LC_Suppler" FromRole="Supplier" ToRole="LC" />
+    <NavigationProperty Name="POMasters" Relationship="InventoryModel.FK_POMaster_Supplier" FromRole="Supplier" ToRole="POMaster" />
+  </EntityType>
+  <EntityType Name="Supplier_Design_Submit">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsEmailSent" Type="Boolean" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="Supplier_TDS">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="BillGroupID" Type="Int32" />
+    <Property Name="TDSPercent" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <Association Name="FK_BillDetails_BillMaster">
+    <End Role="BillMaster" Type="Self.BillMaster" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="BillDetails" Type="Self.BillDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BillMaster">
+        <PropertyRef Name="BillID" />
+      </Principal>
+      <Dependent Role="BillDetails">
+        <PropertyRef Name="BillID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Comparative_Study_Details_Comparative_Study">
+    <End Role="Comparative_Study" Type="Self.Comparative_Study" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Comparative_Study_Details" Type="Self.Comparative_Study_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Comparative_Study">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Comparative_Study_Details">
+        <PropertyRef Name="CSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Comparative_Study_Internal_Approval_Details_Comparative_Study_Internal_Approval">
+    <End Role="Comparative_Study_Internal_Approval" Type="Self.Comparative_Study_Internal_Approval" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Comparative_Study_Internal_Approval_Details" Type="Self.Comparative_Study_Internal_Approval_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Comparative_Study_Internal_Approval">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Comparative_Study_Internal_Approval_Details">
+        <PropertyRef Name="InternalApprovalID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GRNDetail_GRNMaster">
+    <End Role="GRNMaster" Type="Self.GRNMaster" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="GRNDetail" Type="Self.GRNDetail" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="GRNMaster">
+        <PropertyRef Name="GRNID" />
+      </Principal>
+      <Dependent Role="GRNDetail">
+        <PropertyRef Name="GRNID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LC_Suppler">
+    <End Role="Supplier" Type="Self.Supplier" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="LC" Type="Self.LC" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Supplier">
+        <PropertyRef Name="SupplierID" />
+      </Principal>
+      <Dependent Role="LC">
+        <PropertyRef Name="IndenterID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_POReqDetail_Material">
+    <End Role="Material" Type="Self.Material" Multiplicity="1" />
+    <End Role="POReqDetail" Type="Self.POReqDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Material">
+        <PropertyRef Name="MaterialCode" />
+      </Principal>
+      <Dependent Role="POReqDetail">
+        <PropertyRef Name="MaterialCode" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_POReqDetail_POReq">
+    <End Role="POReq" Type="Self.POReq" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="POReqDetail" Type="Self.POReqDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="POReq">
+        <PropertyRef Name="RequisitionID" />
+      </Principal>
+      <Dependent Role="POReqDetail">
+        <PropertyRef Name="RequisitionID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Quotation_Invitation_Details_Quotation_Invitations">
+    <End Role="Quotation_Invitations" Type="Self.Quotation_Invitations" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Quotation_Invitation_Details" Type="Self.Quotation_Invitation_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Quotation_Invitations">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Quotation_Invitation_Details">
+        <PropertyRef Name="QuotationInvitationID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Quotation_Received_Details_Quotation_Received">
+    <End Role="Quotation_Received" Type="Self.Quotation_Received" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Quotation_Received_Details" Type="Self.Quotation_Received_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Quotation_Received">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Quotation_Received_Details">
+        <PropertyRef Name="QuotationReceiveID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="InventoryEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Bill_GroupType" EntityType="Self.Bill_GroupType" />
+    <EntitySet Name="Bill_Payment_Advance" EntityType="Self.Bill_Payment_Advance" />
+    <EntitySet Name="Bill_Payment_Details" EntityType="Self.Bill_Payment_Details" />
+    <EntitySet Name="Bill_Payment_Status" EntityType="Self.Bill_Payment_Status" />
+    <EntitySet Name="Bill_PaymentType" EntityType="Self.Bill_PaymentType" />
+    <EntitySet Name="BillDetails" EntityType="Self.BillDetail" />
+    <EntitySet Name="BillMasters" EntityType="Self.BillMaster" />
+    <EntitySet Name="Comparative_Study" EntityType="Self.Comparative_Study" />
+    <EntitySet Name="Comparative_Study_Details" EntityType="Self.Comparative_Study_Details" />
+    <EntitySet Name="Comparative_Study_Internal_Approval" EntityType="Self.Comparative_Study_Internal_Approval" />
+    <EntitySet Name="Comparative_Study_Internal_Approval_Details" EntityType="Self.Comparative_Study_Internal_Approval_Details" />
+    <EntitySet Name="GRNDetails" EntityType="Self.GRNDetail" />
+    <EntitySet Name="GRNMasters" EntityType="Self.GRNMaster" />
+    <EntitySet Name="LCs" EntityType="Self.LC" />
+    <EntitySet Name="Materials" EntityType="Self.Material" />
+    <EntitySet Name="POReqs" EntityType="Self.POReq" />
+    <EntitySet Name="POReqDetails" EntityType="Self.POReqDetail" />
+    <EntitySet Name="PriorityStatus" EntityType="Self.PriorityStatu" />
+    <EntitySet Name="Quotation_Invitation_Details" EntityType="Self.Quotation_Invitation_Details" />
+    <EntitySet Name="Quotation_Invitations" EntityType="Self.Quotation_Invitations" />
+    <EntitySet Name="Quotation_Received" EntityType="Self.Quotation_Received" />
+    <EntitySet Name="Quotation_Received_Details" EntityType="Self.Quotation_Received_Details" />
+    <EntitySet Name="Suppliers" EntityType="Self.Supplier" />
+    <EntitySet Name="Supplier_Design_Submit" EntityType="Self.Supplier_Design_Submit" />
+    <EntitySet Name="Supplier_TDS" EntityType="Self.Supplier_TDS" />
+    <AssociationSet Name="FK_BillDetails_BillMaster" Association="Self.FK_BillDetails_BillMaster">
+      <End Role="BillMaster" EntitySet="BillMasters" />
+      <End Role="BillDetails" EntitySet="BillDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Comparative_Study_Details_Comparative_Study" Association="Self.FK_Comparative_Study_Details_Comparative_Study">
+      <End Role="Comparative_Study" EntitySet="Comparative_Study" />
+      <End Role="Comparative_Study_Details" EntitySet="Comparative_Study_Details" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Comparative_Study_Internal_Approval_Details_Comparative_Study_Internal_Approval" Association="Self.FK_Comparative_Study_Internal_Approval_Details_Comparative_Study_Internal_Approval">
+      <End Role="Comparative_Study_Internal_Approval" EntitySet="Comparative_Study_Internal_Approval" />
+      <End Role="Comparative_Study_Internal_Approval_Details" EntitySet="Comparative_Study_Internal_Approval_Details" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GRNDetail_GRNMaster" Association="Self.FK_GRNDetail_GRNMaster">
+      <End Role="GRNMaster" EntitySet="GRNMasters" />
+      <End Role="GRNDetail" EntitySet="GRNDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LC_Suppler" Association="Self.FK_LC_Suppler">
+      <End Role="Supplier" EntitySet="Suppliers" />
+      <End Role="LC" EntitySet="LCs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_POReqDetail_Material" Association="Self.FK_POReqDetail_Material">
+      <End Role="Material" EntitySet="Materials" />
+      <End Role="POReqDetail" EntitySet="POReqDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_POReqDetail_POReq" Association="Self.FK_POReqDetail_POReq">
+      <End Role="POReq" EntitySet="POReqs" />
+      <End Role="POReqDetail" EntitySet="POReqDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Quotation_Invitation_Details_Quotation_Invitations" Association="Self.FK_Quotation_Invitation_Details_Quotation_Invitations">
+      <End Role="Quotation_Invitations" EntitySet="Quotation_Invitations" />
+      <End Role="Quotation_Invitation_Details" EntitySet="Quotation_Invitation_Details" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Quotation_Received_Details_Quotation_Received" Association="Self.FK_Quotation_Received_Details_Quotation_Received">
+      <End Role="Quotation_Received" EntitySet="Quotation_Received" />
+      <End Role="Quotation_Received_Details" EntitySet="Quotation_Received_Details" />
+    </AssociationSet>
+    <EntitySet Name="RequisitionFollowUps" EntityType="InventoryModel.RequisitionFollowUp" />
+    <EntitySet Name="IntermediateMaterialConversions" EntityType="InventoryModel.IntermediateMaterialConversion" />
+    <EntitySet Name="DosageForms" EntityType="InventoryModel.DosageForm" />
+    <EntitySet Name="ProductionLocations" EntityType="InventoryModel.ProductionLocation" />
+    <EntitySet Name="ProductionScheduleIgnoredMaterials" EntityType="InventoryModel.ProductionScheduleIgnoredMaterial" />
+    <EntitySet Name="BankInfoes" EntityType="InventoryModel.BankInfo" />
+    <EntitySet Name="ProductPriorities" EntityType="InventoryModel.ProductPriority" />
+    <EntitySet Name="ProductProcesses" EntityType="InventoryModel.ProductProcess" />
+    <EntitySet Name="ProcessDefs" EntityType="InventoryModel.ProcessDef" />
+    <EntitySet Name="Challan_Approval_Request" EntityType="InventoryModel.Challan_Approval_Request" />
+    <EntitySet Name="CodeMaps" EntityType="InventoryModel.CodeMap" />
+    <EntitySet Name="PODetails" EntityType="InventoryModel.PODetail" />
+    <AssociationSet Name="FK_PODetail_Material" Association="InventoryModel.FK_PODetail_Material">
+      <End Role="Material" EntitySet="Materials" />
+      <End Role="PODetail" EntitySet="PODetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PODetail_POReq" Association="InventoryModel.FK_PODetail_POReq">
+      <End Role="POReq" EntitySet="POReqs" />
+      <End Role="PODetail" EntitySet="PODetails" />
+    </AssociationSet>
+    <EntitySet Name="Quotation_Invitation_Import_Details" EntityType="InventoryModel.Quotation_Invitation_Import_Details" />
+    <EntitySet Name="Quotation_Invitations_Import" EntityType="InventoryModel.Quotation_Invitations_Import" />
+    <EntitySet Name="Currencies" EntityType="InventoryModel.Currency" />
+    <EntitySet Name="Quotation_Received_Import" EntityType="InventoryModel.Quotation_Received_Import" />
+    <EntitySet Name="Quotation_Received_Import_Details" EntityType="InventoryModel.Quotation_Received_Import_Details" />
+    <AssociationSet Name="FK_Quotation_Invitation_Import_Details_Quotation_Invitation_Import_Details" Association="InventoryModel.FK_Quotation_Invitation_Import_Details_Quotation_Invitation_Import_Details">
+      <End Role="Quotation_Invitation_Import_Details" EntitySet="Quotation_Invitation_Import_Details" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Quotation_Invitation_Import_Details_Quotation_Invitations_Import" Association="InventoryModel.FK_Quotation_Invitation_Import_Details_Quotation_Invitations_Import">
+      <End Role="Quotation_Invitations_Import" EntitySet="Quotation_Invitations_Import" />
+      <End Role="Quotation_Invitation_Import_Details" EntitySet="Quotation_Invitation_Import_Details" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Quotation_Received_Import_Details_Quotation_Received_Import" Association="InventoryModel.FK_Quotation_Received_Import_Details_Quotation_Received_Import">
+      <End Role="Quotation_Received_Import" EntitySet="Quotation_Received_Import" />
+      <End Role="Quotation_Received_Import_Details" EntitySet="Quotation_Received_Import_Details" />
+    </AssociationSet>
+    <EntitySet Name="Comparative_Study_Import" EntityType="InventoryModel.Comparative_Study_Import" />
+    <EntitySet Name="Comparative_Study_Import_Details" EntityType="InventoryModel.Comparative_Study_Import_Details" />
+    <AssociationSet Name="FK_Comparative_Study_Import_Details_Comparative_Study_Import_Details" Association="InventoryModel.FK_Comparative_Study_Import_Details_Comparative_Study_Import_Details">
+      <End Role="Comparative_Study_Import" EntitySet="Comparative_Study_Import" />
+      <End Role="Comparative_Study_Import_Details" EntitySet="Comparative_Study_Import_Details" />
+    </AssociationSet>
+    <EntitySet Name="Comparative_Study_Import_InternalApproval" EntityType="InventoryModel.Comparative_Study_Import_InternalApproval" />
+    <EntitySet Name="Comparative_Study_Import_InternalApproval_Details" EntityType="InventoryModel.Comparative_Study_Import_InternalApproval_Details" />
+    <AssociationSet Name="FK_Comparative_Study_Import_InternalApproval_Details_Comparative_Study_Import_InternalApproval" Association="InventoryModel.FK_Comparative_Study_Import_InternalApproval_Details_Comparative_Study_Import_InternalApproval">
+      <End Role="Comparative_Study_Import_InternalApproval" EntitySet="Comparative_Study_Import_InternalApproval" />
+      <End Role="Comparative_Study_Import_InternalApproval_Details" EntitySet="Comparative_Study_Import_InternalApproval_Details" />
+    </AssociationSet>
+    <EntitySet Name="ProformaInvoice_Invitation" EntityType="InventoryModel.ProformaInvoice_Invitation" />
+    <EntitySet Name="ProformaInvoice_Invitation_Details" EntityType="InventoryModel.ProformaInvoice_Invitation_Details" />
+    <EntitySet Name="ProformaInvoices" EntityType="InventoryModel.ProformaInvoice" />
+    <EntitySet Name="ProformaInvoice_Details" EntityType="InventoryModel.ProformaInvoice_Details" />
+    <AssociationSet Name="FK_ProformaInvoice_Details_ProformaInvoice" Association="InventoryModel.FK_ProformaInvoice_Details_ProformaInvoice">
+      <End Role="ProformaInvoice" EntitySet="ProformaInvoices" />
+      <End Role="ProformaInvoice_Details" EntitySet="ProformaInvoice_Details" />
+    </AssociationSet>
+    <EntitySet Name="Proforma_BlockList" EntityType="InventoryModel.Proforma_BlockList" />
+    <EntitySet Name="Proforma_BlockList_Details" EntityType="InventoryModel.Proforma_BlockList_Details" />
+    <AssociationSet Name="FK_Proforma_BlockList_Details_Proforma_BlockList" Association="InventoryModel.FK_Proforma_BlockList_Details_Proforma_BlockList">
+      <End Role="Proforma_BlockList" EntitySet="Proforma_BlockList" />
+      <End Role="Proforma_BlockList_Details" EntitySet="Proforma_BlockList_Details" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ProformaInvoice_Invitation_Details_ProformaInvoice_Invitation" Association="InventoryModel.FK_ProformaInvoice_Invitation_Details_ProformaInvoice_Invitation">
+      <End Role="ProformaInvoice_Invitation" EntitySet="ProformaInvoice_Invitation" />
+      <End Role="ProformaInvoice_Invitation_Details" EntitySet="ProformaInvoice_Invitation_Details" />
+    </AssociationSet>
+    <EntitySet Name="BankOfSuppliers" EntityType="InventoryModel.BankOfSupplier" />
+    <EntitySet Name="MaterialSourceApprovals" EntityType="InventoryModel.MaterialSourceApproval" />
+    <EntitySet Name="LCDetails" EntityType="InventoryModel.LCDetail" />
+    <AssociationSet Name="FK_LC_LCDetail" Association="InventoryModel.FK_LC_LCDetail">
+      <End Role="LC" EntitySet="LCs" />
+      <End Role="LCDetail" EntitySet="LCDetails" />
+    </AssociationSet>
+    <EntitySet Name="PartsAndMachineAccessoriesLogs" EntityType="InventoryModel.PartsAndMachineAccessoriesLog" />
+    <EntitySet Name="PromoItems" EntityType="InventoryModel.PromoItem" />
+    <EntitySet Name="Comparative_Study_Remarks" EntityType="InventoryModel.Comparative_Study_Remarks" />
+    <EntitySet Name="Inventory_MainGroup_Suppliers" EntityType="InventoryModel.Inventory_MainGroup_Suppliers" />
+    <EntitySet Name="POMasters" EntityType="InventoryModel.POMaster" />
+    <AssociationSet Name="FK_PODetail_POMaster" Association="InventoryModel.FK_PODetail_POMaster">
+      <End Role="POMaster" EntitySet="POMasters" />
+      <End Role="PODetail" EntitySet="PODetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_POMaster_Supplier" Association="InventoryModel.FK_POMaster_Supplier">
+      <End Role="Supplier" EntitySet="Suppliers" />
+      <End Role="POMaster" EntitySet="POMasters" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="RequisitionFollowUp">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="EntryDate" Type="DateTime" Precision="3" />
+    <Property Name="MaterialCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="RequisitionCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="RemarksFromFactory" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+    <Property Name="TentativeAvailableDate" Type="DateTime" Precision="3" />
+    <Property Name="RemarksFromSCM" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+    <Property Name="ActualAvailableDate" Type="DateTime" Precision="3" />
+    <Property Name="RequiredDate" Type="DateTime" Precision="3" />
+    <Property Name="IsUrgent" Type="Boolean" />
+    <Property Name="IsClosed" Type="Boolean" />
+    <Property Name="ClosedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Updatedby" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="IntermediateMaterialConversion">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProductionLocationID" Type="Int32" />
+    <Property Name="MaterialCodeFrom" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCodeTo" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="DosageForm">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DosageFormName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="0" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="ProductionLocation">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LocationCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="LocationName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="ProductionScheduleIgnoredMaterial">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="BankInfo">
+    <Key>
+      <PropertyRef Name="BankID" />
+    </Key>
+    <Property Name="BankID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="BankName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Country" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Location" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MachineNameIP" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="ProductPriority">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProductPriorityCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="PriorityIndex" Type="Byte" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="ProductProcess">
+    <Key>
+      <PropertyRef Name="BatchCategory" />
+      <PropertyRef Name="ProductID" />
+      <PropertyRef Name="ProcessID" />
+    </Key>
+    <Property Name="BatchCategory" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ProductID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ProcessID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="SLNo" Type="Int32" Nullable="false" />
+    <Property Name="StartBatchTime" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="ContinuousBatchTime" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TimeUOM" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="StartBatchIPQC" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="ContinuousBatchIPQC" Type="Decimal" Precision="18" Scale="2" />
+  </EntityType>
+  <EntityType Name="ProcessDef">
+    <Key>
+      <PropertyRef Name="ProcessID" />
+    </Key>
+    <Property Name="ProcessID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProcessName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MachineType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="Challan_Approval_Request">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ChallanID" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="Reason" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="RequestedOn" Type="DateTime" Precision="3" />
+    <Property Name="RequestedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="CodeMap">
+    <Key>
+      <PropertyRef Name="BulkCode" />
+    </Key>
+    <Property Name="BulkCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CommercialCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SampleCode1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SampleCode2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SampleCode3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="PODetail">
+    <Key>
+      <PropertyRef Name="POID" />
+      <PropertyRef Name="SLNo" />
+    </Key>
+    <Property Name="POID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SLNo" Type="Int32" Nullable="false" />
+    <Property Name="RequisitionID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CSID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="VersionNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="CountryofOrigin" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UOM" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Qty" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="Rate" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+    <Property Name="Vat" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="Discount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="TotalValue" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <NavigationProperty Name="Material" Relationship="InventoryModel.FK_PODetail_Material" FromRole="PODetail" ToRole="Material" />
+    <NavigationProperty Name="POReq" Relationship="InventoryModel.FK_PODetail_POReq" FromRole="PODetail" ToRole="POReq" />
+    <NavigationProperty Name="POMaster" Relationship="InventoryModel.FK_PODetail_POMaster" FromRole="PODetail" ToRole="POMaster" />
+  </EntityType>
+  <Association Name="FK_PODetail_Material">
+    <End Type="InventoryModel.Material" Role="Material" Multiplicity="1" />
+    <End Type="InventoryModel.PODetail" Role="PODetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Material">
+        <PropertyRef Name="MaterialCode" />
+      </Principal>
+      <Dependent Role="PODetail">
+        <PropertyRef Name="MaterialCode" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PODetail_POReq">
+    <End Type="InventoryModel.POReq" Role="POReq" Multiplicity="0..1" />
+    <End Type="InventoryModel.PODetail" Role="PODetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="POReq">
+        <PropertyRef Name="RequisitionID" />
+      </Principal>
+      <Dependent Role="PODetail">
+        <PropertyRef Name="RequisitionID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Quotation_Invitation_Import_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="QuotationInvitationID" Type="Int32" Nullable="false" />
+    <Property Name="RequisitionCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Quotation_Invitation_Import_Details1" Relationship="InventoryModel.FK_Quotation_Invitation_Import_Details_Quotation_Invitation_Import_Details" FromRole="Quotation_Invitation_Import_Details" ToRole="Quotation_Invitation_Import_Details1" />
+    <NavigationProperty Name="Quotation_Invitation_Import_Details2" Relationship="InventoryModel.FK_Quotation_Invitation_Import_Details_Quotation_Invitation_Import_Details" FromRole="Quotation_Invitation_Import_Details1" ToRole="Quotation_Invitation_Import_Details" />
+    <NavigationProperty Name="Quotation_Invitations_Import" Relationship="InventoryModel.FK_Quotation_Invitation_Import_Details_Quotation_Invitations_Import" FromRole="Quotation_Invitation_Import_Details" ToRole="Quotation_Invitations_Import" />
+    <Property Name="IndentorCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="LastDateOfQuotationSubmission" Type="DateTime" Precision="0" />
+    <Property Name="Remarks" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="ModeOfShipment" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="InviteFOBRate" Type="Boolean" />
+    <Property Name="InviteCPTRate" Type="Boolean" />
+    <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManufacturerCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="Quotation_Invitations_Import">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="QuotationCode" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="SentByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Quotation_Invitation_Import_Details" Relationship="InventoryModel.FK_Quotation_Invitation_Import_Details_Quotation_Invitations_Import" FromRole="Quotation_Invitations_Import" ToRole="Quotation_Invitation_Import_Details" />
+    <Property Name="TermAndCondition" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="MandatoryCheckList" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="IsCanceled" Type="Boolean" />
+    <Property Name="ReasonToCanceled" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="Currency">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CurrencyCode" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="CurrencyName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CurrencyConversionRate" Type="Decimal" Precision="18" Scale="4" />
+  </EntityType>
+  <EntityType Name="Quotation_Received_Import">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="QuotationReceivedOn" Type="DateTime" Precision="3" />
+    <Property Name="ReceivedById" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Quotation_Received_Import_Details" Relationship="InventoryModel.FK_Quotation_Received_Import_Details_Quotation_Received_Import" FromRole="Quotation_Received_Import" ToRole="Quotation_Received_Import_Details" />
+    <Property Name="IsReceiveComplete" Type="Boolean" />
+    <Property Name="IsCanceled" Type="Boolean" />
+    <Property Name="ReasonToCanceled" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Quotation_Received_Import_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="QuotationInvitationID" Type="Int32" />
+    <Property Name="QuotationReceiveID" Type="Int32" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="VendorRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="ModeOfShipment" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="CurrencyID" Type="Int32" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Quotation_Received_Import" Relationship="InventoryModel.FK_Quotation_Received_Import_Details_Quotation_Received_Import" FromRole="Quotation_Received_Import_Details" ToRole="Quotation_Received_Import" />
+    <Property Name="IndentorCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Quantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="Remarks" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="PackagingInfo" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="CurrencyConversionRate" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="FOBRate" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="CPTRate" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManufacturerCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <Association Name="FK_Quotation_Invitation_Import_Details_Quotation_Invitation_Import_Details">
+    <End Type="InventoryModel.Quotation_Invitation_Import_Details" Role="Quotation_Invitation_Import_Details" Multiplicity="1" />
+    <End Type="InventoryModel.Quotation_Invitation_Import_Details" Role="Quotation_Invitation_Import_Details1" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="Quotation_Invitation_Import_Details">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Quotation_Invitation_Import_Details1">
+        <PropertyRef Name="ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Quotation_Invitation_Import_Details_Quotation_Invitations_Import">
+    <End Type="InventoryModel.Quotation_Invitations_Import" Role="Quotation_Invitations_Import" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="InventoryModel.Quotation_Invitation_Import_Details" Role="Quotation_Invitation_Import_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Quotation_Invitations_Import">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Quotation_Invitation_Import_Details">
+        <PropertyRef Name="QuotationInvitationID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Quotation_Received_Import_Details_Quotation_Received_Import">
+    <End Type="InventoryModel.Quotation_Received_Import" Role="Quotation_Received_Import" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="InventoryModel.Quotation_Received_Import_Details" Role="Quotation_Received_Import_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Quotation_Received_Import">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Quotation_Received_Import_Details">
+        <PropertyRef Name="QuotationReceiveID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Comparative_Study_Import">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CSCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="IsAccountsApproved" Type="Boolean" />
+    <Property Name="IsMarketingGMVerified" Type="Boolean" />
+    <Property Name="IsManagementApproved" Type="Boolean" />
+    <Property Name="IsReviewed" Type="Boolean" />
+    <Property Name="ReviewRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="ReviewedOn" Type="DateTime" Precision="3" />
+    <Property Name="ReviewedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="AccountsApprovedOn" Type="DateTime" Precision="3" />
+    <Property Name="AccountsApprovalRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="AccountsApprovedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MarketingGMVerifiedOn" Type="DateTime" Precision="3" />
+    <Property Name="MarketingGMVerifiedRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="MarketingGMVerifiedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManagementApprovedOn" Type="DateTime" Precision="3" />
+    <Property Name="ManagementApprovedById" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManagementApprovalRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Comparative_Study_Import_Details" Relationship="InventoryModel.FK_Comparative_Study_Import_Details_Comparative_Study_Import_Details" FromRole="Comparative_Study_Import" ToRole="Comparative_Study_Import_Details" />
+    <Property Name="IsCanceled" Type="Boolean" />
+    <Property Name="ReasonToCanceled" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Comparative_Study_Import_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CSID" Type="Int32" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="IndentorCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Quantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="Rate" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="CurrencyID" Type="Int32" />
+    <Property Name="ModeOfShipment" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Comparative_Study_Import" Relationship="InventoryModel.FK_Comparative_Study_Import_Details_Comparative_Study_Import_Details" FromRole="Comparative_Study_Import_Details" ToRole="Comparative_Study_Import" />
+    <Property Name="CurrencyConversionRate" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="DeliveryMode" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+    <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManufacturerCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="IsAccountsApproved" Type="Boolean" />
+    <Property Name="IsMarketingGMVerified" Type="Boolean" />
+    <Property Name="IsManagementApproved" Type="Boolean" />
+    <Property Name="IsReviewed" Type="Boolean" />
+    <Property Name="ReviewRemarks" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+    <Property Name="ReviewedOn" Type="DateTime" Precision="3" />
+    <Property Name="ReviewedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="AccountsApprovedOn" Type="DateTime" Precision="3" />
+    <Property Name="AccountsApprovalRemarks" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+    <Property Name="AccountsApprovedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MarketingGMVerifiedOn" Type="DateTime" Precision="3" />
+    <Property Name="MarketingGMVerifiedRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="MarketingGMVerifiedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManagementApprovedOn" Type="DateTime" Precision="3" />
+    <Property Name="ManagementApprovedById" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManagementApprovalRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <Association Name="FK_Comparative_Study_Import_Details_Comparative_Study_Import_Details">
+    <End Type="InventoryModel.Comparative_Study_Import" Role="Comparative_Study_Import" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="InventoryModel.Comparative_Study_Import_Details" Role="Comparative_Study_Import_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Comparative_Study_Import">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Comparative_Study_Import_Details">
+        <PropertyRef Name="CSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Comparative_Study_Import_InternalApproval">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="InternalApprovalCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ReportDate" Type="DateTime" Precision="0" />
+    <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="0" />
+    <NavigationProperty Name="Comparative_Study_Import_InternalApproval_Details" Relationship="InventoryModel.FK_Comparative_Study_Import_InternalApproval_Details_Comparative_Study_Import_InternalApproval" FromRole="Comparative_Study_Import_InternalApproval" ToRole="Comparative_Study_Import_InternalApproval_Details" />
+  </EntityType>
+  <EntityType Name="Comparative_Study_Import_InternalApproval_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="InternalApprovalID" Type="Int32" Nullable="false" />
+    <Property Name="CSID" Type="Int32" Nullable="false" />
+    <Property Name="IsPurchaseOrderDone" Type="Boolean" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Comparative_Study_Import_InternalApproval" Relationship="InventoryModel.FK_Comparative_Study_Import_InternalApproval_Details_Comparative_Study_Import_InternalApproval" FromRole="Comparative_Study_Import_InternalApproval_Details" ToRole="Comparative_Study_Import_InternalApproval" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <Association Name="FK_Comparative_Study_Import_InternalApproval_Details_Comparative_Study_Import_InternalApproval">
+    <End Type="InventoryModel.Comparative_Study_Import_InternalApproval" Role="Comparative_Study_Import_InternalApproval" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="InventoryModel.Comparative_Study_Import_InternalApproval_Details" Role="Comparative_Study_Import_InternalApproval_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Comparative_Study_Import_InternalApproval">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Comparative_Study_Import_InternalApproval_Details">
+        <PropertyRef Name="InternalApprovalID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="ProformaInvoice_Invitation">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PICode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="ProformaInvoice_Invitation_Details" Relationship="InventoryModel.FK_ProformaInvoice_Invitation_Details_ProformaInvoice_Invitation" FromRole="ProformaInvoice_Invitation" ToRole="ProformaInvoice_Invitation_Details" />
+  </EntityType>
+  <EntityType Name="ProformaInvoice_Invitation_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PIID" Type="Int32" />
+    <Property Name="CSID" Type="Int32" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="ProformaInvoice_Invitation" Relationship="InventoryModel.FK_ProformaInvoice_Invitation_Details_ProformaInvoice_Invitation" FromRole="ProformaInvoice_Invitation_Details" ToRole="ProformaInvoice_Invitation" />
+  </EntityType>
+  <EntityType Name="ProformaInvoice">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PICode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="PINumber" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="RevisedDate" Type="DateTime" Precision="0" />
+    <Property Name="OriginOfGoods" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PackingInfo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TransShipment" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PartShipment" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ShelfLife" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="DocumentsForExporter" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="Payment" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="Delivery" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="ProformaInvoice_Details" Relationship="InventoryModel.FK_ProformaInvoice_Details_ProformaInvoice" FromRole="ProformaInvoice" ToRole="ProformaInvoice_Details" />
+    <Property Name="DeliveryTerm" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+    <Property Name="PortOfShipment" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="ProformaInvoice_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PIID" Type="Int32" />
+    <Property Name="CSID" Type="Int32" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="HSCode" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="Quantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="Rate" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="CurrencyID" Type="Int32" />
+    <Property Name="ModeOfShipment" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="ProformaInvoice" Relationship="InventoryModel.FK_ProformaInvoice_Details_ProformaInvoice" FromRole="ProformaInvoice_Details" ToRole="ProformaInvoice" />
+  </EntityType>
+  <Association Name="FK_ProformaInvoice_Details_ProformaInvoice">
+    <End Type="InventoryModel.ProformaInvoice" Role="ProformaInvoice" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="InventoryModel.ProformaInvoice_Details" Role="ProformaInvoice_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ProformaInvoice">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ProformaInvoice_Details">
+        <PropertyRef Name="PIID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Proforma_BlockList">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BlockListCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ReferenceCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SubmissionDate" Type="DateTime" Precision="0" />
+    <Property Name="FinancialYearStart" Type="DateTime" Precision="0" />
+    <Property Name="FinancialYearEnd" Type="DateTime" Precision="0" />
+    <Property Name="ProductExecutiveID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Proforma_BlockList_Details" Relationship="InventoryModel.FK_Proforma_BlockList_Details_Proforma_BlockList" FromRole="Proforma_BlockList" ToRole="Proforma_BlockList_Details" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="ApprovedReferenceNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ApprovedOn" Type="DateTime" Precision="0" />
+    <Property Name="IsApproved" Type="Boolean" />
+    <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Proforma_BlockList_Details">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BlockListID" Type="Int32" />
+    <Property Name="MaterialCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManufacturerCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Quantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="UnitPrice" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="CurrencyConversionRate" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="FinishGoodProductName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="LastYearImportQuantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="CurrentYearImportQuantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Proforma_BlockList" Relationship="InventoryModel.FK_Proforma_BlockList_Details_Proforma_BlockList" FromRole="Proforma_BlockList_Details" ToRole="Proforma_BlockList" />
+    <Property Name="CurrencyID" Type="Int32" />
+    <Property Name="CountryName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UOM" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="DMLInclude" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="LastYearFinishGoodQuantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="CurrentYearApprovedQuantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ModeOfShipment" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <Association Name="FK_Proforma_BlockList_Details_Proforma_BlockList">
+    <End Type="InventoryModel.Proforma_BlockList" Role="Proforma_BlockList" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="InventoryModel.Proforma_BlockList_Details" Role="Proforma_BlockList_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Proforma_BlockList">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Proforma_BlockList_Details">
+        <PropertyRef Name="BlockListID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ProformaInvoice_Invitation_Details_ProformaInvoice_Invitation">
+    <End Type="InventoryModel.ProformaInvoice_Invitation" Role="ProformaInvoice_Invitation" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="InventoryModel.ProformaInvoice_Invitation_Details" Role="ProformaInvoice_Invitation_Details" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ProformaInvoice_Invitation">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ProformaInvoice_Invitation_Details">
+        <PropertyRef Name="PIID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="BankOfSupplier">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ShortName" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="BankName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="SwiftCode" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="BranchName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="Country" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="WebSite" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="MaterialSourceApproval">
+    <Key>
+      <PropertyRef Name="SLNo" />
+      <PropertyRef Name="MaterialCode" />
+      <PropertyRef Name="SupplierID" />
+    </Key>
+    <Property Name="SLNo" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="SupplierID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="SRemarks" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="IndentorID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IRemarks" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="ManufacturerID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MRemarks" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="IsInActive" Type="Boolean" Nullable="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="AddedBy" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UpdatedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="LCDetail">
+    <Key>
+      <PropertyRef Name="LCID" />
+      <PropertyRef Name="ProjectCD" />
+    </Key>
+    <Property Name="LCID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ProjectCD" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RequisitionID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="CSID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="BlockListRefNo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="MaterialCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="UOM" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Qty" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="Rate" Type="Decimal" Nullable="false" Precision="18" Scale="4" />
+    <Property Name="TotalValue" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="CountryOfOrigin" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ManufacturerID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ShipMode" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="ShipmentDate" Type="DateTime" Precision="3" />
+    <Property Name="ArrivalDate" Type="DateTime" Precision="3" />
+    <Property Name="RTConvRate" Type="Decimal" Nullable="false" Precision="18" Scale="4" />
+    <NavigationProperty Name="LC" Relationship="InventoryModel.FK_LC_LCDetail" FromRole="LCDetail" ToRole="LC" />
+  </EntityType>
+  <Association Name="FK_LC_LCDetail">
+    <End Type="InventoryModel.LC" Role="LC" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="InventoryModel.LCDetail" Role="LCDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LC">
+        <PropertyRef Name="LCID" />
+      </Principal>
+      <Dependent Role="LCDetail">
+        <PropertyRef Name="LCID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="PartsAndMachineAccessoriesLog">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ProductName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="Quantity" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="ProformaInvoiceNumber" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="ProformaInvoiceDate" Type="DateTime" Precision="0" />
+    <Property Name="LCNo" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="LCDate" Type="DateTime" Precision="0" />
+    <Property Name="LCValue" Type="Decimal" Precision="18" Scale="4" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="PromoItem">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PromoCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="SubGroupID" Type="Int32" />
+    <Property Name="ItemName" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="UOM" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PackSize" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Specification" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="LeadTime" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Remarks" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <Property Name="CreatedByID" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Comparative_Study_Remarks">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CSID" Type="Int32" />
+    <Property Name="RequisitionCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="IsSeen" Type="Boolean" />
+    <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="IsImportant" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="Inventory_MainGroup_Suppliers">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MainGroupID" Type="Int32" />
+    <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+    <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ManufacturerCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="POMaster">
+    <Key>
+      <PropertyRef Name="POID" />
+    </Key>
+    <Property Name="POID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="PODate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="SupplierID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ManufacturerID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Subject" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="RequiredFor" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="RequiredDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="DeliveryDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModeofPayment" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="TermsConditions" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+    <Property Name="Currency" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="IsApproved" Type="Boolean" Nullable="false" />
+    <Property Name="ApprovedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+    <Property Name="ApproveComment" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="IsPOClosed" Type="Boolean" />
+    <Property Name="POClosedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="POClosedOn" Type="DateTime" Precision="3" />
+    <Property Name="POClosedRemarks" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+    <Property Name="Location" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="MachinenameIP" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Transfered" Type="Boolean" Nullable="false" />
+    <Property Name="HOTransfered" Type="Boolean" Nullable="false" />
+    <Property Name="Addedby" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Updatedby" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="DateUpdated" Type="DateTime" Precision="3" />
+    <Property Name="IsPOCanceled" Type="Boolean" />
+    <Property Name="POCanceledOn" Type="DateTime" Precision="3" />
+    <Property Name="POCanceledReason" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="IsVerified" Type="Boolean" />
+    <Property Name="VerifiedOn" Type="DateTime" Precision="3" />
+    <Property Name="VerifiedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="VerifiedRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="PODetails" Relationship="InventoryModel.FK_PODetail_POMaster" FromRole="POMaster" ToRole="PODetail" />
+    <NavigationProperty Name="Supplier" Relationship="InventoryModel.FK_POMaster_Supplier" FromRole="POMaster" ToRole="Supplier" />
+  </EntityType>
+  <Association Name="FK_PODetail_POMaster">
+    <End Type="InventoryModel.POMaster" Role="POMaster" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="InventoryModel.PODetail" Role="PODetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="POMaster">
+        <PropertyRef Name="POID" />
+      </Principal>
+      <Dependent Role="PODetail">
+        <PropertyRef Name="POID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_POMaster_Supplier">
+    <End Type="InventoryModel.Supplier" Role="Supplier" Multiplicity="1" />
+    <End Type="InventoryModel.POMaster" Role="POMaster" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Supplier">
+        <PropertyRef Name="SupplierID" />
+      </Principal>
+      <Dependent Role="POMaster">
+        <PropertyRef Name="SupplierID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

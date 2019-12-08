@@ -1,0 +1,817 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="NonProductionCSModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Bill_PaymentType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PaymentTypeName" Type="varchar" MaxLength="50" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="CreatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Inventory_Comparative_Study">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CSCode" Type="varchar" MaxLength="15" />
+          <Property Name="Remarks" Type="varchar" MaxLength="500" />
+          <Property Name="IsAccountsApproved" Type="bit" />
+          <Property Name="IsMarketingGMVerified" Type="bit" />
+          <Property Name="IsManagementApproved" Type="bit" />
+          <Property Name="IsReviewed" Type="bit" />
+          <Property Name="ReviewRemarks" Type="varchar" MaxLength="500" />
+          <Property Name="ReviewedOn" Type="datetime" />
+          <Property Name="ReviewedByID" Type="varchar" MaxLength="15" />
+          <Property Name="AccountsApprovedOn" Type="datetime" />
+          <Property Name="AccountsApprovalRemarks" Type="varchar" MaxLength="500" />
+          <Property Name="AccountsApprovedByID" Type="varchar" MaxLength="15" />
+          <Property Name="MarketingGMVerifiedOn" Type="datetime" />
+          <Property Name="MarketingGMVerifiedRemarks" Type="varchar" MaxLength="500" />
+          <Property Name="MarketingGMVerifiedByID" Type="varchar" MaxLength="15" />
+          <Property Name="ManagementApprovedOn" Type="datetime" />
+          <Property Name="ManagementApprovedById" Type="varchar" MaxLength="15" />
+          <Property Name="ManagementApprovalRemarks" Type="varchar" MaxLength="500" />
+          <Property Name="IsCanceled" Type="bit" />
+          <Property Name="ReasonToCancel" Type="varchar" MaxLength="1500" />
+          <Property Name="CanceledByID" Type="varchar" MaxLength="15" />
+          <Property Name="CanceledOn" Type="datetime" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Inventory_Comparative_Study_Details">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CSID" Type="int" />
+          <Property Name="RequisitionID" Type="int" />
+          <Property Name="ItemID" Type="int" />
+          <Property Name="SupplierCode" Type="varchar" MaxLength="15" />
+          <Property Name="ManufacturerCode" Type="varchar" MaxLength="15" />
+          <Property Name="Quantity" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="Rate" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Inventory_Purchase_Order_Detail">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="POID" Type="int" Nullable="false" />
+          <Property Name="RequisitionID" Type="int" Nullable="false" />
+          <Property Name="ItemID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="numeric" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="Rate" Type="numeric" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="VATPercent" Type="numeric" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="OrderNo" Type="int" Nullable="false" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Inventory_Purchase_Orders">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="POCode" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="MainGroupID" Type="int" Nullable="false" />
+          <Property Name="SupplierCode" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="ManufacturerCode" Type="varchar" MaxLength="15" />
+          <Property Name="RequiredDate" Type="datetime" Nullable="false" />
+          <Property Name="DeliveryDate" Type="datetime" />
+          <Property Name="BillPaymentTypeID" Type="int" Nullable="false" />
+          <Property Name="Remarks" Type="varchar" MaxLength="5000" />
+          <Property Name="TotalPrice" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="VATAmount" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="Discount" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="TotalAmount" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="IsApproved" Type="bit" Nullable="false" />
+          <Property Name="ApprovedByID" Type="varchar" MaxLength="15" />
+          <Property Name="ApprovedDate" Type="datetime" />
+          <Property Name="ApprovalRemarks" Type="varchar" MaxLength="5000" />
+          <Property Name="IsClosed" Type="bit" />
+          <Property Name="ClosedByID" Type="varchar" MaxLength="15" />
+          <Property Name="ClosedOn" Type="datetime" />
+          <Property Name="ClosedRemarks" Type="varchar" MaxLength="5000" />
+          <Property Name="IsCanceled" Type="bit" Nullable="false" />
+          <Property Name="CanceledOn" Type="datetime" />
+          <Property Name="CanceledReason" Type="varchar" MaxLength="5000" />
+          <Property Name="CanceledByID" Type="varchar" MaxLength="15" />
+          <Property Name="IsVerified" Type="bit" />
+          <Property Name="VerifiedOn" Type="datetime" />
+          <Property Name="VerifiedByID" Type="varchar" MaxLength="15" />
+          <Property Name="VerifiedRemarks" Type="varchar" MaxLength="5000" />
+          <Property Name="TermsAndConditions" Type="varchar" MaxLength="5000" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Inventory_Quotation_Invitation_Details">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="QuotationID" Type="int" Nullable="false" />
+          <Property Name="RequisitionID" Type="int" Nullable="false" />
+          <Property Name="ItemID" Type="int" Nullable="false" />
+          <Property Name="SupplierCode" Type="varchar" MaxLength="15" />
+          <Property Name="ManufacturerCode" Type="varchar" MaxLength="15" />
+          <Property Name="Quantity" Type="decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="CreatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Inventory_Quotation_Invitations">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="QuotationCode" Type="varchar" MaxLength="25" />
+          <Property Name="MainGroupID" Type="int" />
+          <Property Name="LastReceiveDate" Type="date" />
+          <Property Name="IsQuotationReceived" Type="bit" />
+          <Property Name="IsCanceled" Type="bit" />
+          <Property Name="ReasonToCanceled" Type="varchar" MaxLength="1500" />
+          <Property Name="CanceledBy" Type="varchar" MaxLength="15" />
+          <Property Name="CanceledOn" Type="datetime" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="Remarks" Type="varchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="Inventory_Quotation_Received">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IsReceiveComplete" Type="bit" />
+          <Property Name="Remarks" Type="varchar" MaxLength="500" />
+          <Property Name="IsCanceled" Type="bit" />
+          <Property Name="ReasonToCanceled" Type="varchar" MaxLength="1500" />
+          <Property Name="CanceledBy" Type="varchar" MaxLength="15" />
+          <Property Name="CanceledOn" Type="datetime" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+          <Property Name="UpdatedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Inventory_Quotation_Received_Details">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="QuotationID" Type="int" Nullable="false" />
+          <Property Name="ReceiveID" Type="int" Nullable="false" />
+          <Property Name="RequisitionID" Type="int" Nullable="false" />
+          <Property Name="ItemID" Type="int" Nullable="false" />
+          <Property Name="SupplierCode" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="ManufacturerCode" Type="varchar" MaxLength="15" />
+          <Property Name="Quantity" Type="decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="Rate" Type="decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="CreditDays" Type="int" />
+          <Property Name="BillPaymentTypeID" Type="int" />
+          <Property Name="VendorRemarks" Type="varchar" MaxLength="500" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedByID" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="UpdatedOn" Type="datetime" />
+          <Property Name="UpdatedByID" Type="varchar" MaxLength="15" />
+        </EntityType>
+        <Association Name="FK_Inventory_Comparative_Study_Details_Inventory_Comparative_Study">
+          <End Role="Inventory_Comparative_Study" Type="Self.Inventory_Comparative_Study" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Inventory_Comparative_Study_Details" Type="Self.Inventory_Comparative_Study_Details" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_Comparative_Study">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_Comparative_Study_Details">
+              <PropertyRef Name="CSID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inventory_Purchase_Order_Detail_Inventory_Purchase_Orders">
+          <End Role="Inventory_Purchase_Orders" Type="Self.Inventory_Purchase_Orders" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Inventory_Purchase_Order_Detail" Type="Self.Inventory_Purchase_Order_Detail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_Purchase_Orders">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_Purchase_Order_Detail">
+              <PropertyRef Name="POID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inventory_Quotation_Invitation_Details_Inventory_Quotation_Invitations">
+          <End Role="Inventory_Quotation_Invitations" Type="Self.Inventory_Quotation_Invitations" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Inventory_Quotation_Invitation_Details" Type="Self.Inventory_Quotation_Invitation_Details" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_Quotation_Invitations">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_Quotation_Invitation_Details">
+              <PropertyRef Name="QuotationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Invitations">
+          <End Role="Inventory_Quotation_Invitations" Type="Self.Inventory_Quotation_Invitations" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Inventory_Quotation_Received_Details" Type="Self.Inventory_Quotation_Received_Details" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_Quotation_Invitations">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_Quotation_Received_Details">
+              <PropertyRef Name="QuotationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Received">
+          <End Role="Inventory_Quotation_Received" Type="Self.Inventory_Quotation_Received" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Inventory_Quotation_Received_Details" Type="Self.Inventory_Quotation_Received_Details" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_Quotation_Received">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_Quotation_Received_Details">
+              <PropertyRef Name="ReceiveID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="NonProductionCSModelStoreContainer">
+          <EntitySet Name="Bill_PaymentType" EntityType="Self.Bill_PaymentType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_Comparative_Study" EntityType="Self.Inventory_Comparative_Study" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_Comparative_Study_Details" EntityType="Self.Inventory_Comparative_Study_Details" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_Purchase_Order_Detail" EntityType="Self.Inventory_Purchase_Order_Detail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_Purchase_Orders" EntityType="Self.Inventory_Purchase_Orders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_Quotation_Invitation_Details" EntityType="Self.Inventory_Quotation_Invitation_Details" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_Quotation_Invitations" EntityType="Self.Inventory_Quotation_Invitations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_Quotation_Received" EntityType="Self.Inventory_Quotation_Received" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventory_Quotation_Received_Details" EntityType="Self.Inventory_Quotation_Received_Details" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Inventory_Comparative_Study_Details_Inventory_Comparative_Study" Association="Self.FK_Inventory_Comparative_Study_Details_Inventory_Comparative_Study">
+            <End Role="Inventory_Comparative_Study" EntitySet="Inventory_Comparative_Study" />
+            <End Role="Inventory_Comparative_Study_Details" EntitySet="Inventory_Comparative_Study_Details" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_Purchase_Order_Detail_Inventory_Purchase_Orders" Association="Self.FK_Inventory_Purchase_Order_Detail_Inventory_Purchase_Orders">
+            <End Role="Inventory_Purchase_Orders" EntitySet="Inventory_Purchase_Orders" />
+            <End Role="Inventory_Purchase_Order_Detail" EntitySet="Inventory_Purchase_Order_Detail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_Quotation_Invitation_Details_Inventory_Quotation_Invitations" Association="Self.FK_Inventory_Quotation_Invitation_Details_Inventory_Quotation_Invitations">
+            <End Role="Inventory_Quotation_Invitations" EntitySet="Inventory_Quotation_Invitations" />
+            <End Role="Inventory_Quotation_Invitation_Details" EntitySet="Inventory_Quotation_Invitation_Details" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Invitations" Association="Self.FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Invitations">
+            <End Role="Inventory_Quotation_Invitations" EntitySet="Inventory_Quotation_Invitations" />
+            <End Role="Inventory_Quotation_Received_Details" EntitySet="Inventory_Quotation_Received_Details" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Received" Association="Self.FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Received">
+            <End Role="Inventory_Quotation_Received" EntitySet="Inventory_Quotation_Received" />
+            <End Role="Inventory_Quotation_Received_Details" EntitySet="Inventory_Quotation_Received_Details" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="NonProductionCSModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Bill_PaymentType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PaymentTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Inventory_Quotation_Invitation_Details">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequisitionID" Type="Int32" Nullable="false" />
+          <Property Name="ItemID" Type="Int32" Nullable="false" />
+          <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ManufacturerCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Quantity" Type="Decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="QuotationID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Inventory_Quotation_Invitations1" Relationship="NonProductionCSModel.FK_Inventory_Quotation_Invitation_Details_Inventory_Quotation_Invitations1" FromRole="Inventory_Quotation_Invitation_Details" ToRole="Inventory_Quotation_Invitations" />
+        </EntityType>
+        <EntityType Name="Inventory_Quotation_Invitations">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="QuotationCode" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="MainGroupID" Type="Int32" />
+          <Property Name="LastReceiveDate" Type="DateTime" Precision="0" />
+          <Property Name="IsQuotationReceived" Type="Boolean" />
+          <Property Name="IsCanceled" Type="Boolean" />
+          <Property Name="ReasonToCanceled" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+          <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Inventory_Quotation_Invitation_Details1" Relationship="NonProductionCSModel.FK_Inventory_Quotation_Invitation_Details_Inventory_Quotation_Invitations1" FromRole="Inventory_Quotation_Invitations" ToRole="Inventory_Quotation_Invitation_Details" />
+          <NavigationProperty Name="Inventory_Quotation_Received_Details1" Relationship="NonProductionCSModel.FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Invitations1" FromRole="Inventory_Quotation_Invitations" ToRole="Inventory_Quotation_Received_Details" />
+        </EntityType>
+        <EntityType Name="Inventory_Quotation_Received">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IsReceiveComplete" Type="Boolean" />
+          <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IsCanceled" Type="Boolean" />
+          <Property Name="ReasonToCanceled" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+          <Property Name="CanceledBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Inventory_Quotation_Received_Details" Relationship="Self.FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Received" FromRole="Inventory_Quotation_Received" ToRole="Inventory_Quotation_Received_Details" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Inventory_Quotation_Received_Details">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReceiveID" Type="Int32" Nullable="false" />
+          <Property Name="RequisitionID" Type="Int32" Nullable="false" />
+          <Property Name="ItemID" Type="Int32" Nullable="false" />
+          <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ManufacturerCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Quantity" Type="Decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="Rate" Type="Decimal" Precision="18" Scale="4" Nullable="false" />
+          <Property Name="CreditDays" Type="Int32" />
+          <Property Name="BillPaymentTypeID" Type="Int32" />
+          <Property Name="VendorRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Inventory_Quotation_Received" Relationship="Self.FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Received" FromRole="Inventory_Quotation_Received_Details" ToRole="Inventory_Quotation_Received" />
+          <Property Name="QuotationID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Inventory_Quotation_Invitations1" Relationship="NonProductionCSModel.FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Invitations1" FromRole="Inventory_Quotation_Received_Details" ToRole="Inventory_Quotation_Invitations" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Received">
+          <End Role="Inventory_Quotation_Received" Type="Self.Inventory_Quotation_Received" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Inventory_Quotation_Received_Details" Type="Self.Inventory_Quotation_Received_Details" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_Quotation_Received">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_Quotation_Received_Details">
+              <PropertyRef Name="ReceiveID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="NonProductionCSEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Bill_PaymentType" EntityType="Self.Bill_PaymentType" />
+          <EntitySet Name="Inventory_Quotation_Invitation_Details" EntityType="Self.Inventory_Quotation_Invitation_Details" />
+          <EntitySet Name="Inventory_Quotation_Invitations" EntityType="Self.Inventory_Quotation_Invitations" />
+          <EntitySet Name="Inventory_Quotation_Received" EntityType="Self.Inventory_Quotation_Received" />
+          <EntitySet Name="Inventory_Quotation_Received_Details" EntityType="Self.Inventory_Quotation_Received_Details" />
+          <AssociationSet Name="FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Received" Association="Self.FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Received">
+            <End Role="Inventory_Quotation_Received" EntitySet="Inventory_Quotation_Received" />
+            <End Role="Inventory_Quotation_Received_Details" EntitySet="Inventory_Quotation_Received_Details" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_Quotation_Invitation_Details_Inventory_Quotation_Invitations1" Association="NonProductionCSModel.FK_Inventory_Quotation_Invitation_Details_Inventory_Quotation_Invitations1">
+            <End Role="Inventory_Quotation_Invitations" EntitySet="Inventory_Quotation_Invitations" />
+            <End Role="Inventory_Quotation_Invitation_Details" EntitySet="Inventory_Quotation_Invitation_Details" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Invitations1" Association="NonProductionCSModel.FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Invitations1">
+            <End Role="Inventory_Quotation_Invitations" EntitySet="Inventory_Quotation_Invitations" />
+            <End Role="Inventory_Quotation_Received_Details" EntitySet="Inventory_Quotation_Received_Details" />
+          </AssociationSet>
+          <EntitySet Name="Inventory_Comparative_Study" EntityType="NonProductionCSModel.Inventory_Comparative_Study" />
+          <EntitySet Name="Inventory_Comparative_Study_Details" EntityType="NonProductionCSModel.Inventory_Comparative_Study_Details" />
+          <AssociationSet Name="FK_Inventory_Comparative_Study_Details_Inventory_Comparative_Study" Association="NonProductionCSModel.FK_Inventory_Comparative_Study_Details_Inventory_Comparative_Study">
+            <End Role="Inventory_Comparative_Study" EntitySet="Inventory_Comparative_Study" />
+            <End Role="Inventory_Comparative_Study_Details" EntitySet="Inventory_Comparative_Study_Details" />
+          </AssociationSet>
+          <EntitySet Name="Inventory_Purchase_Order_Detail" EntityType="NonProductionCSModel.Inventory_Purchase_Order_Detail" />
+          <EntitySet Name="Inventory_Purchase_Orders" EntityType="NonProductionCSModel.Inventory_Purchase_Orders" />
+          <AssociationSet Name="FK_Inventory_Purchase_Order_Detail_Inventory_Purchase_Orders" Association="NonProductionCSModel.FK_Inventory_Purchase_Order_Detail_Inventory_Purchase_Orders">
+            <End Role="Inventory_Purchase_Orders" EntitySet="Inventory_Purchase_Orders" />
+            <End Role="Inventory_Purchase_Order_Detail" EntitySet="Inventory_Purchase_Order_Detail" />
+          </AssociationSet>
+        </EntityContainer>
+        <Association Name="FK_Inventory_Quotation_Invitation_Details_Inventory_Quotation_Invitations1">
+          <End Type="NonProductionCSModel.Inventory_Quotation_Invitations" Role="Inventory_Quotation_Invitations" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="NonProductionCSModel.Inventory_Quotation_Invitation_Details" Role="Inventory_Quotation_Invitation_Details" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_Quotation_Invitations">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_Quotation_Invitation_Details">
+              <PropertyRef Name="QuotationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inventory_Quotation_Received_Details_Inventory_Quotation_Invitations1">
+          <End Type="NonProductionCSModel.Inventory_Quotation_Invitations" Role="Inventory_Quotation_Invitations" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="NonProductionCSModel.Inventory_Quotation_Received_Details" Role="Inventory_Quotation_Received_Details" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_Quotation_Invitations">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_Quotation_Received_Details">
+              <PropertyRef Name="QuotationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Inventory_Comparative_Study">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CSCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Remarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IsAccountsApproved" Type="Boolean" />
+          <Property Name="IsMarketingGMVerified" Type="Boolean" />
+          <Property Name="IsManagementApproved" Type="Boolean" />
+          <Property Name="IsReviewed" Type="Boolean" />
+          <Property Name="ReviewRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ReviewedOn" Type="DateTime" Precision="3" />
+          <Property Name="ReviewedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="AccountsApprovedOn" Type="DateTime" Precision="3" />
+          <Property Name="AccountsApprovalRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="AccountsApprovedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="MarketingGMVerifiedOn" Type="DateTime" Precision="3" />
+          <Property Name="MarketingGMVerifiedRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="MarketingGMVerifiedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ManagementApprovedOn" Type="DateTime" Precision="3" />
+          <Property Name="ManagementApprovedById" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ManagementApprovalRemarks" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IsCanceled" Type="Boolean" />
+          <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Inventory_Comparative_Study_Details" Relationship="NonProductionCSModel.FK_Inventory_Comparative_Study_Details_Inventory_Comparative_Study" FromRole="Inventory_Comparative_Study" ToRole="Inventory_Comparative_Study_Details" />
+          <Property Name="ReasonToCancel" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
+          <Property Name="CanceledByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Inventory_Comparative_Study_Details">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CSID" Type="Int32" />
+          <Property Name="RequisitionID" Type="Int32" />
+          <Property Name="ItemID" Type="Int32" />
+          <Property Name="SupplierCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ManufacturerCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Quantity" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="Rate" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Inventory_Comparative_Study" Relationship="NonProductionCSModel.FK_Inventory_Comparative_Study_Details_Inventory_Comparative_Study" FromRole="Inventory_Comparative_Study_Details" ToRole="Inventory_Comparative_Study" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+        </EntityType>
+        <Association Name="FK_Inventory_Comparative_Study_Details_Inventory_Comparative_Study">
+          <End Type="NonProductionCSModel.Inventory_Comparative_Study" Role="Inventory_Comparative_Study" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="NonProductionCSModel.Inventory_Comparative_Study_Details" Role="Inventory_Comparative_Study_Details" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_Comparative_Study">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_Comparative_Study_Details">
+              <PropertyRef Name="CSID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Inventory_Purchase_Order_Detail">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="POID" Type="Int32" Nullable="false" />
+          <Property Name="RequisitionID" Type="Int32" Nullable="false" />
+          <Property Name="ItemID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Decimal" Nullable="false" Precision="18" Scale="4" />
+          <Property Name="Rate" Type="Decimal" Nullable="false" Precision="18" Scale="4" />
+          <Property Name="VATPercent" Type="Decimal" Nullable="false" Precision="18" Scale="4" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="OrderNo" Type="Int32" Nullable="false" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Inventory_Purchase_Orders" Relationship="NonProductionCSModel.FK_Inventory_Purchase_Order_Detail_Inventory_Purchase_Orders" FromRole="Inventory_Purchase_Order_Detail" ToRole="Inventory_Purchase_Orders" />
+        </EntityType>
+        <EntityType Name="Inventory_Purchase_Orders">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="POCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="MainGroupID" Type="Int32" Nullable="false" />
+          <Property Name="SupplierCode" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ManufacturerCode" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="RequiredDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DeliveryDate" Type="DateTime" Precision="3" />
+          <Property Name="BillPaymentTypeID" Type="Int32" Nullable="false" />
+          <Property Name="Remarks" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+          <Property Name="TotalPrice" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="VATAmount" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="Discount" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="IsApproved" Type="Boolean" Nullable="false" />
+          <Property Name="ApprovedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+          <Property Name="ApprovalRemarks" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+          <Property Name="IsClosed" Type="Boolean" />
+          <Property Name="ClosedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ClosedOn" Type="DateTime" Precision="3" />
+          <Property Name="ClosedRemarks" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+          <Property Name="IsCanceled" Type="Boolean" Nullable="false" />
+          <Property Name="CanceledOn" Type="DateTime" Precision="3" />
+          <Property Name="CanceledReason" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+          <Property Name="CanceledByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="IsVerified" Type="Boolean" />
+          <Property Name="VerifiedOn" Type="DateTime" Precision="3" />
+          <Property Name="VerifiedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="VerifiedRemarks" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+          <Property Name="TermsAndConditions" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedByID" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedOn" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Inventory_Purchase_Order_Detail" Relationship="NonProductionCSModel.FK_Inventory_Purchase_Order_Detail_Inventory_Purchase_Orders" FromRole="Inventory_Purchase_Orders" ToRole="Inventory_Purchase_Order_Detail" />
+        </EntityType>
+        <Association Name="FK_Inventory_Purchase_Order_Detail_Inventory_Purchase_Orders">
+          <End Type="NonProductionCSModel.Inventory_Purchase_Orders" Role="Inventory_Purchase_Orders" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="NonProductionCSModel.Inventory_Purchase_Order_Detail" Role="Inventory_Purchase_Order_Detail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventory_Purchase_Orders">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Inventory_Purchase_Order_Detail">
+              <PropertyRef Name="POID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="NonProductionCSModelStoreContainer" CdmEntityContainer="NonProductionCSEntities">
+          <EntitySetMapping Name="Bill_PaymentType">
+            <EntityTypeMapping TypeName="NonProductionCSModel.Bill_PaymentType">
+              <MappingFragment StoreEntitySet="Bill_PaymentType">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="PaymentTypeName" ColumnName="PaymentTypeName" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_Quotation_Invitation_Details">
+            <EntityTypeMapping TypeName="NonProductionCSModel.Inventory_Quotation_Invitation_Details">
+              <MappingFragment StoreEntitySet="Inventory_Quotation_Invitation_Details">
+                <ScalarProperty Name="QuotationID" ColumnName="QuotationID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="RequisitionID" ColumnName="RequisitionID" />
+                <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+                <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+                <ScalarProperty Name="ManufacturerCode" ColumnName="ManufacturerCode" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_Quotation_Invitations">
+            <EntityTypeMapping TypeName="NonProductionCSModel.Inventory_Quotation_Invitations">
+              <MappingFragment StoreEntitySet="Inventory_Quotation_Invitations">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="QuotationCode" ColumnName="QuotationCode" />
+                <ScalarProperty Name="MainGroupID" ColumnName="MainGroupID" />
+                <ScalarProperty Name="LastReceiveDate" ColumnName="LastReceiveDate" />
+                <ScalarProperty Name="IsQuotationReceived" ColumnName="IsQuotationReceived" />
+                <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+                <ScalarProperty Name="ReasonToCanceled" ColumnName="ReasonToCanceled" />
+                <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+                <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_Quotation_Received">
+            <EntityTypeMapping TypeName="NonProductionCSModel.Inventory_Quotation_Received">
+              <MappingFragment StoreEntitySet="Inventory_Quotation_Received">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="IsReceiveComplete" ColumnName="IsReceiveComplete" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+                <ScalarProperty Name="ReasonToCanceled" ColumnName="ReasonToCanceled" />
+                <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+                <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_Quotation_Received_Details">
+            <EntityTypeMapping TypeName="NonProductionCSModel.Inventory_Quotation_Received_Details">
+              <MappingFragment StoreEntitySet="Inventory_Quotation_Received_Details">
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="QuotationID" ColumnName="QuotationID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ReceiveID" ColumnName="ReceiveID" />
+                <ScalarProperty Name="RequisitionID" ColumnName="RequisitionID" />
+                <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+                <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+                <ScalarProperty Name="ManufacturerCode" ColumnName="ManufacturerCode" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="Rate" ColumnName="Rate" />
+                <ScalarProperty Name="CreditDays" ColumnName="CreditDays" />
+                <ScalarProperty Name="BillPaymentTypeID" ColumnName="BillPaymentTypeID" />
+                <ScalarProperty Name="VendorRemarks" ColumnName="VendorRemarks" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_Comparative_Study">
+            <EntityTypeMapping TypeName="NonProductionCSModel.Inventory_Comparative_Study">
+              <MappingFragment StoreEntitySet="Inventory_Comparative_Study">
+                <ScalarProperty Name="CanceledByID" ColumnName="CanceledByID" />
+                <ScalarProperty Name="ReasonToCancel" ColumnName="ReasonToCancel" />
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+                <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+                <ScalarProperty Name="ManagementApprovalRemarks" ColumnName="ManagementApprovalRemarks" />
+                <ScalarProperty Name="ManagementApprovedById" ColumnName="ManagementApprovedById" />
+                <ScalarProperty Name="ManagementApprovedOn" ColumnName="ManagementApprovedOn" />
+                <ScalarProperty Name="MarketingGMVerifiedByID" ColumnName="MarketingGMVerifiedByID" />
+                <ScalarProperty Name="MarketingGMVerifiedRemarks" ColumnName="MarketingGMVerifiedRemarks" />
+                <ScalarProperty Name="MarketingGMVerifiedOn" ColumnName="MarketingGMVerifiedOn" />
+                <ScalarProperty Name="AccountsApprovedByID" ColumnName="AccountsApprovedByID" />
+                <ScalarProperty Name="AccountsApprovalRemarks" ColumnName="AccountsApprovalRemarks" />
+                <ScalarProperty Name="AccountsApprovedOn" ColumnName="AccountsApprovedOn" />
+                <ScalarProperty Name="ReviewedByID" ColumnName="ReviewedByID" />
+                <ScalarProperty Name="ReviewedOn" ColumnName="ReviewedOn" />
+                <ScalarProperty Name="ReviewRemarks" ColumnName="ReviewRemarks" />
+                <ScalarProperty Name="IsReviewed" ColumnName="IsReviewed" />
+                <ScalarProperty Name="IsManagementApproved" ColumnName="IsManagementApproved" />
+                <ScalarProperty Name="IsMarketingGMVerified" ColumnName="IsMarketingGMVerified" />
+                <ScalarProperty Name="IsAccountsApproved" ColumnName="IsAccountsApproved" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="CSCode" ColumnName="CSCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_Comparative_Study_Details">
+            <EntityTypeMapping TypeName="NonProductionCSModel.Inventory_Comparative_Study_Details">
+              <MappingFragment StoreEntitySet="Inventory_Comparative_Study_Details">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Rate" ColumnName="Rate" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="ManufacturerCode" ColumnName="ManufacturerCode" />
+                <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+                <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+                <ScalarProperty Name="RequisitionID" ColumnName="RequisitionID" />
+                <ScalarProperty Name="CSID" ColumnName="CSID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_Purchase_Order_Detail">
+            <EntityTypeMapping TypeName="NonProductionCSModel.Inventory_Purchase_Order_Detail">
+              <MappingFragment StoreEntitySet="Inventory_Purchase_Order_Detail">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="OrderNo" ColumnName="OrderNo" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="VATPercent" ColumnName="VATPercent" />
+                <ScalarProperty Name="Rate" ColumnName="Rate" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+                <ScalarProperty Name="RequisitionID" ColumnName="RequisitionID" />
+                <ScalarProperty Name="POID" ColumnName="POID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventory_Purchase_Orders">
+            <EntityTypeMapping TypeName="NonProductionCSModel.Inventory_Purchase_Orders">
+              <MappingFragment StoreEntitySet="Inventory_Purchase_Orders">
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="UpdatedByID" ColumnName="UpdatedByID" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedByID" ColumnName="CreatedByID" />
+                <ScalarProperty Name="TermsAndConditions" ColumnName="TermsAndConditions" />
+                <ScalarProperty Name="VerifiedRemarks" ColumnName="VerifiedRemarks" />
+                <ScalarProperty Name="VerifiedByID" ColumnName="VerifiedByID" />
+                <ScalarProperty Name="VerifiedOn" ColumnName="VerifiedOn" />
+                <ScalarProperty Name="IsVerified" ColumnName="IsVerified" />
+                <ScalarProperty Name="CanceledByID" ColumnName="CanceledByID" />
+                <ScalarProperty Name="CanceledReason" ColumnName="CanceledReason" />
+                <ScalarProperty Name="CanceledOn" ColumnName="CanceledOn" />
+                <ScalarProperty Name="IsCanceled" ColumnName="IsCanceled" />
+                <ScalarProperty Name="ClosedRemarks" ColumnName="ClosedRemarks" />
+                <ScalarProperty Name="ClosedOn" ColumnName="ClosedOn" />
+                <ScalarProperty Name="ClosedByID" ColumnName="ClosedByID" />
+                <ScalarProperty Name="IsClosed" ColumnName="IsClosed" />
+                <ScalarProperty Name="ApprovalRemarks" ColumnName="ApprovalRemarks" />
+                <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+                <ScalarProperty Name="ApprovedByID" ColumnName="ApprovedByID" />
+                <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+                <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+                <ScalarProperty Name="Discount" ColumnName="Discount" />
+                <ScalarProperty Name="VATAmount" ColumnName="VATAmount" />
+                <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="BillPaymentTypeID" ColumnName="BillPaymentTypeID" />
+                <ScalarProperty Name="DeliveryDate" ColumnName="DeliveryDate" />
+                <ScalarProperty Name="RequiredDate" ColumnName="RequiredDate" />
+                <ScalarProperty Name="ManufacturerCode" ColumnName="ManufacturerCode" />
+                <ScalarProperty Name="SupplierCode" ColumnName="SupplierCode" />
+                <ScalarProperty Name="MainGroupID" ColumnName="MainGroupID" />
+                <ScalarProperty Name="POCode" ColumnName="POCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

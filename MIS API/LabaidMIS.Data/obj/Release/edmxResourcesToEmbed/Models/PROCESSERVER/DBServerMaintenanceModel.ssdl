@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="DBServerMaintenanceModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="DatabaseBackup_Config">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IPAddress" Type="varchar" MaxLength="25" />
+    <Property Name="ServerName" Type="varchar" MaxLength="50" />
+    <Property Name="LocalBackupDir" Type="varchar" MaxLength="250" />
+    <Property Name="CentralBackupDir" Type="varchar" MaxLength="250" />
+    <Property Name="AppUpdateDir" Type="varchar" MaxLength="250" />
+    <Property Name="FirstBackupTime" Type="varchar" MaxLength="5" />
+    <Property Name="SecondBackupTime" Type="varchar" MaxLength="5" />
+    <Property Name="LocalBackupDriveFreeSpaceInMB" Type="int" />
+    <Property Name="CurrentAppVersion" Type="varchar" MaxLength="25" />
+    <Property Name="AppUpdatedOn" Type="datetime" />
+    <Property Name="IsBackupActive" Type="bit" />
+    <Property Name="LastBackupTime" Type="datetime" />
+    <Property Name="LastScheduleCode" Type="varchar" MaxLength="25" />
+    <Property Name="DatabaseList" Type="varchar" MaxLength="250" />
+    <Property Name="Remarks" Type="varchar" MaxLength="500" />
+    <Property Name="OrderNo" Type="int" />
+    <Property Name="CreatedOn" Type="datetime" />
+  </EntityType>
+  <EntityType Name="DatabaseBackupLog">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ServerName" Type="varchar" MaxLength="50" />
+    <Property Name="DatabaseName" Type="varchar" MaxLength="25" />
+    <Property Name="IPAddress" Type="varchar" MaxLength="50" />
+    <Property Name="BackupFilename" Type="varchar" MaxLength="150" />
+    <Property Name="FileSizeInMB" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="AppVersion" Type="varchar" MaxLength="15" />
+    <Property Name="DriveCurrentFreeSpaceInMB" Type="int" />
+    <Property Name="CreatedOn" Type="datetime" />
+  </EntityType>
+  <EntityContainer Name="DBServerMaintenanceModelStoreContainer">
+    <EntitySet Name="DatabaseBackup_Config" EntityType="Self.DatabaseBackup_Config" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DatabaseBackupLog" EntityType="Self.DatabaseBackupLog" Schema="dbo" store:Type="Tables" />
+  </EntityContainer>
+</Schema>
