@@ -42,7 +42,7 @@
     "zone.js": "~0.9.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "~0.802.2",
+    "@angular-devkit/build-angular": "~21.2.0",
     "@angular/cli": "^8.2.2",
     "@angular/compiler": "^8.2.2",
     "@angular/compiler-cli": "^8.2.2",
@@ -54,7 +54,7 @@
     "gulp": "^4.0.2",
     "gulp-clean-css": "^4.2.0",
     "gulp-minify": "^3.1.0",
-    "gulp-sass": "^4.0.2",
+    "gulp-sass": "^6.0.1",
     "jasmine-core": "~3.4.0",
     "jasmine-spec-reporter": "~4.2.1",
     "karma": "^4.1.0",
